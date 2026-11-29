@@ -3324,8 +3324,9 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       menu.hidden=!opening;
       (kind==="week"?document.getElementById("previewWeek"):document.querySelector(`[data-dashboard='${kind}']`))?.setAttribute("aria-expanded",String(opening));
     }
-    window.ggNflRemainingCount=()=>allGames.length?allGames.filter(g=>scheduleWeekKey(g)===selectedScheduleWeek&&!isFinalGame(g)).length:null;
+    window.ggNflRemainingCount=()=>allGames.length?ggDiscovery.count(allGames.filter(g=>scheduleWeekKey(g)===selectedScheduleWeek),"nfl"):null;
     function syncDashboardNavigation(){
+      const selectedWeek=scheduleWeeks.find(w=>w.key===selectedScheduleWeek);if(selectedWeek?.min)window.ggSelectedWeekStart=ggDiscovery.monday(ggDiscovery.key(selectedWeek.min));window.dispatchEvent(new Event("gg-discovery-update"));
       const selected=dashboardDestination()==="games"?gamesSubview:dashboardDestination();
       syncResultsNavMenu();
       const weekButton=document.getElementById("headerWeekBtn");
