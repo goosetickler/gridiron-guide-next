@@ -2812,7 +2812,9 @@ html.gg-card-moving #schedule .game-card .card-grab-handle{transition:none}
 .preview-filters [data-preview-count]{position:relative;top:-1px}
 
 /* Sport menu mirrors date menu; scoped to sport selector. */
+/* UNUSED OVERRIDE: legacy dropdown chevron rotation also rotated sport icons.
 #previewSport[aria-expanded="true"] svg{transform:rotate(180deg)}
+*/
 #previewSportMenu{position:absolute;right:0;top:calc(100% + 7px);z-index:100;display:grid;gap:4px;padding:6px;width:100%;min-width:166px;max-height:min(50vh,340px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;background:#172232;border:1px solid rgba(165,188,219,.24);border-radius:15px;box-shadow:0 12px 30px rgba(0,0,0,.55)}
 #previewSportMenu[hidden]{display:none!important}
 #previewSportMenu button{height:auto;min-height:38px;border:1px solid transparent;border-radius:11px;background:transparent;color:#c2ccda;text-align:center;padding:11px 6px;font-weight:900;font-size:.78rem;-webkit-tap-highlight-color:transparent;transition:transform 250ms cubic-bezier(.2,1.7,.3,1)}
