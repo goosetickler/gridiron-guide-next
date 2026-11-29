@@ -2791,8 +2791,8 @@ html.gg-card-moving #schedule .game-card *{animation-play-state:paused!important
 .game-card>details.fantasy-block:not([open]),.game-card>details.fantasy-block[open]{position:static!important;overflow:visible!important}
 .game-card>details.fantasy-block:not([open]){display:block!important;height:0!important;min-height:0!important;padding:0!important;border:0!important;margin:0!important}
 .game-card>details.fantasy-block[open]{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
-.game-card>details.fantasy-block>.gg-fantasy-reveal{display:flow-root;overflow:hidden;box-sizing:border-box}
-.game-card>details.fantasy-block>.gg-fantasy-reveal>.fantasy-body{margin:12px 0 0;padding:16px 10px 9px;border:1px solid rgba(255,255,255,.10);border-radius:14px;background:rgba(255,255,255,.045)}
+.game-card>details.fantasy-block>.gg-fantasy-reveal{display:flow-root;overflow:hidden;box-sizing:border-box;padding-top:10px}
+.game-card>details.fantasy-block>.gg-fantasy-reveal>.fantasy-body{margin:0;padding:16px 10px 9px;border:1px solid rgba(255,255,255,.10);border-radius:14px;background:rgba(255,255,255,.045)}
 .results-final-card>details.fantasy-block>.gg-fantasy-reveal>.fantasy-body{padding:14px 9px 6px}
 #schedule .game-card{contain:layout style}
 
