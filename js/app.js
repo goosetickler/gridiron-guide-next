@@ -2963,26 +2963,20 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       if(side === "home"){
         return `
       <div class="team-row home${resultClass}" data-team-side="home">
-          <span class="team-name"><span class="team-name-fit" style="--gg-name-width:${Math.max(1,Array.from(shortName.toUpperCase()).reduce((n,ch)=>n+("MW".includes(ch)?.91:"IJ".includes(ch)?.39:ch===" "?.35:.72),0)+.25)}">${escapeHtml(shortName)}</span></span>
+          ${ggTeamCard.label(shortName,Array.from(shortName.toUpperCase()).reduce((n,ch)=>n+("MW".includes(ch)?.91:"IJ".includes(ch)?.39:ch===" "?.35:.72),0)+.25)}
 
           ${possessionHtml}
 
-          <div class="team-stack">
-              ${logoHtml}
-              ${recordHtml}
-    </div>
+          ${ggTeamCard.stack(logoHtml,recordHtml)}
 </div>`;
       }
       return `
       <div class="team-row${resultClass}" data-team-side="away">
-          <div class="team-stack">
-              ${logoHtml}
-              ${recordHtml}
-          </div>
+          ${ggTeamCard.stack(logoHtml,recordHtml)}
 
           ${possessionHtml}
 
-          <span class="team-name"><span class="team-name-fit" style="--gg-name-width:${Math.max(1,Array.from(shortName.toUpperCase()).reduce((n,ch)=>n+("MW".includes(ch)?.91:"IJ".includes(ch)?.39:ch===" "?.35:.72),0)+.25)}">${escapeHtml(shortName)}</span></span>
+          ${ggTeamCard.label(shortName,Array.from(shortName.toUpperCase()).reduce((n,ch)=>n+("MW".includes(ch)?.91:"IJ".includes(ch)?.39:ch===" "?.35:.72),0)+.25)}
 </div>`;
     }
 
