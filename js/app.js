@@ -2959,18 +2959,9 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const logoHtml = renderTeamHelmet(abbr, name, side);
       const possessionHtml = hasPossession ? `<span class="possession" title="Possession">🏈</span>` : "";
       const recordHtml = record ? `<div class="team-record">${escapeHtml(record)}</div>` : "";
-      const resultClass = result ? ` ${result}` : "";
       const labelHtml = ggTeamCard.label(shortName,Array.from(shortName.toUpperCase()).reduce((n,ch)=>n+("MW".includes(ch)?.91:"IJ".includes(ch)?.39:ch===" "?.35:.72),0)+.25);
       const stackHtml = ggTeamCard.stack(logoHtml,recordHtml);
-      const home = side === "home";
-      return `
-      <div class="team-row${home?" home":""}${resultClass}" data-team-side="${home?"home":"away"}">
-          ${home?labelHtml:stackHtml}
-
-          ${possessionHtml}
-
-          ${home?stackHtml:labelHtml}
-</div>`;
+      return ggTeamCard.row({side,result,label:labelHtml,stack:stackHtml,possession:possessionHtml,teamSide:true});
     }
 
     function teamShortName(name, abbr){
