@@ -1864,15 +1864,15 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         ? mediaControl('listen',compactRadioLabel(radio[0].label),'media-station-label',MEDIA_HEADPHONES_ICON,game)
         : '';
       const gameArg=JSON.stringify(game).replace(/'/g,"&#39;");
-      const watchOptions=watchAlternatives.length?`<div class="media-panel" data-panel="watch" hidden>${watchAlternatives.map(key=>`<button type="button" class="media-option" onclick='openProvider(${JSON.stringify(key)}, ${gameArg})'><span class="media-network-pill media-provider-${key}">${escapeHtml(providerIconLabel(key))}</span><small>↗</small></button>`).join('')}</div>`:'';
+      const watchOptions=watchAlternatives.length?ggMediaCard.panel({type:"watch",content:watchAlternatives.map(key=>`<button type="button" class="media-option" onclick='openProvider(${JSON.stringify(key)}, ${gameArg})'><span class="media-network-pill media-provider-${key}">${escapeHtml(providerIconLabel(key))}</span><small>↗</small></button>`).join('')}):'';
       // Radio is intentionally more descriptive: keep the recommended station
       // as well as the away-team call and NFL+ in the menu, with full names.
-      const listenOptions=showRadioBroadcasts?`<div class="media-panel" data-panel="listen" hidden>${radio.map((station,i)=>{
+      const listenOptions=showRadioBroadcasts?ggMediaCard.panel({type:"listen",content:radio.map((station,i)=>{
         const identity=station.type==='subscription'?'NFL+ · GAME AUDIO'
           : station.type==='radio-info'?`${station.team} · RADIO INFORMATION`
           : `${station.team} · ${station.side==='Home'?'OFFICIAL HOME RADIO':'OFFICIAL AWAY RADIO'}`;
         return `<button type="button" class="media-option" onclick='openRadioForGame(${gameArg},${i})'><span class="media-radio-detail"><span class="media-radio-team">${escapeHtml(identity)}</span><span class="media-radio-station">${escapeHtml(station.name)}</span></span><small>${escapeHtml(station.caption)}</small></button>`;
-      }).join('')}<div class="media-radio-notice">Game audio may be limited by market. NFL+ requires a subscription.</div></div>`:'';
+      }).join('')+'<div class="media-radio-notice">Game audio may be limited by market. NFL+ requires a subscription.</div>'}):'';
       return `<div class="media-actions${!listen||!watch?' watch-only':''}">${watch}${listen}${watchOptions}${listenOptions}</div>`;
     }
     // Lightweight dropdown feedback: animate only compositor-friendly visual
@@ -1913,9 +1913,9 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         // Close other menus immediately when switching type to avoid overlapping panels.
         if(p!==panel)setMediaPanelVisibility(p,false,false);
       });
-      row.querySelectorAll('.media-control').forEach(c=>{c.classList.remove('expanded');c.querySelector('.media-expand')?.setAttribute('aria-expanded','false');});
+      row.querySelectorAll('.media-control').forEach(c=>ggMediaCard.setExpanded(c,false));
       setMediaPanelVisibility(panel,opening,true);
-      if(opening){control.classList.add('expanded');button.setAttribute('aria-expanded','true');}
+      if(opening)ggMediaCard.setExpanded(control,true);
     }
     function openRadioForGame(game,index){
       const station=radioOptionsForGame(game)[index];if(!station)return;
@@ -2114,6 +2114,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         if(change.statusChanged || change.providerChanged || recordsChanged){
           const replacement=createGameCardElement(change.after);
           if(!replacement)return;
+          ggMediaCard.restore(card,replacement);
           card.replaceWith(replacement);
           if(isLiveGame(change.after)||isFinalGame(change.after)){
             const needsFinalRefresh=change.statusChanged&&isFinalGame(change.after);
