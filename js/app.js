@@ -3127,7 +3127,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     function scheduleWeekKey(g){return ggNflWeekKey(g);}
     function buildScheduleWeeks(){
       scheduleWeeks=ggScheduleGroups("nfl",allGames);
-      if(!selectedScheduleWeek||!scheduleWeeks.some(w=>w.key===selectedScheduleWeek))selectedScheduleWeek=(findCurrentScheduleWeek()||scheduleWeeks[0])?.key;
+      if(!selectedScheduleWeek||!scheduleWeeks.some(w=>w.key===selectedScheduleWeek))selectedScheduleWeek=((window.ggWeekSelection?.explicit()?scheduleWeeks.find(w=>w.min&&ggDiscovery.monday(ggDiscovery.key(w.min))===ggWeekSelection.get()):null)||findCurrentScheduleWeek()||scheduleWeeks[0])?.key;
     }
     function findCurrentScheduleWeek(now=Date.now()){return ggNflCurrentWeek(scheduleWeeks,allGames,now);}
     function postseasonInfo(w){if(w.type!==3)return null;return({1:{label:"WILD CARD",tag:"PLAYOFFS",cls:"postseason"},2:{label:"DIV RD",tag:"PLAYOFFS",cls:"postseason"},3:{label:"CONF CHAMP",tag:"FINAL FOUR",cls:"championship"},4:{label:"PRO BOWL",tag:"ALL-STAR",cls:"postseason"},5:{label:"SUPER BOWL",tag:"CHAMPIONSHIP",cls:"superbowl"}})[w.week]||null}
@@ -3289,9 +3289,9 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       menu.hidden=!opening;
       (kind==="week"?document.getElementById("previewWeek"):document.querySelector(`[data-dashboard='${kind}']`))?.setAttribute("aria-expanded",String(opening));
     }
-    window.ggNflRemainingCount=()=>allGames.length?ggDiscovery.count(allGames.filter(g=>scheduleWeekKey(g)===selectedScheduleWeek),"nfl"):null;
+    window.ggNflRemainingCount=(start)=>allGames.length?ggDiscovery.count(allGames.filter(g=>scheduleWeekKey(g)===(start?scheduleWeeks.find(w=>w.min&&ggDiscovery.monday(ggDiscovery.key(w.min))===start)?.key:selectedScheduleWeek)),"nfl"):null;
     function syncDashboardNavigation(){
-      const selectedWeek=scheduleWeeks.find(w=>w.key===selectedScheduleWeek);if(selectedWeek?.min)window.ggSelectedWeekStart=ggDiscovery.monday(ggDiscovery.key(selectedWeek.min));window.dispatchEvent(new Event("gg-discovery-update"));
+      const selectedWeek=scheduleWeeks.find(w=>w.key===selectedScheduleWeek);if(selectedWeek?.min)ggWeekSelection.set(ggDiscovery.monday(ggDiscovery.key(selectedWeek.min)));window.dispatchEvent(new Event("gg-discovery-update"));
       const selected=dashboardDestination()==="games"?gamesSubview:dashboardDestination();
       syncResultsNavMenu();
       const weekButton=document.getElementById("headerWeekBtn");
@@ -3538,7 +3538,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       // Week browsing is deliberately session-only. Returning to the app always
       // restores the actual current week instead of preserving an older manual
       // selection from the suspended web view.
-      restoreCurrentWeekSelection();
+      if(!window.ggWeekSelection?.explicit())restoreCurrentWeekSelection();
       const now=Date.now();
       if(now-lastForegroundRefreshAt<RESUME_REFRESH_COOLDOWN_MS){
         scheduleScoreRefresh();
