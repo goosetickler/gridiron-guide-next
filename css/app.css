@@ -2761,9 +2761,9 @@ body{width:100%;max-width:100%;box-sizing:border-box;overflow-x:clip!important}
 
 .game-card:has(>details.fantasy-block){position:relative;overflow:visible!important}
 .game-card>details.fantasy-block:not([open]){position:static!important}
-.game-card>details.fantasy-block[open]{position:relative!important;overflow:visible!important}
+/* UNUSED OVERRIDE (superseded by outer-card anchoring below).\n.game-card>details.fantasy-block[open]{position:relative!important;overflow:visible!important}\n*/
 .game-card>details.fantasy-block>summary{position:absolute!important;inset:auto!important;left:50%!important;bottom:0!important;transform:translate(-50%,50%)!important;width:48px!important;height:24px!important;min-height:0!important;margin:0!important;padding:0!important;display:flex!important;align-items:center;justify-content:center;overflow:visible!important;clip-path:none!important;pointer-events:auto!important;list-style:none;background:transparent!important;border:0!important;box-shadow:none!important;z-index:4;cursor:pointer}
-.game-card>details.fantasy-block[open]>summary{bottom:auto!important;top:0!important;transform:translate(-50%,-50%)!important}
+/* UNUSED OVERRIDE (superseded below): open summary formerly anchored to the top.\n.game-card>details.fantasy-block[open]>summary{bottom:auto!important;top:0!important;transform:translate(-50%,-50%)!important}\n*/
 .game-card>details.fantasy-block>summary::-webkit-details-marker{display:none}
 .game-card>details.fantasy-block>summary::before,.game-card>details.fantasy-block>summary::after{content:none!important}
 .card-grab-handle{display:block;width:28px;height:3px;border-radius:4px;background:#8299ac;box-shadow:0 0 0 3px #142235;transition:background .15s,box-shadow .15s}
