@@ -1,0 +1,2 @@
+/* Shared team scoreboard markup. Sport adapters retain their own labels and score policies. */
+window.ggTeamCard=Object.freeze({scoreboard(away,home){return '<div class="center-score">'+away+'<span class="vs">@</span>'+home+'</div>'},score({side,value,result="",key=null}){const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));return '<span class="team-score '+esc(result)+'" data-score-side="'+esc(side)+'"'+(key===null?'':' data-gg-score-key="'+esc(key)+'"')+'>'+esc(value)+'</span>'}});
