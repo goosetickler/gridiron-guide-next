@@ -1,20 +1,22 @@
 // NBA broadcast aliases: only explicit reported networks, never infer availability from teams.
 function ggNbaProviders(game){
  const rules=[
- [/^dazn(?:\s+(?:MIN|MEM|IND|CLE|SAS)|\s*\(YES\))$/i,"DAZN","https://www.dazn.com/",4],
+ [/^dazn\s*\(YES\)$/i,"YES","https://www.gothamsports.com/",4],
+ [/^dazn(?:\s+(?:MIN|MEM|IND|CLE|SAS))?$/i,"DAZN","https://www.dazn.com/",4],
+ [/^mymi$/i,"MyMi","https://www.nba.com/heat",4],
  [/^(?:alt|alt\+)$/i,"Altitude","https://www.altitudesports.com/",4],
  [/^(?:nbcsca|nbc sports california)$/i,"NBC Sports California","https://www.nbcsports.com/",4],
  [/^(?:nbcsp\+|nbcsb\+|nbcsba\+)$/i,null,"https://www.nbcsports.com/",4],
  [/^(?:my24|wcgv(?:-my24)?|wmyd(?:-ind)?|wttv(?:-cbs)?|wrdq(?:-ind)?|waxn(?:-tv64)?|wanf|wpch(?:\.2)?)$/i,null,"https://www.nba.com/news/local-viewing-options",4],
 
- [/^spectrum sports net(?: \\+)?$/i,"Spectrum SportsNet","https://spectrumsportsnet.com/",4],
+ [/^spectrum sports net(?: \+)?$/i,"Spectrum SportsNet","https://spectrumsportsnet.com/",4],
  [/^bucks app$/i,"Bucks App","https://www.nba.com/bucks",4],
  [/^thunder app$/i,"Thunder App","https://www.nba.com/thunder",4],
- [/^jazz\\+$/i,"Jazz+","https://www.nba.com/jazz",4],
+ [/^jazz\+$/i,"Jazz+","https://www.nba.com/jazz",4],
  [/^blazervision$/i,"BlazerVision","https://www.nba.com/blazers",4],
  [/^mnmt2?$/i,null,"https://www.monumentalsportsnetwork.com/",4],
  [/^gcsen$/i,"Gulf Coast Sports","https://www.nba.com/pelicans",4],
- [/^pelicans\\.com$/i,"Pelicans.com","https://www.nba.com/pelicans",4],
+ [/^pelicans\.com$/i,"Pelicans.com","https://www.nba.com/pelicans",4],
  [/^(?:kjzz-tv|kunp 16|kfaa-tv|arizona's family 3tv)$/i,null,"https://www.nba.com/news/local-viewing-options",4],
  [/^dazn \\(yes\\)$/i,"YES","https://www.gothamsports.com/",4],
  [/^(amazon(?: prime(?: video)?)?|prime(?: video)?)$/i,"Prime Video","https://www.primevideo.com/",2],
@@ -53,7 +55,7 @@ function ggNbaProviders(game){
  const hasRegional=providers.some(p=>p.regional);
  const hasLeaguePass=providers.some(p=>p.network==="League Pass");
  // Prefer reported TV feeds over ambiguous streaming distribution aliases.
- return providers.filter(p=>!(p.network==="Prime Video" && hasLeaguePass && /^(amazon|prime)$/i.test(p.raw.trim()))).map(p=>hasRegional && (p.network==="Prime Video"||p.network==="Peacock")?{...p,rank:5}:p).sort((a,b)=>a.rank-b.rank);
+ return providers.filter(p=>!(p.network==="Prime Video" && (hasLeaguePass||hasRegional) && /^(amazon|prime)$/i.test(p.raw.trim()))).sort((a,b)=>a.rank-b.rank);
 }
 
 let ggNbaOfficialCache=null,ggNbaOfficialPending=null;
@@ -62,7 +64,7 @@ async function ggNbaOfficialGames(request){
  if(ggNbaOfficialPending)return ggNbaOfficialPending;
  ggNbaOfficialPending=(async()=>{try{
  const raw=await request("./data/nba-broadcasts.json");
- if(raw?.version!==1||!Array.isArray(raw.games)||Date.now()-Date.parse(raw.generatedAt)>72*3600000)throw Error("Missing or stale NBA broadcast data");
+ if(raw?.version!==1||!Array.isArray(raw.games)||!Number.isFinite(Date.parse(raw.generatedAt))||Date.now()-Date.parse(raw.generatedAt)>72*3600000)throw Error("Missing or stale NBA broadcast data");
  const rows=raw.games;ggNbaOfficialCache={time:Date.now(),rows};return rows;
  }catch(e){console.warn("NBA official schedule unavailable",e);ggNbaOfficialCache={time:Date.now()-3300000,rows:[]};return []}finally{ggNbaOfficialPending=null}})();
  return ggNbaOfficialPending;
