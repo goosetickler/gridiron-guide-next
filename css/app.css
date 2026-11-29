@@ -483,6 +483,7 @@
       pointer-events:none;
       animation:score-card-pulse 1.25s cubic-bezier(.22,.72,.2,1) both;
     }
+    /* CSS-REVIEW: legacy score pulse; shared score-motion.js now uses gg-score-rolling. Verify native paths before removal. */
     .team-score.score-changed{
       animation:score-number-pop 1.25s cubic-bezier(.22,.72,.2,1) both;
     }
