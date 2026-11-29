@@ -3160,7 +3160,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       buildScheduleWeeks();
       syncHeaderWeekLabel();
       const previewWeek=document.getElementById("previewWeek");
-      if(previewWeek){const w=scheduleWeeks.find(w=>w.key===selectedScheduleWeek);document.getElementById("previewWeekLabel").textContent=w?(weekDateRange(w)||specialWeekMetaFor(w)?.dates||weekLabel(w)):"Dates";}
+      if(previewWeek){const w=scheduleWeeks.find(w=>w.key===selectedScheduleWeek);document.getElementById("previewWeekLabel").textContent=w?.min?ggWeekSelection.label(ggDiscovery.monday(ggDiscovery.key(w.min))):"Dates";}
       if(!weekTimelineEl)return;
       const markup=scheduleWeeks.map(w=>{
         const special=specialWeekMetaFor(w);
