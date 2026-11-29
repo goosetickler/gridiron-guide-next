@@ -1967,17 +1967,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
                 game.possessionAbbr === game.awayAbbr,
                 result.away
             )}
-            <div class="center-score">
-                <span class="team-score ${result.away}" data-score-side="away">
-                    ${game.awayScore ?? ""}
-                </span>
-
-                <span class="vs">@</span>
-
-                <span class="team-score ${result.home}" data-score-side="home">
-                    ${game.homeScore ?? ""}
-                </span>
-            </div>
+            ${ggTeamCard.scoreboard(ggTeamCard.score({side:"away",value:game.awayScore,result:result.away}),ggTeamCard.score({side:"home",value:game.homeScore,result:result.home}))}
           ${renderTeam(
               game.homeAbbr,
               game.homeTeam,
