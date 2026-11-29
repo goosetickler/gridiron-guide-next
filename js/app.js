@@ -2960,23 +2960,16 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const possessionHtml = hasPossession ? `<span class="possession" title="Possession">🏈</span>` : "";
       const recordHtml = record ? `<div class="team-record">${escapeHtml(record)}</div>` : "";
       const resultClass = result ? ` ${result}` : "";
-      if(side === "home"){
-        return `
-      <div class="team-row home${resultClass}" data-team-side="home">
-          ${ggTeamCard.label(shortName,Array.from(shortName.toUpperCase()).reduce((n,ch)=>n+("MW".includes(ch)?.91:"IJ".includes(ch)?.39:ch===" "?.35:.72),0)+.25)}
-
-          ${possessionHtml}
-
-          ${ggTeamCard.stack(logoHtml,recordHtml)}
-</div>`;
-      }
+      const labelHtml = ggTeamCard.label(shortName,Array.from(shortName.toUpperCase()).reduce((n,ch)=>n+("MW".includes(ch)?.91:"IJ".includes(ch)?.39:ch===" "?.35:.72),0)+.25);
+      const stackHtml = ggTeamCard.stack(logoHtml,recordHtml);
+      const home = side === "home";
       return `
-      <div class="team-row${resultClass}" data-team-side="away">
-          ${ggTeamCard.stack(logoHtml,recordHtml)}
+      <div class="team-row${home?" home":""}${resultClass}" data-team-side="${home?"home":"away"}">
+          ${home?labelHtml:stackHtml}
 
           ${possessionHtml}
 
-          ${ggTeamCard.label(shortName,Array.from(shortName.toUpperCase()).reduce((n,ch)=>n+("MW".includes(ch)?.91:"IJ".includes(ch)?.39:ch===" "?.35:.72),0)+.25)}
+          ${home?stackHtml:labelHtml}
 </div>`;
     }
 
