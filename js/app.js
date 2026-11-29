@@ -2774,7 +2774,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     }
     function renderFantasyBlock(game){
       
-      const title="FANTASY LEADERS";
+      const title=isLiveGame(game)||isFinalGame(game)?"FANTASY LEADERS":"SEASON LEADERS";
       const opened=expandedFantasyGames.get(fantasyStateKey(String(game.id)))??false;
       const body=opened?initialFantasyBody(game.id):"";
       return `<details class="fantasy-block" id="fantasy-${slug(game.id)}" data-fantasy-game="${escapeHtml(String(game.id))}" aria-label="${title}" ${(expandedFantasyGames.get(fantasyStateKey(String(game.id))) ?? false)?'open':''}>
