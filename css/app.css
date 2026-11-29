@@ -2185,11 +2185,12 @@
   max-width:none!important;
   margin:0!important;
 }
-/* Keep the center of each label between its icon separator and corner chevron. */
+/* UNUSED OVERRIDE: superseded by the later +8px optical-center rule.
 .media-actions .media-control.watch .media-name,
 .media-actions .media-control.listen:not(.media-listen-compact) .media-name{
   left:calc(50% + 4px);
 }
+*/
 /* On a disabled Listen preference, Watch remains precisely half width. */
 .media-actions.watch-only .media-control.watch{grid-column:1!important;}
 .media-actions.watch-only .media-control.listen:not(.media-listen-compact){grid-column:2!important;}
@@ -2241,7 +2242,9 @@
 }
 /* Center the provider pill on the full Watch button, not the old 138px inset.
    Icon and bottom-right menu hotspot stay exactly where they were. */
+/* UNUSED OVERRIDE: superseded by the later optical-center +8px rule.
 .media-actions .media-control.watch .media-name{left:50%!important;}
+*/
 /* Separate the Broadcast settings tiles and make the radio affordance legible. */
 #broadcastSettings .settings-toggle + .settings-toggle{margin-top:10px;}
 #broadcastSettings .radio-setting-left{
@@ -2269,19 +2272,20 @@
 .media-actions .media-control.listen:not(.media-listen-compact) .media-name {
   left:calc(50% + 8px)!important;
 }
-/* Use a slightly fuller fixed-size pill to reduce excess navy space inside
-   each half-width Watch control without making the whole button colorful. */
+/* UNUSED OVERRIDE: fixed pill widths superseded by the later responsive clamp.
+
 @media (min-width:351px) {
   .media-actions .media-control.watch .media-name {
     width:76px;min-width:76px;max-width:76px;
   }
 }
-/* Preserve room for the chevron on the narrowest handsets. */
+
 @media (max-width:350px) {
   .media-actions .media-control.watch .media-name {
     width:60px;min-width:60px;max-width:60px;
   }
 }
+*/
 
 
 /* v1.0.5: expand the primary Watch network badges by ~20% at standard
@@ -2760,7 +2764,9 @@ body{width:100%;max-width:100%;box-sizing:border-box;overflow-x:clip!important}
 
 
 .game-card:has(>details.fantasy-block){position:relative;overflow:visible!important}
+/* UNUSED OVERRIDE: superseded by the later combined open/closed outer-card anchoring rule.
 .game-card>details.fantasy-block:not([open]){position:static!important}
+*/
 /* UNUSED OVERRIDE (superseded by outer-card anchoring below).\n.game-card>details.fantasy-block[open]{position:relative!important;overflow:visible!important}\n*/
 .game-card>details.fantasy-block>summary{position:absolute!important;inset:auto!important;left:50%!important;bottom:0!important;transform:translate(-50%,50%)!important;width:48px!important;height:24px!important;min-height:0!important;margin:0!important;padding:0!important;display:flex!important;align-items:center;justify-content:center;overflow:visible!important;clip-path:none!important;pointer-events:auto!important;list-style:none;background:transparent!important;border:0!important;box-shadow:none!important;z-index:4;cursor:pointer}
 /* UNUSED OVERRIDE (superseded below): open summary formerly anchored to the top.\n.game-card>details.fantasy-block[open]>summary{bottom:auto!important;top:0!important;transform:translate(-50%,-50%)!important}\n*/
