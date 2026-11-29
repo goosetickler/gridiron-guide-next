@@ -1846,7 +1846,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         ? `openProvider(${JSON.stringify(providerKey)}, ${JSON.stringify(game).replace(/'/g,"&#39;")})`
         : `openRadioForGame(${JSON.stringify(game).replace(/'/g,"&#39;")},0)`;
       const dropdown=hasAlternatives
-        ? `<button class="media-expand" type="button" aria-label="Show ${type} options" aria-expanded="false" onclick="toggleMediaOptions(this)">${MEDIA_CHEVRON}</button>`
+        ? (window.ggMediaCard?.expand({label:`Show ${type} options`,icon:MEDIA_CHEVRON,handler:"toggleMediaOptions(this)"}) ?? `<button class="media-expand" type="button" aria-label="Show ${type} options" aria-expanded="false" onclick="toggleMediaOptions(this)">${MEDIA_CHEVRON}</button>`)
         : '';
       return `<div class="media-control ${type}" data-media-type="${type}"><button class="media-launch" type="button" onclick='${launch}' aria-label="${type==='watch'?'Watch on':'Listen on'} ${escapeHtml(label)}"><span class="media-icon">${icon}</span><span class="media-name ${cssClass}">${escapeHtml(label)}</span></button>${dropdown}</div>`;
     }
