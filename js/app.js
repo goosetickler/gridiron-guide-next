@@ -2767,11 +2767,13 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
 
     function initialFantasyBody(id){
       const title="FANTASY LEADERS";
+      const game=allGames.find(g=>String(g.id)===String(id));
+      if(game&&!isLiveGame(game)&&!isFinalGame(game))return `<div class="fantasy-list">Loading season leaders…</div>`;
       const cached=readCachedFantasy(FANTASY_CACHE_PREFIX + id);
       return cached.length ? renderFantasyLeadersContent(title,cached,allGames.find(g=>String(g.id)===String(id))) : `<div class="fantasy-list"><div class="fantasy-player"><span class="fantasy-player-name">Loading player stats<span class="fantasy-player-meta"><span class="fantasy-line">Fetching ESPN box score</span></span></span></div></div>`;
     }
     function renderFantasyBlock(game){
-      if(!isLiveGame(game)&&!isFinalGame(game))return "";
+      
       const title="FANTASY LEADERS";
       const opened=expandedFantasyGames.get(fantasyStateKey(String(game.id)))??false;
       const body=opened?initialFantasyBody(game.id):"";
@@ -2793,12 +2795,19 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
 
     async function hydrateFantasyBlocks(games,{force=false}={}){
       await waitForFantasyMotion();
-      const fantasyGames=games.filter(game=>isLiveGame(game)||isFinalGame(game));
+      const fantasyGames=games;
       const pending=await Promise.allSettled(fantasyGames.map(async game=>{
         const el=document.querySelector(`#fantasy-${slug(game.id)} .fantasy-body`);
         if(!el||!el.closest("details")?.open)return null;
         const title="FANTASY LEADERS";
         try{
+          if(!isLiveGame(game)&&!isFinalGame(game)){
+            const data=await ggLoadLeaders("nfl",{...game,status:"pre"});
+            const current=allGames.find(g=>String(g.id)===String(game.id));
+            if(current&&(isLiveGame(current)||isFinalGame(current)))return null;
+            const html=`<div class="fantasy-title">SEASON LEADERS</div>`+renderFantasyLeadersContent("SEASON LEADERS",["away","home"].flatMap(side=>data[side].map(p=>({...p,teamAbbr:game[side+"Abbr"],line:p.detail}))),game);
+            return {el,html};
+          }
           const leaders=await getFantasyLeaders(game,{force});
           return {el,html:leaders.length?renderFantasyLeadersContent(title,leaders,game):renderFantasyUnavailable(title,"No player stats returned")};
         }catch(err){return {el,html:renderFantasyUnavailable(title,"ESPN stats unavailable")};}
@@ -3654,7 +3663,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         else await loadWeeklyFantasy({force:true});
         return;
       }
-      const games=getDisplayGames().filter(g=>isLiveGame(g)||isFinalGame(g));
+      const games=getDisplayGames();
       if(games.length)await hydrateFantasyBlocks(games,{force:true});
     }
     const refreshBtnEl=document.querySelector("#refreshBtn");
