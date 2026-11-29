@@ -2838,3 +2838,6 @@ html.gg-card-moving #schedule .game-card .card-grab-handle{transition:none}
 #previewSport{position:relative}
 
 .team-score.gg-score-rolling{color:var(--green)!important;text-shadow:0 0 10px rgba(98,228,182,.45);font-variant-numeric:tabular-nums}
+
+/* Sport glyphs are static, never dropdown chevrons. */
+#previewSport .gg-league-icon,#previewSportMenu .gg-league-icon{transform:none!important;transition:none!important}
