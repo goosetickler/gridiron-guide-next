@@ -2114,8 +2114,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         if(change.statusChanged || change.providerChanged || recordsChanged){
           const replacement=createGameCardElement(change.after);
           if(!replacement)return;
-          ggMediaCard.restore(card,replacement);
-          card.replaceWith(replacement);
+          ggCardRefresh.replace(card,replacement);
           if(isLiveGame(change.after)||isFinalGame(change.after)){
             const needsFinalRefresh=change.statusChanged&&isFinalGame(change.after);
             const target=(change.scoreChanged||needsFinalRefresh)?forcedFantasyRefresh:fantasyRefresh;
@@ -2130,8 +2129,8 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
 
         const awayScore=card.querySelector('[data-score-side="away"]');
         const homeScore=card.querySelector('[data-score-side="home"]');
-        if(awayScore)awayScore.textContent=change.after.awayScore ?? "";
-        if(homeScore)homeScore.textContent=change.after.homeScore ?? "";
+        ggCardRefresh.text(awayScore,change.after.awayScore);
+        ggCardRefresh.text(homeScore,change.after.homeScore);
 
         syncPossessionIndicator(card,"away",change.after.possessionAbbr===change.after.awayAbbr);
         syncPossessionIndicator(card,"home",change.after.possessionAbbr===change.after.homeAbbr);
