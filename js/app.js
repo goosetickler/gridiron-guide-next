@@ -2047,19 +2047,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
 
     function playScorePulse(card,change){
       if(!card || !change.scoreChanged)return;
-      const changedScores=[];
-      if(change.awayScored)changedScores.push(card.querySelector('[data-score-side="away"]'));
-      if(change.homeScored)changedScores.push(card.querySelector('[data-score-side="home"]'));
-      card.classList.remove("score-change");
-      changedScores.forEach(score=>score?.classList.remove("score-changed"));
-      // This style read happens only when the card is visible, not during startup.
-      void card.offsetWidth;
-      card.classList.add("score-change");
-      changedScores.forEach(score=>score?.classList.add("score-changed"));
-      window.setTimeout(()=>{
-        card.classList.remove("score-change");
-        changedScores.forEach(score=>score?.classList.remove("score-changed"));
-      },1400);
+      for(const side of ["away","home"])if(change[side+"Scored"])window.ggScoreMotion?.roll(card.querySelector('[data-score-side="'+side+'"]'),change.before[side+"Score"],change.after[side+"Score"]);
     }
 
     function flushPendingScorePulses(){
