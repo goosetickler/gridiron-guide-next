@@ -3255,7 +3255,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
 
     function formatKickoff(game){
       if(game?.kickoffTbd)return "DATE / TIME TBD";
-      return new Date(game?.dateTime||game).toLocaleString([], { weekday:"short", hour:"numeric", minute:"2-digit" });
+      return ggCardTime(game);
     }
     function cleanStatus(status){
       const s = String(status || "").toLowerCase();
