@@ -2,6 +2,7 @@ name: Update GG multisport data
 on:
   schedule:
     - cron: '17 11 * * *'
+    - cron: '43 15 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,11 +15,37 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+      - name: Check backup freshness
+        id: freshness
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os
+          from pathlib import Path
+          now = datetime.datetime.now(datetime.timezone.utc)
+          cutoff = now.replace(hour=11, minute=17, second=0, microsecond=0)
+          backup = os.environ["EVENT_NAME"] == "schedule" and os.environ["SCHEDULE"] == "43 15 * * *"
+          fresh = True
+          for name in ("nba-broadcasts", "nhl-broadcasts", "mma-events", "tennis-events"):
+              try:
+                  stamp = datetime.datetime.fromisoformat(json.loads(Path(f"data/{name}.json").read_text())["generatedAt"].replace("Z", "+00:00"))
+                  fresh = fresh and cutoff <= stamp <= now
+              except (OSError, ValueError, KeyError, TypeError):
+                  fresh = False
+          skip = backup and fresh
+          print("Backup skipped: all four datasets refreshed since primary schedule" if skip else "Collection required")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"skip={str(skip).lower()}\n")
+          PY
       - uses: actions/setup-node@v5
+        if: steps.freshness.outputs.skip != 'true'
         with:
           node-version: '24'
       - name: Collect and validate each sport
         id: collect
+        if: steps.freshness.outputs.skip != 'true'
         run: |
           failed=0
           for sport in nba nhl mma tennis; do
@@ -29,6 +56,7 @@ jobs:
           done
           echo "failed=$failed" >> "$GITHUB_OUTPUT"
       - name: Publish successful updates
+        if: steps.freshness.outputs.skip != 'true'
         run: |
           git add data/nba-broadcasts.json data/nhl-broadcasts.json data/mma-events.json
           for file in data/tennis-events.json; do
