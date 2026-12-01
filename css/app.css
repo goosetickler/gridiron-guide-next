@@ -2842,6 +2842,4 @@ html.gg-card-moving #schedule .game-card .card-grab-handle{transition:none}
 /* Sport glyphs are static, never dropdown chevrons. */
 #previewSport .gg-league-icon,#previewSportMenu .gg-league-icon{transform:none!important;transition:none!important}
 
-/* Tennis: single full-width Watch control, no empty Listen column. */
-.gg-event-card .media-actions.gg-tennis-watch{grid-template-columns:minmax(0,1fr)!important;width:100%;}
-.gg-event-card .gg-tennis-watch .media-control.watch{width:100%;max-width:none;}
+/* UNUSED OVERRIDE: full-width tennis Watch layout retired. */
