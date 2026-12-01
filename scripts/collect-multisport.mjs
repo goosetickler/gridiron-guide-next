@@ -11,6 +11,8 @@ function tennisPriority(name,category=''){
  if(/australian open|roland.garros|french open|wimbledon|\bus open\b/.test(n))return 'slam';
  if(/next gen|atp finals|wta finals|tour finals/.test(n))return 'finals';
  if(/1000|indian wells|bnp paribas open|miami open|monte.carlo|madrid open|mutua madrid|italian open|internazionali|canadian open|national bank open|cincinnati|shanghai masters|paris masters|rolex paris|qatar total|dubai duty free|china open|wuhan open/.test(n+' '+category.toLowerCase()))return '1000';
+ if(/\b500\b/.test(category)||/adelaide international|rotterdam|acapulco|dubai|brisbane international/.test(n))return '500';
+ if(/\b250\b/.test(category)||/asb classic|hobart international|auckland|adelaide international/.test(n))return '250';
  return 'other';
 }
 function tennisRights(r){
@@ -19,7 +21,11 @@ function tennisRights(r){
  if(/\bus open\b/.test(n))return {providers:['ESPN'],source:'https://www.usopen.org/en_US/about/tv_intl.html'};
  if(/australian open|wimbledon/.test(n))return {providers:['ESPN'],source:'https://en.wikipedia.org/wiki/Sports_broadcasting_contracts_in_the_United_States'};
  if(/roland.garros|french open/.test(n))return {providers:['TNT','HBO Max'],source:'https://en.wikipedia.org/wiki/Sports_broadcasting_contracts_in_the_United_States'};
- if(['1000','finals'].includes(r.priority))return {providers:['Tennis Channel'],source:'https://www.tennis.com/watch'};
+ if(r.priority==='slam')return null;
+ const atp=r.tour?.includes('ATP'),wta=r.tour?.includes('WTA');
+ if(['1000','finals','500','250'].includes(r.priority)){
+ const providers=[];if(['1000','finals'].includes(r.priority)||wta&&/adelaide|hobart|asb classic|auckland|brisbane/.test(n))providers.push('Tennis Channel');if(atp)providers.push('Tennis TV');if(providers.length)return {providers,source:providers[0]==='Tennis TV'?'https://support.tennistv.com/hc/en-us/articles/21142679835420-What-can-I-watch-on-Tennis-TV':'https://www.wtatennis.com/news/4295643/wta-ventures-tennis-channel-extend-us-media-deal-through-2032'};
+ }
  return null;
 }
 function usTennisNetworks(e){
@@ -40,9 +46,9 @@ if(sport==='nhl'){
 }
 if(sport==="tennis"){for(const r of rows){r.tour=r.id.startsWith("tennis/wta")?"WTA":"ATP";r.startDate=r.dateTime.slice(0,10);if(/next gen atp finals/i.test(r.eventName)&&r.startDate.startsWith("2026")){Object.assign(r,{startDate:"2026-12-09",endDate:"2026-12-13",venue:"Reggio Calabria, Italy",surface:"Indoor hard court",networks:uniq([...r.networks,"Tennis Channel","Tennis TV"]),broadcastSource:"https://support.tennistv.com/hc/en-us/articles/21142679835420-What-can-I-watch-on-Tennis-TV"});}}}
 if(sport==='tennis'){
- const rank={slam:0,1000:1,finals:1,other:2};
+ const rank={slam:0,1000:1,finals:1,500:2,250:3,other:4};
  const ordered=[...rows].sort((a,b)=>rank[a.priority]-rank[b.priority]||Date.parse(a.dateTime)-Date.parse(b.dateTime));
- for(const r of ordered.filter(r=>r.priority!=='other').slice(0,24)){
+ for(const r of ordered.filter(r=>['slam','1000','finals'].includes(r.priority)).slice(0,24)){
    const [,tour,id]=r.id.split(/\/|:/);
    if(!tour||!id)continue;
    try{
