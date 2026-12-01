@@ -8,11 +8,19 @@ function ggSoccerNormalize(raw,leagueId){
     const rank=t=>{const n=Number(t.curatedRank?.current);return n>=1&&n<=25?n:null};
     if(leagueId==="cfb"&&!rank(h)&&!rank(a))continue;
     const status=c.status||e.status||{},type=status.type||{};
+    const state=String(type.state||"pre").toLowerCase(),name=String(type.name||"").toUpperCase();
+    const cancelled=/CANCEL|ABANDON|NO_CONTEST/.test(name);
+    if(cancelled)continue;
+    const interrupted=/POSTPON|SUSPEND|DELAY/.test(name);
+    const validScore=v=>v!==null&&v!==undefined&&String(v).trim()!==""&&Number.isFinite(Number(v))&&Number(v)>=0;
+    const final=state==="post"&&type.completed===true&&!interrupted&&validScore(h.score)&&validScore(a.score)&&Date.parse(e.date||c.date)<=Date.now();
+    const normalizedState=final?"post":state==="in"&&!interrupted?"in":"pre";
+
     const list=x=>Array.isArray(x)?x:[];
     const names=[...list(c.broadcasts).flatMap(b=>list(b?.names).length?b.names:[b?.name||b?.shortName]),...list(c.geoBroadcasts).filter(b=>String(b?.region||b?.market?.type||"").toLowerCase()==="us").map(b=>b.media?.shortName)].filter(x=>typeof x==="string"&&x.trim());
     if(["nba","nhl","cfb"].includes(leagueId)){for(const b of [...list(c.geoBroadcasts),...list(c.geoStreaming),...list(c.broadcasts),...list(e.broadcasts)]){const region=String(b?.region||"").toLowerCase();if(region&& !["us","usa","united states"].includes(region))continue;for(const n of [...list(b?.names),b?.media?.shortName,b?.media?.name,b?.name,b?.shortName])if(typeof n==="string"&&n.trim())names.push(n.trim());}}const broadcasts=[...new Set(names)];
     const record=t=>{const r=list(t.records).find(x=>["total","overall"].includes(String(x.type||x.name||"").toLowerCase()))||list(t.records).find(x=>String(x.name||"").toLowerCase()==="overall");return typeof r?.summary==="string"&&/^\d+-\d+(?:-\d+)?$/.test(r.summary)?r.summary:""};
-    const g=ggNormalizeGame({id:String(e.id),dateTime:e.date||c.date,homeRank:rank(h),awayRank:rank(a),homeTeam:leagueId==="cfb"?h.team.location||h.team.shortDisplayName:["nba","nhl"].includes(leagueId)?(h.team.shortDisplayName||h.team.name):h.team.displayName||h.team.name,awayTeam:leagueId==="cfb"?a.team.location||a.team.shortDisplayName:["nba","nhl"].includes(leagueId)?(a.team.shortDisplayName||a.team.name):a.team.displayName||a.team.name,homeAbbr:h.team.abbreviation,awayAbbr:a.team.abbreviation,homeLogo:h.team.logo||h.team.logos?.[0]?.href||"",awayLogo:a.team.logo||a.team.logos?.[0]?.href||"",homeRecord:record(h),awayRecord:record(a),homeScore:h.score,awayScore:a.score,homePenaltyScore:h.shootoutScore,awayPenaltyScore:a.shootoutScore,status:type.state||"pre",statusName:type.name||"",statusDetail:type.shortDetail||type.description||"",clock:status.displayClock||"",network:broadcasts[0]||"TBD",broadcasts,venue:c.venue?.fullName||""},leagueId);
+    const g=ggNormalizeGame({id:String(e.id),dateTime:e.date||c.date,homeRank:rank(h),awayRank:rank(a),homeTeam:leagueId==="cfb"?h.team.location||h.team.shortDisplayName:["nba","nhl"].includes(leagueId)?(h.team.shortDisplayName||h.team.name):h.team.displayName||h.team.name,awayTeam:leagueId==="cfb"?a.team.location||a.team.shortDisplayName:["nba","nhl"].includes(leagueId)?(a.team.shortDisplayName||a.team.name):a.team.displayName||a.team.name,homeAbbr:h.team.abbreviation,awayAbbr:a.team.abbreviation,homeLogo:h.team.logo||h.team.logos?.[0]?.href||"",awayLogo:a.team.logo||a.team.logos?.[0]?.href||"",homeRecord:record(h),awayRecord:record(a),homeScore:h.score,awayScore:a.score,homePenaltyScore:h.shootoutScore,awayPenaltyScore:a.shootoutScore,status:normalizedState,completed:final,statusName:type.name||"",statusDetail:type.shortDetail||type.description||"",clock:status.displayClock||"",network:broadcasts[0]||"TBD",broadcasts,venue:c.venue?.fullName||""},leagueId);
     if(g){seen.add(g.id);games.push(g)}
   }
   return games.sort((a,b)=>new Date(a.dateTime)-new Date(b.dateTime));
