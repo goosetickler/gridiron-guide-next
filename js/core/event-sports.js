@@ -11,14 +11,14 @@ async function ggEventLiveFetch(league,k,request){
 }
 
 const ggEventCache=new Map();
-const ggEventWatchLinks={"Tennis Channel":"https://www.tennischannel.com/","Tennis Channel Plus":"https://www.tennischannel.com/","ESPN2":"https://www.espn.com/watch/","TNT":"https://www.tntdrama.com/","TBS":"https://www.tbs.com/","truTV":"https://www.trutv.com/","HBO Max":"https://www.hbomax.com/","ABC":"https://abc.com/","AKC TV":"https://www.akc.org/sports/akc-national-championship/","Paramount+":"https://www.paramountplus.com/","ESPN+":"https://www.espn.com/watch/","DAZN":"https://www.dazn.com/en-US/","Peacock":"https://www.peacocktv.com/","Prime Video":"https://www.primevideo.com/","Netflix":"https://www.netflix.com/","NBC":"https://www.nbc.com/","FOX":"https://www.foxsports.com/","ESPN":"https://www.espn.com/watch/"};
+const ggEventWatchLinks={"Tennis TV":"https://www.tennistv.com/","Tennis Channel":"https://www.tennischannel.com/","Tennis Channel Plus":"https://www.tennischannel.com/","ESPN2":"https://www.espn.com/watch/","TNT":"https://www.tntdrama.com/","TBS":"https://www.tbs.com/","truTV":"https://www.trutv.com/","HBO Max":"https://www.hbomax.com/","ABC":"https://abc.com/","AKC TV":"https://www.akc.org/sports/akc-national-championship/","Paramount+":"https://www.paramountplus.com/","ESPN+":"https://www.espn.com/watch/","DAZN":"https://www.dazn.com/en-US/","Peacock":"https://www.peacocktv.com/","Prime Video":"https://www.primevideo.com/","Netflix":"https://www.netflix.com/","NBC":"https://www.nbc.com/","FOX":"https://www.foxsports.com/","ESPN":"https://www.espn.com/watch/"};
 async function ggEventSchedule(league,request){
  let cached=ggEventCache.get(league);
  if(!cached||Date.now()-cached.at>300000){cached={at:Date.now(),promise:Promise.resolve().then(()=>request("./data/"+league+"-events.json")).then(d=>d.version===1&&Array.isArray(d.games)?d.games:[]).catch(()=>[])};ggEventCache.set(league,cached);}
  return cached.promise;
 }
 async function ggEventFetch(league,k,request){
- const rows=(await ggEventSchedule(league,request)).filter(g=>g.dateTime&&ggLocalDateKey(g.dateTime)===k&&Array.isArray(g.networks)&&(g.networks.length||league==="tennis")).map(g=>({...g,fights:g.fights||[],venue:g.venue||""}));
+ const rows=(await ggEventSchedule(league,request)).filter(g=>g.dateTime&&(league==="tennis"?k>=(g.startDate||g.dateTime.slice(0,10))&&k<=(g.endDate||g.startDate||g.dateTime.slice(0,10)):ggLocalDateKey(g.dateTime)===k)&&Array.isArray(g.networks)&&(g.networks.length||league==="tennis")).map(g=>({...g,...(league==="tennis"?{dateTime:(g.startDate||g.dateTime.slice(0,10))+"T12:00:00",tour:g.tour||(g.id.startsWith("tennis/wta")?"WTA":"ATP")}:{}),fights:g.fights||[],venue:g.venue||""}));
  if(rows.length||league!=="mma")return rows;
  return ggEventLiveFetch(league,k,request).catch(()=>[]);
 }
