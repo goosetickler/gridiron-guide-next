@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-01T06:44:36.325Z",
+  "generatedAt": "2026-12-01T06:48:40.048Z",
   "games": [
     {
       "id": "tennis/wta:867-2026",
@@ -64,9 +64,10 @@
       "broadcastSource": "https://support.tennistv.com/hc/en-us/articles/21142679835420-What-can-I-watch-on-Tennis-TV",
       "broadcastConfidence": "rights",
       "expectedNetworks": [
-        "Tennis Channel"
+        "Tennis Channel",
+        "Tennis TV"
       ],
-      "rightsSource": "https://www.tennis.com/watch"
+      "rightsSource": "https://www.wtatennis.com/news/4295643/wta-ventures-tennis-channel-extend-us-media-deal-through-2032"
     },
     {
       "id": "tennis/wta:504-2026",
@@ -89,12 +90,20 @@
       "status": "pre",
       "venue": "",
       "fights": [],
-      "networks": [],
+      "networks": [
+        "Tennis Channel"
+      ],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "priority": "other",
+      "priority": "500",
       "endDate": "2027-01-11",
       "tour": "ATP/WTA",
-      "startDate": "2027-01-02"
+      "startDate": "2027-01-02",
+      "expectedNetworks": [
+        "Tennis Channel"
+      ],
+      "rightsSource": "https://www.wtatennis.com/news/4295643/wta-ventures-tennis-channel-extend-us-media-deal-through-2032",
+      "broadcastConfidence": "rights",
+      "broadcastSource": "https://www.wtatennis.com/news/4295643/wta-ventures-tennis-channel-extend-us-media-deal-through-2032"
     },
     {
       "id": "tennis/atp:971-2027",
@@ -117,12 +126,20 @@
       "status": "pre",
       "venue": "",
       "fights": [],
-      "networks": [],
+      "networks": [
+        "Tennis Channel"
+      ],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "priority": "other",
+      "priority": "500",
       "endDate": "2027-01-17",
       "tour": "ATP/WTA",
-      "startDate": "2027-01-09"
+      "startDate": "2027-01-09",
+      "expectedNetworks": [
+        "Tennis Channel"
+      ],
+      "rightsSource": "https://www.wtatennis.com/news/4295643/wta-ventures-tennis-channel-extend-us-media-deal-through-2032",
+      "broadcastConfidence": "rights",
+      "broadcastSource": "https://www.wtatennis.com/news/4295643/wta-ventures-tennis-channel-extend-us-media-deal-through-2032"
     },
     {
       "id": "tennis/atp:925-2027",
@@ -131,12 +148,20 @@
       "status": "pre",
       "venue": "",
       "fights": [],
-      "networks": [],
+      "networks": [
+        "Tennis Channel"
+      ],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "priority": "other",
+      "priority": "250",
       "endDate": "2027-01-17",
       "tour": "ATP/WTA",
-      "startDate": "2027-01-09"
+      "startDate": "2027-01-09",
+      "expectedNetworks": [
+        "Tennis Channel"
+      ],
+      "rightsSource": "https://www.wtatennis.com/news/4295643/wta-ventures-tennis-channel-extend-us-media-deal-through-2032",
+      "broadcastConfidence": "rights",
+      "broadcastSource": "https://www.wtatennis.com/news/4295643/wta-ventures-tennis-channel-extend-us-media-deal-through-2032"
     },
     {
       "id": "tennis/wta:245-2027",
@@ -145,12 +170,20 @@
       "status": "pre",
       "venue": "",
       "fights": [],
-      "networks": [],
+      "networks": [
+        "Tennis Channel"
+      ],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "priority": "other",
+      "priority": "250",
       "endDate": "2027-01-17",
       "tour": "WTA",
-      "startDate": "2027-01-09"
+      "startDate": "2027-01-09",
+      "expectedNetworks": [
+        "Tennis Channel"
+      ],
+      "rightsSource": "https://www.wtatennis.com/news/4295643/wta-ventures-tennis-channel-extend-us-media-deal-through-2032",
+      "broadcastConfidence": "rights",
+      "broadcastSource": "https://www.wtatennis.com/news/4295643/wta-ventures-tennis-channel-extend-us-media-deal-through-2032"
     },
     {
       "id": "tennis/atp:154-2027",
@@ -304,9 +337,9 @@
       "expectedNetworks": [
         "Tennis Channel"
       ],
-      "rightsSource": "https://www.tennis.com/watch",
+      "rightsSource": "https://www.wtatennis.com/news/4295643/wta-ventures-tennis-channel-extend-us-media-deal-through-2032",
       "broadcastConfidence": "rights",
-      "broadcastSource": "https://www.tennis.com/watch"
+      "broadcastSource": "https://www.wtatennis.com/news/4295643/wta-ventures-tennis-channel-extend-us-media-deal-through-2032"
     },
     {
       "id": "tennis/atp:119-2027",
@@ -424,17 +457,17 @@
       "expectedNetworks": [
         "Tennis Channel"
       ],
-      "rightsSource": "https://www.tennis.com/watch",
+      "rightsSource": "https://www.wtatennis.com/news/4295643/wta-ventures-tennis-channel-extend-us-media-deal-through-2032",
       "broadcastConfidence": "rights",
-      "broadcastSource": "https://www.tennis.com/watch"
+      "broadcastSource": "https://www.wtatennis.com/news/4295643/wta-ventures-tennis-channel-extend-us-media-deal-through-2032"
     }
   ],
   "coverage": {
     "total": 34,
     "confirmed": 0,
     "percent": 0,
-    "withViewingOption": 7,
-    "rightsFallback": 7,
-    "priorityTotal": 7
+    "withViewingOption": 14,
+    "rightsFallback": 14,
+    "priorityTotal": 14
   }
 }
