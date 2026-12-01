@@ -21,7 +21,7 @@ jobs:
         id: collect
         run: |
           failed=0
-          for sport in nba nhl mma boxing tennis; do
+          for sport in nba nhl mma tennis; do
             if ! node scripts/collect-multisport.mjs "$sport"; then
               echo "::warning::$sport collection failed; existing data retained"
               failed=1
@@ -31,7 +31,7 @@ jobs:
       - name: Publish successful updates
         run: |
           git add data/nba-broadcasts.json data/nhl-broadcasts.json data/mma-events.json
-          for file in data/boxing-events.json data/tennis-events.json; do
+          for file in data/tennis-events.json; do
             if test -f "$file"; then git add "$file"; fi
           done
           if git diff --cached --quiet; then exit 0; fi
