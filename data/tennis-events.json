@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-01T06:21:48.520Z",
+  "generatedAt": "2026-12-01T06:30:36.882Z",
   "games": [
     {
       "id": "tennis/wta:867-2026",
@@ -11,8 +11,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2026-11-22",
-      "tour": "WTA"
+      "tour": "WTA",
+      "startDate": "2026-11-22"
     },
     {
       "id": "tennis/wta:801-2026",
@@ -23,8 +23,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2026-11-30",
-      "tour": "WTA"
+      "tour": "WTA",
+      "startDate": "2026-11-30"
     },
     {
       "id": "tennis/wta:1038-2026",
@@ -35,8 +35,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2026-11-30",
-      "tour": "WTA"
+      "tour": "WTA",
+      "startDate": "2026-11-30"
     },
     {
       "id": "tennis/atp:865-2026",
@@ -50,8 +50,8 @@
         "Tennis TV"
       ],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2026-12-09",
       "tour": "ATP",
+      "startDate": "2026-12-09",
       "endDate": "2026-12-13",
       "surface": "Indoor hard court",
       "broadcastSource": "https://support.tennistv.com/hc/en-us/articles/21142679835420-What-can-I-watch-on-Tennis-TV"
@@ -65,8 +65,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2026-12-14",
-      "tour": "WTA"
+      "tour": "WTA",
+      "startDate": "2026-12-14"
     },
     {
       "id": "tennis/atp:970-2027",
@@ -77,8 +77,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-01-02",
-      "tour": "ATP"
+      "tour": "ATP/WTA",
+      "startDate": "2027-01-02"
     },
     {
       "id": "tennis/atp:971-2027",
@@ -89,8 +89,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-01-02",
-      "tour": "ATP"
+      "tour": "ATP",
+      "startDate": "2027-01-02"
     },
     {
       "id": "tennis/atp:611-2027",
@@ -101,8 +101,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-01-09",
-      "tour": "ATP"
+      "tour": "ATP/WTA",
+      "startDate": "2027-01-09"
     },
     {
       "id": "tennis/atp:925-2027",
@@ -113,8 +113,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-01-09",
-      "tour": "ATP"
+      "tour": "ATP/WTA",
+      "startDate": "2027-01-09"
     },
     {
       "id": "tennis/wta:245-2027",
@@ -125,8 +125,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-01-09",
-      "tour": "WTA"
+      "tour": "WTA",
+      "startDate": "2027-01-09"
     },
     {
       "id": "tennis/atp:154-2027",
@@ -137,8 +137,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-01-10",
-      "tour": "ATP"
+      "tour": "ATP/WTA",
+      "startDate": "2027-01-10"
     },
     {
       "id": "tennis/wta:793-2027",
@@ -149,8 +149,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-01-29",
-      "tour": "WTA"
+      "tour": "WTA",
+      "startDate": "2027-01-29"
     },
     {
       "id": "tennis/wta:930-2027",
@@ -161,8 +161,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-01-29",
-      "tour": "WTA"
+      "tour": "WTA",
+      "startDate": "2027-01-29"
     },
     {
       "id": "tennis/wta:1053-2027",
@@ -173,8 +173,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-01-29",
-      "tour": "WTA"
+      "tour": "WTA",
+      "startDate": "2027-01-29"
     },
     {
       "id": "tennis/atp:29-2027",
@@ -185,8 +185,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-01-30",
-      "tour": "ATP"
+      "tour": "ATP",
+      "startDate": "2027-01-30"
     },
     {
       "id": "tennis/atp:836-2027",
@@ -197,8 +197,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-02-05",
-      "tour": "ATP"
+      "tour": "ATP",
+      "startDate": "2027-02-05"
     },
     {
       "id": "tennis/wta:256-2027",
@@ -209,8 +209,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-02-05",
-      "tour": "WTA"
+      "tour": "WTA",
+      "startDate": "2027-02-05"
     },
     {
       "id": "tennis/atp:4-2027",
@@ -221,8 +221,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-02-06",
-      "tour": "ATP"
+      "tour": "ATP",
+      "startDate": "2027-02-06"
     },
     {
       "id": "tennis/atp:299-2027",
@@ -233,8 +233,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-02-06",
-      "tour": "ATP"
+      "tour": "ATP",
+      "startDate": "2027-02-06"
     },
     {
       "id": "tennis/atp:25-2027",
@@ -245,8 +245,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-02-12",
-      "tour": "ATP"
+      "tour": "ATP/WTA",
+      "startDate": "2027-02-12"
     },
     {
       "id": "tennis/atp:119-2027",
@@ -257,8 +257,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-02-13",
-      "tour": "ATP"
+      "tour": "ATP",
+      "startDate": "2027-02-13"
     },
     {
       "id": "tennis/atp:296-2027",
@@ -269,8 +269,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-02-13",
-      "tour": "ATP"
+      "tour": "ATP",
+      "startDate": "2027-02-13"
     },
     {
       "id": "tennis/atp:375-2027",
@@ -281,8 +281,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-02-13",
-      "tour": "ATP"
+      "tour": "ATP",
+      "startDate": "2027-02-13"
     },
     {
       "id": "tennis/atp:620-2027",
@@ -293,8 +293,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-02-20",
-      "tour": "ATP"
+      "tour": "ATP",
+      "startDate": "2027-02-20"
     },
     {
       "id": "tennis/atp:711-2027",
@@ -305,8 +305,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-02-20",
-      "tour": "ATP"
+      "tour": "ATP",
+      "startDate": "2027-02-20"
     },
     {
       "id": "tennis/wta:908-2027",
@@ -317,8 +317,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-02-20",
-      "tour": "WTA"
+      "tour": "WTA",
+      "startDate": "2027-02-20"
     },
     {
       "id": "tennis/wta:911-2027",
@@ -329,8 +329,8 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-02-20",
-      "tour": "WTA"
+      "tour": "WTA",
+      "startDate": "2027-02-20"
     },
     {
       "id": "tennis/atp:411-2027",
@@ -341,13 +341,13 @@
       "fights": [],
       "networks": [],
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200",
-      "startDate": "2027-03-01",
-      "tour": "ATP"
+      "tour": "ATP/WTA",
+      "startDate": "2027-03-01"
     }
   ],
   "coverage": {
     "total": 34,
-    "confirmed": 0,
-    "percent": 0
+    "confirmed": 1,
+    "percent": 3
   }
 }
