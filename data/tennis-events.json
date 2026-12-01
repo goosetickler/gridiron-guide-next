@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-01T06:16:49.374Z",
+  "games": [
+    {
+      "id": "tennis/wta:867-2026",
+      "dateTime": "2026-11-22T05:00Z",
+      "eventName": "IEB+ Argentina Open",
+      "status": "post",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/wta:801-2026",
+      "dateTime": "2026-11-30T05:00Z",
+      "eventName": "Open Angers Loire Trélazé",
+      "status": "post",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/wta:1038-2026",
+      "dateTime": "2026-11-30T05:00Z",
+      "eventName": "Quito Open",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/atp:865-2026",
+      "dateTime": "2026-12-08T05:00Z",
+      "eventName": "Next Gen ATP Finals presented by PIF",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/wta:504-2026",
+      "dateTime": "2026-12-14T05:00Z",
+      "eventName": "Open BLS de Limoges",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/atp:970-2027",
+      "dateTime": "2027-01-02T05:00Z",
+      "eventName": "Brisbane International presented by ANZ",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/atp:971-2027",
+      "dateTime": "2027-01-02T05:00Z",
+      "eventName": "Bank of China Hong Kong Tennis Open",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/atp:611-2027",
+      "dateTime": "2027-01-09T05:00Z",
+      "eventName": "Adelaide International",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/atp:925-2027",
+      "dateTime": "2027-01-09T05:00Z",
+      "eventName": "ASB Classic",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/wta:245-2027",
+      "dateTime": "2027-01-09T05:00Z",
+      "eventName": "Hobart International",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/atp:154-2027",
+      "dateTime": "2027-01-10T05:00Z",
+      "eventName": "Australian Open",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/wta:793-2027",
+      "dateTime": "2027-01-29T05:00Z",
+      "eventName": "Transylvania Open powered by Kaufland",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/wta:930-2027",
+      "dateTime": "2027-01-29T05:00Z",
+      "eventName": "Mubadala Abu Dhabi Open presented by Abu Dhabi Sports Council",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/wta:1053-2027",
+      "dateTime": "2027-01-29T05:00Z",
+      "eventName": "Ostrava Open",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/atp:29-2027",
+      "dateTime": "2027-01-30T05:00Z",
+      "eventName": "Open Occitanie",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/atp:836-2027",
+      "dateTime": "2027-02-05T05:00Z",
+      "eventName": "Nexo Dallas Open",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/wta:256-2027",
+      "dateTime": "2027-02-05T05:00Z",
+      "eventName": "Qatar Ladies Open",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/atp:4-2027",
+      "dateTime": "2027-02-06T05:00Z",
+      "eventName": "ABN Amro Open",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/atp:299-2027",
+      "dateTime": "2027-02-06T05:00Z",
+      "eventName": "IEB+ Argentina Open",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/atp:25-2027",
+      "dateTime": "2027-02-12T05:00Z",
+      "eventName": "Dubai Duty Free Tennis Championships",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/atp:119-2027",
+      "dateTime": "2027-02-13T05:00Z",
+      "eventName": "Qatar ExxonMobil Open",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/atp:296-2027",
+      "dateTime": "2027-02-13T05:00Z",
+      "eventName": "Delray Beach Open",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/atp:375-2027",
+      "dateTime": "2027-02-13T05:00Z",
+      "eventName": "Rio Open presented by Claro",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/atp:620-2027",
+      "dateTime": "2027-02-20T05:00Z",
+      "eventName": "BCI Seguros Chile Open",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/atp:711-2027",
+      "dateTime": "2027-02-20T05:00Z",
+      "eventName": "Abierto Mexicano Telcel presentado por HSBC",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/wta:908-2027",
+      "dateTime": "2027-02-20T05:00Z",
+      "eventName": "ATX Open",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/wta:911-2027",
+      "dateTime": "2027-02-20T05:00Z",
+      "eventName": "Mérida Open",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "tennis/atp:411-2027",
+      "dateTime": "2027-03-01T05:00Z",
+      "eventName": "BNP Paribas Open",
+      "status": "pre",
+      "venue": "",
+      "fights": [],
+      "networks": [],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261124-20270301&limit=200"
+    }
+  ],
+  "coverage": {
+    "total": 34,
+    "confirmed": 0,
+    "percent": 0
+  }
+}

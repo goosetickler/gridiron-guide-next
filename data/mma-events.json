@@ -1,78 +1,520 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-27T08:36:46.566Z",
+  "generatedAt": "2026-12-01T06:16:45.896Z",
   "games": [
     {
       "id": "mma:2026-12-05T15:00:00.000Z:ufc-fight-night-adesanya-vs-magomedov",
-      "dateTime": "2026-12-05T15:00:00.000Z",
+      "dateTime": "2026-12-05T15:00Z",
       "eventName": "UFC Fight Night: Adesanya vs Magomedov",
       "status": "pre",
-      "venue": "",
-      "fights": [],
+      "venue": "ANB Arena",
+      "fights": [
+        {
+          "name": "Robert Bryczek vs Anvarbek Daniyalbekov",
+          "result": "",
+          "detail": "Sat, December 5th at 10:00 AM EST"
+        },
+        {
+          "name": "JunYong Park vs Marco Tulio",
+          "result": "",
+          "detail": "Sat, December 5th at 10:00 AM EST"
+        },
+        {
+          "name": "Mehemmedeli Osmanli vs Pavel Andrusca",
+          "result": "",
+          "detail": "Sat, December 5th at 10:00 AM EST"
+        },
+        {
+          "name": "Bruno Silva vs Jafel Filho",
+          "result": "",
+          "detail": "Sat, December 5th at 10:00 AM EST"
+        },
+        {
+          "name": "Matthieu Letho Duclos vs Modestino Rodrigues",
+          "result": "",
+          "detail": "Sat, December 5th at 10:00 AM EST"
+        },
+        {
+          "name": "Mateusz Rębecki vs Elves Brener",
+          "result": "",
+          "detail": "Sat, December 5th at 10:00 AM EST"
+        },
+        {
+          "name": "Abdul Hussein vs Hecher Sosa",
+          "result": "",
+          "detail": "Sat, December 5th at 10:00 AM EST"
+        },
+        {
+          "name": "Uran Satybaldiev vs Ivan Gnizditskiy",
+          "result": "",
+          "detail": "Sat, December 5th at 10:00 AM EST"
+        },
+        {
+          "name": "Ion Cutelaba vs Magomed Tuchalov",
+          "result": "",
+          "detail": "Sat, December 5th at 1:00 PM EST"
+        },
+        {
+          "name": "Mairon Santos vs Akbar Abdullaev",
+          "result": "",
+          "detail": "Sat, December 5th at 1:00 PM EST"
+        },
+        {
+          "name": "Levan Chokheli vs Islam Dulatov",
+          "result": "",
+          "detail": "Sat, December 5th at 1:00 PM EST"
+        },
+        {
+          "name": "Gabriel Santos vs Luke Riley",
+          "result": "",
+          "detail": "Sat, December 5th at 1:00 PM EST"
+        },
+        {
+          "name": "Yaroslav Amosov vs Ian Machado Garry",
+          "result": "",
+          "detail": "Sat, December 5th at 1:00 PM EST"
+        },
+        {
+          "name": "Israel Adesanya vs Shara Magomedov",
+          "result": "",
+          "detail": "Sat, December 5th at 1:00 PM EST"
+        }
+      ],
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261126-20270225&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
     },
     {
       "id": "mma:2026-12-12T22:00:00.000Z:ufc-335-oliveira-vs-lopes",
-      "dateTime": "2026-12-12T22:00:00.000Z",
+      "dateTime": "2026-12-12T22:00Z",
       "eventName": "UFC 335: Oliveira vs. Lopes",
       "status": "pre",
-      "venue": "",
-      "fights": [],
+      "venue": "T-Mobile Arena",
+      "fights": [
+        {
+          "name": "Chris Gutierrez vs Cody Haddon",
+          "result": "",
+          "detail": "Sat, December 12th at 5:00 PM EST"
+        },
+        {
+          "name": "Chris Padilla vs Chase Hooper",
+          "result": "",
+          "detail": "Sat, December 12th at 5:00 PM EST"
+        },
+        {
+          "name": "Roque Conceição vs Nilson Rojas",
+          "result": "",
+          "detail": "Sat, December 12th at 5:00 PM EST"
+        },
+        {
+          "name": "Jacqueline Cavalcanti vs Michelle Montague",
+          "result": "",
+          "detail": "Sat, December 12th at 5:00 PM EST"
+        },
+        {
+          "name": "Junior Tafa vs Quentin Pasley",
+          "result": "",
+          "detail": "Sat, December 12th at 6:00 PM EST"
+        },
+        {
+          "name": "Kyler Phillips vs Ethyn Ewing",
+          "result": "",
+          "detail": "Sat, December 12th at 9:00 PM EST"
+        },
+        {
+          "name": "Damian Pinas vs Baisangur Susurkaev",
+          "result": "",
+          "detail": "Sat, December 12th at 9:00 PM EST"
+        },
+        {
+          "name": "Brandon Moreno vs Charles Johnson",
+          "result": "",
+          "detail": "Sat, December 12th at 9:00 PM EST"
+        },
+        {
+          "name": "Sergei Pavlovich vs Alex Pereira",
+          "result": "",
+          "detail": "Sat, December 12th at 9:00 PM EST"
+        },
+        {
+          "name": "Charles Oliveira vs Diego Lopes",
+          "result": "",
+          "detail": "Sat, December 12th at 9:00 PM EST"
+        }
+      ],
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261126-20270225&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "mma:2026-12-19T16:00:00.000Z:pfl-lyon-lapilus-vs-mckee",
+      "dateTime": "2026-12-19T16:00Z",
+      "eventName": "PFL Lyon: Lapilus vs. McKee",
+      "status": "pre",
+      "venue": "LDLC Arena",
+      "fights": [
+        {
+          "name": "Shelda Chipito vs Mathilde Aschenbrenner",
+          "result": "",
+          "detail": "Sat, December 19th at 11:00 AM EST"
+        },
+        {
+          "name": "Lorenzo Parente vs Stiven Shehu",
+          "result": "",
+          "detail": "Sat, December 19th at 11:00 AM EST"
+        },
+        {
+          "name": "Zakaria Hamou vs Amin Bouazza",
+          "result": "",
+          "detail": "Sat, December 19th at 11:00 AM EST"
+        },
+        {
+          "name": "Ciaran Clarke vs Gocha Shainidze",
+          "result": "",
+          "detail": "Sat, December 19th at 11:00 AM EST"
+        },
+        {
+          "name": "Adam Meskini vs Brandon Brachet",
+          "result": "",
+          "detail": "Sat, December 19th at 11:00 AM EST"
+        },
+        {
+          "name": "Jan Cieplowski vs Mauricio Partida",
+          "result": "",
+          "detail": "Sat, December 19th at 11:00 AM EST"
+        },
+        {
+          "name": "Dean Garnett vs Bryce Meredith",
+          "result": "",
+          "detail": "Sat, December 19th at 11:00 AM EST"
+        },
+        {
+          "name": "Coby Bradford vs Bafode Gassama",
+          "result": "",
+          "detail": "Sat, December 19th at 11:00 AM EST"
+        },
+        {
+          "name": "Jack Cartwright vs Baris Adiguzel",
+          "result": "",
+          "detail": "Sat, December 19th at 11:00 AM EST"
+        },
+        {
+          "name": "Fabian Edwards vs Ilian Bouafia",
+          "result": "",
+          "detail": "Sat, December 19th at 3:00 PM EST"
+        },
+        {
+          "name": "Alex Lohoré vs Oualy Tandia",
+          "result": "",
+          "detail": "Sat, December 19th at 3:00 PM EST"
+        },
+        {
+          "name": "Abdoul Abdouraguimov vs Andreeas Binder",
+          "result": "",
+          "detail": "Sat, December 19th at 3:00 PM EST"
+        },
+        {
+          "name": "Bryan Battle vs Boris Mbarga Atangana",
+          "result": "",
+          "detail": "Sat, December 19th at 3:00 PM EST"
+        },
+        {
+          "name": "Taylor Lapilus vs Mitch McKee",
+          "result": "",
+          "detail": "Sat, December 19th at 3:00 PM EST"
+        }
+      ],
+      "networks": [
+        "ESPN+"
+      ],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/pfl/scoreboard?dates=20261124-20270301&limit=200"
     },
     {
       "id": "mma:2027-01-16T23:00:00.000Z:ufc-fight-night-rodriguez-vs-garcia",
-      "dateTime": "2027-01-16T23:00:00.000Z",
+      "dateTime": "2027-01-16T22:00Z",
       "eventName": "UFC Fight Night: Rodriguez vs. Garcia",
       "status": "pre",
-      "venue": "",
-      "fights": [],
+      "venue": "American Airlines Center",
+      "fights": [
+        {
+          "name": "Karolina Kowalkiewicz vs Sam Hughes",
+          "result": "",
+          "detail": "Sat, January 16th at 5:00 PM EST"
+        },
+        {
+          "name": "Gokhan Saricam vs Steven Asplund",
+          "result": "",
+          "detail": "Sat, January 16th at 5:00 PM EST"
+        },
+        {
+          "name": "Toshiomi Kazama vs John Garza",
+          "result": "",
+          "detail": "Sat, January 16th at 5:00 PM EST"
+        },
+        {
+          "name": "Magomed Zaynukov vs Piero Guaylupo",
+          "result": "",
+          "detail": "Sat, January 16th at 5:00 PM EST"
+        },
+        {
+          "name": "Diego Ferreira vs MarQuel Mederos",
+          "result": "",
+          "detail": "Sat, January 16th at 5:00 PM EST"
+        },
+        {
+          "name": "Alden Coria vs Michael Aljarouj",
+          "result": "",
+          "detail": "Sat, January 16th at 5:00 PM EST"
+        },
+        {
+          "name": "Gilbert Urbina vs Robert Valentin",
+          "result": "",
+          "detail": "Sat, January 16th at 5:00 PM EST"
+        },
+        {
+          "name": "Kennedy Nzechukwu vs Elisha Ellison",
+          "result": "",
+          "detail": "Sat, January 16th at 5:00 PM EST"
+        },
+        {
+          "name": "Ryan Spann vs Louie Sutherland",
+          "result": "",
+          "detail": "Sat, January 16th at 8:00 PM EST"
+        },
+        {
+          "name": "Chris Curtis vs Geoff Neal",
+          "result": "",
+          "detail": "Sat, January 16th at 8:00 PM EST"
+        },
+        {
+          "name": "Chidi Njokuani vs Ignacio Bahamondes",
+          "result": "",
+          "detail": "Sat, January 16th at 8:00 PM EST"
+        },
+        {
+          "name": "Roberto Soldić vs Daniel Rodriguez",
+          "result": "",
+          "detail": "Sat, January 16th at 8:00 PM EST"
+        },
+        {
+          "name": "Steve Garcia vs Yair Rodriguez",
+          "result": "",
+          "detail": "Sat, January 16th at 8:00 PM EST"
+        }
+      ],
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261126-20270225&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
     },
     {
       "id": "mma:2027-01-23T23:00:00.000Z:ufc-fight-night-bonfim-vs-brady",
-      "dateTime": "2027-01-23T23:00:00.000Z",
+      "dateTime": "2027-01-23T22:00Z",
       "eventName": "UFC Fight Night: Bonfim vs. Brady",
       "status": "pre",
-      "venue": "",
-      "fights": [],
+      "venue": "Meta APEX",
+      "fights": [
+        {
+          "name": "Melissa Mullins vs Smilla Sundell",
+          "result": "",
+          "detail": "Sat, January 23rd at 5:00 PM EST"
+        },
+        {
+          "name": "Ty Miller vs Christopher Alvidrez",
+          "result": "",
+          "detail": "Sat, January 23rd at 5:00 PM EST"
+        },
+        {
+          "name": "Anna Melisano vs Marina Spasić",
+          "result": "",
+          "detail": "Sat, January 23rd at 5:00 PM EST"
+        },
+        {
+          "name": "Jamall Emmers vs Ramiro Jimenez",
+          "result": "",
+          "detail": "Sat, January 23rd at 5:00 PM EST"
+        },
+        {
+          "name": "Roman Puga vs Ramon Taveras",
+          "result": "",
+          "detail": "Sat, January 23rd at 5:00 PM EST"
+        },
+        {
+          "name": "Nick Klein vs Trent Miller",
+          "result": "",
+          "detail": "Sat, January 23rd at 5:00 PM EST"
+        },
+        {
+          "name": "Yadier del Valle vs Ezra Elliott",
+          "result": "",
+          "detail": "Sat, January 23rd at 8:00 PM EST"
+        },
+        {
+          "name": "Eric McConico vs Azamat Bekoev",
+          "result": "",
+          "detail": "Sat, January 23rd at 8:00 PM EST"
+        },
+        {
+          "name": "Neil Magny vs Daniil Donchenko",
+          "result": "",
+          "detail": "Sat, January 23rd at 8:00 PM EST"
+        },
+        {
+          "name": "Pat Sabatini vs Vinicius Oliveira",
+          "result": "",
+          "detail": "Sat, January 23rd at 8:00 PM EST"
+        },
+        {
+          "name": "Sean Brady vs Gabriel Bonfim",
+          "result": "",
+          "detail": "Sat, January 23rd at 8:00 PM EST"
+        }
+      ],
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261126-20270225&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
     },
     {
       "id": "mma:2027-01-30T23:00:00.000Z:ufc-336-van-vs-kape",
-      "dateTime": "2027-01-30T23:00:00.000Z",
+      "dateTime": "2027-01-30T23:00Z",
       "eventName": "UFC 336: Van vs. Kape",
       "status": "pre",
-      "venue": "",
-      "fights": [],
+      "venue": "Scotiabank Arena",
+      "fights": [
+        {
+          "name": "Julien LeBlanc vs Vlasto Čepo",
+          "result": "",
+          "detail": "Sat, January 30th at 5:00 PM EST"
+        },
+        {
+          "name": "Tanner Boser vs José Montanha",
+          "result": "",
+          "detail": "Sat, January 30th at 7:00 PM EST"
+        },
+        {
+          "name": "Gable Steveson vs Terrance Chatman",
+          "result": "",
+          "detail": "Sat, January 30th at 7:00 PM EST"
+        },
+        {
+          "name": "Marc-Andre Barriault vs Tresean Gore",
+          "result": "",
+          "detail": "Sat, January 30th at 7:00 PM EST"
+        },
+        {
+          "name": "Sean Clancy Jr. vs Cam Nelson",
+          "result": "",
+          "detail": "Sat, January 30th at 5:00 PM EST"
+        },
+        {
+          "name": "Serhiy Sidey vs Louis Lee Scott",
+          "result": "",
+          "detail": "Sat, January 30th at 5:00 PM EST"
+        },
+        {
+          "name": "Michael Johnson vs Lance Gibson Jr.",
+          "result": "",
+          "detail": "Sat, January 30th at 7:00 PM EST"
+        },
+        {
+          "name": "Carlos Prates vs Michael Morales",
+          "result": "",
+          "detail": "Sat, January 30th at 9:00 PM EST"
+        },
+        {
+          "name": "Manel Kape vs Joshua Van",
+          "result": "",
+          "detail": "Sat, January 30th at 9:00 PM EST"
+        }
+      ],
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261126-20270225&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
     },
     {
       "id": "mma:2027-02-06T19:00:00.000Z:ufc-fight-night-salkilld-vs-saint-denis",
-      "dateTime": "2027-02-06T19:00:00.000Z",
+      "dateTime": "2027-02-06T19:00Z",
       "eventName": "UFC Fight Night: Salkilld vs. Saint Denis",
       "status": "pre",
-      "venue": "",
-      "fights": [],
+      "venue": "Afterpay Arena",
+      "fights": [
+        {
+          "name": "Sam Patterson vs Jonathan Micallef",
+          "result": "",
+          "detail": "Sat, February 6th at 2:00 PM EST"
+        },
+        {
+          "name": "Meng Bo vs Bo Hyun Park",
+          "result": "",
+          "detail": "Sat, February 6th at 2:00 PM EST"
+        },
+        {
+          "name": "Jiniushiyue vs Takaya Suzuki",
+          "result": "",
+          "detail": "Sat, February 6th at 2:00 PM EST"
+        },
+        {
+          "name": "Ryo Tajima vs Rabindra Dhant",
+          "result": "",
+          "detail": "Sat, February 6th at 5:00 PM EST"
+        },
+        {
+          "name": "George Mangos vs Dagiisuren Chagnaadorj",
+          "result": "",
+          "detail": "Sat, February 6th at 5:00 PM EST"
+        },
+        {
+          "name": "Joanderson Brito vs Kaan Ofli",
+          "result": "",
+          "detail": "Sat, February 6th at 5:00 PM EST"
+        },
+        {
+          "name": "JooSang Yoo vs Marwan Rahiki",
+          "result": "",
+          "detail": "Sat, February 6th at 5:00 PM EST"
+        },
+        {
+          "name": "Robert Whittaker vs Bogdan Guskov",
+          "result": "",
+          "detail": "Sat, February 6th at 5:00 PM EST"
+        },
+        {
+          "name": "Benoît Saint Denis vs Quillan Salkilld",
+          "result": "",
+          "detail": "Sat, February 6th at 5:00 PM EST"
+        }
+      ],
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261126-20270225&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+    },
+    {
+      "id": "mma/ufc:600062901",
+      "dateTime": "2027-02-13T20:00Z",
+      "eventName": "UFC Fight Night: Pyfer vs. Nickal",
+      "status": "pre",
+      "venue": "Rocket Arena",
+      "fights": [
+        {
+          "name": "TBA vs Opponent TBA",
+          "result": "",
+          "detail": "Sat, February 13th at 3:00 PM EST"
+        },
+        {
+          "name": "Joe Pyfer vs Bo Nickal",
+          "result": "",
+          "detail": "Sat, February 13th at 5:00 PM EST"
+        }
+      ],
+      "networks": [
+        "Paramount+"
+      ],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
     },
     {
       "id": "mma:2027-02-13T23:00:00.000Z:ufc-fight-night-pyfer-vs-nickal",
@@ -88,27 +530,36 @@
     },
     {
       "id": "mma:2027-02-20T23:00:00.000Z:ufc-337",
-      "dateTime": "2027-02-20T23:00:00.000Z",
+      "dateTime": "2027-02-20T22:00Z",
       "eventName": "UFC 337",
       "status": "pre",
-      "venue": "",
-      "fights": [],
+      "venue": "Kia Center",
+      "fights": [
+        {
+          "name": "TBA vs Opponent TBA",
+          "result": "",
+          "detail": "Sat, February 20th at 5:00 PM EST"
+        },
+        {
+          "name": "TBA vs Opponent TBA",
+          "result": "",
+          "detail": "Sat, February 20th at 7:00 PM EST"
+        },
+        {
+          "name": "TBA vs Opponent TBA",
+          "result": "",
+          "detail": "Sat, February 20th at 9:00 PM EST"
+        }
+      ],
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261126-20270225&limit=200"
-    },
-    {
-      "id": "mma:2026-12-19T16:00:00.000Z:pfl-lyon-lapilus-vs-mckee",
-      "dateTime": "2026-12-19T16:00:00.000Z",
-      "eventName": "PFL Lyon: Lapilus vs. McKee",
-      "status": "pre",
-      "venue": "",
-      "fights": [],
-      "networks": [
-        "ESPN+"
-      ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/pfl/scoreboard?dates=20261126-20270225&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
     }
-  ]
+  ],
+  "coverage": {
+    "total": 9,
+    "confirmed": 9,
+    "percent": 100
+  }
 }
