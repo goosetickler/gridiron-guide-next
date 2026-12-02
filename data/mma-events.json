@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-01T06:48:39.769Z",
+  "generatedAt": "2026-12-02T09:06:08.700Z",
   "games": [
     {
       "id": "mma:2026-12-05T15:00:00.000Z:ufc-fight-night-adesanya-vs-magomedov",
@@ -83,7 +83,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261125-20270302&limit=200"
     },
     {
       "id": "mma:2026-12-12T22:00:00.000Z:ufc-335-oliveira-vs-lopes",
@@ -146,7 +146,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261125-20270302&limit=200"
     },
     {
       "id": "mma:2026-12-19T16:00:00.000Z:pfl-lyon-lapilus-vs-mckee",
@@ -229,7 +229,7 @@
       "networks": [
         "ESPN+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/pfl/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/pfl/scoreboard?dates=20261125-20270302&limit=200"
     },
     {
       "id": "mma:2027-01-16T23:00:00.000Z:ufc-fight-night-rodriguez-vs-garcia",
@@ -307,7 +307,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261125-20270302&limit=200"
     },
     {
       "id": "mma:2027-01-23T23:00:00.000Z:ufc-fight-night-bonfim-vs-brady",
@@ -375,7 +375,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261125-20270302&limit=200"
     },
     {
       "id": "mma:2027-01-30T23:00:00.000Z:ufc-336-van-vs-kape",
@@ -390,17 +390,17 @@
           "detail": "Sat, January 30th at 5:00 PM EST"
         },
         {
-          "name": "Tanner Boser vs José Montanha",
-          "result": "",
-          "detail": "Sat, January 30th at 7:00 PM EST"
-        },
-        {
           "name": "Gable Steveson vs Terrance Chatman",
           "result": "",
           "detail": "Sat, January 30th at 7:00 PM EST"
         },
         {
           "name": "Marc-Andre Barriault vs Tresean Gore",
+          "result": "",
+          "detail": "Sat, January 30th at 7:00 PM EST"
+        },
+        {
+          "name": "Tanner Boser vs José Montanha",
           "result": "",
           "detail": "Sat, January 30th at 7:00 PM EST"
         },
@@ -433,7 +433,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261125-20270302&limit=200"
     },
     {
       "id": "mma:2027-02-06T19:00:00.000Z:ufc-fight-night-salkilld-vs-saint-denis",
@@ -491,7 +491,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261125-20270302&limit=200"
     },
     {
       "id": "mma/ufc:600062901",
@@ -514,7 +514,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261125-20270302&limit=200"
     },
     {
       "id": "mma:2027-02-13T23:00:00.000Z:ufc-fight-night-pyfer-vs-nickal",
@@ -554,7 +554,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261125-20270302&limit=200"
     }
   ],
   "coverage": {
