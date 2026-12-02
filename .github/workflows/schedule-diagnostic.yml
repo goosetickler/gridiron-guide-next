@@ -1,0 +1,22 @@
+name: Temporary schedule diagnostic
+on:
+  schedule:
+    # Temporary diagnostic window: December 2, 23:00–23:59 UTC.
+    - cron: '*/5 23 2 12 *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Record schedule delivery
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+          REPO: ${{ github.repository }}
+        run: |
+          echo "Event: $EVENT_NAME"
+          echo "Cron: $CRON"
+          date -u +%Y-%m-%dT%H:%M:%SZ
+          echo "No collection, network requests or publishing performed." >> "$GITHUB_STEP_SUMMARY"
