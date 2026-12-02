@@ -1809,5 +1809,7 @@
         }
       }
     }
-  }
+  },
+  "checkedAt": "2026-12-02T19:36:57.421Z",
+  "automation": "checked; no machine-readable assignments found; existing confirmed data preserved"
 }
