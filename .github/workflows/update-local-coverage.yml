@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/update-local-coverage.yml']
+    paths: ['.github/workflows/update-local-coverage.yml', 'scripts/update-local-coverage.mjs']
 
 permissions:
   contents: write
@@ -27,6 +27,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+
+      - name: Check coverage parser
+        run: node --test tests/local-coverage.test.mjs
 
       - name: Refresh weekly regional coverage feed
         run: node scripts/update-local-coverage.mjs

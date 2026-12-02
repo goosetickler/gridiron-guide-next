@@ -53,7 +53,7 @@
     ].map(([id,name])=>Object.freeze({league:"NFL",id,name})));
     const WEEKLY_COVERAGE_CACHE_KEY=ggLeagueCacheKey(GG_ACTIVE_LEAGUE.id,"gridironGuide.weeklyCoverage.v2");
     const WEEKLY_COVERAGE_CACHE_TTL_MS=5*60*1000;
-    const WEEKLY_COVERAGE_FEED_URL="https://goosetickler.github.io/streamline-/local-coverage-2026.json";
+    const WEEKLY_COVERAGE_FEED_URL="https://goosetickler.github.io/gridiron-guide-next/local-coverage-2026.json";
     // v4/v6 invalidate early-game snapshots incorrectly retained after a game ended.
     const FANTASY_CACHE_PREFIX = ggLeagueCacheKey(GG_ACTIVE_LEAGUE.id,"gridironGuide.realFantasy.v5.");
     const LIVE_FANTASY_CACHE_TTL_MS = 90*1000;
