@@ -1,7 +1,7 @@
 {
   "version": 1,
   "season": 2026,
-  "updatedAt": "2026-12-02T19:42:35.033Z",
+  "updatedAt": "2026-12-03T20:35:29.935Z",
   "source": "https://thesportsmaps.com/nfl/",
   "weeks": {
     "8": {
@@ -5009,7 +5009,7 @@
         },
         "Toledo": {
           "CBS:EARLY": {
-            "game": "CIN@CLE",
+            "game": "DET@ATL",
             "station": "",
             "source": "https://thesportsmaps.com/nfl/"
           },
@@ -5384,6 +5384,6 @@
       }
     }
   },
-  "checkedAt": "2026-12-02T19:42:35.033Z",
+  "checkedAt": "2026-12-03T20:35:29.935Z",
   "automation": "imported 630 structured assignments"
 }
