@@ -37,22 +37,23 @@ function ggTeamIcon(game, side, league) {
 
   let drawing;
   if (league === "nhl") {
-    drawing = '<path fill="none" stroke="#95a0aa" stroke-width="4" d="M15 44Q25 61 38 54L41 42"/>' +
-      '<path fill="' + primary + '" d="M5 36C4 17 15 8 33 8Q53 8 58 26L60 34L40 37Q38 49 29 49L22 47L18 51L10 48Z"/>' +
-      '<path fill="' + secondary + '" d="M29 25L56 21L59 29L24 33Z"/>' +
-      '<path fill="#152232" d="M13 25L18 20L22 20L18 25ZM32 17L37 13H43L38 17Z"/><circle cx="29" cy="40" r="3" fill="#253344"/>';
+    drawing = '<path fill="' + primary + '" d="M11 25C11 10 20 4 32 4S53 10 53 25L50 44L40 55L35 60H29L24 55L14 44Z"/>' +
+      '<path fill="' + secondary + '" stroke="none" d="M26 6Q32 4 38 6L35 16H29ZM16 34L22 39L21 46L17 42ZM48 34L42 39L43 46L47 42Z"/>' +
+      '<path fill="#16212b" d="M16 22Q32 15 48 22L45 37L37 45H27L19 37Z"/>' +
+      '<path fill="none" stroke="#dde5ea" stroke-width="1.8" d="M16 24Q32 19 48 24M18 30Q32 27 46 30M21 36H43M25 21L27 42M39 21L37 42M32 20V45"/>' +
+      '<path fill="' + secondary + '" d="M26 49Q32 52 38 49L34 55H30Z"/>';
   } else if (league === "nba") {
     drawing = '<path fill="' + primary + '" d="M19 5L24 4Q32 12 40 4L46 6Q44 20 54 26L53 59H11L10 26Q20 19 17 7Z"/>' +
       '<path fill="none" stroke="' + secondary + '" stroke-width="3" d="M23 6Q32 24 41 6M16 8Q19 22 11 27M48 8Q45 22 53 27M13 54H51"/>';
-  } else {
+  } else if (league === "epl" || league === "mls") {
     // Separate stripe paths end at the hem and keep the sleeves solid.
     drawing = '<path fill="' + primary + '" d="M22 7Q32 14 42 7L49 10L62 20L55 32L47 28V57H17V28L9 32L2 20L15 10Z"/>' +
       '<path fill="' + secondary + '" stroke="none" d="M19 11L24 9V55H19ZM29 13H35V55H29ZM40 9L45 11V55H40Z"/>' +
       '<path fill="none" stroke="' + secondary + '" stroke-width="3" d="M22 8Q32 21 42 8M4 22L10 30M60 22L54 30"/>';
 
   }
-  const mirror = league === "nhl" && side === "home" ? ' transform="translate(64 0) scale(-1 1)"' : "";
-  return '<svg class="gg-club-crest gg-equipment-icon" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><g' + mirror + ' stroke="#a5b4c4" stroke-width="1.4" stroke-linejoin="round">' + drawing + '</g></svg>';
+  if (!drawing) return "";
+  return '<svg class="gg-club-crest gg-equipment-icon" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#a5b4c4" stroke-width="1.4" stroke-linejoin="round">' + drawing + '</g></svg>';
 }
 
 const ggBundledTeamColors = {
