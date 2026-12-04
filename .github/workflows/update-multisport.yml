@@ -43,6 +43,10 @@ jobs:
         if: steps.freshness.outputs.skip != 'true'
         with:
           node-version: '24'
+      - name: Check F1DB championship release
+        id: f1
+        continue-on-error: true
+        run: python3 scripts/collect-f1-standings.py
       - name: Collect and validate each sport
         id: collect
         if: steps.freshness.outputs.skip != 'true'
@@ -56,8 +60,8 @@ jobs:
           done
           echo "failed=$failed" >> "$GITHUB_OUTPUT"
       - name: Publish successful updates
-        if: steps.freshness.outputs.skip != 'true'
         run: |
+          if test -f data/f1-standings.json; then git add data/f1-standings.json; fi
           git add data/nba-broadcasts.json data/nhl-broadcasts.json data/mma-events.json
           for file in data/tennis-events.json; do
             if test -f "$file"; then git add "$file"; fi
@@ -68,5 +72,5 @@ jobs:
           git commit -m "Refresh GG multisport data"
           git push
       - name: Report partial collection failures
-        if: steps.collect.outputs.failed == '1'
+        if: steps.collect.outputs.failed == '1' || steps.f1.outcome == 'failure'
         run: exit 1
