@@ -60,18 +60,35 @@ def collect(release, archive):
         raise ValueError("Missing race classifications")
     results = [by_round[n] for n in sorted(by_round, reverse=True)]
 
-    return dict(results=results, season=year, round=number, grandPrix=gp["name"], release=release["tag_name"],
+    sessions = []
+    circuits = {r["id"]: r["name"] for r in table("circuits")}
+    for race_info in table("races"):
+        if race_info["year"] < year:
+            continue
+        for field, label in (("freePractice1", "Practice 1"), ("freePractice2", "Practice 2"),
+                             ("freePractice3", "Practice 3"), ("sprintQualifying", "Sprint Qualifying"),
+                             ("sprintRace", "Sprint"), ("qualifying", "Qualifying"), ("", "Race")):
+            date = race_info.get(field + "Date" if field else "date")
+            time = race_info.get(field + "Time" if field else "time")
+            if date and time:
+                sessions.append(dict(id=f"{race_info['year']}-{race_info['round']}-{label}",
+                                     dateTime=f"{date}T{time}Z", status="pre", session=label,
+                                     raceName=gp_names[race_info["grandPrixId"]] + " Grand Prix",
+                                     raceRound=race_info["round"], venue=circuits[race_info["circuitId"]]))
+    if not sessions:
+        raise ValueError("No timed race sessions")
+    return dict(sessions=sessions, results=results, season=year, round=number, grandPrix=gp["name"], release=release["tag_name"],
                 updatedAt=release["published_at"], drivers=standings(drivers, "driverId", "drivers"),
                 constructors=standings(constructors, "constructorId", "constructors"),
                 attribution=dict(credit="F1DB by Marcel Overdijk and contributors", source=release["html_url"],
                                  license="CC BY 4.0", licenseUrl="https://creativecommons.org/licenses/by/4.0/",
-                                 changes="Selected season race results and latest championship standings, joined names, and reformatted positions and points."))
+                                 changes="Selected scheduled sessions, season race results and latest championship standings, joined names, and reformatted positions and points."))
 
 
 if __name__ == "__main__":
     release = json.loads(download("https://api.github.com/repos/f1db/f1db/releases/latest"))
     previous = json.loads(DEST.read_text()) if DEST.exists() else {}
-    if previous.get("release") != release["tag_name"] or not previous.get("results"):
+    if previous.get("release") != release["tag_name"] or not previous.get("sessions"):
         url = next(a["browser_download_url"] for a in release["assets"] if a["name"] == "f1db-json-splitted.zip")
         with zipfile.ZipFile(io.BytesIO(download(url))) as archive:
             snapshot = collect(release, archive)

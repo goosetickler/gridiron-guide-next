@@ -1,4 +1,1041 @@
 {
+  "sessions": [
+    {
+      "id": "2026-1-Practice 1",
+      "dateTime": "2026-03-06T01:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Australia Grand Prix",
+      "raceRound": 1,
+      "venue": "Albert Park"
+    },
+    {
+      "id": "2026-1-Practice 2",
+      "dateTime": "2026-03-06T05:00Z",
+      "status": "pre",
+      "session": "Practice 2",
+      "raceName": "Australia Grand Prix",
+      "raceRound": 1,
+      "venue": "Albert Park"
+    },
+    {
+      "id": "2026-1-Practice 3",
+      "dateTime": "2026-03-07T01:30Z",
+      "status": "pre",
+      "session": "Practice 3",
+      "raceName": "Australia Grand Prix",
+      "raceRound": 1,
+      "venue": "Albert Park"
+    },
+    {
+      "id": "2026-1-Qualifying",
+      "dateTime": "2026-03-07T05:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Australia Grand Prix",
+      "raceRound": 1,
+      "venue": "Albert Park"
+    },
+    {
+      "id": "2026-1-Race",
+      "dateTime": "2026-03-08T04:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Australia Grand Prix",
+      "raceRound": 1,
+      "venue": "Albert Park"
+    },
+    {
+      "id": "2026-2-Practice 1",
+      "dateTime": "2026-03-13T03:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "China Grand Prix",
+      "raceRound": 2,
+      "venue": "Shanghai"
+    },
+    {
+      "id": "2026-2-Sprint Qualifying",
+      "dateTime": "2026-03-13T07:30Z",
+      "status": "pre",
+      "session": "Sprint Qualifying",
+      "raceName": "China Grand Prix",
+      "raceRound": 2,
+      "venue": "Shanghai"
+    },
+    {
+      "id": "2026-2-Sprint",
+      "dateTime": "2026-03-14T03:00Z",
+      "status": "pre",
+      "session": "Sprint",
+      "raceName": "China Grand Prix",
+      "raceRound": 2,
+      "venue": "Shanghai"
+    },
+    {
+      "id": "2026-2-Qualifying",
+      "dateTime": "2026-03-14T07:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "China Grand Prix",
+      "raceRound": 2,
+      "venue": "Shanghai"
+    },
+    {
+      "id": "2026-2-Race",
+      "dateTime": "2026-03-15T07:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "China Grand Prix",
+      "raceRound": 2,
+      "venue": "Shanghai"
+    },
+    {
+      "id": "2026-3-Practice 1",
+      "dateTime": "2026-03-27T02:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Japan Grand Prix",
+      "raceRound": 3,
+      "venue": "Suzuka"
+    },
+    {
+      "id": "2026-3-Practice 2",
+      "dateTime": "2026-03-27T06:00Z",
+      "status": "pre",
+      "session": "Practice 2",
+      "raceName": "Japan Grand Prix",
+      "raceRound": 3,
+      "venue": "Suzuka"
+    },
+    {
+      "id": "2026-3-Practice 3",
+      "dateTime": "2026-03-28T02:30Z",
+      "status": "pre",
+      "session": "Practice 3",
+      "raceName": "Japan Grand Prix",
+      "raceRound": 3,
+      "venue": "Suzuka"
+    },
+    {
+      "id": "2026-3-Qualifying",
+      "dateTime": "2026-03-28T06:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Japan Grand Prix",
+      "raceRound": 3,
+      "venue": "Suzuka"
+    },
+    {
+      "id": "2026-3-Race",
+      "dateTime": "2026-03-29T05:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Japan Grand Prix",
+      "raceRound": 3,
+      "venue": "Suzuka"
+    },
+    {
+      "id": "2026-4-Practice 1",
+      "dateTime": "2026-05-01T16:00Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Miami Grand Prix",
+      "raceRound": 4,
+      "venue": "Miami"
+    },
+    {
+      "id": "2026-4-Sprint Qualifying",
+      "dateTime": "2026-05-01T20:30Z",
+      "status": "pre",
+      "session": "Sprint Qualifying",
+      "raceName": "Miami Grand Prix",
+      "raceRound": 4,
+      "venue": "Miami"
+    },
+    {
+      "id": "2026-4-Sprint",
+      "dateTime": "2026-05-02T16:00Z",
+      "status": "pre",
+      "session": "Sprint",
+      "raceName": "Miami Grand Prix",
+      "raceRound": 4,
+      "venue": "Miami"
+    },
+    {
+      "id": "2026-4-Qualifying",
+      "dateTime": "2026-05-02T20:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Miami Grand Prix",
+      "raceRound": 4,
+      "venue": "Miami"
+    },
+    {
+      "id": "2026-4-Race",
+      "dateTime": "2026-05-03T17:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Miami Grand Prix",
+      "raceRound": 4,
+      "venue": "Miami"
+    },
+    {
+      "id": "2026-5-Practice 1",
+      "dateTime": "2026-05-22T16:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Canada Grand Prix",
+      "raceRound": 5,
+      "venue": "Gilles Villeneuve"
+    },
+    {
+      "id": "2026-5-Sprint Qualifying",
+      "dateTime": "2026-05-22T20:30Z",
+      "status": "pre",
+      "session": "Sprint Qualifying",
+      "raceName": "Canada Grand Prix",
+      "raceRound": 5,
+      "venue": "Gilles Villeneuve"
+    },
+    {
+      "id": "2026-5-Sprint",
+      "dateTime": "2026-05-23T16:00Z",
+      "status": "pre",
+      "session": "Sprint",
+      "raceName": "Canada Grand Prix",
+      "raceRound": 5,
+      "venue": "Gilles Villeneuve"
+    },
+    {
+      "id": "2026-5-Qualifying",
+      "dateTime": "2026-05-23T20:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Canada Grand Prix",
+      "raceRound": 5,
+      "venue": "Gilles Villeneuve"
+    },
+    {
+      "id": "2026-5-Race",
+      "dateTime": "2026-05-24T20:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Canada Grand Prix",
+      "raceRound": 5,
+      "venue": "Gilles Villeneuve"
+    },
+    {
+      "id": "2026-6-Practice 1",
+      "dateTime": "2026-06-05T11:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Monaco Grand Prix",
+      "raceRound": 6,
+      "venue": "Monaco"
+    },
+    {
+      "id": "2026-6-Practice 2",
+      "dateTime": "2026-06-05T15:00Z",
+      "status": "pre",
+      "session": "Practice 2",
+      "raceName": "Monaco Grand Prix",
+      "raceRound": 6,
+      "venue": "Monaco"
+    },
+    {
+      "id": "2026-6-Practice 3",
+      "dateTime": "2026-06-06T10:30Z",
+      "status": "pre",
+      "session": "Practice 3",
+      "raceName": "Monaco Grand Prix",
+      "raceRound": 6,
+      "venue": "Monaco"
+    },
+    {
+      "id": "2026-6-Qualifying",
+      "dateTime": "2026-06-06T14:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Monaco Grand Prix",
+      "raceRound": 6,
+      "venue": "Monaco"
+    },
+    {
+      "id": "2026-6-Race",
+      "dateTime": "2026-06-07T13:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Monaco Grand Prix",
+      "raceRound": 6,
+      "venue": "Monaco"
+    },
+    {
+      "id": "2026-7-Practice 1",
+      "dateTime": "2026-06-12T11:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Barcelona-Catalunya Grand Prix",
+      "raceRound": 7,
+      "venue": "Catalunya"
+    },
+    {
+      "id": "2026-7-Practice 2",
+      "dateTime": "2026-06-12T15:00Z",
+      "status": "pre",
+      "session": "Practice 2",
+      "raceName": "Barcelona-Catalunya Grand Prix",
+      "raceRound": 7,
+      "venue": "Catalunya"
+    },
+    {
+      "id": "2026-7-Practice 3",
+      "dateTime": "2026-06-13T10:30Z",
+      "status": "pre",
+      "session": "Practice 3",
+      "raceName": "Barcelona-Catalunya Grand Prix",
+      "raceRound": 7,
+      "venue": "Catalunya"
+    },
+    {
+      "id": "2026-7-Qualifying",
+      "dateTime": "2026-06-13T14:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Barcelona-Catalunya Grand Prix",
+      "raceRound": 7,
+      "venue": "Catalunya"
+    },
+    {
+      "id": "2026-7-Race",
+      "dateTime": "2026-06-14T13:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Barcelona-Catalunya Grand Prix",
+      "raceRound": 7,
+      "venue": "Catalunya"
+    },
+    {
+      "id": "2026-8-Practice 1",
+      "dateTime": "2026-06-26T11:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Austria Grand Prix",
+      "raceRound": 8,
+      "venue": "Red Bull Ring"
+    },
+    {
+      "id": "2026-8-Practice 2",
+      "dateTime": "2026-06-26T15:00Z",
+      "status": "pre",
+      "session": "Practice 2",
+      "raceName": "Austria Grand Prix",
+      "raceRound": 8,
+      "venue": "Red Bull Ring"
+    },
+    {
+      "id": "2026-8-Practice 3",
+      "dateTime": "2026-06-27T10:30Z",
+      "status": "pre",
+      "session": "Practice 3",
+      "raceName": "Austria Grand Prix",
+      "raceRound": 8,
+      "venue": "Red Bull Ring"
+    },
+    {
+      "id": "2026-8-Qualifying",
+      "dateTime": "2026-06-27T14:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Austria Grand Prix",
+      "raceRound": 8,
+      "venue": "Red Bull Ring"
+    },
+    {
+      "id": "2026-8-Race",
+      "dateTime": "2026-06-28T13:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Austria Grand Prix",
+      "raceRound": 8,
+      "venue": "Red Bull Ring"
+    },
+    {
+      "id": "2026-9-Practice 1",
+      "dateTime": "2026-07-03T11:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Great Britain Grand Prix",
+      "raceRound": 9,
+      "venue": "Silverstone"
+    },
+    {
+      "id": "2026-9-Sprint Qualifying",
+      "dateTime": "2026-07-03T15:30Z",
+      "status": "pre",
+      "session": "Sprint Qualifying",
+      "raceName": "Great Britain Grand Prix",
+      "raceRound": 9,
+      "venue": "Silverstone"
+    },
+    {
+      "id": "2026-9-Sprint",
+      "dateTime": "2026-07-04T11:00Z",
+      "status": "pre",
+      "session": "Sprint",
+      "raceName": "Great Britain Grand Prix",
+      "raceRound": 9,
+      "venue": "Silverstone"
+    },
+    {
+      "id": "2026-9-Qualifying",
+      "dateTime": "2026-07-04T15:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Great Britain Grand Prix",
+      "raceRound": 9,
+      "venue": "Silverstone"
+    },
+    {
+      "id": "2026-9-Race",
+      "dateTime": "2026-07-05T14:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Great Britain Grand Prix",
+      "raceRound": 9,
+      "venue": "Silverstone"
+    },
+    {
+      "id": "2026-10-Practice 1",
+      "dateTime": "2026-07-17T11:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Belgium Grand Prix",
+      "raceRound": 10,
+      "venue": "Spa-Francorchamps"
+    },
+    {
+      "id": "2026-10-Practice 2",
+      "dateTime": "2026-07-17T15:00Z",
+      "status": "pre",
+      "session": "Practice 2",
+      "raceName": "Belgium Grand Prix",
+      "raceRound": 10,
+      "venue": "Spa-Francorchamps"
+    },
+    {
+      "id": "2026-10-Practice 3",
+      "dateTime": "2026-07-18T10:30Z",
+      "status": "pre",
+      "session": "Practice 3",
+      "raceName": "Belgium Grand Prix",
+      "raceRound": 10,
+      "venue": "Spa-Francorchamps"
+    },
+    {
+      "id": "2026-10-Qualifying",
+      "dateTime": "2026-07-18T14:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Belgium Grand Prix",
+      "raceRound": 10,
+      "venue": "Spa-Francorchamps"
+    },
+    {
+      "id": "2026-10-Race",
+      "dateTime": "2026-07-19T13:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Belgium Grand Prix",
+      "raceRound": 10,
+      "venue": "Spa-Francorchamps"
+    },
+    {
+      "id": "2026-11-Practice 1",
+      "dateTime": "2026-07-24T11:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Hungary Grand Prix",
+      "raceRound": 11,
+      "venue": "Hungaroring"
+    },
+    {
+      "id": "2026-11-Practice 2",
+      "dateTime": "2026-07-24T15:00Z",
+      "status": "pre",
+      "session": "Practice 2",
+      "raceName": "Hungary Grand Prix",
+      "raceRound": 11,
+      "venue": "Hungaroring"
+    },
+    {
+      "id": "2026-11-Practice 3",
+      "dateTime": "2026-07-25T10:30Z",
+      "status": "pre",
+      "session": "Practice 3",
+      "raceName": "Hungary Grand Prix",
+      "raceRound": 11,
+      "venue": "Hungaroring"
+    },
+    {
+      "id": "2026-11-Qualifying",
+      "dateTime": "2026-07-25T14:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Hungary Grand Prix",
+      "raceRound": 11,
+      "venue": "Hungaroring"
+    },
+    {
+      "id": "2026-11-Race",
+      "dateTime": "2026-07-26T13:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Hungary Grand Prix",
+      "raceRound": 11,
+      "venue": "Hungaroring"
+    },
+    {
+      "id": "2026-12-Practice 1",
+      "dateTime": "2026-08-21T10:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Netherlands Grand Prix",
+      "raceRound": 12,
+      "venue": "Zandvoort"
+    },
+    {
+      "id": "2026-12-Sprint Qualifying",
+      "dateTime": "2026-08-21T14:30Z",
+      "status": "pre",
+      "session": "Sprint Qualifying",
+      "raceName": "Netherlands Grand Prix",
+      "raceRound": 12,
+      "venue": "Zandvoort"
+    },
+    {
+      "id": "2026-12-Sprint",
+      "dateTime": "2026-08-22T10:00Z",
+      "status": "pre",
+      "session": "Sprint",
+      "raceName": "Netherlands Grand Prix",
+      "raceRound": 12,
+      "venue": "Zandvoort"
+    },
+    {
+      "id": "2026-12-Qualifying",
+      "dateTime": "2026-08-22T14:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Netherlands Grand Prix",
+      "raceRound": 12,
+      "venue": "Zandvoort"
+    },
+    {
+      "id": "2026-12-Race",
+      "dateTime": "2026-08-23T13:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Netherlands Grand Prix",
+      "raceRound": 12,
+      "venue": "Zandvoort"
+    },
+    {
+      "id": "2026-13-Practice 1",
+      "dateTime": "2026-09-04T10:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Italy Grand Prix",
+      "raceRound": 13,
+      "venue": "Monza"
+    },
+    {
+      "id": "2026-13-Practice 2",
+      "dateTime": "2026-09-04T14:00Z",
+      "status": "pre",
+      "session": "Practice 2",
+      "raceName": "Italy Grand Prix",
+      "raceRound": 13,
+      "venue": "Monza"
+    },
+    {
+      "id": "2026-13-Practice 3",
+      "dateTime": "2026-09-05T10:30Z",
+      "status": "pre",
+      "session": "Practice 3",
+      "raceName": "Italy Grand Prix",
+      "raceRound": 13,
+      "venue": "Monza"
+    },
+    {
+      "id": "2026-13-Qualifying",
+      "dateTime": "2026-09-05T14:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Italy Grand Prix",
+      "raceRound": 13,
+      "venue": "Monza"
+    },
+    {
+      "id": "2026-13-Race",
+      "dateTime": "2026-09-06T13:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Italy Grand Prix",
+      "raceRound": 13,
+      "venue": "Monza"
+    },
+    {
+      "id": "2026-14-Practice 1",
+      "dateTime": "2026-09-11T11:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Spain Grand Prix",
+      "raceRound": 14,
+      "venue": "Madring"
+    },
+    {
+      "id": "2026-14-Practice 2",
+      "dateTime": "2026-09-11T15:00Z",
+      "status": "pre",
+      "session": "Practice 2",
+      "raceName": "Spain Grand Prix",
+      "raceRound": 14,
+      "venue": "Madring"
+    },
+    {
+      "id": "2026-14-Practice 3",
+      "dateTime": "2026-09-12T10:30Z",
+      "status": "pre",
+      "session": "Practice 3",
+      "raceName": "Spain Grand Prix",
+      "raceRound": 14,
+      "venue": "Madring"
+    },
+    {
+      "id": "2026-14-Qualifying",
+      "dateTime": "2026-09-12T14:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Spain Grand Prix",
+      "raceRound": 14,
+      "venue": "Madring"
+    },
+    {
+      "id": "2026-14-Race",
+      "dateTime": "2026-09-13T13:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Spain Grand Prix",
+      "raceRound": 14,
+      "venue": "Madring"
+    },
+    {
+      "id": "2026-15-Practice 1",
+      "dateTime": "2026-09-24T08:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Azerbaijan Grand Prix",
+      "raceRound": 15,
+      "venue": "Baku"
+    },
+    {
+      "id": "2026-15-Practice 2",
+      "dateTime": "2026-09-24T12:00Z",
+      "status": "pre",
+      "session": "Practice 2",
+      "raceName": "Azerbaijan Grand Prix",
+      "raceRound": 15,
+      "venue": "Baku"
+    },
+    {
+      "id": "2026-15-Practice 3",
+      "dateTime": "2026-09-25T08:30Z",
+      "status": "pre",
+      "session": "Practice 3",
+      "raceName": "Azerbaijan Grand Prix",
+      "raceRound": 15,
+      "venue": "Baku"
+    },
+    {
+      "id": "2026-15-Qualifying",
+      "dateTime": "2026-09-25T12:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Azerbaijan Grand Prix",
+      "raceRound": 15,
+      "venue": "Baku"
+    },
+    {
+      "id": "2026-15-Race",
+      "dateTime": "2026-09-26T11:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Azerbaijan Grand Prix",
+      "raceRound": 15,
+      "venue": "Baku"
+    },
+    {
+      "id": "2026-16-Practice 1",
+      "dateTime": "2026-10-02T04:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Bahrain Grand Prix",
+      "raceRound": 16,
+      "venue": "Sepang"
+    },
+    {
+      "id": "2026-16-Practice 2",
+      "dateTime": "2026-10-02T08:00Z",
+      "status": "pre",
+      "session": "Practice 2",
+      "raceName": "Bahrain Grand Prix",
+      "raceRound": 16,
+      "venue": "Sepang"
+    },
+    {
+      "id": "2026-16-Practice 3",
+      "dateTime": "2026-10-03T04:30Z",
+      "status": "pre",
+      "session": "Practice 3",
+      "raceName": "Bahrain Grand Prix",
+      "raceRound": 16,
+      "venue": "Sepang"
+    },
+    {
+      "id": "2026-16-Qualifying",
+      "dateTime": "2026-10-03T08:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Bahrain Grand Prix",
+      "raceRound": 16,
+      "venue": "Sepang"
+    },
+    {
+      "id": "2026-16-Race",
+      "dateTime": "2026-10-04T07:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Bahrain Grand Prix",
+      "raceRound": 16,
+      "venue": "Sepang"
+    },
+    {
+      "id": "2026-17-Practice 1",
+      "dateTime": "2026-10-09T08:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Singapore Grand Prix",
+      "raceRound": 17,
+      "venue": "Marina Bay"
+    },
+    {
+      "id": "2026-17-Sprint Qualifying",
+      "dateTime": "2026-10-09T12:30Z",
+      "status": "pre",
+      "session": "Sprint Qualifying",
+      "raceName": "Singapore Grand Prix",
+      "raceRound": 17,
+      "venue": "Marina Bay"
+    },
+    {
+      "id": "2026-17-Sprint",
+      "dateTime": "2026-10-10T09:00Z",
+      "status": "pre",
+      "session": "Sprint",
+      "raceName": "Singapore Grand Prix",
+      "raceRound": 17,
+      "venue": "Marina Bay"
+    },
+    {
+      "id": "2026-17-Qualifying",
+      "dateTime": "2026-10-10T13:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Singapore Grand Prix",
+      "raceRound": 17,
+      "venue": "Marina Bay"
+    },
+    {
+      "id": "2026-17-Race",
+      "dateTime": "2026-10-11T12:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Singapore Grand Prix",
+      "raceRound": 17,
+      "venue": "Marina Bay"
+    },
+    {
+      "id": "2026-18-Practice 1",
+      "dateTime": "2026-10-23T17:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "United States Grand Prix",
+      "raceRound": 18,
+      "venue": "Americas"
+    },
+    {
+      "id": "2026-18-Practice 2",
+      "dateTime": "2026-10-23T21:00Z",
+      "status": "pre",
+      "session": "Practice 2",
+      "raceName": "United States Grand Prix",
+      "raceRound": 18,
+      "venue": "Americas"
+    },
+    {
+      "id": "2026-18-Practice 3",
+      "dateTime": "2026-10-24T17:30Z",
+      "status": "pre",
+      "session": "Practice 3",
+      "raceName": "United States Grand Prix",
+      "raceRound": 18,
+      "venue": "Americas"
+    },
+    {
+      "id": "2026-18-Qualifying",
+      "dateTime": "2026-10-24T21:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "United States Grand Prix",
+      "raceRound": 18,
+      "venue": "Americas"
+    },
+    {
+      "id": "2026-18-Race",
+      "dateTime": "2026-10-25T20:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "United States Grand Prix",
+      "raceRound": 18,
+      "venue": "Americas"
+    },
+    {
+      "id": "2026-19-Practice 1",
+      "dateTime": "2026-10-30T18:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Mexico Grand Prix",
+      "raceRound": 19,
+      "venue": "Hermanos Rodríguez"
+    },
+    {
+      "id": "2026-19-Practice 2",
+      "dateTime": "2026-10-30T22:00Z",
+      "status": "pre",
+      "session": "Practice 2",
+      "raceName": "Mexico Grand Prix",
+      "raceRound": 19,
+      "venue": "Hermanos Rodríguez"
+    },
+    {
+      "id": "2026-19-Practice 3",
+      "dateTime": "2026-10-31T17:30Z",
+      "status": "pre",
+      "session": "Practice 3",
+      "raceName": "Mexico Grand Prix",
+      "raceRound": 19,
+      "venue": "Hermanos Rodríguez"
+    },
+    {
+      "id": "2026-19-Qualifying",
+      "dateTime": "2026-10-31T21:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Mexico Grand Prix",
+      "raceRound": 19,
+      "venue": "Hermanos Rodríguez"
+    },
+    {
+      "id": "2026-19-Race",
+      "dateTime": "2026-11-01T20:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Mexico Grand Prix",
+      "raceRound": 19,
+      "venue": "Hermanos Rodríguez"
+    },
+    {
+      "id": "2026-20-Practice 1",
+      "dateTime": "2026-11-06T15:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "São Paulo Grand Prix",
+      "raceRound": 20,
+      "venue": "José Carlos Pace"
+    },
+    {
+      "id": "2026-20-Practice 2",
+      "dateTime": "2026-11-06T19:00Z",
+      "status": "pre",
+      "session": "Practice 2",
+      "raceName": "São Paulo Grand Prix",
+      "raceRound": 20,
+      "venue": "José Carlos Pace"
+    },
+    {
+      "id": "2026-20-Practice 3",
+      "dateTime": "2026-11-07T14:30Z",
+      "status": "pre",
+      "session": "Practice 3",
+      "raceName": "São Paulo Grand Prix",
+      "raceRound": 20,
+      "venue": "José Carlos Pace"
+    },
+    {
+      "id": "2026-20-Qualifying",
+      "dateTime": "2026-11-07T18:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "São Paulo Grand Prix",
+      "raceRound": 20,
+      "venue": "José Carlos Pace"
+    },
+    {
+      "id": "2026-20-Race",
+      "dateTime": "2026-11-08T17:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "São Paulo Grand Prix",
+      "raceRound": 20,
+      "venue": "José Carlos Pace"
+    },
+    {
+      "id": "2026-21-Practice 1",
+      "dateTime": "2026-11-20T00:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Las Vegas Grand Prix",
+      "raceRound": 21,
+      "venue": "Las Vegas"
+    },
+    {
+      "id": "2026-21-Practice 2",
+      "dateTime": "2026-11-20T04:00Z",
+      "status": "pre",
+      "session": "Practice 2",
+      "raceName": "Las Vegas Grand Prix",
+      "raceRound": 21,
+      "venue": "Las Vegas"
+    },
+    {
+      "id": "2026-21-Practice 3",
+      "dateTime": "2026-11-21T00:30Z",
+      "status": "pre",
+      "session": "Practice 3",
+      "raceName": "Las Vegas Grand Prix",
+      "raceRound": 21,
+      "venue": "Las Vegas"
+    },
+    {
+      "id": "2026-21-Qualifying",
+      "dateTime": "2026-11-21T04:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Las Vegas Grand Prix",
+      "raceRound": 21,
+      "venue": "Las Vegas"
+    },
+    {
+      "id": "2026-21-Race",
+      "dateTime": "2026-11-22T04:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Las Vegas Grand Prix",
+      "raceRound": 21,
+      "venue": "Las Vegas"
+    },
+    {
+      "id": "2026-22-Practice 1",
+      "dateTime": "2026-11-27T13:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Qatar Grand Prix",
+      "raceRound": 22,
+      "venue": "Lusail"
+    },
+    {
+      "id": "2026-22-Practice 2",
+      "dateTime": "2026-11-27T17:00Z",
+      "status": "pre",
+      "session": "Practice 2",
+      "raceName": "Qatar Grand Prix",
+      "raceRound": 22,
+      "venue": "Lusail"
+    },
+    {
+      "id": "2026-22-Practice 3",
+      "dateTime": "2026-11-28T14:30Z",
+      "status": "pre",
+      "session": "Practice 3",
+      "raceName": "Qatar Grand Prix",
+      "raceRound": 22,
+      "venue": "Lusail"
+    },
+    {
+      "id": "2026-22-Qualifying",
+      "dateTime": "2026-11-28T18:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Qatar Grand Prix",
+      "raceRound": 22,
+      "venue": "Lusail"
+    },
+    {
+      "id": "2026-22-Race",
+      "dateTime": "2026-11-29T16:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Qatar Grand Prix",
+      "raceRound": 22,
+      "venue": "Lusail"
+    },
+    {
+      "id": "2026-23-Practice 1",
+      "dateTime": "2026-12-04T09:30Z",
+      "status": "pre",
+      "session": "Practice 1",
+      "raceName": "Abu Dhabi Grand Prix",
+      "raceRound": 23,
+      "venue": "Yas Marina"
+    },
+    {
+      "id": "2026-23-Practice 2",
+      "dateTime": "2026-12-04T13:00Z",
+      "status": "pre",
+      "session": "Practice 2",
+      "raceName": "Abu Dhabi Grand Prix",
+      "raceRound": 23,
+      "venue": "Yas Marina"
+    },
+    {
+      "id": "2026-23-Practice 3",
+      "dateTime": "2026-12-05T10:30Z",
+      "status": "pre",
+      "session": "Practice 3",
+      "raceName": "Abu Dhabi Grand Prix",
+      "raceRound": 23,
+      "venue": "Yas Marina"
+    },
+    {
+      "id": "2026-23-Qualifying",
+      "dateTime": "2026-12-05T14:00Z",
+      "status": "pre",
+      "session": "Qualifying",
+      "raceName": "Abu Dhabi Grand Prix",
+      "raceRound": 23,
+      "venue": "Yas Marina"
+    },
+    {
+      "id": "2026-23-Race",
+      "dateTime": "2026-12-06T13:00Z",
+      "status": "pre",
+      "session": "Race",
+      "raceName": "Abu Dhabi Grand Prix",
+      "raceRound": 23,
+      "venue": "Yas Marina"
+    }
+  ],
   "results": [
     {
       "round": 22,
@@ -2769,6 +3806,6 @@
     "source": "https://github.com/f1db/f1db/releases/tag/v2026.22.0",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "changes": "Selected season race results and latest championship standings, joined names, and reformatted positions and points."
+    "changes": "Selected scheduled sessions, season race results and latest championship standings, joined names, and reformatted positions and points."
   }
 }
