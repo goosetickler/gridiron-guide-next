@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T19:45:16.444Z",
+  "generatedAt": "2026-12-05T19:21:31.338Z",
   "games": [
     {
       "id": "401909326",
@@ -861,9 +861,9 @@
       "home": "IND",
       "away": "MIA",
       "broadcasts": [
-        "Peacock",
         "NBCSN",
-        "DAZN IND"
+        "DAZN IND",
+        "Peacock"
       ],
       "sources": [
         "ESPN scoreboard/summary"
@@ -1370,11 +1370,35 @@
       "sources": [
         "ESPN scoreboard/summary"
       ]
+    },
+    {
+      "id": "401910115",
+      "dateTime": "2026-12-16T01:00Z",
+      "home": "CLE",
+      "away": "SA",
+      "broadcasts": [
+        "NBC"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910116",
+      "dateTime": "2026-12-16T04:00Z",
+      "home": "POR",
+      "away": "DEN",
+      "broadcasts": [
+        "NBC"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
     }
   ],
   "coverage": {
-    "total": 68,
-    "confirmed": 55,
+    "total": 59,
+    "confirmed": 48,
     "percent": 81
   }
 }

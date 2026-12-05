@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T19:45:18.220Z",
+  "generatedAt": "2026-12-05T19:21:33.090Z",
   "games": [
     {
       "id": "mma:2026-12-05T15:00:00.000Z:ufc-fight-night-adesanya-vs-magomedov",
@@ -89,63 +89,63 @@
       "id": "mma/ufc:600062700",
       "dateTime": "2026-12-05T15:00Z",
       "eventName": "UFC Fight Night: Adesanya vs Kopylov",
-      "status": "pre",
+      "status": "in",
       "venue": "ANB Arena",
       "fights": [
         {
           "name": "Robert Bryczek vs Anvarbek Daniyalbekov",
-          "result": "",
-          "detail": "Sat, December 5th at 10:00 AM EST"
+          "result": "Anvarbek Daniyalbekov",
+          "detail": "Final"
         },
         {
           "name": "JunYong Park vs Marco Tulio",
-          "result": "",
-          "detail": "Sat, December 5th at 10:00 AM EST"
+          "result": "JunYong Park",
+          "detail": "Final"
         },
         {
           "name": "Mehemmedeli Osmanli vs Pavel Andrusca",
-          "result": "",
-          "detail": "Sat, December 5th at 10:00 AM EST"
+          "result": "Pavel Andrusca",
+          "detail": "Final"
         },
         {
           "name": "Bruno Silva vs Jafel Filho",
-          "result": "",
-          "detail": "Sat, December 5th at 10:00 AM EST"
+          "result": "Jafel Filho",
+          "detail": "Final"
         },
         {
           "name": "Matthieu Letho Duclos vs Modestino Rodrigues",
-          "result": "",
-          "detail": "Sat, December 5th at 10:00 AM EST"
+          "result": "Matthieu Letho Duclos",
+          "detail": "Final"
         },
         {
           "name": "Mateusz Rębecki vs Elves Brener",
-          "result": "",
-          "detail": "Sat, December 5th at 10:00 AM EST"
+          "result": "Elves Brener",
+          "detail": "Final"
         },
         {
           "name": "Abdul Hussein vs Hecher Sosa",
-          "result": "",
-          "detail": "Sat, December 5th at 10:00 AM EST"
+          "result": "Abdul Hussein",
+          "detail": "Final"
         },
         {
           "name": "Uran Satybaldiev vs Ivan Gnizditskiy",
-          "result": "",
-          "detail": "Sat, December 5th at 10:00 AM EST"
+          "result": "Uran Satybaldiev",
+          "detail": "Final"
         },
         {
           "name": "Ion Cutelaba vs Magomed Tuchalov",
-          "result": "",
-          "detail": "Sat, December 5th at 1:00 PM EST"
+          "result": "Magomed Tuchalov",
+          "detail": "Final"
         },
         {
           "name": "Mairon Santos vs Akbar Abdullaev",
-          "result": "",
-          "detail": "Sat, December 5th at 1:00 PM EST"
+          "result": "Mairon Santos",
+          "detail": "Final"
         },
         {
           "name": "Levan Chokheli vs Islam Dulatov",
           "result": "",
-          "detail": "Sat, December 5th at 1:00 PM EST"
+          "detail": "Walkouts"
         },
         {
           "name": "Gabriel Santos vs Luke Riley",
@@ -166,7 +166,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261127-20270304&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261128-20270305&limit=200"
     },
     {
       "id": "mma:2026-12-12T22:00:00.000Z:ufc-335-oliveira-vs-lopes",
@@ -206,6 +206,11 @@
           "detail": "Sat, December 12th at 9:00 PM EST"
         },
         {
+          "name": "Chris Ewert vs Damian Pinas",
+          "result": "",
+          "detail": "Sat, December 12th at 9:00 PM EST"
+        },
+        {
           "name": "Brandon Moreno vs Charles Johnson",
           "result": "",
           "detail": "Sat, December 12th at 9:00 PM EST"
@@ -224,7 +229,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261127-20270304&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261128-20270305&limit=200"
     },
     {
       "id": "mma:2026-12-19T16:00:00.000Z:pfl-lyon-lapilus-vs-mckee",
@@ -307,7 +312,7 @@
       "networks": [
         "ESPN+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/pfl/scoreboard?dates=20261127-20270304&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/pfl/scoreboard?dates=20261128-20270305&limit=200"
     },
     {
       "id": "mma:2027-01-16T23:00:00.000Z:ufc-fight-night-rodriguez-vs-garcia",
@@ -385,7 +390,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261127-20270304&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261128-20270305&limit=200"
     },
     {
       "id": "mma:2027-01-23T23:00:00.000Z:ufc-fight-night-bonfim-vs-brady",
@@ -453,7 +458,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261127-20270304&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261128-20270305&limit=200"
     },
     {
       "id": "mma:2027-01-30T23:00:00.000Z:ufc-336-van-vs-kape",
@@ -511,7 +516,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261127-20270304&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261128-20270305&limit=200"
     },
     {
       "id": "mma:2027-02-06T19:00:00.000Z:ufc-fight-night-salkilld-vs-saint-denis",
@@ -569,7 +574,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261127-20270304&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261128-20270305&limit=200"
     },
     {
       "id": "mma/ufc:600062901",
@@ -592,7 +597,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261127-20270304&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261128-20270305&limit=200"
     },
     {
       "id": "mma:2027-02-13T23:00:00.000Z:ufc-fight-night-pyfer-vs-nickal",
@@ -632,7 +637,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261127-20270304&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261128-20270305&limit=200"
     }
   ],
   "coverage": {

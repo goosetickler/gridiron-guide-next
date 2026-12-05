@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T19:45:18.011Z",
+  "generatedAt": "2026-12-05T19:21:32.850Z",
   "games": [
     {
       "id": "2026020400",
@@ -3078,6 +3078,99 @@
           "network": "KONG",
           "country": "US",
           "market": "A"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020496",
+      "dateTime": "2026-12-10T00:00:00Z",
+      "home": "NJD",
+      "away": "DET",
+      "broadcasts": [
+        "TNT",
+        "truTV",
+        "HBO MAX"
+      ],
+      "feeds": [
+        {
+          "network": "TNT",
+          "country": "US",
+          "market": "N"
+        },
+        {
+          "network": "truTV",
+          "country": "US",
+          "market": "N"
+        },
+        {
+          "network": "HBO MAX",
+          "country": "US",
+          "market": "N"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020497",
+      "dateTime": "2026-12-10T00:30:00Z",
+      "home": "DAL",
+      "away": "TOR",
+      "broadcasts": [
+        "Prime",
+        "Prime Video",
+        "KDFI"
+      ],
+      "feeds": [
+        {
+          "network": "Prime",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "Prime Video",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "KDFI",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020498",
+      "dateTime": "2026-12-10T02:30:00Z",
+      "home": "LAK",
+      "away": "SJS",
+      "broadcasts": [
+        "TNT",
+        "truTV",
+        "HBO MAX"
+      ],
+      "feeds": [
+        {
+          "network": "TNT",
+          "country": "US",
+          "market": "N"
+        },
+        {
+          "network": "truTV",
+          "country": "US",
+          "market": "N"
+        },
+        {
+          "network": "HBO MAX",
+          "country": "US",
+          "market": "N"
         }
       ],
       "sources": [
