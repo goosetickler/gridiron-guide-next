@@ -3155,12 +3155,16 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       return map[w.week]||null;
     }
 
+    function nflWeekSelectorLabel(w){
+      return w ? weekDateRange(w)||specialWeekMetaFor(w)?.dates||weekLabel(w) : "Dates";
+    }
+
     let weekMarkupSignature="";
     function renderWeekNavigator(center=false){
       buildScheduleWeeks();
       syncHeaderWeekLabel();
       const previewWeek=document.getElementById("previewWeek");
-      if(previewWeek){const w=scheduleWeeks.find(w=>w.key===selectedScheduleWeek);document.getElementById("previewWeekLabel").textContent=w?.min?ggWeekSelection.label(ggDiscovery.monday(ggDiscovery.key(w.min))):"Dates";}
+      if(previewWeek){const w=scheduleWeeks.find(w=>w.key===selectedScheduleWeek);document.getElementById("previewWeekLabel").textContent=nflWeekSelectorLabel(w);}
       if(!weekTimelineEl)return;
       const markup=scheduleWeeks.map(w=>{
         const special=specialWeekMetaFor(w);
@@ -3282,7 +3286,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       if(kind==="week"){
         buildScheduleWeeks();
         const orderedWeeks=[...scheduleWeeks];
-        menu.innerHTML=orderedWeeks.map(w=>`<button type="button" data-nav-week="${escapeHtml(w.key)}" class="${w.key===selectedScheduleWeek?"active":""}">${escapeHtml(weekDateRange(w)||specialWeekMetaFor(w)?.dates||weekLabel(w))}</button>`).join("");
+        menu.innerHTML=orderedWeeks.map(w=>`<button type="button" data-nav-week="${escapeHtml(w.key)}" class="${w.key===selectedScheduleWeek?"active":""}">${escapeHtml(nflWeekSelectorLabel(w))}</button>`).join("");
         const selected=menu.querySelector(".active");
         if(selected)requestAnimationFrame(()=>{menu.scrollTop=Math.max(0,selected.offsetTop-8);});
       }
