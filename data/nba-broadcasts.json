@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T19:21:31.338Z",
+  "generatedAt": "2026-12-06T19:21:43.522Z",
   "games": [
     {
       "id": "401909326",
@@ -905,10 +905,22 @@
       ]
     },
     {
+      "id": "401937079",
+      "dateTime": "2026-12-09T00:00Z",
+      "home": "ATL",
+      "away": "BOS",
+      "broadcasts": [
+        "Prime Video"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
       "id": "401937080",
-      "dateTime": "2026-12-08T05:00Z",
-      "home": "TBD",
-      "away": "TBD",
+      "dateTime": "2026-12-09T02:30Z",
+      "home": "MEM",
+      "away": "SA",
       "broadcasts": [
         "Prime Video"
       ],
@@ -950,6 +962,16 @@
       ]
     },
     {
+      "id": "401938680",
+      "dateTime": "2026-12-11T00:00Z",
+      "home": "PHI",
+      "away": "DET",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
       "id": "401937110",
       "dateTime": "2026-12-11T00:30Z",
       "home": "BKN",
@@ -984,6 +1006,16 @@
         "MyMi",
         "Bucks App"
       ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401938765",
+      "dateTime": "2026-12-11T01:00Z",
+      "home": "DAL",
+      "away": "POR",
+      "broadcasts": [],
       "sources": [
         "ESPN scoreboard/summary"
       ]
@@ -1394,11 +1426,176 @@
       "sources": [
         "ESPN scoreboard/summary"
       ]
+    },
+    {
+      "id": "401910117",
+      "dateTime": "2026-12-17T00:00Z",
+      "home": "BOS",
+      "away": "WSH",
+      "broadcasts": [
+        "ESPN",
+        "MNMT"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910118",
+      "dateTime": "2026-12-17T00:00Z",
+      "home": "CHA",
+      "away": "LAC",
+      "broadcasts": [
+        "ClipperVision"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910119",
+      "dateTime": "2026-12-17T00:00Z",
+      "home": "DET",
+      "away": "PHX",
+      "broadcasts": [
+        "Suns Live",
+        "Arizona's Family 3TV"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910120",
+      "dateTime": "2026-12-17T00:00Z",
+      "home": "IND",
+      "away": "GS",
+      "broadcasts": [
+        "DAZN IND"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910121",
+      "dateTime": "2026-12-17T00:00Z",
+      "home": "ORL",
+      "away": "CLE",
+      "broadcasts": [
+        "DAZN CLE"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910122",
+      "dateTime": "2026-12-17T00:30Z",
+      "home": "BKN",
+      "away": "DAL",
+      "broadcasts": [
+        "DAZN (YES)",
+        "KFAA-TV",
+        "MavsTV"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910123",
+      "dateTime": "2026-12-17T00:30Z",
+      "home": "TOR",
+      "away": "SA",
+      "broadcasts": [
+        "DAZN SAS"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910124",
+      "dateTime": "2026-12-17T01:00Z",
+      "home": "CHI",
+      "away": "UTAH",
+      "broadcasts": [
+        "KJZZ-TV",
+        "Jazz+"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910125",
+      "dateTime": "2026-12-17T01:00Z",
+      "home": "MEM",
+      "away": "MIA",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910126",
+      "dateTime": "2026-12-17T01:00Z",
+      "home": "NO",
+      "away": "NY",
+      "broadcasts": [
+        "GCSEN",
+        "Pelicans.com"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910127",
+      "dateTime": "2026-12-17T01:00Z",
+      "home": "OKC",
+      "away": "SAC",
+      "broadcasts": [
+        "KSBI",
+        "Thunder App"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910128",
+      "dateTime": "2026-12-17T01:30Z",
+      "home": "HOU",
+      "away": "MIL",
+      "broadcasts": [
+        "MyMi",
+        "Bucks App"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910129",
+      "dateTime": "2026-12-17T02:30Z",
+      "home": "MIN",
+      "away": "LAL",
+      "broadcasts": [
+        "ESPN",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "DAZN MIN"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
     }
   ],
   "coverage": {
-    "total": 59,
-    "confirmed": 48,
-    "percent": 81
+    "total": 71,
+    "confirmed": 57,
+    "percent": 80
   }
 }
