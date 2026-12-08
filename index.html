@@ -78,7 +78,7 @@ body #previewSportMenu button.active::after,body #previewWeekMenu button.active:
 <style>
 html:has(#schedule .game-card){
   scroll-snap-type:y proximity;
-  scroll-padding-top:calc(var(--gg-snap-header, var(--header-height, 0px)) + 6px);
+  scroll-padding-top:calc(var(--gg-snap-header, var(--header-height, 0px)) + 3px);
 }
 #schedule .game-card{scroll-snap-align:start}
 </style>
@@ -365,8 +365,14 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)warm()});
 setInterval(warm,900000);setTimeout(()=>warm(true),100);})();</script><script>
 (()=>{
   const header=document.querySelector(".app-header");
-  const update=()=>document.documentElement.style.setProperty("--gg-snap-header",Math.max(0,Math.ceil(header.getBoundingClientRect().bottom))+"px");
-  new ResizeObserver(update).observe(header);
+  const rows=[...header.querySelectorAll(".preview-selectors,.preview-filters")];
+  const update=()=>{
+    const visible=rows.filter(row=>row.getClientRects().length);
+    const bottom=Math.max(...(visible.length?visible:[header]).map(row=>row.getBoundingClientRect().bottom));
+    document.documentElement.style.setProperty("--gg-snap-header",Math.max(0,Math.ceil(bottom))+"px");
+  };
+  const observer=new ResizeObserver(update);
+  for(const element of [header,...rows])observer.observe(element);
   update();
 })();
 </script></body>
