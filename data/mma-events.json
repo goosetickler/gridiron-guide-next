@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T04:38:24.893Z",
+  "generatedAt": "2026-12-08T22:27:17.260Z",
   "games": [
     {
       "id": "mma:2026-12-05T15:00:00.000Z:ufc-fight-night-adesanya-vs-magomedov",
@@ -182,6 +182,11 @@
         },
         {
           "name": "Angela Hill vs Shanelle Dyer",
+          "result": "",
+          "detail": "Sat, December 12th at 5:00 PM EST"
+        },
+        {
+          "name": "John Yannis vs Malcolm Wellmaker",
           "result": "",
           "detail": "Sat, December 12th at 5:00 PM EST"
         },
@@ -535,6 +540,16 @@
       "status": "pre",
       "venue": "Afterpay Arena",
       "fights": [
+        {
+          "name": "Modestas Bukauskas vs Jimmy Crute",
+          "result": "",
+          "detail": "Sat, February 6th at 2:00 PM EST"
+        },
+        {
+          "name": "Josiane Nunes vs Nina Milošević",
+          "result": "",
+          "detail": "Sat, February 6th at 2:00 PM EST"
+        },
         {
           "name": "Sam Patterson vs Jonathan Micallef",
           "result": "",

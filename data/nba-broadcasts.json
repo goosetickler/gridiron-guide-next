@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T04:38:21.877Z",
+  "generatedAt": "2026-12-08T22:27:10.505Z",
   "games": [
     {
       "id": "401909326",
@@ -1099,7 +1099,8 @@
       "home": "TBD",
       "away": "TBD",
       "broadcasts": [
-        "Prime Video"
+        "Prime Video",
+        "ERADM"
       ],
       "sources": [
         "ESPN scoreboard/summary"
