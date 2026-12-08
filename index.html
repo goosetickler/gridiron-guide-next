@@ -75,6 +75,13 @@ body #previewSportMenu button.active::after,body #previewWeekMenu button.active:
 #f1-source-credit summary { cursor: pointer; width: fit-content; padding-block: .4rem; }
 #f1-source-credit a:any-link { color: inherit; text-decoration: underline; }
 </style>
+<style>
+html:has(#schedule .game-card){
+  scroll-snap-type:y proximity;
+  scroll-padding-top:calc(var(--gg-snap-header, var(--header-height, 0px)) + 6px);
+}
+#schedule .game-card{scroll-snap-align:start}
+</style>
 </head>
 <body class="provider-chip-refresh">
   <script src="./js/core/score-motion.js?v=1"></script>
@@ -355,5 +362,12 @@ window.addEventListener("gg-week-change",()=>warm(true));
 window.addEventListener("online",()=>warm());
 document.getElementById("previewSport")?.addEventListener("click",()=>warm());
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)warm()});
-setInterval(warm,900000);setTimeout(()=>warm(true),100);})();</script></body>
+setInterval(warm,900000);setTimeout(()=>warm(true),100);})();</script><script>
+(()=>{
+  const header=document.querySelector(".app-header");
+  const update=()=>document.documentElement.style.setProperty("--gg-snap-header",Math.max(0,Math.ceil(header.getBoundingClientRect().bottom))+"px");
+  new ResizeObserver(update).observe(header);
+  update();
+})();
+</script></body>
 </html>
