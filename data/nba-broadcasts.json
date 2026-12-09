@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T22:27:10.505Z",
+  "generatedAt": "2026-12-09T01:27:12.099Z",
   "games": [
     {
       "id": "401909326",
@@ -1784,11 +1784,61 @@
       "sources": [
         "ESPN scoreboard/summary"
       ]
+    },
+    {
+      "id": "401910145",
+      "dateTime": "2026-12-19T23:00Z",
+      "home": "CHA",
+      "away": "POR",
+      "broadcasts": [
+        "KUNP 16",
+        "BlazerVision"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910146",
+      "dateTime": "2026-12-20T00:00Z",
+      "home": "ATL",
+      "away": "ORL",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910147",
+      "dateTime": "2026-12-20T01:00Z",
+      "home": "DAL",
+      "away": "CHI",
+      "broadcasts": [
+        "KFAA-TV",
+        "MavsTV"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910148",
+      "dateTime": "2026-12-20T02:00Z",
+      "home": "DEN",
+      "away": "LAL",
+      "broadcasts": [
+        "NBA TV",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
     }
   ],
   "coverage": {
-    "total": 82,
-    "confirmed": 67,
-    "percent": 82
+    "total": 79,
+    "confirmed": 64,
+    "percent": 81
   }
 }
