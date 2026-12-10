@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-09T01:27:14.294Z",
+  "generatedAt": "2026-12-10T01:34:06.767Z",
   "games": [
     {
       "id": "2026020400",
@@ -4204,11 +4204,154 @@
       "sources": [
         "NHL schedule API"
       ]
+    },
+    {
+      "id": "2026020531",
+      "dateTime": "2026-12-14T19:00:00Z",
+      "home": "OTT",
+      "away": "BUF",
+      "broadcasts": [
+        "NHLN",
+        "TSN5",
+        "RDS",
+        "MSG-B"
+      ],
+      "feeds": [
+        {
+          "network": "NHLN",
+          "country": "US",
+          "market": "N"
+        },
+        {
+          "network": "TSN5",
+          "country": "CA",
+          "market": "H"
+        },
+        {
+          "network": "RDS",
+          "country": "CA",
+          "market": "H"
+        },
+        {
+          "network": "MSG-B",
+          "country": "US",
+          "market": "A"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020532",
+      "dateTime": "2026-12-15T00:00:00Z",
+      "home": "PHI",
+      "away": "FLA",
+      "broadcasts": [
+        "NBCSP",
+        "SCRIPPS"
+      ],
+      "feeds": [
+        {
+          "network": "NBCSP",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "SCRIPPS",
+          "country": "US",
+          "market": "A"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020533",
+      "dateTime": "2026-12-15T00:30:00Z",
+      "home": "MTL",
+      "away": "EDM",
+      "broadcasts": [
+        "SN+",
+        "TVAS"
+      ],
+      "feeds": [
+        {
+          "network": "SN+",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "TVAS",
+          "country": "CA",
+          "market": "N"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020534",
+      "dateTime": "2026-12-15T02:00:00Z",
+      "home": "COL",
+      "away": "UTA",
+      "broadcasts": [
+        "Mammoth+",
+        "Utah16",
+        "ALT"
+      ],
+      "feeds": [
+        {
+          "network": "Mammoth+",
+          "country": "US",
+          "market": "A"
+        },
+        {
+          "network": "Utah16",
+          "country": "US",
+          "market": "A"
+        },
+        {
+          "network": "ALT",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020535",
+      "dateTime": "2026-12-15T03:00:00Z",
+      "home": "SJS",
+      "away": "VAN",
+      "broadcasts": [
+        "SN+",
+        "NBCSCA"
+      ],
+      "feeds": [
+        {
+          "network": "SN+",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "NBCSCA",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
     }
   ],
   "coverage": {
-    "total": 49,
+    "total": 50,
     "confirmed": 49,
-    "percent": 100
+    "percent": 98
   }
 }
