@@ -1,7 +1,7 @@
 {
   "version": 1,
   "season": 2026,
-  "updatedAt": "2026-12-03T20:35:29.935Z",
+  "updatedAt": "2026-12-10T08:53:31.796Z",
   "source": "https://thesportsmaps.com/nfl/",
   "weeks": {
     "8": {
@@ -5382,8 +5382,3582 @@
           }
         }
       }
+    },
+    "14": {
+      "markets": {
+        "New York": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Los Angeles": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:LATE": {
+            "game": "LAC@LV",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Chicago": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Philadelphia": {
+          "FOX:EARLY": {
+            "game": "IND@PHI",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:LATE": {
+            "game": "LAC@LV",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Dallas-Fort Worth": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Atlanta": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Houston": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Washington": {
+          "FOX:EARLY": {
+            "game": "TB@BAL",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Boston": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "San Francisco-Oakland-San Jose": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Phoenix": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Seattle-Tacoma": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Tampa-St. Petersburg-Sarasota": {
+          "FOX:EARLY": {
+            "game": "TB@BAL",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Detroit": {
+          "FOX:EARLY": {
+            "game": "TEN@DET",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:LATE": {
+            "game": "LAC@LV",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Minneapolis-St. Paul": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Orlando-Daytona Beach-Melbourne": {
+          "FOX:EARLY": {
+            "game": "TB@BAL",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Denver": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Miami-Fort Lauderdale": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Cleveland-Akron": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Sacramento-Stockton-Modesto": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Charlotte": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Raleigh-Durham": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Portland, OR": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "St. Louis": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Indianapolis": {
+          "FOX:EARLY": {
+            "game": "IND@PHI",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:LATE": {
+            "game": "LAC@LV",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Abilene-Sweetwater": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Albany, GA": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Albany-Schenectady-Troy": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Albuquerque-Santa Fe": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Alexandria, LA": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Alpena": {
+          "FOX:EARLY": {
+            "game": "TEN@DET",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Amarillo": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Anchorage": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Augusta, GA": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Austin": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Bakersfield": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:LATE": {
+            "game": "LAC@LV",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Baltimore": {
+          "FOX:EARLY": {
+            "game": "TB@BAL",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:LATE": {
+            "game": "LAC@LV",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Bangor": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Baton Rouge": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Beaumont-Port Arthur": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Bend, OR": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Billings": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Biloxi-Gulfport": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Binghamton": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Birmingham": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Bismarck-Mandan": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Bluefield-Beckley-Oak Hill": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Boise": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Bowling Green": {
+          "FOX:EARLY": {
+            "game": "TEN@DET",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Buffalo": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Burlington-Plattsburgh": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Butte-Bozeman": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Casper-Riverton": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Cedar Rapids-Waterloo": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Champaign-Springfield-Decatur": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Charleston, SC": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Charleston-Huntington, WV": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Charlottesville": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Chattanooga": {
+          "FOX:EARLY": {
+            "game": "TEN@DET",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Cheyenne-Scottsbluff": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Chico-Redding": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Cincinnati": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:LATE": {
+            "game": "LAC@LV",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Clarksburg-Weston": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Colorado Springs-Pueblo": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Columbia, SC": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Columbia-Jefferson City, MO": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Columbus, GA": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Columbus, OH": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Corpus Christi": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Davenport-Rock Island-Moline": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Dayton": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Des Moines-Ames": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Dothan": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Duluth-Superior": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "El Paso": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Elmira-Corning": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Erie": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Eugene": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Eureka": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Evansville": {
+          "FOX:EARLY": {
+            "game": "IND@PHI",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Fairbanks": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Fargo-Valley City": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Flint-Saginaw-Bay City": {
+          "FOX:EARLY": {
+            "game": "TEN@DET",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Florence-Myrtle Beach": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Fort Myers-Naples": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Fort Smith-Fayetteville": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Fort Wayne": {
+          "FOX:EARLY": {
+            "game": "IND@PHI",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Fresno-Visalia": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Gainesville, FL": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Garden City-Hays, KS": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Glendive": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Grand Junction-Montrose": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Grand Rapids-Kalamazoo": {
+          "FOX:EARLY": {
+            "game": "TEN@DET",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Great Falls": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Green Bay-Appleton": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Greensboro-High Point-Winston Salem": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Greenville-New Bern-Washington, NC": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Greenville-Spartanburg-Asheville": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Greenwood-Greenville, MS": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Harlingen-Weslaco-Brownsville": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Harrisburg-Lancaster-Lebanon-York": {
+          "FOX:EARLY": {
+            "game": "IND@PHI",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Harrisonburg": {
+          "FOX:EARLY": {
+            "game": "TB@BAL",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Hartford-New Haven": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Hattiesburg-Laurel": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Helena": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Honolulu": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Huntsville-Decatur": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Idaho Falls-Pocatello": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Jackson, MS": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Jackson, TN": {
+          "FOX:EARLY": {
+            "game": "TEN@DET",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Jacksonville, FL": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Johnstown-Altoona-State College": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Jonesboro": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Joplin-Pittsburg": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Juneau": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Kansas City": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:LATE": {
+            "game": "LAC@LV",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Knoxville": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "La Crosse-Eau Claire": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Lafayette, IN": {
+          "FOX:EARLY": {
+            "game": "IND@PHI",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Lafayette, LA": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Lake Charles": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Lansing": {
+          "FOX:EARLY": {
+            "game": "TEN@DET",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Laredo": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Las Vegas": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:LATE": {
+            "game": "LAC@LV",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Lexington": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Lima": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Lincoln-Hastings-Kearney": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Little Rock": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Louisville": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Lubbock": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Macon": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Madison": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Mankato": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Marquette": {
+          "FOX:EARLY": {
+            "game": "TEN@DET",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Medford-Klamath Falls": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Memphis": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Meridian": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Midland-Odessa": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Milwaukee": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Missoula": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Mobile-Pensacola": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Monroe-El Dorado": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Monterey-Salinas": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Montgomery-Selma": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Nashville": {
+          "FOX:EARLY": {
+            "game": "TEN@DET",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:LATE": {
+            "game": "LAC@LV",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "New Orleans": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Norfolk-Portsmouth-Newport News": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "North Platte": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Oklahoma City": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Omaha": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Ottumwa-Kirksville": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Paducah-Cape Girardeau-Harrisburg": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Palm Springs": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:LATE": {
+            "game": "LAC@LV",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Panama City": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Parkersburg": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Peoria-Bloomington": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Pittsburgh": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Portland, ME": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Presque Isle": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Providence-New Bedford": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Quincy-Hannibal-Keokuk": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Rapid City": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Reno": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:LATE": {
+            "game": "LAC@LV",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Richmond-Petersburg": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Roanoke-Lynchburg": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Rochester, MN": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Rochester, NY": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Rockford": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Salisbury": {
+          "FOX:EARLY": {
+            "game": "TB@BAL",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Salt Lake City": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "San Angelo": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "San Antonio": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "San Diego": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:LATE": {
+            "game": "LAC@LV",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Santa Barbara-Santa Maria-San Luis Obispo": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:LATE": {
+            "game": "LAC@LV",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Savannah": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Scranton-Wilkes Barre": {
+          "FOX:EARLY": {
+            "game": "IND@PHI",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Sherman-Ada": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Shreveport": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Sioux City": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Sioux Falls-Mitchell": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "South Bend-Elkhart": {
+          "FOX:EARLY": {
+            "game": "IND@PHI",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Spokane": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Springfield, MA": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Springfield, MO": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "St. Joseph, MO": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Syracuse": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Tallahassee-Thomasville": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Terre Haute": {
+          "FOX:EARLY": {
+            "game": "IND@PHI",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Toledo": {
+          "FOX:EARLY": {
+            "game": "TEN@DET",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Topeka": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Traverse City-Cadillac": {
+          "FOX:EARLY": {
+            "game": "TEN@DET",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Tri-Cities, TN-VA": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Tucson": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Tulsa": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Tupelo-Columbus, MS": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Twin Falls": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Tyler-Longview": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Utica": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Victoria": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Waco-Temple-Bryan": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Watertown": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "DEN@NYJ",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Wausau-Rhinelander": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "West Palm Beach-Fort Pierce": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "CHI@MIA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Wheeling-Steubenville": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Wichita Falls-Lawton": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Wilmington, NC": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "NO@CAR",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Yakima-Pasco-Richland-Kennewick": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "NYG@SEA",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "HOU@WSH",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Youngstown": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Yuma-El Centro": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:LATE": {
+            "game": "LAC@LV",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        },
+        "Zanesville": {
+          "FOX:EARLY": {
+            "game": "KC@CIN",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "FOX:LATE": {
+            "game": "LAR@SF",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          },
+          "CBS:EARLY": {
+            "game": "ATL@CLE",
+            "station": "",
+            "source": "https://thesportsmaps.com/nfl/"
+          }
+        }
+      }
     }
   },
-  "checkedAt": "2026-12-03T20:35:29.935Z",
+  "checkedAt": "2026-12-10T08:53:31.796Z",
   "automation": "imported 630 structured assignments"
 }
