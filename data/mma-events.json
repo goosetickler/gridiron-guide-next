@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T01:34:06.983Z",
+  "generatedAt": "2026-12-10T05:57:04.888Z",
   "games": [
     {
       "id": "mma:2026-12-05T15:00:00.000Z:ufc-fight-night-adesanya-vs-magomedov",
@@ -612,6 +612,31 @@
           "name": "Ryan Loder vs Cezary Oleksiejczuk",
           "result": "",
           "detail": "Sat, February 13th at 3:00 PM EST"
+        },
+        {
+          "name": "Ollie Schmid vs Sean King III",
+          "result": "",
+          "detail": "Sat, February 13th at 5:00 PM EST"
+        },
+        {
+          "name": "Alex Perez vs Mitch Raposo",
+          "result": "",
+          "detail": "Sat, February 13th at 5:00 PM EST"
+        },
+        {
+          "name": "Manolo Zecchini vs Taner Trembley",
+          "result": "",
+          "detail": "Sat, February 13th at 5:00 PM EST"
+        },
+        {
+          "name": "Thomas Petersen vs Jovan Leka",
+          "result": "",
+          "detail": "Sat, February 13th at 5:00 PM EST"
+        },
+        {
+          "name": "Cody Garbrandt vs Carlos Vera",
+          "result": "",
+          "detail": "Sat, February 13th at 5:00 PM EST"
         },
         {
           "name": "Joe Pyfer vs Bo Nickal",
