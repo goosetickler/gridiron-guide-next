@@ -11,7 +11,7 @@ async function ggF1Snapshot() {
       if (!response.ok) throw Error("F1DB feed unavailable");
       const data = await response.json();
       if (![data.sessions,data.constructors,data.drivers,data.results].every(rows => Array.isArray(rows) && rows.length)) throw Error("Incomplete F1DB feed");
-      try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
+      try { (window.ggSportsCache||{write:(k,v)=>localStorage.setItem(k,v)}).write(key, JSON.stringify(data)); } catch {}
       return data;
     } catch (error) {
       let cached;

@@ -993,7 +993,7 @@
       }catch(_){}
       const b=buildSeasonalStreamingRights(season);
       providerValidation={savedAt:b.generatedAt,games:b.games};
-      try{localStorage.setItem(STREAMING_RIGHTS_CACHE_KEY,JSON.stringify(b));}catch(_){}
+      try{(window.ggSportsCache||{write:(k,v)=>localStorage.setItem(k,v)}).write(STREAMING_RIGHTS_CACHE_KEY,JSON.stringify(b));}catch(_){}
     }
     let providerValidation={savedAt:0,games:{}};
 
@@ -1087,7 +1087,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
 
     function writeSeasonScheduleCache(games){
       try{
-        localStorage.setItem(SEASON_CACHE_KEY,JSON.stringify({
+        (window.ggSportsCache||{write:(k,v)=>localStorage.setItem(k,v)}).write(SEASON_CACHE_KEY,JSON.stringify({
           savedAt:Date.now(),
           games
         }));
@@ -1271,7 +1271,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const {savedAt,...content}=payload;
       return JSON.stringify(content);
     }
-    function saveWeeklyCoverageCache(payload){try{localStorage.setItem(WEEKLY_COVERAGE_CACHE_KEY,JSON.stringify(payload));}catch(err){} weeklyCoverageData=payload;}
+    function saveWeeklyCoverageCache(payload){try{(window.ggSportsCache||{write:(k,v)=>localStorage.setItem(k,v)}).write(WEEKLY_COVERAGE_CACHE_KEY,JSON.stringify(payload));}catch(err){} weeklyCoverageData=payload;}
     async function refreshWeeklyCoverageData(force=false){
       const cached=readWeeklyCoverageCache(),savedAt=Number(cached?.savedAt||0);
       if(!force&&cached&&Date.now()-savedAt<WEEKLY_COVERAGE_CACHE_TTL_MS){weeklyCoverageData=cached;return cached;}

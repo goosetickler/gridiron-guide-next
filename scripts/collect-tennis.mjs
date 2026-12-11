@@ -5,6 +5,8 @@ const now=new Date();
 const eastern=date=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date(date));
 const day=n=>eastern(+now+n*86400000);
 const today=day(0);
+const mondayOffset=-((now.getUTCDay()+6)%7);
+const first=day(mondayOffset-15),last=day(mondayOffset+35);
 const previous=JSON.parse(await fs.readFile(file,'utf8').catch(e=>{
   if(e.code==='ENOENT')return '{"games":[]}';
   throw e;
@@ -83,7 +85,7 @@ function ingest(e,tour,source){
   events.set(key,row);
 }
 for(const tour of ['ATP','WTA']){
-  const url='https://site.api.espn.com/apis/site/v2/sports/tennis/'+tour.toLowerCase()+'/scoreboard?dates='+day(-14).replaceAll('-','')+'-'+day(90).replaceAll('-','')+'&limit=200';
+  const url='https://site.api.espn.com/apis/site/v2/sports/tennis/'+tour.toLowerCase()+'/scoreboard?dates='+first.replaceAll('-','')+'-'+last.replaceAll('-','')+'&limit=200';
   for(let attempt=1;attempt<=3;attempt++){
     try{
       const response=await fetch(url,{signal:AbortSignal.timeout(25000)});
@@ -111,10 +113,10 @@ for(const row of events.values()){
   row.matches=[...matches.values()].sort((a,b)=>Number(a.status==='post')-Number(b.status==='post')||
     (a.status==='post'?-1:1)*String(a.dateTime||'').localeCompare(String(b.dateTime||'')));
   providers(row);
-  games.push(row);
+  if(row.endDate>=first&&row.startDate<=last)games.push(row);
 }
 if(!games.length)throw Error('Empty tennis schedule');
-for(const g of old.values())if(g.endDate>=day(-30)&&g.startDate<day(-14))games.push(g);
+for(const g of old.values())if(g.endDate>=first&&g.startDate<=last&&g.endDate<today)games.push(g);
 for(const g of games){
   g.status=g.endDate<today?'post':g.matches?.some(m=>m.status==='in')?'in':'pre';
 }
