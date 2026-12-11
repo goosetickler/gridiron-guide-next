@@ -1,22 +1,120 @@
-import {writeFile,rename,mkdir,readFile} from 'node:fs/promises';
-const root=new URL('../data/',import.meta.url);await mkdir(root,{recursive:true});
-const now=new Date(),year=now.getUTCFullYear(),out=new URL('tennis-events.json',root);
-const report={generatedAt:now.toISOString(),checks:[]},rows=new Map();
-const major=/Australian Open|Roland Garros|French Open|Wimbledon|US Open|Indian Wells|BNP Paribas Open|Miami Open|Monte Carlo|Madrid Open|Italian Open|Internazionali|Canadian Open|National Bank Open|Cincinnati|Shanghai Masters|Paris Masters|ATP Finals|WTA Finals|Qatar TotalEnergies|Dubai Duty Free|China Open|Wuhan Open|Rome Masters/i;
-const names=x=>Array.isArray(x)?x.flatMap(names):typeof x==='string'?[x]:x&&typeof x==='object'?[...names(x.names),...names(x.name),...names(x.media),...names(x.displayName)]:[];
-const allowed=/^(Tennis Channel(?: Plus|\+)?|ESPN(?:2|3|U|\+)?|ABC|TNT|TBS|truTV|HBO Max|Max|Peacock|NBC|CBS|Prime Video)$/i;
-for(const tour of ['atp','wta'])for(const y of [year,year+1]){
- const url='https://site.api.espn.com/apis/site/v2/sports/tennis/'+tour+'/scoreboard?dates='+y+'0101-'+y+'1231&limit=500';
- const c={tour,year:y,url,matched:0};report.checks.push(c);
- try{const res=await fetch(url,{signal:AbortSignal.timeout(25000)});c.status=res.status;if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(!Array.isArray(data.events))throw Error('Unexpected schema');c.candidates=data.events.length;
- for(const e of data.events){const title=e.name||e.shortName||'';if(!major.test(title))continue;const start=Date.parse(e.date||e.startDate),end=Date.parse(e.endDate||e.date||e.startDate);if(!Number.isFinite(start)||!Number.isFinite(end)||end<+now-7*86400000)continue;
- const networks=[...new Set(names([e.broadcasts,...(e.competitions||[]).map(x=>x.broadcasts)]).filter(n=>allowed.test(n)))];
- const id=tour+':'+(e.id||title)+':'+new Date(start).toISOString().slice(0,10);
- rows.set(id,{id,eventName:tour.toUpperCase()+' · '+title,dateTime:new Date(start).toISOString(),endDate:new Date(end).toISOString(),timeTbd:true,status:end<+now?'post':'pre',venue:e.venue?.fullName||'',tour:tour.toUpperCase(),networks,fights:[],source:url});c.matched++;
- }}catch(e){c.error=e.message;}await new Promise(r=>setTimeout(r,500));
+import fs from 'node:fs/promises';
+
+const file='data/tennis-events.json';
+const now=new Date();
+const eastern=date=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date(date));
+const day=n=>eastern(+now+n*86400000);
+const today=day(0);
+const previous=JSON.parse(await fs.readFile(file,'utf8').catch(e=>{
+  if(e.code==='ENOENT')return '{"games":[]}';
+  throw e;
+}));
+const events=new Map();
+const tennisTV='https://support.tennistv.com/hc/en-us/articles/21142679835420-What-can-I-watch-on-Tennis-TV';
+const unlocked='https://www.wtatennis.com/streaming/125';
+const unique=items=>[...new Set(items.filter(Boolean))];
+function providers(row){
+  const name=row.eventName;
+  const next=/next gen atp finals/i.test(name);
+  const wta125=row.tour.includes('WTA') && (/\b125\b/i.test(name+' '+row.category)||/^(Workday Canberra International|Open Arena Les Sables d.Olonne|Perth Tennis International 1|Quito Open|Open BLS de Limoges|Open Angers Loire Trélazé)$/i.test(name));
+  const stream=row.tour.includes('ATP') && (next||/\b(?:250|500|1000)\b/.test(row.category)||/ATP Finals|Brisbane International|ASB Classic|Adelaide International|BNP Paribas Open|Dubai Duty Free Tennis Championships|Hong Kong Tennis Open|Open Occitanie|Dallas Open|ABN Amro Open|Qatar ExxonMobil Open|Delray Beach Open|Rio Open|Chile Open|Abierto Mexicano|Argentina Open/i.test(name));
+  const wtaStream=row.tour.includes('WTA') && !wta125 && /^(Hobart International|Brisbane International.*|ASB Classic|Adelaide International|Transylvania Open.*|Mubadala Abu Dhabi Open.*|Qatar Ladies Open|Dubai Duty Free Tennis Championships|WTA Finals|Mérida Open)$/i.test(name);
+  if(wtaStream)row.wtaSource='https://www.wtatennis.com/news/4295643/wta-ventures-tennis-channel-extend-us-media-deal-through-2032';
+  row.networks=unique([next&&'Tennis TV',...row.reportedNetworks,wta125&&'WTA Unlocked',stream&&'Tennis TV',wtaStream&&'Tennis Channel App']);
+  if(next && row.startDate.startsWith('2026')){
+    row.watchUrl='https://www.tennistv.com/tournaments/next-gen-atp-finals';
+    row.endDate='2026-12-13';
+    row.venue='Reggio Calabria, Italy';
+    row.surface='Indoor hard court';
+  }
+  if(wta125||stream)row.rightsSource=row.watchUrl||(wta125?unlocked:tennisTV);
+  if(wtaStream&&!stream)row.rightsSource=row.wtaSource;
+  if(row.networks.length){
+    row.broadcastConfidence=row.reportedNetworks.includes(row.networks[0])?'reported':'rights';
+    row.broadcastSource=row.broadcastConfidence==='reported'?row.source:row.rightsSource;
+  }
 }
-let previous=[];try{previous=JSON.parse(await readFile(out,'utf8')).games||[]}catch{}
-for(const g of previous)if(!rows.has(g.id)&&Date.parse(g.endDate||g.dateTime)>=+now-7*86400000)rows.set(g.id,g);
-report.events=rows.size;report.withBroadcast=[...rows.values()].filter(g=>g.networks.length).length;
-if(rows.size){const tmp=new URL(out.href+'.tmp');await writeFile(tmp,JSON.stringify({version:1,generatedAt:report.generatedAt,games:[...rows.values()].sort((a,b)=>a.dateTime.localeCompare(b.dateTime))},null,2));await rename(tmp,out);}
-await writeFile(new URL('tennis-diagnostics.json',root),JSON.stringify(report,null,2));console.log('Tennis: '+report.events+' tournaments, '+report.withBroadcast+' with broadcast assignments');if(!report.checks.some(c=>c.matched))process.exitCode=1;
+function matchRow(c,tour){
+  const players=c.competitors||[];
+  if(!c.id||players.length!==2||players.some(p=>!p.athlete?.displayName||/\b(TBD|TBA)\b/i.test(p.athlete.displayName)))return;
+  const state=c.status?.type;
+  if(/cancel/i.test(state?.name))return;
+  const finished=state?.completed||state?.state==='post';
+  const winner=players.find(p=>p.winner===true);
+  const opponent=players.find(p=>p!==winner);
+  const scores=[];
+  if(finished&&winner){
+    for(const [i,set] of (winner.linescores||[]).entries()){
+      const other=opponent.linescores?.[i]?.value;
+      if(Number.isFinite(set.value)&&Number.isFinite(other)&&(set.value||other))scores.push(set.value+'–'+other);
+    }
+  }
+  const detail=state?.description||'';
+  return {id:tour+':'+c.id,tour,round:c.round?.displayName||'',name:players.map(p=>p.athlete.displayName).join(' vs '),
+    dateTime:c.timeValid===false?null:c.date,status:finished?'post':state?.state||'pre',
+    result:finished?winner?.athlete.displayName||'':'',score:scores.join(' '),detail:/retir|walkover|default/i.test(detail)?detail:''};
+}
+function ingest(e,tour,source){
+  if(!e.id||!e.name||!Number.isFinite(Date.parse(e.date)))return;
+  const startDate=eastern(e.date);
+  const key=e.name.toLowerCase()+'|'+startDate;
+  const groups=e.groupings||[];
+  const singles=groups.filter(g=>/singles/i.test(g.grouping?.slug||g.grouping?.displayName)).flatMap(g=>g.competitions||[]);
+  const matches=singles.map(c=>matchRow(c,tour)).filter(Boolean);
+  const feeds=[e,...singles,...(e.competitions||[])].flatMap(c=>[...(c.broadcasts||[]),...(c.geoBroadcasts||[]),...(c.geoStreaming||[])]);
+  const reported=feeds.filter(b=>/^(us|usa|united states)$/i.test(b.region||b.countryCode||b.market?.countryCode||''))
+    .flatMap(b=>[...(b.names||[]),b.name,b.media?.shortName]).filter(n=>/^(ABC|NBC|FOX|ESPN[23+]?|TNT|TBS|truTV|HBO Max|Tennis Channel|Tennis TV)$/i.test(n));
+  const row=events.get(key)||{id:'tennis/'+tour.toLowerCase()+':'+e.id,eventName:e.name,dateTime:e.date,startDate,endDate:startDate,
+    tour,category:e.type?.text||e.category?.name||'',venue:e.venue?.fullName||singles[0]?.venue?.fullName||'',source,networks:[],reportedNetworks:[],matches:[],fights:[]};
+  if(e.endDate){
+    const end=e.endDate.length===10?e.endDate:eastern(e.endDate);
+    if(end>row.endDate)row.endDate=end;
+  }
+  row.tour=unique([...row.tour.split('/'),tour]).join('/');
+  row.reportedNetworks=unique([...row.reportedNetworks,...reported]);
+  row.matches.push(...matches);
+  events.set(key,row);
+}
+for(const tour of ['ATP','WTA']){
+  const url='https://site.api.espn.com/apis/site/v2/sports/tennis/'+tour.toLowerCase()+'/scoreboard?dates='+day(-14).replaceAll('-','')+'-'+day(90).replaceAll('-','')+'&limit=200';
+  for(let attempt=1;attempt<=3;attempt++){
+    try{
+      const response=await fetch(url,{signal:AbortSignal.timeout(25000)});
+      if(!response.ok)throw Error('HTTP '+response.status);
+      const data=await response.json();
+      if(!Array.isArray(data.events)||!data.events.length||data.events.length>=200)throw Error('Incomplete '+tour+' calendar');
+      for(const event of data.events)ingest(event,tour,url);
+      break;
+    }catch(error){
+      if(attempt===3)throw error;
+      await new Promise(resolve=>setTimeout(resolve,1000*attempt));
+    }
+  }
+}
+const old=new Map(previous.games.map(g=>[g.id,g]));
+const games=[];
+for(const row of events.values()){
+  const prev=old.get(row.id);
+  old.delete(row.id);
+  const matches=new Map((prev?.matches||[]).filter(m=>m.status==='post').map(m=>[m.id,m]));
+  for(const match of row.matches){
+    const prior=matches.get(match.id);
+    if(!prior||match.status==='post'&&match.result&&(!prior.score||match.score))matches.set(match.id,match);
+  }
+  row.matches=[...matches.values()].sort((a,b)=>Number(a.status==='post')-Number(b.status==='post')||
+    (a.status==='post'?-1:1)*String(a.dateTime||'').localeCompare(String(b.dateTime||'')));
+  providers(row);
+  games.push(row);
+}
+if(!games.length)throw Error('Empty tennis schedule');
+for(const g of old.values())if(g.endDate>=day(-30)&&g.startDate<day(-14))games.push(g);
+for(const g of games){
+  g.status=g.endDate<today?'post':g.matches?.some(m=>m.status==='in')?'in':'pre';
+}
+games.sort((a,b)=>a.startDate.localeCompare(b.startDate));
+const confirmed=games.filter(g=>g.reportedNetworks?.length).length;
+const coverage={total:games.length,confirmed,percent:Math.round(100*confirmed/games.length),
+  withViewingOption:games.filter(g=>g.networks.length).length,completedMatches:games.flatMap(g=>g.matches||[]).filter(m=>m.status==='post').length};
+console.log(coverage);
+await fs.writeFile(file+'.tmp',JSON.stringify({version:1,generatedAt:now.toISOString(),games,coverage},null,2)+'\n');
+await fs.rename(file+'.tmp',file);
