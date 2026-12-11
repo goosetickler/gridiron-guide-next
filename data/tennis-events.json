@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T03:06:41.804Z",
+  "generatedAt": "2026-12-11T03:18:52.818Z",
   "games": [
     {
       "id": "tennis/wta:867-2026",
@@ -22,6 +22,32 @@
           "name": "Guiomar Maristany Zuleta De Reales vs Veronika Erjavec",
           "dateTime": "2026-11-29T16:10Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Guiomar Maristany Zuleta De Reales",
+              "country": "ES",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "name": "Veronika Erjavec",
+              "country": "SI",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "SI",
           "result": "Veronika Erjavec",
           "score": "6–4 6–4",
@@ -34,6 +60,34 @@
           "name": "Julia Riera vs Veronika Erjavec",
           "dateTime": "2026-11-28T17:00Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Julia Riera",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 6,
+                  "tiebreak": 4
+                },
+                {
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Veronika Erjavec",
+              "country": "SI",
+              "sets": [
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "SI",
           "result": "Veronika Erjavec",
           "score": "7–6 6–1",
@@ -46,6 +100,32 @@
           "name": "Varvara Lepchenko vs Guiomar Maristany Zuleta De Reales",
           "dateTime": "2026-11-28T15:10Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Varvara Lepchenko",
+              "country": "US",
+              "sets": [
+                {
+                  "value": 0
+                },
+                {
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "name": "Guiomar Maristany Zuleta De Reales",
+              "country": "ES",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "ES",
           "result": "Guiomar Maristany Zuleta De Reales",
           "score": "6–0 6–2",
@@ -58,6 +138,32 @@
           "name": "Julia Riera vs Alicia Herrero Linana",
           "dateTime": "2026-11-27T22:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Julia Riera",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 7
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Alicia Herrero Linana",
+              "country": "ES",
+              "sets": [
+                {
+                  "value": 5
+                },
+                {
+                  "value": 1
+                }
+              ]
+            }
+          ],
           "winnerCountry": "AR",
           "result": "Julia Riera",
           "score": "7–5 6–1",
@@ -70,6 +176,38 @@
           "name": "Maria Lourdes Carle vs Guiomar Maristany Zuleta De Reales",
           "dateTime": "2026-11-27T19:35Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Maria Lourdes Carle",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 3
+                },
+                {
+                  "value": 6
+                },
+                {
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "name": "Guiomar Maristany Zuleta De Reales",
+              "country": "ES",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 3
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "ES",
           "result": "Guiomar Maristany Zuleta De Reales",
           "score": "6–3 3–6 6–3",
@@ -82,6 +220,18 @@
           "name": "Veronika Erjavec vs Carole Monnet",
           "dateTime": "2026-11-27T18:30Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Veronika Erjavec",
+              "country": "SI",
+              "sets": []
+            },
+            {
+              "name": "Carole Monnet",
+              "country": "FR",
+              "sets": []
+            }
+          ],
           "winnerCountry": "SI",
           "result": "Veronika Erjavec",
           "score": "",
@@ -94,6 +244,40 @@
           "name": "Laura Samson vs Varvara Lepchenko",
           "dateTime": "2026-11-27T18:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Laura Samson",
+              "country": "CZ",
+              "sets": [
+                {
+                  "value": 3
+                },
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "name": "Varvara Lepchenko",
+              "country": "US",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6,
+                  "tiebreak": 0
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "US",
           "result": "Varvara Lepchenko",
           "score": "6–3 6–7 6–4",
@@ -106,6 +290,34 @@
           "name": "Nadia Podoroska vs Maria Lourdes Carle",
           "dateTime": "2026-11-26T21:50Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Nadia Podoroska",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 6,
+                  "tiebreak": 4
+                }
+              ]
+            },
+            {
+              "name": "Maria Lourdes Carle",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                }
+              ]
+            }
+          ],
           "winnerCountry": "AR",
           "result": "Maria Lourdes Carle",
           "score": "6–4 7–6",
@@ -118,6 +330,32 @@
           "name": "Laura Samson vs Irene Burillo",
           "dateTime": "2026-11-26T20:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Laura Samson",
+              "country": "CZ",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Irene Burillo",
+              "country": "ES",
+              "sets": [
+                {
+                  "value": 3
+                },
+                {
+                  "value": 3
+                }
+              ]
+            }
+          ],
           "winnerCountry": "CZ",
           "result": "Laura Samson",
           "score": "6–3 6–3",
@@ -130,6 +368,38 @@
           "name": "Nuria Brancaccio vs Guiomar Maristany Zuleta De Reales",
           "dateTime": "2026-11-26T18:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Nuria Brancaccio",
+              "country": "IT",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 3
+                },
+                {
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Guiomar Maristany Zuleta De Reales",
+              "country": "ES",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "ES",
           "result": "Guiomar Maristany Zuleta De Reales",
           "score": "1–6 6–3 6–1",
@@ -142,6 +412,40 @@
           "name": "Varvara Lepchenko vs Sofia Costoulas",
           "dateTime": "2026-11-26T18:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Varvara Lepchenko",
+              "country": "US",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6,
+                  "tiebreak": 0
+                },
+                {
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Sofia Costoulas",
+              "country": "BE",
+              "sets": [
+                {
+                  "value": 3
+                },
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 5
+                }
+              ]
+            }
+          ],
           "winnerCountry": "US",
           "result": "Varvara Lepchenko",
           "score": "6–3 6–7 7–5",
@@ -154,6 +458,32 @@
           "name": "Carole Monnet vs Solana Sierra",
           "dateTime": "2026-11-25T22:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Carole Monnet",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Solana Sierra",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 3
+                }
+              ]
+            }
+          ],
           "winnerCountry": "FR",
           "result": "Carole Monnet",
           "score": "6–4 6–3",
@@ -166,6 +496,38 @@
           "name": "Julia Riera vs Ipek Oz",
           "dateTime": "2026-11-25T19:35Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Julia Riera",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 5
+                },
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Ipek Oz",
+              "country": "TR",
+              "sets": [
+                {
+                  "value": 7
+                },
+                {
+                  "value": 3
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "AR",
           "result": "Julia Riera",
           "score": "5–7 6–3 6–2",
@@ -178,6 +540,32 @@
           "name": "Ariana Geerlings vs Alicia Herrero Linana",
           "dateTime": "2026-11-25T19:00Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Ariana Geerlings",
+              "country": "ES",
+              "sets": [
+                {
+                  "value": 5
+                },
+                {
+                  "value": 5
+                }
+              ]
+            },
+            {
+              "name": "Alicia Herrero Linana",
+              "country": "ES",
+              "sets": [
+                {
+                  "value": 7
+                },
+                {
+                  "value": 7
+                }
+              ]
+            }
+          ],
           "winnerCountry": "ES",
           "result": "Alicia Herrero Linana",
           "score": "7–5 7–5",
@@ -190,6 +578,32 @@
           "name": "Maria Lourdes Carle vs Sol Ailin Larraya Guidi",
           "dateTime": "2026-11-25T18:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Maria Lourdes Carle",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Sol Ailin Larraya Guidi",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 3
+                },
+                {
+                  "value": 1
+                }
+              ]
+            }
+          ],
           "winnerCountry": "AR",
           "result": "Maria Lourdes Carle",
           "score": "6–3 6–1",
@@ -202,6 +616,32 @@
           "name": "Veronika Erjavec vs Martina Trevisan",
           "dateTime": "2026-11-25T18:00Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Veronika Erjavec",
+              "country": "SI",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "name": "Martina Trevisan",
+              "country": "IT",
+              "sets": [
+                {
+                  "value": 0
+                },
+                {
+                  "value": 1
+                }
+              ]
+            }
+          ],
           "winnerCountry": "SI",
           "result": "Veronika Erjavec",
           "score": "6–0 3–1",
@@ -214,6 +654,34 @@
           "name": "Leyre Romero Gormaz vs Nadia Podoroska",
           "dateTime": "2026-11-24T20:30Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Leyre Romero Gormaz",
+              "country": "ES",
+              "sets": [
+                {
+                  "value": 6,
+                  "tiebreak": 4
+                },
+                {
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "name": "Nadia Podoroska",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "AR",
           "result": "Nadia Podoroska",
           "score": "7–6 6–0",
@@ -226,6 +694,32 @@
           "name": "Sofia Costoulas vs Polona Hercog",
           "dateTime": "2026-11-24T19:45Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Sofia Costoulas",
+              "country": "BE",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "name": "Polona Hercog",
+              "country": "SI",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "BE",
           "result": "Sofia Costoulas",
           "score": "6–2 4–2",
@@ -238,6 +732,32 @@
           "name": "Irene Burillo vs Lourdes Ayala",
           "dateTime": "2026-11-24T18:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Irene Burillo",
+              "country": "ES",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Lourdes Ayala",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "ES",
           "result": "Irene Burillo",
           "score": "6–2 6–2",
@@ -250,6 +770,40 @@
           "name": "Victoria Jimenez Kasintseva vs Solana Sierra",
           "dateTime": "2026-11-24T18:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Victoria Jimenez Kasintseva",
+              "country": "AD",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6,
+                  "tiebreak": 1
+                },
+                {
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "name": "Solana Sierra",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "AR",
           "result": "Solana Sierra",
           "score": "1–6 7–6 2–0",
@@ -262,6 +816,32 @@
           "name": "Alicia Herrero Linana vs Lucia Bronzetti",
           "dateTime": "2026-11-24T15:55Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Alicia Herrero Linana",
+              "country": "ES",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Lucia Bronzetti",
+              "country": "IT",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "ES",
           "result": "Alicia Herrero Linana",
           "score": "6–1 6–2",
@@ -274,6 +854,32 @@
           "name": "Luna Maria Cinalli vs Guiomar Maristany Zuleta De Reales",
           "dateTime": "2026-11-24T15:45Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Luna Maria Cinalli",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Guiomar Maristany Zuleta De Reales",
+              "country": "ES",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "ES",
           "result": "Guiomar Maristany Zuleta De Reales",
           "score": "6–1 6–1",
@@ -286,6 +892,32 @@
           "name": "Laura Samson vs Victoria Bosio",
           "dateTime": "2026-11-24T14:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Laura Samson",
+              "country": "CZ",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Victoria Bosio",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "CZ",
           "result": "Laura Samson",
           "score": "6–4 6–2",
@@ -298,6 +930,32 @@
           "name": "Veronika Erjavec vs Zhibek Kulambayeva",
           "dateTime": "2026-11-24T14:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Veronika Erjavec",
+              "country": "SI",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Zhibek Kulambayeva",
+              "country": "KZ",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 4
+                }
+              ]
+            }
+          ],
           "winnerCountry": "SI",
           "result": "Veronika Erjavec",
           "score": "6–2 6–4",
@@ -310,6 +968,32 @@
           "name": "Julia Riera vs Despina Papamichail",
           "dateTime": "2026-11-23T19:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Julia Riera",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Despina Papamichail",
+              "country": "GR",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 5
+                }
+              ]
+            }
+          ],
           "winnerCountry": "AR",
           "result": "Julia Riera",
           "score": "6–2 7–5",
@@ -322,6 +1006,32 @@
           "name": "Abigail Rencheli vs Varvara Lepchenko",
           "dateTime": "2026-11-23T17:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Abigail Rencheli",
+              "country": "US",
+              "sets": [
+                {
+                  "value": 3
+                },
+                {
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "name": "Varvara Lepchenko",
+              "country": "US",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "US",
           "result": "Varvara Lepchenko",
           "score": "6–3 6–2",
@@ -334,6 +1044,32 @@
           "name": "Anastasia Zolotareva vs Nuria Brancaccio",
           "dateTime": "2026-11-23T16:40Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Anastasia Zolotareva",
+              "country": "RU",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "name": "Nuria Brancaccio",
+              "country": "IT",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "IT",
           "result": "Nuria Brancaccio",
           "score": "6–1 6–2",
@@ -346,6 +1082,32 @@
           "name": "Ipek Oz vs Alexandra Osborne",
           "dateTime": "2026-11-23T15:25Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Ipek Oz",
+              "country": "TR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Alexandra Osborne",
+              "country": "AU",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 3
+                }
+              ]
+            }
+          ],
           "winnerCountry": "TR",
           "result": "Ipek Oz",
           "score": "6–4 6–3",
@@ -358,6 +1120,32 @@
           "name": "Ariana Geerlings vs Josefina Estevez",
           "dateTime": "2026-11-23T15:20Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Ariana Geerlings",
+              "country": "ES",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Josefina Estevez",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "ES",
           "result": "Ariana Geerlings",
           "score": "6–2 6–2",
@@ -370,6 +1158,32 @@
           "name": "Carole Monnet vs Berta Bonardi",
           "dateTime": "2026-11-23T14:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Carole Monnet",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Berta Bonardi",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 0
+                }
+              ]
+            }
+          ],
           "winnerCountry": "FR",
           "result": "Carole Monnet",
           "score": "6–2 6–0",
@@ -382,6 +1196,32 @@
           "name": "Ayana Akli vs Martina Trevisan",
           "dateTime": "2026-11-23T14:00Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Ayana Akli",
+              "country": "US",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "name": "Martina Trevisan",
+              "country": "IT",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "IT",
           "result": "Martina Trevisan",
           "score": "6–1 6–2",
@@ -394,6 +1234,32 @@
           "name": "Guadalupe Rondinoni vs Zhibek Kulambayeva",
           "dateTime": "2026-11-22T17:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Guadalupe Rondinoni",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "name": "Zhibek Kulambayeva",
+              "country": "KZ",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "KZ",
           "result": "Zhibek Kulambayeva",
           "score": "6–1 6–0",
@@ -406,6 +1272,32 @@
           "name": "Marina Bulbarella vs Lourdes Ayala",
           "dateTime": "2026-11-22T16:35Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Marina Bulbarella",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "name": "Lourdes Ayala",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "AR",
           "result": "Lourdes Ayala",
           "score": "6–2 6–3",
@@ -418,6 +1310,32 @@
           "name": "Camila Markus vs Josefina Estevez",
           "dateTime": "2026-11-22T15:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Camila Markus",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "name": "Josefina Estevez",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "AR",
           "result": "Josefina Estevez",
           "score": "6–1 6–0",
@@ -430,6 +1348,32 @@
           "name": "Alexandra Osborne vs Abigail Rencheli",
           "dateTime": "2026-11-22T15:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Alexandra Osborne",
+              "country": "AU",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "name": "Abigail Rencheli",
+              "country": "US",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "US",
           "result": "Abigail Rencheli",
           "score": "6–4 6–4",
@@ -461,6 +1405,42 @@
           "name": "Aliona Falei vs Clara Burel",
           "dateTime": "2026-12-06T14:25Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Aliona Falei",
+              "country": "BY",
+              "sets": [
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 6,
+                  "tiebreak": 2
+                },
+                {
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "name": "Clara Burel",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 6,
+                  "tiebreak": 4
+                },
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "FR",
           "result": "Clara Burel",
           "score": "6–7 7–6 6–4",
@@ -473,6 +1453,40 @@
           "name": "Teodora Kostovic vs Clara Burel",
           "dateTime": "2026-12-05T16:10Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Teodora Kostovic",
+              "country": "RS",
+              "sets": [
+                {
+                  "value": 7
+                },
+                {
+                  "value": 4
+                },
+                {
+                  "value": 6,
+                  "tiebreak": 4
+                }
+              ]
+            },
+            {
+              "name": "Clara Burel",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 5
+                },
+                {
+                  "value": 6
+                },
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                }
+              ]
+            }
+          ],
           "winnerCountry": "FR",
           "result": "Clara Burel",
           "score": "5–7 6–4 7–6",
@@ -485,6 +1499,32 @@
           "name": "Zhang Shuai vs Aliona Falei",
           "dateTime": "2026-12-05T14:20Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Zhang Shuai",
+              "country": "CN",
+              "sets": [
+                {
+                  "value": 5
+                },
+                {
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "name": "Aliona Falei",
+              "country": "BY",
+              "sets": [
+                {
+                  "value": 7
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "BY",
           "result": "Aliona Falei",
           "score": "7–5 6–3",
@@ -497,6 +1537,38 @@
           "name": "Teodora Kostovic vs Weronika Falkowska",
           "dateTime": "2026-12-04T20:20Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Teodora Kostovic",
+              "country": "RS",
+              "sets": [
+                {
+                  "value": 3
+                },
+                {
+                  "value": 7
+                },
+                {
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Weronika Falkowska",
+              "country": "PL",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 5
+                },
+                {
+                  "value": 5
+                }
+              ]
+            }
+          ],
           "winnerCountry": "RS",
           "result": "Teodora Kostovic",
           "score": "3–6 7–5 7–5",
@@ -509,6 +1581,38 @@
           "name": "Clara Burel vs Sonay Kartal",
           "dateTime": "2026-12-04T17:40Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Clara Burel",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Sonay Kartal",
+              "country": "GB",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 3
+                },
+                {
+                  "value": 3
+                }
+              ]
+            }
+          ],
           "winnerCountry": "FR",
           "result": "Clara Burel",
           "score": "4–6 6–3 6–3",
@@ -521,6 +1625,38 @@
           "name": "Elena Pridankina vs Aliona Falei",
           "dateTime": "2026-12-04T15:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Elena Pridankina",
+              "country": "RU",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 7
+                },
+                {
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "name": "Aliona Falei",
+              "country": "BY",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 5
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "BY",
           "result": "Aliona Falei",
           "score": "6–1 5–7 6–2",
@@ -533,6 +1669,32 @@
           "name": "Zhang Shuai vs Mina Hodzic",
           "dateTime": "2026-12-04T13:00Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Zhang Shuai",
+              "country": "CN",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Mina Hodzic",
+              "country": "DE",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 4
+                }
+              ]
+            }
+          ],
           "winnerCountry": "CN",
           "result": "Zhang Shuai",
           "score": "6–1 6–4",
@@ -545,6 +1707,32 @@
           "name": "Aliona Falei vs Elsa Jacquemot",
           "dateTime": "2026-12-03T20:10Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Aliona Falei",
+              "country": "BY",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Elsa Jacquemot",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "BY",
           "result": "Aliona Falei",
           "score": "6–1 6–2",
@@ -557,6 +1745,34 @@
           "name": "Clara Burel vs Katarina Zavatska",
           "dateTime": "2026-12-03T18:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Clara Burel",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 7,
+                  "tiebreak": 13
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Katarina Zavatska",
+              "country": "UA",
+              "sets": [
+                {
+                  "value": 6,
+                  "tiebreak": 11
+                },
+                {
+                  "value": 0
+                }
+              ]
+            }
+          ],
           "winnerCountry": "FR",
           "result": "Clara Burel",
           "score": "7–6 6–0",
@@ -569,6 +1785,32 @@
           "name": "Mina Hodzic vs Oceane Dodin",
           "dateTime": "2026-12-03T13:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Mina Hodzic",
+              "country": "DE",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Oceane Dodin",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 4
+                }
+              ]
+            }
+          ],
           "winnerCountry": "DE",
           "result": "Mina Hodzic",
           "score": "6–4 6–4",
@@ -581,6 +1823,42 @@
           "name": "Weronika Falkowska vs Veronika Podrez",
           "dateTime": "2026-12-03T10:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Weronika Falkowska",
+              "country": "PL",
+              "sets": [
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 6,
+                  "tiebreak": 4
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Veronika Podrez",
+              "country": "UA",
+              "sets": [
+                {
+                  "value": 6,
+                  "tiebreak": 5
+                },
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "PL",
           "result": "Weronika Falkowska",
           "score": "7–6 6–7 6–2",
@@ -593,6 +1871,38 @@
           "name": "Lisa Pigato vs Elena Pridankina",
           "dateTime": "2026-12-02T19:35Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Lisa Pigato",
+              "country": "IT",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 6
+                },
+                {
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "name": "Elena Pridankina",
+              "country": "RU",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 3
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "RU",
           "result": "Elena Pridankina",
           "score": "6–2 3–6 6–4",
@@ -605,6 +1915,32 @@
           "name": "Zhang Shuai vs Sarah Iliev",
           "dateTime": "2026-12-02T18:20Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Zhang Shuai",
+              "country": "CN",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Sarah Iliev",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 1
+                }
+              ]
+            }
+          ],
           "winnerCountry": "CN",
           "result": "Zhang Shuai",
           "score": "6–2 6–1",
@@ -617,6 +1953,38 @@
           "name": "Greet Minnen vs Sonay Kartal",
           "dateTime": "2026-12-02T15:50Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Greet Minnen",
+              "country": "BE",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 5
+                },
+                {
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Sonay Kartal",
+              "country": "GB",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 7
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "GB",
           "result": "Sonay Kartal",
           "score": "4–6 7–5 6–1",
@@ -629,6 +1997,40 @@
           "name": "Teodora Kostovic vs Jessika Ponchet",
           "dateTime": "2026-12-02T13:00Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Teodora Kostovic",
+              "country": "RS",
+              "sets": [
+                {
+                  "value": 7,
+                  "tiebreak": 8
+                },
+                {
+                  "value": 3
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Jessika Ponchet",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 6,
+                  "tiebreak": 6
+                },
+                {
+                  "value": 6
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "RS",
           "result": "Teodora Kostovic",
           "score": "7–6 3–6 6–2",
@@ -641,6 +2043,32 @@
           "name": "Diana Martynov vs Katarina Zavatska",
           "dateTime": "2026-12-02T11:20Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Diana Martynov",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Katarina Zavatska",
+              "country": "UA",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "UA",
           "result": "Katarina Zavatska",
           "score": "6–4 6–1",
@@ -653,6 +2081,32 @@
           "name": "Mariam Bolkvadze vs Veronika Podrez",
           "dateTime": "2026-12-02T09:35Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Mariam Bolkvadze",
+              "country": "GE",
+              "sets": [
+                {
+                  "value": 5
+                },
+                {
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "name": "Veronika Podrez",
+              "country": "UA",
+              "sets": [
+                {
+                  "value": 7
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "UA",
           "result": "Veronika Podrez",
           "score": "7–5 6–2",
@@ -665,6 +2119,32 @@
           "name": "Oceane Dodin vs Alice Tubello",
           "dateTime": "2026-12-01T19:45Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Oceane Dodin",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Alice Tubello",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 3
+                }
+              ]
+            }
+          ],
           "winnerCountry": "FR",
           "result": "Oceane Dodin",
           "score": "6–1 6–3",
@@ -677,6 +2157,38 @@
           "name": "Clara Burel vs Clervie Ngounoue",
           "dateTime": "2026-12-01T17:35Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Clara Burel",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 4
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Clervie Ngounoue",
+              "country": "US",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 6
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "FR",
           "result": "Clara Burel",
           "score": "6–4 4–6 6–2",
@@ -689,6 +2201,32 @@
           "name": "Alice Soulie vs Aliona Falei",
           "dateTime": "2026-12-01T14:50Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Alice Soulie",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Aliona Falei",
+              "country": "BY",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "BY",
           "result": "Aliona Falei",
           "score": "6–4 6–1",
@@ -701,6 +2239,32 @@
           "name": "Liv Boulard vs Elsa Jacquemot",
           "dateTime": "2026-12-01T13:35Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Liv Boulard",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "name": "Elsa Jacquemot",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "FR",
           "result": "Elsa Jacquemot",
           "score": "6–1 6–2",
@@ -713,6 +2277,32 @@
           "name": "Greet Minnen vs Lidia Encheva",
           "dateTime": "2026-12-01T12:10Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Greet Minnen",
+              "country": "BE",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Lidia Encheva",
+              "country": "BG",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "BE",
           "result": "Greet Minnen",
           "score": "6–1 6–2",
@@ -725,6 +2315,32 @@
           "name": "Weronika Falkowska vs Rositsa Dencheva",
           "dateTime": "2026-12-01T10:40Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Weronika Falkowska",
+              "country": "PL",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Rositsa Dencheva",
+              "country": "BG",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "PL",
           "result": "Weronika Falkowska",
           "score": "6–4 6–2",
@@ -737,6 +2353,32 @@
           "name": "Mina Hodzic vs Samira De Stefano",
           "dateTime": "2026-12-01T09:00Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Mina Hodzic",
+              "country": "DE",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Samira De Stefano",
+              "country": "IT",
+              "sets": [
+                {
+                  "value": 3
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "DE",
           "result": "Mina Hodzic",
           "score": "6–3 6–2",
@@ -749,6 +2391,38 @@
           "name": "Teodora Kostovic vs Manon Leonard",
           "dateTime": "2026-11-30T19:25Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Teodora Kostovic",
+              "country": "RS",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 3
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Manon Leonard",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 6
+                },
+                {
+                  "value": 1
+                }
+              ]
+            }
+          ],
           "winnerCountry": "RS",
           "result": "Teodora Kostovic",
           "score": "6–4 3–6 6–1",
@@ -761,6 +2435,32 @@
           "name": "Barbora Palicova vs Sonay Kartal",
           "dateTime": "2026-11-30T18:00Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Barbora Palicova",
+              "country": "CZ",
+              "sets": [
+                {
+                  "value": 0
+                },
+                {
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "name": "Sonay Kartal",
+              "country": "GB",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "GB",
           "result": "Sonay Kartal",
           "score": "6–0 6–2",
@@ -773,6 +2473,32 @@
           "name": "Jessika Ponchet vs Darya Khamutsianskaya",
           "dateTime": "2026-11-30T16:30Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Jessika Ponchet",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Darya Khamutsianskaya",
+              "country": "BY",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 3
+                }
+              ]
+            }
+          ],
           "winnerCountry": "FR",
           "result": "Jessika Ponchet",
           "score": "6–2 6–3",
@@ -785,6 +2511,42 @@
           "name": "Lisa Pigato vs Anna-Lena Friedsam",
           "dateTime": "2026-11-30T13:15Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Lisa Pigato",
+              "country": "IT",
+              "sets": [
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 6,
+                  "tiebreak": 4
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Anna-Lena Friedsam",
+              "country": "DE",
+              "sets": [
+                {
+                  "value": 6,
+                  "tiebreak": 4
+                },
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 4
+                }
+              ]
+            }
+          ],
           "winnerCountry": "IT",
           "result": "Lisa Pigato",
           "score": "7–6 6–7 6–4",
@@ -797,6 +2559,32 @@
           "name": "Zhang Shuai vs Darya Astakhova",
           "dateTime": "2026-11-30T12:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Zhang Shuai",
+              "country": "CN",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Darya Astakhova",
+              "country": "RU",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "CN",
           "result": "Zhang Shuai",
           "score": "6–2 6–2",
@@ -809,6 +2597,32 @@
           "name": "Jenny Lim vs Sarah Iliev",
           "dateTime": "2026-11-30T10:15Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Jenny Lim",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "name": "Sarah Iliev",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "FR",
           "result": "Sarah Iliev",
           "score": "6–1 6–4",
@@ -821,6 +2635,32 @@
           "name": "Valentina Ryser vs Elena Pridankina",
           "dateTime": "2026-11-30T09:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Valentina Ryser",
+              "country": "CH",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "name": "Elena Pridankina",
+              "country": "RU",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "RU",
           "result": "Elena Pridankina",
           "score": "6–2 6–0",
@@ -855,6 +2695,32 @@
           "name": "Darja Semenistaja vs Ipek Oz",
           "dateTime": "2026-12-06T16:10Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Darja Semenistaja",
+              "country": "LV",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "name": "Ipek Oz",
+              "country": "TR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "TR",
           "result": "Ipek Oz",
           "score": "6–1 6–0",
@@ -867,6 +2733,32 @@
           "name": "Anastasia Zolotareva vs Darja Semenistaja",
           "dateTime": "2026-12-05T17:45Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Anastasia Zolotareva",
+              "country": "RU",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 5
+                }
+              ]
+            },
+            {
+              "name": "Darja Semenistaja",
+              "country": "LV",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 7
+                }
+              ]
+            }
+          ],
           "winnerCountry": "LV",
           "result": "Darja Semenistaja",
           "score": "6–2 7–5",
@@ -879,6 +2771,32 @@
           "name": "Ipek Oz vs Laura Pigossi",
           "dateTime": "2026-12-05T15:40Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Ipek Oz",
+              "country": "TR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Laura Pigossi",
+              "country": "BR",
+              "sets": [
+                {
+                  "value": 3
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "TR",
           "result": "Ipek Oz",
           "score": "6–3 6–2",
@@ -891,6 +2809,32 @@
           "name": "Ipek Oz vs Julia Riera",
           "dateTime": "2026-12-04T16:35Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Ipek Oz",
+              "country": "TR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Julia Riera",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 3
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "TR",
           "result": "Ipek Oz",
           "score": "6–3 6–2",
@@ -903,6 +2847,32 @@
           "name": "Marie Vogt vs Laura Pigossi",
           "dateTime": "2026-12-04T15:30Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Marie Vogt",
+              "country": "DE",
+              "sets": [
+                {
+                  "value": 3
+                },
+                {
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Laura Pigossi",
+              "country": "BR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "BR",
           "result": "Laura Pigossi",
           "score": "6–3 6–1",
@@ -915,6 +2885,38 @@
           "name": "Anastasia Zolotareva vs Valeriya Strakhova",
           "dateTime": "2026-12-04T15:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Anastasia Zolotareva",
+              "country": "RU",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 7
+                },
+                {
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Valeriya Strakhova",
+              "country": "UA",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 5
+                },
+                {
+                  "value": 5
+                }
+              ]
+            }
+          ],
           "winnerCountry": "RU",
           "result": "Anastasia Zolotareva",
           "score": "4–6 7–5 7–5",
@@ -927,6 +2929,32 @@
           "name": "Darja Semenistaja vs Diletta Cherubini",
           "dateTime": "2026-12-04T15:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Darja Semenistaja",
+              "country": "LV",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Diletta Cherubini",
+              "country": "IT",
+              "sets": [
+                {
+                  "value": 3
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "LV",
           "result": "Darja Semenistaja",
           "score": "6–3 6–2",
@@ -939,6 +2967,32 @@
           "name": "Laura Pigossi vs Tatjana Maria",
           "dateTime": "2026-12-03T18:00Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Laura Pigossi",
+              "country": "BR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Tatjana Maria",
+              "country": "DE",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "BR",
           "result": "Laura Pigossi",
           "score": "6–4 6–2",
@@ -951,6 +3005,36 @@
           "name": "Miriana Tona vs Marie Vogt",
           "dateTime": "2026-12-03T15:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Miriana Tona",
+              "country": "IT",
+              "sets": [
+                {
+                  "value": 6,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 6,
+                  "tiebreak": 6
+                }
+              ]
+            },
+            {
+              "name": "Marie Vogt",
+              "country": "DE",
+              "sets": [
+                {
+                  "value": 7,
+                  "tiebreak": 9
+                },
+                {
+                  "value": 7,
+                  "tiebreak": 8
+                }
+              ]
+            }
+          ],
           "winnerCountry": "DE",
           "result": "Marie Vogt",
           "score": "7–6 7–6",
@@ -963,6 +3047,32 @@
           "name": "Diletta Cherubini vs Abigail Rencheli",
           "dateTime": "2026-12-03T15:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Diletta Cherubini",
+              "country": "IT",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Abigail Rencheli",
+              "country": "US",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 3
+                }
+              ]
+            }
+          ],
           "winnerCountry": "IT",
           "result": "Diletta Cherubini",
           "score": "6–1 6–3",
@@ -975,6 +3085,40 @@
           "name": "Mell Reasco Gonzalez vs Valeriya Strakhova",
           "dateTime": "2026-12-03T15:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Mell Reasco Gonzalez",
+              "country": "EC",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "name": "Valeriya Strakhova",
+              "country": "UA",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6,
+                  "tiebreak": 1
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "UA",
           "result": "Valeriya Strakhova",
           "score": "6–1 6–7 6–4",
@@ -987,6 +3131,34 @@
           "name": "Darja Semenistaja vs Fernanda Labrana",
           "dateTime": "2026-12-03T15:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Darja Semenistaja",
+              "country": "LV",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                }
+              ]
+            },
+            {
+              "name": "Fernanda Labrana",
+              "country": "CL",
+              "sets": [
+                {
+                  "value": 3
+                },
+                {
+                  "value": 6,
+                  "tiebreak": 3
+                }
+              ]
+            }
+          ],
           "winnerCountry": "LV",
           "result": "Darja Semenistaja",
           "score": "6–3 7–6",
@@ -999,6 +3171,32 @@
           "name": "Carolina Alves vs Julia Riera",
           "dateTime": "2026-12-02T17:15Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Carolina Alves",
+              "country": "BR",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Julia Riera",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "AR",
           "result": "Julia Riera",
           "score": "6–4 6–1",
@@ -1011,6 +3209,40 @@
           "name": "Polona Hercog vs Ipek Oz",
           "dateTime": "2026-12-02T15:35Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Polona Hercog",
+              "country": "SI",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 3
+                },
+                {
+                  "value": 6,
+                  "tiebreak": 4
+                }
+              ]
+            },
+            {
+              "name": "Ipek Oz",
+              "country": "TR",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 6
+                },
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                }
+              ]
+            }
+          ],
           "winnerCountry": "TR",
           "result": "Ipek Oz",
           "score": "4–6 6–3 7–6",
@@ -1023,6 +3255,32 @@
           "name": "Anastasia Zolotareva vs Zhibek Kulambayeva",
           "dateTime": "2026-12-02T15:35Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Anastasia Zolotareva",
+              "country": "RU",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Zhibek Kulambayeva",
+              "country": "KZ",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 5
+                }
+              ]
+            }
+          ],
           "winnerCountry": "RU",
           "result": "Anastasia Zolotareva",
           "score": "6–2 7–5",
@@ -1035,6 +3293,38 @@
           "name": "Alexandra Osborne vs Mell Reasco Gonzalez",
           "dateTime": "2026-12-01T19:55Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Alexandra Osborne",
+              "country": "AU",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 3
+                },
+                {
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "name": "Mell Reasco Gonzalez",
+              "country": "EC",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "EC",
           "result": "Mell Reasco Gonzalez",
           "score": "4–6 6–3 6–3",
@@ -1047,6 +3337,38 @@
           "name": "Valeriya Strakhova vs Vivian Wolff",
           "dateTime": "2026-12-01T19:20Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Valeriya Strakhova",
+              "country": "UA",
+              "sets": [
+                {
+                  "value": 7
+                },
+                {
+                  "value": 3
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Vivian Wolff",
+              "country": "US",
+              "sets": [
+                {
+                  "value": 5
+                },
+                {
+                  "value": 6
+                },
+                {
+                  "value": 4
+                }
+              ]
+            }
+          ],
           "winnerCountry": "UA",
           "result": "Valeriya Strakhova",
           "score": "7–5 3–6 6–4",
@@ -1059,6 +3381,32 @@
           "name": "Despina Papamichail vs Miriana Tona",
           "dateTime": "2026-12-01T18:50Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Despina Papamichail",
+              "country": "GR",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "name": "Miriana Tona",
+              "country": "IT",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "IT",
           "result": "Miriana Tona",
           "score": "6–2 6–4",
@@ -1071,6 +3419,32 @@
           "name": "Camila Romero vs Marie Vogt",
           "dateTime": "2026-12-01T18:00Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Camila Romero",
+              "country": "EC",
+              "sets": [
+                {
+                  "value": 3
+                },
+                {
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "name": "Marie Vogt",
+              "country": "DE",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "DE",
           "result": "Marie Vogt",
           "score": "6–3 6–2",
@@ -1083,6 +3457,32 @@
           "name": "Abigail Rencheli vs Varvara Lepchenko",
           "dateTime": "2026-12-01T17:40Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Abigail Rencheli",
+              "country": "US",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Varvara Lepchenko",
+              "country": "US",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "US",
           "result": "Abigail Rencheli",
           "score": "6–2 6–2",
@@ -1095,6 +3495,40 @@
           "name": "Diletta Cherubini vs Ayana Akli",
           "dateTime": "2026-12-01T17:10Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Diletta Cherubini",
+              "country": "IT",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6,
+                  "tiebreak": 3
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Ayana Akli",
+              "country": "US",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "IT",
           "result": "Diletta Cherubini",
           "score": "6–2 6–7 6–2",
@@ -1107,6 +3541,32 @@
           "name": "Sol Ailin Larraya Guidi vs Tatjana Maria",
           "dateTime": "2026-12-01T16:25Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Sol Ailin Larraya Guidi",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 5
+                },
+                {
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Tatjana Maria",
+              "country": "DE",
+              "sets": [
+                {
+                  "value": 7
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "DE",
           "result": "Tatjana Maria",
           "score": "7–5 6–1",
@@ -1119,6 +3579,40 @@
           "name": "Darja Semenistaja vs Daria Egorova",
           "dateTime": "2026-12-01T16:15Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Darja Semenistaja",
+              "country": "LV",
+              "sets": [
+                {
+                  "value": 6,
+                  "tiebreak": 6
+                },
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Daria Egorova",
+              "country": "RU",
+              "sets": [
+                {
+                  "value": 7,
+                  "tiebreak": 8
+                },
+                {
+                  "value": 3
+                },
+                {
+                  "value": 3
+                }
+              ]
+            }
+          ],
           "winnerCountry": "LV",
           "result": "Darja Semenistaja",
           "score": "6–7 6–3 6–3",
@@ -1131,6 +3625,38 @@
           "name": "Lourdes Ayala vs Fernanda Labrana",
           "dateTime": "2026-12-01T15:10Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Lourdes Ayala",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 2
+                },
+                {
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "name": "Fernanda Labrana",
+              "country": "CL",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "CL",
           "result": "Fernanda Labrana",
           "score": "4–6 6–2 6–2",
@@ -1143,6 +3669,32 @@
           "name": "Bianca Jolie Fernandez vs Ipek Oz",
           "dateTime": "2026-12-01T15:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Bianca Jolie Fernandez",
+              "country": "CA",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Ipek Oz",
+              "country": "TR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "TR",
           "result": "Ipek Oz",
           "score": "6–2 6–1",
@@ -1155,6 +3707,40 @@
           "name": "Laura Samson vs Anastasia Zolotareva",
           "dateTime": "2026-12-01T15:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Laura Samson",
+              "country": "CZ",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6,
+                  "tiebreak": 5
+                },
+                {
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Anastasia Zolotareva",
+              "country": "RU",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 3
+                }
+              ]
+            }
+          ],
           "winnerCountry": "RU",
           "result": "Anastasia Zolotareva",
           "score": "1–6 7–6 3–1",
@@ -1167,6 +3753,32 @@
           "name": "Justina Gonzalez Daniele vs Julia Riera",
           "dateTime": "2026-12-01T15:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Justina Gonzalez Daniele",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Julia Riera",
+              "country": "AR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "AR",
           "result": "Julia Riera",
           "score": "6–1 6–1",
@@ -1179,6 +3791,32 @@
           "name": "Carolina Alves vs Aran Teixido Garcia",
           "dateTime": "2026-11-30T21:50Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Carolina Alves",
+              "country": "BR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Aran Teixido Garcia",
+              "country": "ES",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "BR",
           "result": "Carolina Alves",
           "score": "6–2 6–2",
@@ -1191,6 +3829,32 @@
           "name": "Laura Pigossi vs Valentina Vargas",
           "dateTime": "2026-11-30T20:10Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Laura Pigossi",
+              "country": "BR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Valentina Vargas",
+              "country": "EC",
+              "sets": [
+                {
+                  "value": 0
+                },
+                {
+                  "value": 3
+                }
+              ]
+            }
+          ],
           "winnerCountry": "BR",
           "result": "Laura Pigossi",
           "score": "6–0 6–3",
@@ -1203,6 +3867,32 @@
           "name": "Dulce Maria Villarreal vs Abigail Rencheli",
           "dateTime": "2026-11-30T16:35Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Dulce Maria Villarreal",
+              "country": "EC",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "name": "Abigail Rencheli",
+              "country": "US",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "US",
           "result": "Abigail Rencheli",
           "score": "6–2 6–0",
@@ -1215,6 +3905,40 @@
           "name": "Martina Colmegna vs Zhibek Kulambayeva",
           "dateTime": "2026-11-30T16:10Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Martina Colmegna",
+              "country": "IT",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 5
+                }
+              ]
+            },
+            {
+              "name": "Zhibek Kulambayeva",
+              "country": "KZ",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6,
+                  "tiebreak": 3
+                },
+                {
+                  "value": 7
+                }
+              ]
+            }
+          ],
           "winnerCountry": "KZ",
           "result": "Zhibek Kulambayeva",
           "score": "6–1 6–7 7–5",
@@ -1227,6 +3951,32 @@
           "name": "Polona Hercog vs Lea Ma",
           "dateTime": "2026-11-30T16:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Polona Hercog",
+              "country": "SI",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Lea Ma",
+              "country": "US",
+              "sets": [
+                {
+                  "value": 3
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "SI",
           "result": "Polona Hercog",
           "score": "6–3 6–2",
@@ -1239,6 +3989,32 @@
           "name": "Ana Isabel Martin Morales vs Alexandra Osborne",
           "dateTime": "2026-11-30T15:10Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Ana Isabel Martin Morales",
+              "country": "EC",
+              "sets": [
+                {
+                  "value": 0
+                },
+                {
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Alexandra Osborne",
+              "country": "AU",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "AU",
           "result": "Alexandra Osborne",
           "score": "6–0 6–1",
@@ -1251,6 +4027,32 @@
           "name": "Rafaella Bernal vs Fernanda Labrana",
           "dateTime": "2026-11-30T15:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Rafaella Bernal",
+              "country": "EC",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "name": "Fernanda Labrana",
+              "country": "CL",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "CL",
           "result": "Fernanda Labrana",
           "score": "6–1 6–0",
@@ -1263,6 +4065,32 @@
           "name": "Tania Varela vs Marie Vogt",
           "dateTime": "2026-11-30T15:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Tania Varela",
+              "country": "EC",
+              "sets": [
+                {
+                  "value": 0
+                },
+                {
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Marie Vogt",
+              "country": "DE",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
           "winnerCountry": "DE",
           "result": "Marie Vogt",
           "score": "6–0 6–1",
@@ -1341,6 +4169,40 @@
           "name": "Darwin Blanch vs Martin Landaluce",
           "dateTime": "2026-12-10T20:40Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Darwin Blanch",
+              "country": "US",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 2
+                },
+                {
+                  "value": 3,
+                  "tiebreak": 4
+                }
+              ]
+            },
+            {
+              "name": "Martin Landaluce",
+              "country": "ES",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 4
+                },
+                {
+                  "value": 4,
+                  "tiebreak": 7
+                }
+              ]
+            }
+          ],
           "winnerCountry": "ES",
           "result": "Martin Landaluce",
           "score": "4–1 4–2 4–3",
@@ -1353,6 +4215,48 @@
           "name": "Joel Josef Schwaerzler vs Federico Cina",
           "dateTime": "2026-12-10T18:35Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Joel Josef Schwaerzler",
+              "country": "AT",
+              "sets": [
+                {
+                  "value": 4,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 4,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 2
+                },
+                {
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "name": "Federico Cina",
+              "country": "IT",
+              "sets": [
+                {
+                  "value": 3,
+                  "tiebreak": 5
+                },
+                {
+                  "value": 3,
+                  "tiebreak": 5
+                },
+                {
+                  "value": 4
+                },
+                {
+                  "value": 1
+                }
+              ]
+            }
+          ],
           "winnerCountry": "AT",
           "result": "Joel Josef Schwaerzler",
           "score": "4–3 4–3 2–4 4–1",
@@ -1365,6 +4269,38 @@
           "name": "Jan Kumstat vs Moise Kouame",
           "dateTime": "2026-12-10T14:35Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Jan Kumstat",
+              "country": "CZ",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 4
+                },
+                {
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "name": "Moise Kouame",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 0
+                },
+                {
+                  "value": 1
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
           "winnerCountry": "CZ",
           "result": "Jan Kumstat",
           "score": "4–0 4–1 4–2",
@@ -1377,6 +4313,40 @@
           "name": "Pierluigi Basile vs Rei Sakamoto",
           "dateTime": "2026-12-10T13:05Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Pierluigi Basile",
+              "country": "IT",
+              "sets": [
+                {
+                  "value": 3,
+                  "tiebreak": 2
+                },
+                {
+                  "value": 2
+                },
+                {
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "name": "Rei Sakamoto",
+              "country": "JP",
+              "sets": [
+                {
+                  "value": 4,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 4
+                },
+                {
+                  "value": 4
+                }
+              ]
+            }
+          ],
           "winnerCountry": "JP",
           "result": "Rei Sakamoto",
           "score": "4–3 4–2 4–1",
@@ -1389,6 +4359,38 @@
           "name": "Joel Josef Schwaerzler vs Martin Landaluce",
           "dateTime": "2026-12-09T20:40Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Joel Josef Schwaerzler",
+              "country": "AT",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 2
+                },
+                {
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "name": "Martin Landaluce",
+              "country": "ES",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 4
+                },
+                {
+                  "value": 4
+                }
+              ]
+            }
+          ],
           "winnerCountry": "ES",
           "result": "Martin Landaluce",
           "score": "4–1 4–2 4–2",
@@ -1401,6 +4403,46 @@
           "name": "Darwin Blanch vs Federico Cina",
           "dateTime": "2026-12-09T18:35Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Darwin Blanch",
+              "country": "US",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 4
+                },
+                {
+                  "value": 4
+                },
+                {
+                  "value": 4,
+                  "tiebreak": 7
+                }
+              ]
+            },
+            {
+              "name": "Federico Cina",
+              "country": "IT",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 2
+                },
+                {
+                  "value": 2
+                },
+                {
+                  "value": 3,
+                  "tiebreak": 5
+                }
+              ]
+            }
+          ],
           "winnerCountry": "US",
           "result": "Darwin Blanch",
           "score": "2–4 4–2 4–2 4–3",
@@ -1413,6 +4455,38 @@
           "name": "Jan Kumstat vs Rei Sakamoto",
           "dateTime": "2026-12-09T15:45Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Jan Kumstat",
+              "country": "CZ",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 4
+                },
+                {
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "name": "Rei Sakamoto",
+              "country": "JP",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 1
+                },
+                {
+                  "value": 1
+                }
+              ]
+            }
+          ],
           "winnerCountry": "CZ",
           "result": "Jan Kumstat",
           "score": "4–1 4–1 4–1",
@@ -1425,6 +4499,54 @@
           "name": "Pierluigi Basile vs Moise Kouame",
           "dateTime": "2026-12-09T13:10Z",
           "status": "post",
+          "players": [
+            {
+              "name": "Pierluigi Basile",
+              "country": "IT",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 4
+                },
+                {
+                  "value": 1
+                },
+                {
+                  "value": 3,
+                  "tiebreak": 9
+                },
+                {
+                  "value": 3,
+                  "tiebreak": 7
+                }
+              ]
+            },
+            {
+              "name": "Moise Kouame",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 2
+                },
+                {
+                  "value": 4
+                },
+                {
+                  "value": 4,
+                  "tiebreak": 11
+                },
+                {
+                  "value": 4,
+                  "tiebreak": 9
+                }
+              ]
+            }
+          ],
           "winnerCountry": "FR",
           "result": "Moise Kouame",
           "score": "2–4 2–4 4–1 4–3 4–3",

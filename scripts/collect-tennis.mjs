@@ -57,6 +57,7 @@ function matchRow(c,tour){
   const detail=state?.description||'';
   return {id:tour+':'+c.id,tour,round:c.round?.displayName||'',name:players.map(p=>p.athlete.displayName).join(' vs '),
     dateTime:c.timeValid===false?null:c.date,status:finished?'post':state?.state||'pre',
+    players:finished?players.map(p=>({name:p.athlete.displayName,country:regions.get(p.athlete.flag?.alt),sets:(p.linescores||[]).map(({value,tiebreak})=>({value,tiebreak}))})):undefined,
     winnerCountry:finished?regions.get(winner?.athlete?.flag?.alt):undefined,
     result:finished?winner?.athlete.displayName||'':'',score:scores.join(' '),detail:/retir|walkover|default/i.test(detail)?detail:''};
 }

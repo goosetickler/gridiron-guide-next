@@ -85,8 +85,10 @@ html:has(#schedule .game-card):not(:has(#schedule :is(.gg-leader-toggle[aria-exp
 #schedule .gg-leader-toggle[aria-expanded="true"]{min-height:40px!important;min-width:70px!important}
 .tennis-result{padding:10px 0;border-bottom:1px solid #ffffff18;line-height:1.4;font-size:.86rem;font-weight:700;overflow-wrap:anywhere}
 .tennis-result .won{color:var(--gg-accent,#6dd6b5)}
-.tennis-result .sets{font-size:.78rem;font-variant-numeric:tabular-nums;word-spacing:4px;color:#d7e4f2}
-.tennis-result .sets span{white-space:nowrap}
+.tennis-result .player{display:grid;align-items:center;gap:3px;color:#b7c6d9;margin-top:4px;grid-template-columns:minmax(0,1fr) var(--sets, )}
+.tennis-result .player.won{color:var(--gg-accent,#6dd6b5)}
+.tennis-result .player b{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tennis-result sup{font-size:.62em;line-height:0}
 </style>
 <style>
 .tennis-history summary{cursor:pointer;text-align:center;color:var(--gg-accent);padding:14px 0;font-size:.82rem;font-weight:700}
@@ -247,7 +249,7 @@ const ggDiscovery=(()=>{
  const key=d=>{const x=new Date(d);return Number.isFinite(+x)?[x.getFullYear(),String(x.getMonth()+1).padStart(2,"0"),String(x.getDate()).padStart(2,"0")].join("-"):""};
  const shift=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return key(x)};
  const monday=d=>shift(d,-((new Date(d+"T12:00:00").getDay()+6)%7));
- const suffix=id=>id==="f1"?".f1db1.":id==="nba"?".broadcast7.":id==="nhl"?".records1.":id==="cfb"?".ranked1.":id==="tennis"?".events6.":["mma","boxing","tennis"].includes(id)?".events2.":".";
+ const suffix=id=>id==="f1"?".f1db1.":id==="nba"?".broadcast7.":id==="nhl"?".records1.":id==="cfb"?".ranked1.":id==="tennis"?".events7.":["mma","boxing","tennis"].includes(id)?".events2.":".";
  const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}};
  function remaining(g,id,now=Date.now()){const status=String(g.status||"").toLowerCase();if(["post","final","completed","canceled","cancelled","postponed"].includes(status))return false;if(id==="f1"){const t=Date.parse(g.dateTime),session=String(g.session||"").toLowerCase();return !Number.isFinite(t)||now<t+(session==="race"?180:session==="sprint"?75:90)*60000}return true}
  function count(rows,id){const seen=new Set();return rows.filter(g=>{const k=g.id||[g.dateTime,g.eventName,g.homeAbbr,g.awayAbbr,g.session].join("|");if(seen.has(k)||!remaining(g,id))return false;seen.add(k);return true}).length}
@@ -332,12 +334,22 @@ $("refreshBtn").onclick=async()=>{
    const tag=f.status==="in"?"LIVE":date?date.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"TBD";
    const info=[g.tour?.includes("/")?f.tour:"",f.round,date?.toLocaleDateString([],{month:"short",day:"numeric"}),f.detail].filter(Boolean).join(" · ");
    if(f.status==="post"){
-     const flag=/^[A-Z]{2}$/.test(f.winnerCountry||"")?String.fromCodePoint(...Array.from(f.winnerCountry,c=>127397+c.charCodeAt(0)))+" ":"";
-     const matchup=f.name.split(" vs ").map(name=>name===f.result
-       ?'<strong class="won" aria-label="'+esc(name+', winner')+'">'+flag+esc(name)+'</strong>'
-       :esc(name)).join(' <span class="gg-event-session">vs</span> ');
-     const sets=(f.score||"").split(" ").filter(Boolean).map(set=>'<span>'+esc(set)+'</span>').join(" ");
-     return '<div class="tennis-result"><div class="gg-event-session">'+esc(info)+'</div>'+matchup+(sets?'<div class="sets">'+sets+'</div>':"")+'</div>';
+     const pairs=(f.score||"").split(" ").filter(Boolean).map(v=>v.split(/[–-]/));
+     const players=f.players||f.name.split(" vs ").map(name=>({
+       name,country:name===f.result?f.winnerCountry:null,
+       sets:pairs.map(pair=>({value:pair[name===f.result?0:1]}))
+     }));
+     const n=Math.max(0,...players.map(p=>p.sets.length));
+     const rows=players.map(p=>{
+       const won=p.name===f.result;
+       const flag=/^[A-Z]{2}$/.test(p.country||"")?String.fromCodePoint(...Array.from(p.country,c=>127397+c.charCodeAt(0)))+" ":"";
+       const scores=Array.from({length:n},(_,i)=>{
+         const set=p.sets[i];
+         return '<b>'+esc(String(set?.value??""))+(set?.tiebreak!=null?'<sup>'+esc(String(set.tiebreak))+'</sup>':"")+'</b>';
+       }).join("");
+       return '<div class="player'+(won?' won':'')+'"><span'+(won?' aria-label="'+esc(p.name+', winner')+'"':'')+'>'+flag+esc(p.name)+'</span>'+scores+'</div>';
+     }).join("");
+     return '<div class="tennis-result" style="--sets:'+(n?'repeat('+n+',1.4rem)':'')+'"><div class="gg-event-session">'+esc(info)+'</div>'+rows+'</div>';
    }
    return '<div class="fantasy-player gg-event-stat-row"><span class="fantasy-tag gg-event-time">'+esc(tag)+'</span><div class="gg-event-stat-text"><div class="gg-event-session">'+esc(info)+'</div><div class="fantasy-player-name">'+esc(f.name)+'</div>'+'</div></div>';
  }
