@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T04:28:57.455Z",
+  "generatedAt": "2026-12-11T07:47:31.953Z",
   "games": [
     {
       "id": "tennis/wta:867-2026",
@@ -11,7 +11,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Buenos Aires, Argentina",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [],
       "reportedNetworks": [],
       "matches": [
@@ -1392,7 +1392,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Angers, France",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
@@ -2682,7 +2682,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Quito, Ecuador",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
@@ -4112,7 +4112,7 @@
       "tour": "ATP",
       "category": "",
       "venue": "Reggio Calabria, Italy",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis TV"
       ],
@@ -4570,7 +4570,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Limoges, France",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
@@ -4591,7 +4591,7 @@
       "tour": "ATP/WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis TV",
         "Tennis Channel App"
@@ -4614,7 +4614,7 @@
       "tour": "ATP",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis TV"
       ],
@@ -4635,7 +4635,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
@@ -4656,7 +4656,7 @@
       "tour": "ATP/WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis TV",
         "Tennis Channel App"
@@ -4679,7 +4679,7 @@
       "tour": "ATP/WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis TV",
         "Tennis Channel App"
@@ -4702,7 +4702,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis Channel App"
       ],
@@ -4724,7 +4724,7 @@
       "tour": "ATP/WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [],
       "reportedNetworks": [],
       "matches": [],
@@ -4740,7 +4740,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
@@ -4761,7 +4761,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis Channel App"
       ],
@@ -4783,7 +4783,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis Channel App"
       ],
@@ -4805,7 +4805,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [],
       "reportedNetworks": [],
       "matches": [],
@@ -4821,7 +4821,7 @@
       "tour": "ATP",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis TV"
       ],
@@ -4842,7 +4842,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [],
       "reportedNetworks": [],
       "matches": [],
@@ -4858,7 +4858,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
@@ -4879,7 +4879,7 @@
       "tour": "ATP",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis TV"
       ],
@@ -4900,7 +4900,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis Channel App"
       ],
@@ -4922,7 +4922,7 @@
       "tour": "ATP",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis TV"
       ],
@@ -4943,7 +4943,7 @@
       "tour": "ATP",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis TV"
       ],
@@ -4964,7 +4964,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [],
       "reportedNetworks": [],
       "matches": [],
@@ -4980,7 +4980,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [],
       "reportedNetworks": [],
       "matches": [],
@@ -4996,7 +4996,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [],
       "reportedNetworks": [],
       "matches": [],
@@ -5012,7 +5012,7 @@
       "tour": "ATP/WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis TV",
         "Tennis Channel App"
@@ -5035,7 +5035,7 @@
       "tour": "ATP",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis TV"
       ],
@@ -5056,7 +5056,7 @@
       "tour": "ATP",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis TV"
       ],
@@ -5077,7 +5077,7 @@
       "tour": "ATP",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis TV"
       ],
@@ -5098,7 +5098,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [],
       "reportedNetworks": [],
       "matches": [],
@@ -5114,7 +5114,7 @@
       "tour": "ATP",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis TV"
       ],
@@ -5135,7 +5135,7 @@
       "tour": "ATP",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis TV"
       ],
@@ -5156,7 +5156,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [],
       "reportedNetworks": [],
       "matches": [],
@@ -5172,7 +5172,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis Channel App"
       ],
@@ -5194,7 +5194,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
@@ -5215,7 +5215,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [],
       "reportedNetworks": [],
       "matches": [],
@@ -5231,7 +5231,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [],
       "reportedNetworks": [],
       "matches": [],
@@ -5247,7 +5247,7 @@
       "tour": "ATP/WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "Tennis TV"
       ],
@@ -5268,7 +5268,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261126-20270310&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261127-20270311&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
