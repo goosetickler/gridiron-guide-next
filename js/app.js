@@ -3286,7 +3286,8 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       if(kind==="week"){
         buildScheduleWeeks();
         const orderedWeeks=[...scheduleWeeks];
-        menu.innerHTML=orderedWeeks.map(w=>`<button type="button" data-nav-week="${escapeHtml(w.key)}" class="${w.key===selectedScheduleWeek?"active":""}">${escapeHtml(nflWeekSelectorLabel(w))}</button>`).join("");
+        const currentWeekKey = findCurrentScheduleWeek()?.key;
+        menu.innerHTML=orderedWeeks.map(w=>`<button type="button" data-nav-week="${escapeHtml(w.key)}"${w.key===currentWeekKey?' aria-current="date"':''} class="${w.key===selectedScheduleWeek?"active":""}">${escapeHtml(nflWeekSelectorLabel(w))}</button>`).join("");
         const selected=menu.querySelector(".active");
         if(selected)requestAnimationFrame(()=>{menu.scrollTop=Math.max(0,selected.offsetTop-8);});
       }
