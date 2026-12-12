@@ -1,7 +1,236 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T07:47:31.670Z",
+  "generatedAt": "2026-12-12T04:18:42.878Z",
   "games": [
+    {
+      "id": "mma/pfl:600061421",
+      "dateTime": "2026-11-14T14:00Z",
+      "eventName": "PFL Dubai: Nemkov vs. Bilostenniy",
+      "status": "post",
+      "venue": "Coca-Cola Arena",
+      "fights": [
+        {
+          "name": "Jacinta Austin vs Aleksandra Savicheva",
+          "result": "Aleksandra Savicheva",
+          "detail": "Final"
+        },
+        {
+          "name": "Styve Ngono vs Khabib Nabiev",
+          "result": "Khabib Nabiev",
+          "detail": "Final"
+        },
+        {
+          "name": "Rhys McKee vs Ernesto Rodriguez",
+          "result": "Ernesto Rodriguez",
+          "detail": "Final"
+        },
+        {
+          "name": "Denis Goltsov vs Maxwell Djantou Nana",
+          "result": "Denis Goltsov",
+          "detail": "Final"
+        },
+        {
+          "name": "Adam Borics vs Khasan Magomedsharipov",
+          "result": "Adam Borics",
+          "detail": "Final"
+        },
+        {
+          "name": "Alexei Pergande vs Akhmed Magomedov",
+          "result": "Akhmed Magomedov",
+          "detail": "Final"
+        },
+        {
+          "name": "Saygid Izagakhmaev vs David Martinez",
+          "result": "Saygid Izagakhmaev",
+          "detail": "Final"
+        },
+        {
+          "name": "Shem Rock vs Connor Hughes",
+          "result": "Connor Hughes",
+          "detail": "Final"
+        },
+        {
+          "name": "Nawras Abzakh vs Lewis McGrillen",
+          "result": "Lewis McGrillen",
+          "detail": "Final"
+        },
+        {
+          "name": "Sergio Pettis vs Joji Goto",
+          "result": "Joji Goto",
+          "detail": "Final"
+        },
+        {
+          "name": "Oleg Popov vs Pouya Rahmani",
+          "result": "Oleg Popov",
+          "detail": "Final"
+        },
+        {
+          "name": "Patrick Habirora vs Omar El Dafrawy",
+          "result": "Patrick Habirora",
+          "detail": "Final"
+        },
+        {
+          "name": "Vadim Nemkov vs Sergei Bilostenniy",
+          "result": "Sergei Bilostenniy",
+          "detail": "Final"
+        }
+      ],
+      "networks": [
+        "ESPN+"
+      ],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/pfl/scoreboard?dates=20261108-20270213&limit=200"
+    },
+    {
+      "id": "mma/ufc:600061400",
+      "dateTime": "2026-11-14T22:00Z",
+      "eventName": "UFC 334: Gane vs. Hokit",
+      "status": "post",
+      "venue": "Madison Square Garden",
+      "fights": [
+        {
+          "name": "Evan Elder vs Samuel Sanches",
+          "result": "Evan Elder",
+          "detail": "Final"
+        },
+        {
+          "name": "Alatengheili vs Juan Diaz",
+          "result": "Juan Diaz",
+          "detail": "Final"
+        },
+        {
+          "name": "Macy Chiasson vs Bia Mesquita",
+          "result": "Bia Mesquita",
+          "detail": "Final"
+        },
+        {
+          "name": "Jared Gordon vs Melquizael Costa",
+          "result": "Melquizael Costa",
+          "detail": "Final"
+        },
+        {
+          "name": "Cesar Almeida vs Donte Johnson",
+          "result": "Cesar Almeida",
+          "detail": "Final"
+        },
+        {
+          "name": "Jim Miller vs Terrance McKinney",
+          "result": "Terrance McKinney",
+          "detail": "Final"
+        },
+        {
+          "name": "Drew Dober vs Chris Duncan",
+          "result": "Chris Duncan",
+          "detail": "Final"
+        },
+        {
+          "name": "Stephen Thompson vs Charles Radtke",
+          "result": "Stephen Thompson",
+          "detail": "Final"
+        },
+        {
+          "name": "Luis Gurule vs Bilal Hasan",
+          "result": "Luis Gurule",
+          "detail": "Final"
+        },
+        {
+          "name": "Kevin Holland vs Uroš Medić",
+          "result": "",
+          "detail": "Final"
+        },
+        {
+          "name": "Caio Borralho vs Yousri Belgaroui",
+          "result": "Caio Borralho",
+          "detail": "Final"
+        },
+        {
+          "name": "Amanda Nunes vs Kayla Harrison",
+          "result": "Kayla Harrison",
+          "detail": "Final"
+        },
+        {
+          "name": "Josh Hokit vs Ciryl Gane",
+          "result": "Ciryl Gane",
+          "detail": "Final"
+        }
+      ],
+      "networks": [
+        "Paramount+"
+      ],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261108-20270213&limit=200"
+    },
+    {
+      "id": "mma/ufc:600061665",
+      "dateTime": "2026-11-21T15:00Z",
+      "eventName": "UFC Fight Night: Procházka vs. Stirling",
+      "status": "post",
+      "venue": "ABHA Arena",
+      "fights": [
+        {
+          "name": "Shoaib Yousaf vs John Mitchell",
+          "result": "John Mitchell",
+          "detail": "Final"
+        },
+        {
+          "name": "Diyar Nurgozhay vs Alik Lorenz",
+          "result": "Diyar Nurgozhay",
+          "detail": "Final"
+        },
+        {
+          "name": "Nikolas Motta vs Dom Mar Fan",
+          "result": "Dom Mar Fan",
+          "detail": "Final"
+        },
+        {
+          "name": "Jake Matthews vs Tahir Abdullayev",
+          "result": "Tahir Abdullayev",
+          "detail": "Final"
+        },
+        {
+          "name": "Amir Albazi vs Alessandro Costa",
+          "result": "Amir Albazi",
+          "detail": "Final"
+        },
+        {
+          "name": "Shamil Gaziev vs Tallison Teixeira",
+          "result": "Tallison Teixeira",
+          "detail": "Final"
+        },
+        {
+          "name": "Aleksandre Topuria vs Santiago Luna",
+          "result": "Santiago Luna",
+          "detail": "Final"
+        },
+        {
+          "name": "Jared Cannonier vs Ikram Aliskerov",
+          "result": "Ikram Aliskerov",
+          "detail": "Final"
+        },
+        {
+          "name": "Kyoji Horiguchi vs Asu Almabayev",
+          "result": "Kyoji Horiguchi",
+          "detail": "Final"
+        },
+        {
+          "name": "Brian Ortega vs Dan Hooker",
+          "result": "Dan Hooker",
+          "detail": "Final"
+        },
+        {
+          "name": "Aljamain Sterling vs Kevin Vallejos",
+          "result": "Kevin Vallejos",
+          "detail": "Final"
+        },
+        {
+          "name": "Jiří Procházka vs Navajo Stirling",
+          "result": "Navajo Stirling",
+          "detail": "Final"
+        }
+      ],
+      "networks": [
+        "Paramount+"
+      ],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261108-20270213&limit=200"
+    },
     {
       "id": "mma:2026-12-05T15:00:00.000Z:ufc-fight-night-adesanya-vs-magomedov",
       "dateTime": "2026-12-05T15:00Z",
@@ -166,7 +395,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261204-20270311&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261108-20270213&limit=200"
     },
     {
       "id": "mma:2026-12-12T22:00:00.000Z:ufc-335-oliveira-vs-lopes",
@@ -244,7 +473,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261204-20270311&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261108-20270213&limit=200"
     },
     {
       "id": "mma:2026-12-19T16:00:00.000Z:pfl-lyon-lapilus-vs-mckee",
@@ -327,7 +556,7 @@
       "networks": [
         "ESPN+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/pfl/scoreboard?dates=20261204-20270311&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/pfl/scoreboard?dates=20261108-20270213&limit=200"
     },
     {
       "id": "mma:2027-01-16T23:00:00.000Z:ufc-fight-night-rodriguez-vs-garcia",
@@ -405,7 +634,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261204-20270311&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261108-20270213&limit=200"
     },
     {
       "id": "mma:2027-01-23T23:00:00.000Z:ufc-fight-night-bonfim-vs-brady",
@@ -473,7 +702,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261204-20270311&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261108-20270213&limit=200"
     },
     {
       "id": "mma:2027-01-30T23:00:00.000Z:ufc-336-van-vs-kape",
@@ -531,7 +760,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261204-20270311&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261108-20270213&limit=200"
     },
     {
       "id": "mma:2027-02-06T19:00:00.000Z:ufc-fight-night-salkilld-vs-saint-denis",
@@ -599,100 +828,12 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261204-20270311&limit=200"
-    },
-    {
-      "id": "mma/ufc:600062901",
-      "dateTime": "2027-02-13T20:00Z",
-      "eventName": "UFC Fight Night: Pyfer vs. Nickal",
-      "status": "pre",
-      "venue": "Rocket Arena",
-      "fights": [
-        {
-          "name": "Ryan Loder vs Cezary Oleksiejczuk",
-          "result": "",
-          "detail": "Sat, February 13th at 3:00 PM EST"
-        },
-        {
-          "name": "Ollie Schmid vs Sean King III",
-          "result": "",
-          "detail": "Sat, February 13th at 5:00 PM EST"
-        },
-        {
-          "name": "Alex Perez vs Mitch Raposo",
-          "result": "",
-          "detail": "Sat, February 13th at 5:00 PM EST"
-        },
-        {
-          "name": "Manolo Zecchini vs Taner Trembley",
-          "result": "",
-          "detail": "Sat, February 13th at 5:00 PM EST"
-        },
-        {
-          "name": "Thomas Petersen vs Jovan Leka",
-          "result": "",
-          "detail": "Sat, February 13th at 5:00 PM EST"
-        },
-        {
-          "name": "Cody Garbrandt vs Carlos Vera",
-          "result": "",
-          "detail": "Sat, February 13th at 5:00 PM EST"
-        },
-        {
-          "name": "Joe Pyfer vs Bo Nickal",
-          "result": "",
-          "detail": "Sat, February 13th at 5:00 PM EST"
-        }
-      ],
-      "networks": [
-        "Paramount+"
-      ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261204-20270311&limit=200"
-    },
-    {
-      "id": "mma:2027-02-13T23:00:00.000Z:ufc-fight-night-pyfer-vs-nickal",
-      "dateTime": "2027-02-13T23:00:00.000Z",
-      "eventName": "UFC Fight Night: Pyfer vs. Nickal",
-      "status": "pre",
-      "venue": "",
-      "fights": [],
-      "networks": [
-        "Paramount+"
-      ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261126-20270225&limit=200"
-    },
-    {
-      "id": "mma:2027-02-20T23:00:00.000Z:ufc-337",
-      "dateTime": "2027-02-20T22:00Z",
-      "eventName": "UFC 337",
-      "status": "pre",
-      "venue": "Kia Center",
-      "fights": [
-        {
-          "name": "TBA vs Opponent TBA",
-          "result": "",
-          "detail": "Sat, February 20th at 5:00 PM EST"
-        },
-        {
-          "name": "TBA vs Opponent TBA",
-          "result": "",
-          "detail": "Sat, February 20th at 7:00 PM EST"
-        },
-        {
-          "name": "TBA vs Opponent TBA",
-          "result": "",
-          "detail": "Sat, February 20th at 9:00 PM EST"
-        }
-      ],
-      "networks": [
-        "Paramount+"
-      ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261204-20270311&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261108-20270213&limit=200"
     }
   ],
   "coverage": {
-    "total": 9,
-    "confirmed": 9,
+    "total": 11,
+    "confirmed": 11,
     "percent": 100
   }
 }

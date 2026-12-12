@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T07:47:29.404Z",
+  "generatedAt": "2026-12-12T04:18:39.223Z",
   "games": [
     {
       "id": "401909326",
@@ -1652,24 +1652,24 @@
       ]
     },
     {
-      "id": "401910134",
-      "dateTime": "2026-12-19T00:00Z",
-      "home": "MIA",
-      "away": "LAC",
-      "broadcasts": [
-        "Prime Video"
-      ],
-      "sources": [
-        "ESPN scoreboard/summary"
-      ]
-    },
-    {
       "id": "401910135",
       "dateTime": "2026-12-19T00:00Z",
       "home": "WSH",
       "away": "NY",
       "broadcasts": [
         "MNMT"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910139",
+      "dateTime": "2026-12-19T00:00Z",
+      "home": "TOR",
+      "away": "GS",
+      "broadcasts": [
+        "Prime Video"
       ],
       "sources": [
         "ESPN scoreboard/summary"
@@ -1711,11 +1711,14 @@
       ]
     },
     {
-      "id": "401910139",
-      "dateTime": "2026-12-19T00:30Z",
-      "home": "TOR",
-      "away": "GS",
-      "broadcasts": [],
+      "id": "401910134",
+      "dateTime": "2026-12-19T01:00Z",
+      "home": "MIA",
+      "away": "LAC",
+      "broadcasts": [
+        "ClipperVision",
+        "Prime Video"
+      ],
       "sources": [
         "ESPN scoreboard/summary"
       ]
@@ -2084,11 +2087,51 @@
       "sources": [
         "ESPN scoreboard/summary"
       ]
+    },
+    {
+      "id": "401910169",
+      "dateTime": "2026-12-23T00:00Z",
+      "home": "WSH",
+      "away": "TOR",
+      "broadcasts": [
+        "MNMT"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910170",
+      "dateTime": "2026-12-23T01:00Z",
+      "home": "OKC",
+      "away": "DET",
+      "broadcasts": [
+        "NBC",
+        "KSBI",
+        "Thunder App"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910171",
+      "dateTime": "2026-12-23T03:30Z",
+      "home": "GS",
+      "away": "DAL",
+      "broadcasts": [
+        "NBC",
+        "KFAA-TV",
+        "MavsTV"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
     }
   ],
   "coverage": {
-    "total": 93,
-    "confirmed": 72,
-    "percent": 77
+    "total": 96,
+    "confirmed": 76,
+    "percent": 79
   }
 }

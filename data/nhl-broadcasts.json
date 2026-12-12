@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T07:47:31.400Z",
+  "generatedAt": "2026-12-12T04:18:42.620Z",
   "games": [
     {
       "id": "2026020400",
@@ -4706,11 +4706,141 @@
       "sources": [
         "NHL schedule API"
       ]
+    },
+    {
+      "id": "2026020547",
+      "dateTime": "2026-12-17T00:30:00Z",
+      "home": "PHI",
+      "away": "NYR",
+      "broadcasts": [
+        "TNT",
+        "truTV",
+        "HBO MAX"
+      ],
+      "feeds": [
+        {
+          "network": "TNT",
+          "country": "US",
+          "market": "N"
+        },
+        {
+          "network": "truTV",
+          "country": "US",
+          "market": "N"
+        },
+        {
+          "network": "HBO MAX",
+          "country": "US",
+          "market": "N"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020548",
+      "dateTime": "2026-12-17T02:00:00Z",
+      "home": "COL",
+      "away": "NYI",
+      "broadcasts": [
+        "KUSA",
+        "ALT",
+        "MSGSN",
+        "KTVD"
+      ],
+      "feeds": [
+        {
+          "network": "KUSA",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "ALT",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "MSGSN",
+          "country": "US",
+          "market": "A"
+        },
+        {
+          "network": "KTVD",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020549",
+      "dateTime": "2026-12-17T02:00:00Z",
+      "home": "ANA",
+      "away": "VAN",
+      "broadcasts": [
+        "Prime",
+        "FOXLA+",
+        "Prime Video"
+      ],
+      "feeds": [
+        {
+          "network": "Prime",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "FOXLA+",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "Prime Video",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020550",
+      "dateTime": "2026-12-17T03:00:00Z",
+      "home": "VGK",
+      "away": "SJS",
+      "broadcasts": [
+        "TNT",
+        "truTV",
+        "HBO MAX"
+      ],
+      "feeds": [
+        {
+          "network": "TNT",
+          "country": "US",
+          "market": "N"
+        },
+        {
+          "network": "truTV",
+          "country": "US",
+          "market": "N"
+        },
+        {
+          "network": "HBO MAX",
+          "country": "US",
+          "market": "N"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
     }
   ],
   "coverage": {
-    "total": 51,
-    "confirmed": 50,
+    "total": 52,
+    "confirmed": 51,
     "percent": 98
   }
 }
