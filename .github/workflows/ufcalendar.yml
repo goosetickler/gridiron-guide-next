@@ -1,0 +1,72 @@
+name: Verify MMA schedule with UFCalendar
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 17 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: ufcalendar-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Compare UFC and PFL first bell times
+        env:
+          UFCALENDAR_API_KEY: ${{ secrets.UFCALENDAR_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request, urllib.error
+          from datetime import datetime
+          from pathlib import Path
+
+          key = os.environ["UFCALENDAR_API_KEY"].strip()
+          if not key:
+              sys.exit("Missing UFCALENDAR_API_KEY repository secret")
+          request = urllib.request.Request("https://api.ufcalendar.com/v1/events?status=upcoming",
+              headers={"Authorization": "Bearer " + key, "Accept": "application/json"})
+          try:
+              with urllib.request.urlopen(request, timeout=25) as response:
+                  events = json.load(response)["data"]
+          except urllib.error.HTTPError as error:
+              sys.exit(f"UFCalendar HTTP {error.code}")
+          if not isinstance(events, list) or not events:
+              sys.exit("No upcoming events returned")
+
+          def stamp(value):
+              return datetime.fromisoformat(value.replace("Z", "+00:00"))
+          games = json.loads(Path("data/mma-events.json").read_text())["games"]
+          checked = 0
+          report = ["## UFCalendar first bell check", "Times are compared with the app schedule, not main-card times.", ""]
+          for event in events:
+              org = event.get("org")
+              if isinstance(org, dict):
+                  org = org.get("slug")
+              promotion = str(org or "").upper()
+              if promotion not in ("UFC", "PFL") or not event.get("starts_at"):
+                  continue
+              start = stamp(event["starts_at"])
+              checked += 1
+              candidates = [g for g in games if g["eventName"].upper().startswith(promotion)
+                  and abs((stamp(g["dateTime"]) - start).total_seconds()) < 43200]
+              offsets = {round((stamp(g["dateTime"]) - start).total_seconds()/60) for g in candidates}
+              if offsets == {0}:
+                  result = "matched"
+              elif len(offsets) == 1:
+                  result = f"app offset {offsets.pop():+d} minutes"
+              else:
+                  result = "multiple possible matches" if offsets else "no nearby app event"
+              line = f"{promotion} {start.date()} UTC — {result}"
+              report.append("- " + line)
+              if result != "matched":
+                  print("::warning::" + line)
+          if not checked:
+              sys.exit("No dated UFC or PFL events found on the first page")
+          Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(report) + "\n")
+          print(f"Compared {checked} events using one UFCalendar request")
+          PY
