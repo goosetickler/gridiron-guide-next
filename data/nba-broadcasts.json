@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T07:50:42.462Z",
+  "generatedAt": "2026-12-13T02:59:42.478Z",
   "games": [
     {
       "id": "401909326",
@@ -2127,11 +2127,196 @@
       "sources": [
         "ESPN scoreboard/summary"
       ]
+    },
+    {
+      "id": "401910172",
+      "dateTime": "2026-12-24T00:00Z",
+      "home": "ATL",
+      "away": "DET",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910173",
+      "dateTime": "2026-12-24T00:00Z",
+      "home": "ORL",
+      "away": "CHA",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910174",
+      "dateTime": "2026-12-24T00:00Z",
+      "home": "WSH",
+      "away": "CLE",
+      "broadcasts": [
+        "MNMT"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910175",
+      "dateTime": "2026-12-24T00:30Z",
+      "home": "BOS",
+      "away": "POR",
+      "broadcasts": [
+        "BlazerVision"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910176",
+      "dateTime": "2026-12-24T00:30Z",
+      "home": "BKN",
+      "away": "SA",
+      "broadcasts": [
+        "DAZN (YES)"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910177",
+      "dateTime": "2026-12-24T00:30Z",
+      "home": "MIA",
+      "away": "CHI",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910178",
+      "dateTime": "2026-12-24T00:30Z",
+      "home": "NY",
+      "away": "UTAH",
+      "broadcasts": [
+        "KJZZ-TV",
+        "Jazz+"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910179",
+      "dateTime": "2026-12-24T00:30Z",
+      "home": "PHI",
+      "away": "HOU",
+      "broadcasts": [
+        "Prime Video"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910180",
+      "dateTime": "2026-12-24T01:00Z",
+      "home": "MEM",
+      "away": "TOR",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910181",
+      "dateTime": "2026-12-24T01:00Z",
+      "home": "MIL",
+      "away": "MIN",
+      "broadcasts": [
+        "MyMi",
+        "Bucks App",
+        "DAZN MIN"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910182",
+      "dateTime": "2026-12-24T01:00Z",
+      "home": "NO",
+      "away": "OKC",
+      "broadcasts": [
+        "KSBI",
+        "Thunder App",
+        "GCSEN",
+        "Pelicans.com"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910183",
+      "dateTime": "2026-12-24T02:00Z",
+      "home": "PHX",
+      "away": "IND",
+      "broadcasts": [
+        "Suns Live",
+        "Arizona's Family CBS5",
+        "KPHE",
+        "KPHO",
+        "DAZN IND"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910184",
+      "dateTime": "2026-12-24T03:00Z",
+      "home": "LAL",
+      "away": "DEN",
+      "broadcasts": [
+        "Prime Video",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910185",
+      "dateTime": "2026-12-24T03:00Z",
+      "home": "SAC",
+      "away": "DAL",
+      "broadcasts": [
+        "KFAA-TV",
+        "MavsTV"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910186",
+      "dateTime": "2026-12-24T03:30Z",
+      "home": "LAC",
+      "away": "GS",
+      "broadcasts": [
+        "ClipperVision"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
     }
   ],
   "coverage": {
-    "total": 96,
-    "confirmed": 76,
-    "percent": 79
+    "total": 98,
+    "confirmed": 78,
+    "percent": 80
   }
 }

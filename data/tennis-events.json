@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T07:50:44.997Z",
+  "generatedAt": "2026-12-13T02:59:45.241Z",
   "games": [
     {
       "id": "tennis/atp:339-2026",
@@ -11,7 +11,7 @@
       "tour": "ATP",
       "category": "",
       "venue": "Turin, Italy",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261122-20270111&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261121-20270110&limit=200",
       "networks": [
         "Tennis TV"
       ],
@@ -637,7 +637,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Colina, Chile",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261122-20270111&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261121-20270110&limit=200",
       "networks": [],
       "reportedNetworks": [],
       "matches": [
@@ -2062,7 +2062,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Buenos Aires, Argentina",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261122-20270111&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261121-20270110&limit=200",
       "networks": [],
       "reportedNetworks": [],
       "matches": [
@@ -3443,7 +3443,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Angers, France",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261122-20270111&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261121-20270110&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
@@ -4733,7 +4733,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Quito, Ecuador",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261122-20270111&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261121-20270110&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
@@ -6163,18 +6163,18 @@
       "tour": "ATP",
       "category": "",
       "venue": "Reggio Calabria, Italy",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261122-20270111&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261121-20270110&limit=200",
       "networks": [
         "Tennis TV"
       ],
       "reportedNetworks": [],
       "matches": [
         {
-          "id": "ATP:187763",
+          "id": "ATP:187768",
           "tour": "ATP",
-          "round": "Semifinal",
-          "name": "Rei Sakamoto vs Martin Landaluce",
-          "dateTime": "2026-12-12T18:00Z",
+          "round": "Final",
+          "name": "Darwin Blanch vs Martin Landaluce",
+          "dateTime": "2026-12-13T16:00Z",
           "status": "pre",
           "result": "",
           "score": "",
@@ -6185,10 +6185,105 @@
           "tour": "ATP",
           "round": "Semifinal",
           "name": "Darwin Blanch vs Jan Kumstat",
-          "dateTime": "2026-12-12T19:30Z",
-          "status": "pre",
-          "result": "",
-          "score": "",
+          "dateTime": "2026-12-12T20:10Z",
+          "status": "post",
+          "players": [
+            {
+              "name": "Darwin Blanch",
+              "country": "US",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 4
+                },
+                {
+                  "value": 4,
+                  "tiebreak": 9
+                },
+                {
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "name": "Jan Kumstat",
+              "country": "CZ",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 1
+                },
+                {
+                  "value": 3,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 2
+                }
+              ]
+            }
+          ],
+          "winnerCountry": "US",
+          "result": "Darwin Blanch",
+          "score": "1–4 4–1 4–3 4–2",
+          "detail": ""
+        },
+        {
+          "id": "ATP:187763",
+          "tour": "ATP",
+          "round": "Semifinal",
+          "name": "Rei Sakamoto vs Martin Landaluce",
+          "dateTime": "2026-12-12T18:05Z",
+          "status": "post",
+          "players": [
+            {
+              "name": "Rei Sakamoto",
+              "country": "JP",
+              "sets": [
+                {
+                  "value": 0
+                },
+                {
+                  "value": 4,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 2
+                },
+                {
+                  "value": 3,
+                  "tiebreak": 4
+                }
+              ]
+            },
+            {
+              "name": "Martin Landaluce",
+              "country": "ES",
+              "sets": [
+                {
+                  "value": 4
+                },
+                {
+                  "value": 3,
+                  "tiebreak": 4
+                },
+                {
+                  "value": 4
+                },
+                {
+                  "value": 4,
+                  "tiebreak": 7
+                }
+              ]
+            }
+          ],
+          "winnerCountry": "ES",
+          "result": "Martin Landaluce",
+          "score": "4–0 3–4 4–2 4–3",
           "detail": ""
         },
         {
@@ -6785,18 +6880,195 @@
     {
       "id": "tennis/wta:504-2026",
       "eventName": "Open BLS de Limoges",
-      "dateTime": "2026-12-14T05:00Z",
-      "startDate": "2026-12-14",
+      "dateTime": "2026-12-13T05:00Z",
+      "startDate": "2026-12-13",
       "endDate": "2026-12-20",
       "tour": "WTA",
       "category": "",
       "venue": "Limoges, France",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261122-20270111&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261121-20270110&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
       "reportedNetworks": [],
-      "matches": [],
+      "matches": [
+        {
+          "id": "WTA:187603",
+          "tour": "WTA",
+          "round": "Round 1",
+          "name": "Lucie Nguyen Tan vs Joanna Garland",
+          "dateTime": null,
+          "status": "pre",
+          "result": "",
+          "score": "",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187601",
+          "tour": "WTA",
+          "round": "Round 1",
+          "name": "Lucrezia Stefanini vs Jenny Lim",
+          "dateTime": null,
+          "status": "pre",
+          "result": "",
+          "score": "",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187600",
+          "tour": "WTA",
+          "round": "Round 1",
+          "name": "Maria Timofeeva vs Emma Lene",
+          "dateTime": null,
+          "status": "pre",
+          "result": "",
+          "score": "",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187599",
+          "tour": "WTA",
+          "round": "Round 1",
+          "name": "Julia Avdeeva vs Zhang Shuai",
+          "dateTime": null,
+          "status": "pre",
+          "result": "",
+          "score": "",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187596",
+          "tour": "WTA",
+          "round": "Round 1",
+          "name": "Jil Teichmann vs Alice Tubello",
+          "dateTime": null,
+          "status": "pre",
+          "result": "",
+          "score": "",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187595",
+          "tour": "WTA",
+          "round": "Round 1",
+          "name": "Gina Feistel vs Greet Minnen",
+          "dateTime": null,
+          "status": "pre",
+          "result": "",
+          "score": "",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187593",
+          "tour": "WTA",
+          "round": "Round 1",
+          "name": "Tamara Korpatsch vs Anna-Lena Friedsam",
+          "dateTime": null,
+          "status": "pre",
+          "result": "",
+          "score": "",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187592",
+          "tour": "WTA",
+          "round": "Round 1",
+          "name": "Weronika Falkowska vs Ekaterina Alexandrova",
+          "dateTime": null,
+          "status": "pre",
+          "result": "",
+          "score": "",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187590",
+          "tour": "WTA",
+          "round": "Round 1",
+          "name": "Polina Iatcenko vs Mia Ristic",
+          "dateTime": null,
+          "status": "pre",
+          "result": "",
+          "score": "",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187589",
+          "tour": "WTA",
+          "round": "Round 1",
+          "name": "Ekaterine Gorgodze vs Samira De Stefano",
+          "dateTime": null,
+          "status": "pre",
+          "result": "",
+          "score": "",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187588",
+          "tour": "WTA",
+          "round": "Round 1",
+          "name": "Jessika Ponchet vs Amandine Monnot",
+          "dateTime": null,
+          "status": "pre",
+          "result": "",
+          "score": "",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187594",
+          "tour": "WTA",
+          "round": "Round 1",
+          "name": "Elsa Jacquemot vs Sara Sorribes Tormo",
+          "dateTime": null,
+          "status": "pre",
+          "result": "",
+          "score": "",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187766",
+          "tour": "WTA",
+          "round": "Qualifying Final",
+          "name": "Min Liu vs Aneta Kucmova",
+          "dateTime": "2026-12-13T09:30Z",
+          "status": "pre",
+          "result": "",
+          "score": "",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187765",
+          "tour": "WTA",
+          "round": "Qualifying Final",
+          "name": "Liv Boulard vs Mina Hodzic",
+          "dateTime": "2026-12-13T11:00Z",
+          "status": "pre",
+          "result": "",
+          "score": "",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187764",
+          "tour": "WTA",
+          "round": "Qualifying Final",
+          "name": "Ekaterina Kazionova vs Aneta Laboutkova",
+          "dateTime": "2026-12-13T12:30Z",
+          "status": "pre",
+          "result": "",
+          "score": "",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187767",
+          "tour": "WTA",
+          "round": "Qualifying Final",
+          "name": "Tina Nadine Smith vs Diana Martynov",
+          "dateTime": "2026-12-13T14:00Z",
+          "status": "pre",
+          "result": "",
+          "score": "",
+          "detail": ""
+        }
+      ],
       "fights": [],
       "rightsSource": "https://www.wtatennis.com/streaming/125",
       "broadcastConfidence": "rights",
@@ -6812,7 +7084,7 @@
       "tour": "ATP/WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261122-20270111&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261121-20270110&limit=200",
       "networks": [
         "Tennis TV",
         "Tennis Channel App"
@@ -6835,7 +7107,7 @@
       "tour": "ATP",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261122-20270111&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261121-20270110&limit=200",
       "networks": [
         "Tennis TV"
       ],
@@ -6856,7 +7128,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261122-20270111&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261121-20270110&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
@@ -6877,7 +7149,7 @@
       "tour": "ATP/WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261122-20270111&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261121-20270110&limit=200",
       "networks": [
         "Tennis TV",
         "Tennis Channel App"
@@ -6900,7 +7172,7 @@
       "tour": "ATP/WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261122-20270111&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261121-20270110&limit=200",
       "networks": [
         "Tennis TV",
         "Tennis Channel App"
@@ -6923,7 +7195,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261122-20270111&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261121-20270110&limit=200",
       "networks": [
         "Tennis Channel App"
       ],
@@ -6945,7 +7217,7 @@
       "tour": "ATP/WTA",
       "category": "",
       "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261122-20270111&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261121-20270110&limit=200",
       "networks": [],
       "reportedNetworks": [],
       "matches": [],
@@ -6958,6 +7230,6 @@
     "confirmed": 0,
     "percent": 0,
     "withViewingOption": 11,
-    "completedMatches": 163
+    "completedMatches": 165
   }
 }
