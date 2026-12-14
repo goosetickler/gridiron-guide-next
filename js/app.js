@@ -1159,6 +1159,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         period:update.period,
         clock:update.clock,
         possessionAbbr:update.possessionAbbr,
+        fieldSituation:update.fieldSituation,
         homeTimeouts:update.homeTimeouts,
         awayTimeouts:update.awayTimeouts,
         homeRecord:update.homeRecord||base.homeRecord,
@@ -1177,6 +1178,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         String(game.period ?? ""),
         String(game.clock ?? ""),
         String(game.possessionAbbr ?? ""),
+        game.fieldSituation,
         String(game.homeTimeouts ?? ""),
         String(game.awayTimeouts ?? ""),
         String(game.homeRecord ?? ""),
@@ -1922,6 +1924,13 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       // Radio is additive: do not modify the production openProvider() / WKWebView launch policy.
       window.location.href=station.url;
     }
+    function renderFieldSituation(game){
+      const field=game.fieldSituation;
+      if(!field || /halftime|half time/i.test(game.statusDetail))return "";
+      const down=escapeHtml(field.label);
+      if(!Number.isFinite(field.position))return down;
+      return `<span>${down}</span><span class="nfl-field" aria-hidden="true" style="--ball:${field.position}%"></span><span>${escapeHtml(field.spot)}</span>`;
+    }
     function renderGameCard(game){
       const providerKeys = getEnabledProviderKeysForGame(game);
       const providerKey = getPreferredProviderForGame(providerKeys) || providerFromNetwork(game.network);
@@ -1977,6 +1986,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
               game.possessionAbbr === game.homeAbbr,
               result.home
           )}
+          ${isLive ? `<div class="nfl-situation">${renderFieldSituation(game)}</div>` : ""}
           </div>
           ${actionRow}
           ${fantasyBlock}
@@ -2134,6 +2144,19 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
 
         syncPossessionIndicator(card,"away",change.after.possessionAbbr===change.after.awayAbbr);
         syncPossessionIndicator(card,"home",change.after.possessionAbbr===change.after.homeAbbr);
+        const situation=card.querySelector(".nfl-situation");
+        if(situation && renderFieldSituation(change.before)!==renderFieldSituation(change.after)){
+          const track=situation.querySelector(".nfl-field");
+          const field=change.after.fieldSituation;
+          // Keep the marker mounted so CSS can interpolate between plays.
+          if(track && Number.isFinite(field?.position) && renderFieldSituation(change.after)){
+            ggCardRefresh.text(track.previousElementSibling,field.label);
+            ggCardRefresh.text(track.nextElementSibling,field.spot);
+            track.style.setProperty("--ball",field.position+"%");
+          }else{
+            situation.innerHTML=renderFieldSituation(change.after);
+          }
+        }
         triggerScoreChangeAnimation(card,change);
         if(change.scoreChanged && (isLiveGame(change.after)||isFinalGame(change.after))){
           forcedFantasyRefresh.set(String(change.after.id),change.after);
