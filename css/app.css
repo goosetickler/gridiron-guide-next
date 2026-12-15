@@ -2846,37 +2846,3 @@ html.gg-card-moving #schedule .game-card .card-grab-handle{transition:none}
 
 body.gg-soccer-mode .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);height:clamp(30px,8.5vw,38px);flex:none}
 
-
-/* Use the gap between records so live updates do not move scroll targets. */
-.nfl-situation {
-  position:absolute; bottom:2px; left:50%; transform:translateX(-50%);
-  width:min(calc(100% - 96px),270px);
-  display:flex; align-items:center; justify-content:center; gap:8px;
-  font-size:clamp(10px,3vw,12px); font-weight:800; line-height:1;
-  white-space:nowrap; color:var(--text); font-variant-numeric:tabular-nums;
-}
-.nfl-field {
-  position:relative; flex:1; height:4px; border-radius:2px;
-  background:linear-gradient(#a6bad2,#a6bad2) center / 2px 100% no-repeat,
-    repeating-linear-gradient(to right,#8195ab 0 1px,transparent 1px 10%),#354960;
-}
-.nfl-field::after {
-  content:""; position:absolute; left:var(--ball); top:50%; transform:translate(-50%,-50%);
-  width:4px; height:10px; border-radius:2px; background:var(--green);
-  box-shadow:0 0 0 1px #0b1929;
-}
-/* Point toward the offense's goal. Keep the neutral tick for unknown possession. */
-.teams-row:has(.possession) .nfl-field::after {
-  width:0; height:0; border-radius:0; background:none; box-shadow:none;
-  border:5px solid transparent; border-left:8px solid var(--green); border-right:0;
-  filter:drop-shadow(0 0 1px #06101e);
-}
-.teams-row:has([data-team-side="home"] .possession) .nfl-field::after {
-  transform:translate(-50%,-50%) scaleX(-1);
-}
-/* Equal label columns keep midfield under the scoreboard's @. */
-.nfl-situation > span:not(.nfl-field) {flex:0 0 5.7em}
-.nfl-situation > span:first-child {text-align:right}
-@media (prefers-reduced-motion: no-preference) {
-  .nfl-field::after {transition:left 360ms cubic-bezier(.22,.61,.36,1)}
-}

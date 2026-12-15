@@ -48,7 +48,6 @@
           period: event.status?.period || event.status?.type?.period || "",
           clock: event.status?.displayClock || event.status?.clock || "",
           possessionAbbr: getPossessionAbbr(competition, home, away),
-          fieldSituation: getFieldSituation(competition.situation, home.team, away.team),
           homeTimeouts: getTimeouts(competition, home, "home"),
           awayTimeouts: getTimeouts(competition, away, "away"),
           venue: competition.venue?.fullName || "",
@@ -74,26 +73,6 @@
       if(value === String(home?.team?.abbreviation || "").toUpperCase()) return home?.team?.abbreviation || "";
       if(value === String(away?.team?.abbreviation || "").toUpperCase()) return away?.team?.abbreviation || "";
       return value.length <= 4 ? value : "";
-    }
-    function getFieldSituation(s, home, away){
-      if(!s) return null;
-      const text = s.downDistanceText || s.shortDownDistanceText || "";
-      const parts = text.match(/([1-4])(?:st|nd|rd|th)\s*&\s*(goal|\d+)/i);
-      const down = Number(s.down ?? parts?.[1]);
-      const distance = Number(s.distance ?? parts?.[2]);
-      const goal = s.isGoalToGo === true || /&\s*goal\b/i.test(text);
-      if(![1,2,3,4].includes(down) || (!goal && !(Number.isInteger(distance) && distance > 0 && distance < 100))) return null;
-      const label = ["","1st","2nd","3rd","4th"][down] + " & " + (goal ? "Goal" : distance);
-
-      // Anchor the field to the teams on the card, even after a turnover.
-      const spot = String(s.possessionText || "").trim().toUpperCase().match(/^([A-Z]{2,4})\s+(\d{1,2})$/)
-        || text.toUpperCase().match(/\bAT\s+([A-Z]{2,4})\s+(\d{1,2})$/);
-      const yard = Number(spot?.[2]);
-      if(yard === 50 || /^(?:50|midfield)$/i.test(s.possessionText) || /\bat 50$/i.test(text))
-        return {label, spot:"50", position:50};
-      if(yard <= 49 && (spot[1] === away?.abbreviation || spot[1] === home?.abbreviation))
-        return {label, spot:spot[1]+" "+yard, position:spot[1] === away?.abbreviation ? yard : 100-yard};
-      return {label};
     }
     function getTimeouts(competition, competitor, side){
       const situation = competition?.situation || {};
