@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T08:44:48.172Z",
+  "generatedAt": "2026-12-15T12:13:15.506Z",
   "games": [
     {
       "id": "tennis/wta:867-2026",
@@ -4953,8 +4953,8 @@
           "tour": "WTA",
           "round": "Round 1",
           "name": "Polina Iatcenko vs Mia Ristic",
-          "dateTime": "2026-12-15T09:00Z",
-          "status": "pre",
+          "dateTime": "2026-12-15T09:05Z",
+          "status": "in",
           "result": "",
           "score": "",
           "detail": ""
@@ -5405,28 +5405,7 @@
       "rightsSource": "https://www.wtatennis.com/streaming/125",
       "broadcastConfidence": "rights",
       "broadcastSource": "https://www.wtatennis.com/streaming/125",
-      "status": "pre"
-    },
-    {
-      "id": "tennis/wta:979-2027",
-      "eventName": "Workday Canberra International",
-      "dateTime": "2027-01-02T05:00Z",
-      "startDate": "2027-01-02",
-      "endDate": "2027-01-09",
-      "tour": "WTA",
-      "category": "",
-      "venue": "",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261129-20270118&limit=200",
-      "networks": [
-        "WTA Unlocked"
-      ],
-      "reportedNetworks": [],
-      "matches": [],
-      "fights": [],
-      "rightsSource": "https://www.wtatennis.com/streaming/125",
-      "broadcastConfidence": "rights",
-      "broadcastSource": "https://www.wtatennis.com/streaming/125",
-      "status": "pre"
+      "status": "in"
     },
     {
       "id": "tennis/atp:970-2027",
@@ -5436,7 +5415,7 @@
       "endDate": "2027-01-10",
       "tour": "ATP/WTA",
       "category": "",
-      "venue": "Brisbane, Australia",
+      "venue": "Brisbane, New Zealand",
       "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261129-20270118&limit=200",
       "networks": [
         "Tennis TV",
@@ -5493,6 +5472,27 @@
       "rightsSource": "https://support.tennistv.com/hc/en-us/articles/21142679835420-What-can-I-watch-on-Tennis-TV",
       "broadcastConfidence": "rights",
       "broadcastSource": "https://support.tennistv.com/hc/en-us/articles/21142679835420-What-can-I-watch-on-Tennis-TV",
+      "status": "pre"
+    },
+    {
+      "id": "tennis/wta:979-2027",
+      "eventName": "Workday Canberra International",
+      "dateTime": "2027-01-04T05:00Z",
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-09",
+      "tour": "WTA",
+      "category": "",
+      "venue": "Canberra, Australia",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261129-20270118&limit=200",
+      "networks": [
+        "WTA Unlocked"
+      ],
+      "reportedNetworks": [],
+      "matches": [],
+      "fights": [],
+      "rightsSource": "https://www.wtatennis.com/streaming/125",
+      "broadcastConfidence": "rights",
+      "broadcastSource": "https://www.wtatennis.com/streaming/125",
       "status": "pre"
     },
     {
