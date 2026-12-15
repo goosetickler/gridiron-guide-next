@@ -26,33 +26,71 @@ def key(name, team, position):
     return re.sub("[^a-z]", "", name), {"LAR": "LA", "WSH": "WAS"}.get(team, team), "RB" if position == "HB" else position
 
 
-def enrich(data, snaps, stats):
+def team_code(team):
+    return {"LA": "LAR", "WSH": "WAS"}.get(team, team)
+
+
+def game_usage(snap, stats):
+    game = {"week": int(snap["week"])}
+    pct = snap["offense_pct"]
+    if snap["position"] != "K" and pct not in ("", "NA") and 0 <= float(pct) <= 1:
+        game["snapPct"] = round(float(pct) * 100)
+    if not stats:
+        return game
+    fields = {
+        "QB": "attempts passing_yards passing_tds rushing_yards",
+        "RB": "carries targets rushing_yards receiving_yards",
+        "WR": "targets receiving_yards", "TE": "targets receiving_yards",
+        "K": "fg_made fg_att fg_long pat_made pat_att",
+    }
+    position = key(snap["player"], snap["team"], snap["position"])[2]
+    for field in fields.get(position, "").split() + ["receptions"]:
+        if stats[field] not in ("", "NA"):
+            game[field] = int(stats[field])
+    # Mirror the app's Full PPR baseline. The UI adjusts for the selected mode.
+    weights = {"passing_yards": .04, "passing_tds": 4, "passing_interceptions": -2,
+               "rushing_yards": .1, "receiving_yards": .1, "rushing_tds": 6,
+               "receiving_tds": 6, "receptions": 1, "fg_made": 3, "pat_made": 1}
+    if all(stats[k] not in ("", "NA") for k in weights):
+        game["points"] = round(sum(int(stats[k])*v for k,v in weights.items()), 2)
+    return game
+
+
+def enrich(data, snaps, stats, schedule):
     season = str(data["season"])
-    games = {}
+    games, by_id = {}, {}
     for row in snaps:
         if row["season"] == season and row["game_type"] == "REG" and row["gsis_id"].startswith("00-"):
+            by_id.setdefault(row["gsis_id"], []).append(row)
             games.setdefault(key(row["player"], row["team"], row["position"]), []).append(row)
-    targets = {(r["game_id"], r["player_id"]): int(r["targets"]) for r in stats
-               if r["season"] == season and r["season_type"] == "REG" and r["targets"].isdigit()}
+    box = {(r["game_id"], r["player_id"]): r for r in stats
+           if r["season"] == season and r["season_type"] == "REG"}
+    fixtures = {}
+    for row in schedule:
+        if row["season"] != season or row["game_type"] != "REG":
+            continue
+        away, home = team_code(row["away_team"]), team_code(row["home_team"])
+        w = int(row["week"])
+        fixtures[away, w] = "@ " + home
+        fixtures[home, w] = "vs " + away
     for week, entry in data["weeks"].items():
+        w = int(week)
         for player in entry["players"]:
             player.pop("usage", None)
-            if player["position"] == "K":
-                continue
+            player.pop("matchup", None)
+            team = team_code(player["team"])
+            for upcoming in range(w, 19):
+                if (team, upcoming) in fixtures:
+                    player["matchup"] = {"week": upcoming, "opponent": fixtures[team, upcoming]}
+                    break
             matches = [r for r in games.get(key(player["name"], player["team"], player["position"]), [])
-                       if int(r["week"]) < int(week)]
+                       if int(r["week"]) < w]
             if len({r["gsis_id"] for r in matches}) != 1:
                 continue
-            game = max(matches, key=lambda r: int(r["week"]))
-            usage = {"week": int(game["week"])}
-            pct = game["offense_pct"]
-            if pct not in ("", "NA") and 0 <= float(pct) <= 1:
-                usage["snapPct"] = round(float(pct) * 100)
-            count = targets.get((game["game_id"], game["gsis_id"]))
-            if count is not None and player["position"] != "QB":
-                usage["targets"] = count
-            if len(usage) > 1:
-                player["usage"] = usage
+            appearances = [r for r in by_id[matches[0]["gsis_id"]] if int(r["week"]) < w]
+            recent = sorted(appearances, key=lambda r: int(r["week"]))[-3:]
+            history = [game_usage(r, box.get((r["game_id"], r["gsis_id"]))) for r in recent]
+            player["usage"] = {**history[-1], "previous": history[:-1]}
 
 
 if __name__ == "__main__":
@@ -60,12 +98,14 @@ if __name__ == "__main__":
     parser.add_argument("feed", nargs="?")
     parser.add_argument("--snaps")
     parser.add_argument("--stats")
+    parser.add_argument("--games")
     parser.add_argument("--embed", action="store_true")
     args = parser.parse_args()
     data = json.loads(Path(args.feed).read_bytes() if args.feed else urlopen(FEED, timeout=30).read())
     season = int(data["season"])
     enrich(data, rows(args.snaps, "snap_counts", f"snap_counts_new_{season}.csv"),
-           rows(args.stats, "stats_player", f"stats_player_week_{season}.csv"))
+           rows(args.stats, "stats_player", f"stats_player_week_{season}.csv"),
+           rows(args.games, "schedules", "games.csv"))
     if args.embed:
         html = INDEX.read_text()
         start = html.index(">", html.index('<script id="waiverFallbackData"')) + 1

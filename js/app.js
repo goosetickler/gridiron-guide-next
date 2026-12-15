@@ -108,17 +108,49 @@
       return ({High:"Low",Medium:"Medium",Low:"High"})[p.availability]||"Medium";
     }
     function waiverUsageHtml(player,week){
-      // Older weekly feeds lack usage. Only reuse an exact same-week match.
       const bundled=WAIVER_FALLBACK.weeks?.[week]?.players?.find(p=>
         p.name===player.name&&p.team===player.team&&p.position===player.position);
-      const usage=player.usage??bundled?.usage;
-      if(!usage||!Number.isInteger(usage.week)||usage.week<1||usage.week>=week)return "";
-      const stats=[];
-      if(["WR","RB","TE"].includes(player.position)&&Number.isInteger(usage.targets)&&usage.targets>=0)
-        stats.push(`<span><b>${usage.targets}</b> ${usage.targets===1?"target":"targets"}</span>`);
-      if(Number.isInteger(usage.snapPct)&&usage.snapPct>=0&&usage.snapPct<=100)
-        stats.push(`<span><b>${usage.snapPct}%</b> off. snaps</span>`);
-      return stats.length?`<div class="waiver-usage"><span>Wk ${usage.week}</span>${stats.join("")}</div>`:"";
+      const u=player.usage??bundled?.usage;
+      const match=player.matchup??bundled?.matchup;
+      const valid=g=>Number.isInteger(g?.week)&&g.week>0&&g.week<week;
+      const num=Number.isFinite;
+      const next=Number.isInteger(match?.week)&&match.week>=week&&match.week<=18&&
+        /^(?:@|vs) [A-Z]{2,3}$/.test(match.opponent)
+        ?`<span>${match.week>week?"Bye · ":""}Wk ${match.week} <b>${escapeHtml(match.opponent)}</b></span>`:"";
+      if(!valid(u)&&!next)return "";
+      const rows=valid(u)?(Array.isArray(u.previous)?u.previous.filter(g=>valid(g)&&g.week<u.week).slice(-2):[]).concat(u):[];
+      const definitions={
+        WR:[["Targets","targets"],["Rec","receptions"],["Rec yds","receiving_yards"],["Snaps","snapPct"]],
+        RB:[["Carries","carries"],["Targets","targets"],["Total yds","total"],["Snaps","snapPct"]],
+        QB:[["Pass yds","passing_yards"],["Pass TD","passing_tds"],["Rush yds","rushing_yards"],["Snaps","snapPct"]],
+        K:[["FG","fg_made"],["Long","fg_long"],["XP","pat_made"]]
+      };
+      const fields=definitions[player.position]||definitions.WR;
+      function value(g,k){
+        if(k==="total")return num(g.rushing_yards)&&num(g.receiving_yards)?g.rushing_yards+g.receiving_yards:null;
+        if(k==="snapPct"&&!(g[k]>=0&&g[k]<=100))return null;
+        return num(g[k])?g[k]:null;
+      }
+      const stats=fields.map(([label,k])=>{
+        const v=valid(u)?value(u,k):null;
+        if(v===null)return "";
+        const att=k==="fg_made"?u.fg_att:k==="pat_made"?u.pat_att:null;
+        return `<span><b>${v}${num(att)?"/"+att:k==="snapPct"?"%":""}</b>${label}</span>`;
+      }).join("");
+      const trendFields={QB:[["Pass att","attempts"],["Snaps","snapPct"]],K:[["FG att","fg_att"],["XP att","pat_att"]],
+        RB:[["Carries","carries"],["Targets","targets"],["Snaps","snapPct"]]};
+      const metrics=(trendFields[player.position]||[fields[0],fields[3]]).filter(([,k])=>rows.some(g=>value(g,k)!==null));
+      const trend=rows.length>1&&metrics.length?`<table class="waiver-trends"><thead><tr><th>Usage</th>${rows.map(g=>`<th>Wk ${g.week}</th>`).join("")}</tr></thead>
+        <tbody>${metrics.map(([label,k])=>`<tr><th>${label}</th>${rows.map((g,i)=>{
+          const v=value(g,k),prev=i?value(rows[i-1],k):null;
+          const delta=i===rows.length-1&&v!==null&&prev!==null?v-prev:0;
+          return `<td class="${delta>0?"gain":delta<0?"loss":""}">${v===null?"—":v+(k==="snapPct"?"%":"")}${delta>0?" ↑":delta<0?" ↓":""}</td>`;
+        }).join("")}</tr>`).join("")}</tbody></table>`:"";
+      const pts=valid(u)&&num(u.points)&&num(u.receptions)?
+        `<b>${weeklyFantasyScore(u).toFixed(1)} ${({ppr:"PPR",half:"½ PPR",standard:"STD"})[weeklyScoringMode]} pts</b>`:"";
+      return `<div class="waiver-usage">${valid(u)?`<div class="waiver-game"><span>Wk ${u.week}</span>${pts}</div>`:""}
+        ${stats?`<div class="waiver-stats">${stats}</div>`:""}${trend}
+        ${next?`<div class="waiver-game"><span>Next</span>${next}</div>`:""}</div>`;
     }
     function renderWaivers(){
       const content=document.querySelector("#weeklyFantasyContent");
@@ -138,9 +170,11 @@
       }
       const players=entry.players.filter(p=>weeklyFantasyPosition==="ALL"||p.position===weeklyFantasyPosition)
         .slice().sort((a,b)=>Number(a.rank||999)-Number(b.rank||999)).slice(0,10);
+      const expanded=new Set([...content.querySelectorAll("details[open][data-waiver-key]")].map(el=>el.dataset.waiverKey));
       content.innerHTML=players.length?players.map((p,index)=>{
         const rank=Number(p.rank)||index+1;
-        return `<details class="waiver-entry" data-waiver-rank="${rank}">
+        const key=[week,p.name,p.team,p.position].join("|");
+        return `<details data-waiver-key="${escapeHtml(key)}" ${expanded.has(key)?"open":""} class="waiver-entry" data-waiver-rank="${rank}">
           <summary class="weekly-player waiver-player" aria-label="${escapeHtml(p.name)}. Show player quick take.">
             <span class="weekly-rank">${index+1}</span>
             <div class="weekly-player-info"><div class="weekly-player-name">${escapeHtml(p.name)}</div>
@@ -156,7 +190,7 @@
         </details>`;
       }).join(""):`<p class="weekly-progress">No ${escapeHtml(weeklyFantasyPosition)} picks in Week ${week}'s Top 10.</p>`;
       if(content.querySelector(".waiver-usage")){
-        content.insertAdjacentHTML("beforeend",'<p class="weekly-progress">Usage via nflverse · nflfastR targets and Pro Football Reference offensive snaps, rounded to whole percentages.</p>');
+        content.insertAdjacentHTML("beforeend",'<p class="weekly-progress">Data via nflverse · nflfastR stats, schedules and Pro Football Reference offensive snaps. Points use your selected scoring format.</p>');
       }
     }
 

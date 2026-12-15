@@ -1522,7 +1522,7 @@
   border-radius:999px;padding:0 10px;font-size:.66rem;color:var(--muted);
   font-weight:800;white-space:nowrap
 }
-#weeklyFantasy[data-fantasy-mode="waivers"] .weekly-scoring-pill{display:none!important}
+#weeklyFantasy[data-fantasy-mode="waivers"] .weekly-scoring-pill{display:inline-flex!important}
 #weeklyFantasy[data-fantasy-mode="waivers"] .waiver-mode-meta{display:inline-flex!important}
 #weeklyFantasy .waiver-player .weekly-player-points{color:#a8b7ca;font-size:.75rem;letter-spacing:.015em}
 #weeklyFantasy .waiver-player .weekly-player-points[data-rostered="Low"]{color:var(--gg-accent)}
@@ -1562,12 +1562,22 @@
   border:1px solid rgba(151,176,212,.18);border-radius:12px
 }
 #weeklyFantasy .waiver-usage{
-  display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;
-  padding-bottom:8px;margin-bottom:9px;border-bottom:1px solid rgba(151,176,212,.18);
-  font-size:.72rem;font-weight:650;color:#b6c6da;font-variant-numeric:tabular-nums
+  color:#b6c6da;font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums;
+  border-bottom:1px solid #97b0d42e;padding-bottom:9px;margin-bottom:10px
 }
-#weeklyFantasy .waiver-usage span{white-space:nowrap}
-#weeklyFantasy .waiver-usage b{color:#f3f7ff;font-size:.82rem}
+#weeklyFantasy .waiver-usage b{color:#f3f7ff;font-size:.8rem}
+#weeklyFantasy .waiver-game{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap}
+#weeklyFantasy .waiver-stats{display:flex;margin:12px 0;text-align:center}
+#weeklyFantasy .waiver-stats span{flex:1;font-size:.66rem}
+#weeklyFantasy .waiver-stats span+span{border-left:1px solid #97b0d42e}
+#weeklyFantasy .waiver-stats b{display:block;font-size:.93rem;line-height:1.5}
+#weeklyFantasy .waiver-trends{width:100%;table-layout:fixed;border-spacing:0;background:#08152588;border-radius:9px;margin:9px 0}
+#weeklyFantasy .waiver-trends :is(td,th){text-align:center;padding:4px 0;font-size:.69rem}
+#weeklyFantasy .waiver-trends th:first-child{text-align:left;padding-left:7px;width:29%}
+#weeklyFantasy .waiver-trends td{color:#f3f7ff}
+#weeklyFantasy .waiver-trends .gain{color:var(--green)}
+#weeklyFantasy .waiver-trends .loss{color:#ff9caa}
+#weeklyFantasy .waiver-trends thead th{border-bottom:1px solid #97b0d42e}
 #weeklyFantasy .waiver-quick-label{
   display:block;margin:0 0 5px;font-size:.62rem;line-height:1.1;
   color:var(--green);font-weight:900;letter-spacing:.075em;text-transform:uppercase
