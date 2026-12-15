@@ -2853,7 +2853,7 @@ body.gg-soccer-mode .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);h
   width:min(calc(100% - 96px),270px);
   display:flex; align-items:center; justify-content:center; gap:8px;
   font-size:clamp(10px,3vw,12px); font-weight:800; line-height:1;
-  white-space:nowrap; color:var(--green); font-variant-numeric:tabular-nums;
+  white-space:nowrap; color:var(--text); font-variant-numeric:tabular-nums;
 }
 .nfl-field {
   position:relative; flex:1; height:4px; border-radius:2px;
