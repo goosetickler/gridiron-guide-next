@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T05:54:32.698Z",
+  "generatedAt": "2026-12-15T08:44:45.563Z",
   "games": [
     {
       "id": "401910048",
@@ -2141,11 +2141,76 @@
       "sources": [
         "ESPN scoreboard/summary"
       ]
+    },
+    {
+      "id": "401909097",
+      "dateTime": "2026-12-25T17:00Z",
+      "home": "NY",
+      "away": "SA",
+      "broadcasts": [
+        "ABC",
+        "ESPN"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401909098",
+      "dateTime": "2026-12-25T19:30Z",
+      "home": "BOS",
+      "away": "MIA",
+      "broadcasts": [
+        "ABC",
+        "ESPN"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401909099",
+      "dateTime": "2026-12-25T22:00Z",
+      "home": "LAL",
+      "away": "PHI",
+      "broadcasts": [
+        "ABC",
+        "ESPN"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401909100",
+      "dateTime": "2026-12-26T01:00Z",
+      "home": "MIN",
+      "away": "OKC",
+      "broadcasts": [
+        "ABC",
+        "ESPN"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401909101",
+      "dateTime": "2026-12-26T03:30Z",
+      "home": "GS",
+      "away": "DEN",
+      "broadcasts": [
+        "ABC",
+        "ESPN"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
     }
   ],
   "coverage": {
-    "total": 97,
-    "confirmed": 77,
-    "percent": 79
+    "total": 94,
+    "confirmed": 76,
+    "percent": 81
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T05:54:36.921Z",
+  "generatedAt": "2026-12-15T08:44:47.471Z",
   "games": [
     {
       "id": "2026020417",
@@ -4033,12 +4033,18 @@
       "away": "SEA",
       "broadcasts": [
         "Prime Video",
+        "KING",
         "KONG",
         "SCRIPPS"
       ],
       "feeds": [
         {
           "network": "Prime Video",
+          "country": "US",
+          "market": "A"
+        },
+        {
+          "network": "KING",
           "country": "US",
           "market": "A"
         },
@@ -4853,11 +4859,284 @@
       "sources": [
         "NHL schedule API"
       ]
+    },
+    {
+      "id": "2026020567",
+      "dateTime": "2026-12-19T17:00:00Z",
+      "home": "NJD",
+      "away": "BOS",
+      "broadcasts": [
+        "NESN",
+        "MSGSN"
+      ],
+      "feeds": [
+        {
+          "network": "NESN",
+          "country": "US",
+          "market": "A"
+        },
+        {
+          "network": "MSGSN",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020568",
+      "dateTime": "2026-12-19T18:00:00Z",
+      "home": "FLA",
+      "away": "CGY",
+      "broadcasts": [
+        "NHLN",
+        "SN",
+        "SCRIPPS"
+      ],
+      "feeds": [
+        {
+          "network": "NHLN",
+          "country": "US",
+          "market": "N"
+        },
+        {
+          "network": "SN",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "SCRIPPS",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020569",
+      "dateTime": "2026-12-19T20:30:00Z",
+      "home": "EDM",
+      "away": "UTA",
+      "broadcasts": [
+        "SN",
+        "SN1",
+        "TVAS",
+        "Mammoth+",
+        "Utah16"
+      ],
+      "feeds": [
+        {
+          "network": "SN",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "SN1",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "TVAS",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "Mammoth+",
+          "country": "US",
+          "market": "A"
+        },
+        {
+          "network": "Utah16",
+          "country": "US",
+          "market": "A"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020570",
+      "dateTime": "2026-12-20T00:00:00Z",
+      "home": "TOR",
+      "away": "TBL",
+      "broadcasts": [
+        "SN",
+        "The Spot"
+      ],
+      "feeds": [
+        {
+          "network": "SN",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "The Spot",
+          "country": "US",
+          "market": "A"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020571",
+      "dateTime": "2026-12-20T00:00:00Z",
+      "home": "WSH",
+      "away": "STL",
+      "broadcasts": [
+        "BN+",
+        "MNMT",
+        "STLNHL"
+      ],
+      "feeds": [
+        {
+          "network": "BN+",
+          "country": "US",
+          "market": "A"
+        },
+        {
+          "network": "MNMT",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "STLNHL",
+          "country": "US",
+          "market": "A"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020572",
+      "dateTime": "2026-12-20T00:00:00Z",
+      "home": "CBJ",
+      "away": "LAK",
+      "broadcasts": [
+        "ABTV",
+        "CBJHN",
+        "CBJNHL"
+      ],
+      "feeds": [
+        {
+          "network": "ABTV ",
+          "country": "US",
+          "market": "A"
+        },
+        {
+          "network": "CBJHN",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "CBJNHL",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020573",
+      "dateTime": "2026-12-20T00:00:00Z",
+      "home": "MIN",
+      "away": "MTL",
+      "broadcasts": [
+        "SNE",
+        "TVAS",
+        "Wild+",
+        "MINNHL"
+      ],
+      "feeds": [
+        {
+          "network": "SNE",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "TVAS",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "Wild+",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "MINNHL",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020574",
+      "dateTime": "2026-12-20T00:00:00Z",
+      "home": "WPG",
+      "away": "DAL",
+      "broadcasts": [
+        "SNW",
+        "Prime Video"
+      ],
+      "feeds": [
+        {
+          "network": "SNW",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "Prime Video",
+          "country": "US",
+          "market": "A"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020575",
+      "dateTime": "2026-12-20T03:00:00Z",
+      "home": "VAN",
+      "away": "SJS",
+      "broadcasts": [
+        "SN",
+        "NBCSCA"
+      ],
+      "feeds": [
+        {
+          "network": "SN",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "NBCSCA",
+          "country": "US",
+          "market": "A"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
     }
   ],
   "coverage": {
-    "total": 53,
-    "confirmed": 52,
+    "total": 49,
+    "confirmed": 48,
     "percent": 98
   }
 }
