@@ -1561,6 +1561,13 @@
   background:linear-gradient(115deg,rgba(29,42,63,.70),rgba(18,29,45,.85));
   border:1px solid rgba(151,176,212,.18);border-radius:12px
 }
+#weeklyFantasy .waiver-usage{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;
+  padding-bottom:8px;margin-bottom:9px;border-bottom:1px solid rgba(151,176,212,.18);
+  font-size:.72rem;font-weight:650;color:#b6c6da;font-variant-numeric:tabular-nums
+}
+#weeklyFantasy .waiver-usage span{white-space:nowrap}
+#weeklyFantasy .waiver-usage b{color:#f3f7ff;font-size:.82rem}
 #weeklyFantasy .waiver-quick-label{
   display:block;margin:0 0 5px;font-size:.62rem;line-height:1.1;
   color:var(--green);font-weight:900;letter-spacing:.075em;text-transform:uppercase

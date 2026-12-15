@@ -107,6 +107,19 @@
       if(["Low","Medium","High"].includes(p.rostered))return p.rostered;
       return ({High:"Low",Medium:"Medium",Low:"High"})[p.availability]||"Medium";
     }
+    function waiverUsageHtml(player,week){
+      // Older weekly feeds lack usage. Only reuse an exact same-week match.
+      const bundled=WAIVER_FALLBACK.weeks?.[week]?.players?.find(p=>
+        p.name===player.name&&p.team===player.team&&p.position===player.position);
+      const usage=player.usage??bundled?.usage;
+      if(!usage||!Number.isInteger(usage.week)||usage.week<1||usage.week>=week)return "";
+      const stats=[];
+      if(["WR","RB","TE"].includes(player.position)&&Number.isInteger(usage.targets)&&usage.targets>=0)
+        stats.push(`<span><b>${usage.targets}</b> ${usage.targets===1?"target":"targets"}</span>`);
+      if(Number.isInteger(usage.snapPct)&&usage.snapPct>=0&&usage.snapPct<=100)
+        stats.push(`<span><b>${usage.snapPct}%</b> off. snaps</span>`);
+      return stats.length?`<div class="waiver-usage"><span>Wk ${usage.week}</span>${stats.join("")}</div>`:"";
+    }
     function renderWaivers(){
       const content=document.querySelector("#weeklyFantasyContent");
       if(!content||sortMode!=="final"||resultsSubview!=="fantasy")return;
@@ -136,11 +149,15 @@
               <span class="waiver-expand-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 6 4.5 4 4.5-4"/></svg></span></span>
           </summary>
           <div class="waiver-quick-take">
+            ${waiverUsageHtml(p,week)}
             <span class="waiver-quick-label">Quick Take</span>
             <p class="waiver-quick-copy">${escapeHtml(p.summary||"Player scouting note not yet published for this week.")}</p>
           </div>
         </details>`;
       }).join(""):`<p class="weekly-progress">No ${escapeHtml(weeklyFantasyPosition)} picks in Week ${week}'s Top 10.</p>`;
+      if(content.querySelector(".waiver-usage")){
+        content.insertAdjacentHTML("beforeend",'<p class="weekly-progress">Usage via nflverse · nflfastR targets and Pro Football Reference offensive snaps, rounded to whole percentages.</p>');
+      }
     }
 
     const WEEKLY_SCORING_MODES=[{key:"ppr",label:"Full PPR",bonus:1},{key:"half",label:"Half PPR",bonus:0.5},{key:"standard",label:"Standard",bonus:0}];
