@@ -2865,6 +2865,15 @@ body.gg-soccer-mode .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);h
   width:4px; height:10px; border-radius:2px; background:var(--green);
   box-shadow:0 0 0 1px #0b1929;
 }
+/* Point toward the offense's goal. Keep the neutral tick for unknown possession. */
+.teams-row:has(.possession) .nfl-field::after {
+  width:0; height:0; border-radius:0; background:none; box-shadow:none;
+  border:5px solid transparent; border-left:8px solid var(--green); border-right:0;
+  filter:drop-shadow(0 0 1px #06101e);
+}
+.teams-row:has([data-team-side="home"] .possession) .nfl-field::after {
+  transform:translate(-50%,-50%) scaleX(-1);
+}
 /* Equal label columns keep midfield under the scoreboard's @. */
 .nfl-situation > span:not(.nfl-field) {flex:0 0 5.7em}
 .nfl-situation > span:first-child {text-align:right}
