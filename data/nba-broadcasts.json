@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T07:28:23.367Z",
+  "generatedAt": "2026-12-16T20:20:07.401Z",
   "games": [
     {
       "id": "401910048",
@@ -2097,6 +2097,7 @@
         "Arizona's Family CBS5",
         "KPHE",
         "KPHO",
+        "Arizona's Family 3TV",
         "DAZN IND"
       ],
       "sources": [
@@ -2289,8 +2290,9 @@
         "NBA TV",
         "KFAA-TV",
         "MavsTV",
-        "Arizona's Family 3TV",
-        "Suns Live"
+        "Suns Live",
+        "Arizona's Family CBS5",
+        "Arizona's Family 3TV"
       ],
       "sources": [
         "ESPN scoreboard/summary"
