@@ -2,17 +2,51 @@
 import io
 import json
 import math
+import os
+import time
+from urllib.error import HTTPError, URLError
 import zipfile
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+LATEST = "https://api.github.com/repos/f1db/f1db/releases/latest"
 REPO = "https://github.com/f1db/f1db"
 DEST = Path("data/f1-standings.json")
 
 
 def download(url):
-    with urlopen(Request(url, headers={"User-Agent": "Gridiron-Guide-collector"}), timeout=45) as response:
-        return response.read()
+    request = Request(url, headers={"User-Agent": "Gridiron-Guide-collector"})
+    token = os.getenv("GITHUB_TOKEN")
+    if url == LATEST and token:
+        # Never forward credentials to redirects or release asset hosts.
+        request.add_unredirected_header("Authorization", "Bearer " + token)
+
+    for attempt in range(3):
+        delay = 5 * 2**attempt
+        try:
+            with urlopen(request, timeout=45) as response:
+                return response.read()
+        except HTTPError as error:
+            limited = error.code == 429 or (error.code == 403 and (
+                error.headers.get("X-RateLimit-Remaining") == "0"
+                or "Retry-After" in error.headers or "rate limit" in str(error.reason).lower()))
+            if attempt == 2 or not (limited or 500 <= error.code < 600):
+                raise
+            retry = error.headers.get("Retry-After", "")
+            reset = error.headers.get("X-RateLimit-Reset", "")
+            if retry.isdigit():
+                delay = max(delay, int(retry))
+            elif limited and reset.isdigit() and error.headers.get("X-RateLimit-Remaining") == "0":
+                delay = max(delay, int(reset) - int(time.time()) + 1)
+            elif limited:
+                delay = 60
+            if delay > 120:
+                raise  # Preserve time for the other sports.
+        except (URLError, TimeoutError):
+            if attempt == 2:
+                raise
+        print(f"F1DB request failed; retrying in {delay}s", flush=True)
+        time.sleep(delay)
 
 
 def collect(release, archive):
@@ -86,7 +120,7 @@ def collect(release, archive):
 
 
 if __name__ == "__main__":
-    release = json.loads(download("https://api.github.com/repos/f1db/f1db/releases/latest"))
+    release = json.loads(download(LATEST))
     previous = json.loads(DEST.read_text()) if DEST.exists() else {}
     if previous.get("release") != release["tag_name"] or not previous.get("sessions"):
         url = next(a["browser_download_url"] for a in release["assets"] if a["name"] == "f1db-json-splitted.zip")
