@@ -1517,29 +1517,27 @@
 }
 #weeklyFantasy .fantasy-mode-switch button:active{transform:scale(.96)}
 #weeklyFantasy .fantasy-mode-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#weeklyFantasy .waiver-mode-meta{
-  display:none;align-items:center;justify-content:center;min-height:28px;
-  border-radius:999px;padding:0 10px;font-size:.66rem;color:var(--muted);
-  font-weight:800;white-space:nowrap
+#weeklyFantasy[data-fantasy-mode="waivers"] .weekly-subcontrols{display:none}
+#weeklyFantasy .weekly-subcontrols{justify-content:flex-end}
+#weeklyFantasy .waiver-rostered{
+  color:#b6c6da;font-size:.72rem;font-weight:700;padding:8px 0;
+  border-bottom:1px solid #97b0d42e;margin-bottom:10px
 }
-#weeklyFantasy[data-fantasy-mode="waivers"] .weekly-scoring-pill{display:inline-flex!important}
-#weeklyFantasy[data-fantasy-mode="waivers"] .waiver-mode-meta{display:inline-flex!important}
-#weeklyFantasy .waiver-player .weekly-player-points{color:#a8b7ca;font-size:.75rem;letter-spacing:.015em}
-#weeklyFantasy .waiver-player .weekly-player-points[data-rostered="Low"]{color:var(--gg-accent)}
-#weeklyFantasy .waiver-player .weekly-player-points[data-rostered="Medium"]{color:#f3d18a}
-#weeklyFantasy .waiver-player .weekly-player-points[data-rostered="High"]{color:#9caabe}
+#weeklyFantasy .waiver-rostered .weekly-player-points{color:#a8b7ca;font-size:.75rem;letter-spacing:.015em}
+#weeklyFantasy .waiver-rostered .weekly-player-points[data-rostered="Low"]{color:var(--gg-accent)}
+#weeklyFantasy .waiver-rostered .weekly-player-points[data-rostered="Medium"]{color:#f3d18a}
+#weeklyFantasy .waiver-rostered .weekly-player-points[data-rostered="High"]{color:#9caabe}
 #weeklyFantasy .waiver-player .fantasy-player-meta{gap:5px}
 @media(max-width:390px){
   #weeklyFantasy .fantasy-mode-switch{min-width:125px;height:29px}
   #weeklyFantasy .fantasy-mode-switch button{font-size:.65rem;padding-inline:5px}
-  #weeklyFantasy .waiver-mode-meta{font-size:.58rem;padding-inline:5px}
 }
 
-/* Waiver quick takes: same compact collapsed Top 10 row height. */
+/* Compact waiver rows retain a full tap target. */
 #weeklyFantasy .waiver-entry{display:block;margin:0;padding:0;min-width:0}
 #weeklyFantasy .waiver-entry>summary.weekly-player{
   list-style:none;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;
-  margin:0;width:100%;align-items:center;gap:7px
+  min-height:44px;padding-block:5px;margin:0;width:100%;align-items:center;gap:7px
 }
 #weeklyFantasy .waiver-entry>summary.weekly-player::-webkit-details-marker{display:none}
 #weeklyFantasy .waiver-entry>summary.weekly-player::marker{content:""}
@@ -1557,13 +1555,13 @@
 #weeklyFantasy .waiver-entry[open] .waiver-expand-chevron{transform:rotate(180deg);color:var(--green);opacity:1}
 #weeklyFantasy .waiver-entry[open]>summary.weekly-player{background:rgba(77,183,255,.035)}
 #weeklyFantasy .waiver-quick-take{
-  margin:0 1px 7px 24px;padding:10px 12px;
+  margin:0 1px 7px;padding:10px 12px;
   background:linear-gradient(115deg,rgba(29,42,63,.70),rgba(18,29,45,.85));
   border:1px solid rgba(151,176,212,.18);border-radius:12px
 }
 #weeklyFantasy .waiver-usage{
   color:#b6c6da;font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums;
-  border-bottom:1px solid #97b0d42e;padding-bottom:9px;margin-bottom:10px
+  padding-bottom:0
 }
 #weeklyFantasy .waiver-usage b{color:#f3f7ff;font-size:.8rem}
 #weeklyFantasy .waiver-game{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap}
@@ -1578,17 +1576,13 @@
 #weeklyFantasy .waiver-trends .gain{color:var(--green)}
 #weeklyFantasy .waiver-trends .loss{color:#ff9caa}
 #weeklyFantasy .waiver-trends thead th{border-bottom:1px solid #97b0d42e}
-#weeklyFantasy .waiver-quick-label{
-  display:block;margin:0 0 5px;font-size:.62rem;line-height:1.1;
-  color:var(--green);font-weight:900;letter-spacing:.075em;text-transform:uppercase
-}
 #weeklyFantasy .waiver-quick-copy{
   margin:0;color:#cbd8e9;font-size:.76rem;line-height:1.48;font-weight:620;
   overflow-wrap:anywhere
 }
 @media(max-width:390px){
   #weeklyFantasy .waiver-trailing{gap:5px}
-  #weeklyFantasy .waiver-quick-take{margin-left:19px;padding:9px 10px}
+  #weeklyFantasy .waiver-quick-take{padding:9px 10px}
   #weeklyFantasy .waiver-quick-copy{font-size:.73rem}
 }
 @media(prefers-reduced-motion:reduce){#weeklyFantasy .waiver-expand-chevron{transition:none}}
@@ -2228,35 +2222,26 @@
 
 /* Small native reminder shortcut beside Waivers; the Settings switch remains
    the authoritative control and both reflect the same iOS reminder request. */
-#weeklyFantasy .waiver-reminder-quick{
-  display:none;flex:0 0 30px;width:30px;height:30px;align-items:center;justify-content:center;
+#schedule > .results-section-header:has(.waiver-reminder-quick){
+  display:flex!important;align-items:center;gap:8px
+}
+#schedule > .results-section-header .fantasy-view-top{flex:1;min-width:0}
+.results-section-header .waiver-reminder-quick{
+  display:inline-flex;flex:0 0 44px;width:44px;height:44px;align-items:center;justify-content:center;
   border:1px solid rgba(165,188,219,.3);border-radius:999px;
   color:#aab7cb;background:rgba(255,255,255,.055);padding:6px;
   cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
-#weeklyFantasy[data-fantasy-mode="waivers"] .waiver-reminder-quick{display:inline-flex;}
-#weeklyFantasy .waiver-reminder-quick svg{display:block;width:17px;height:17px;}
-#weeklyFantasy .waiver-reminder-quick.is-on{
-  color:#f7fffc;background:var(--gg-selected-fill);border-color:var(--gg-selected-stroke);
+
+.results-section-header .waiver-reminder-quick svg{display:block;width:20px;height:20px;}
+.results-section-header .waiver-reminder-quick.is-on{
+  color:var(--green);background:var(--gg-selected-fill);border-color:var(--gg-selected-stroke);
   box-shadow:0 0 7px rgba(98,228,182,.13);
 }
-#weeklyFantasy .waiver-reminder-quick:active{transform:scale(.95);}
-#weeklyFantasy .waiver-reminder-quick:disabled{opacity:.5;cursor:default;}
-#weeklyFantasy .waiver-reminder-quick:focus-visible{outline:2px solid var(--gg-selected-stroke);outline-offset:2px;}
-@media(max-width:390px){#weeklyFantasy .waiver-reminder-quick{flex-basis:28px;width:28px;height:28px;}}
+.results-section-header .waiver-reminder-quick:active{transform:scale(.95);}
+.results-section-header .waiver-reminder-quick:disabled{opacity:.5;cursor:default;}
+.results-section-header .waiver-reminder-quick:focus-visible{outline:2px solid var(--gg-selected-stroke);outline-offset:2px;}
 
-
-/* v1.0.5 refinement: grouped waiver bell, precise Watch centering, and radio spacing. */
-#weeklyFantasy .fantasy-mode-alerts{
-  display:inline-flex;align-items:center;justify-content:flex-start;
-  gap:7px;min-width:0;flex:0 0 auto;
-}
-#weeklyFantasy .fantasy-mode-alerts .fantasy-mode-switch{flex:0 0 auto;}
-#weeklyFantasy .fantasy-mode-alerts .waiver-reminder-quick{margin:0;flex:0 0 30px;}
-@media(max-width:390px){
-  #weeklyFantasy .fantasy-mode-alerts{gap:5px;}
-  #weeklyFantasy .fantasy-mode-alerts .waiver-reminder-quick{flex-basis:28px;}
-}
 /* Center the provider pill on the full Watch button, not the old 138px inset.
    Icon and bottom-right menu hotspot stay exactly where they were. */
 /* UNUSED OVERRIDE: superseded by the later optical-center +8px rule.
@@ -2863,3 +2848,26 @@ html.gg-card-moving #schedule .game-card .card-grab-handle{transition:none}
 
 body.gg-soccer-mode .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);height:clamp(30px,8.5vw,38px);flex:none}
 
+
+/* Keep the score column fixed and allow complete weekly stat lines to wrap. */
+#weeklyFantasy .weekly-player-name,
+#weeklyFantasy .weekly-player-info .fantasy-player-meta,
+#weeklyFantasy .weekly-player-info .fantasy-line{
+  white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip
+}
+#weeklyFantasy .weekly-player-points{flex-shrink:0;white-space:nowrap}
+
+.data-credits{color:var(--muted,#a6b1c2);font-size:.85rem;line-height:1.45;text-align:left}
+.data-credits > summary{width:fit-content;cursor:pointer;font-weight:800;padding-block:10px}
+.data-credits > small{display:block;padding-bottom:8px;overflow-wrap:anywhere}
+.data-credits a:any-link{color:inherit;text-decoration:underline}
+
+/* Sport changes navigate between same-origin documents. Keep the header solid. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .app-header{view-transition-name:gg-header}
+  ::view-transition-group(gg-header){animation:none;z-index:1}
+  ::view-transition-old(gg-header){animation:none;opacity:0}
+  ::view-transition-new(gg-header){animation:none;opacity:1;mix-blend-mode:normal}
+  ::view-transition-group(root){animation-duration:150ms}
+}

@@ -117,7 +117,8 @@
       const next=Number.isInteger(match?.week)&&match.week>=week&&match.week<=18&&
         /^(?:@|vs) [A-Z]{2,3}$/.test(match.opponent)
         ?`<span>${match.week>week?"Bye · ":""}Wk ${match.week} <b>${escapeHtml(match.opponent)}</b></span>`:"";
-      if(!valid(u)&&!next)return "";
+      const team=player.team ? `<span class="fantasy-team">${escapeHtml(player.team)}</span>` : "";
+      if(!valid(u)&&!next)return team;
       const rows=valid(u)?(Array.isArray(u.previous)?u.previous.filter(g=>valid(g)&&g.week<u.week).slice(-2):[]).concat(u):[];
       const definitions={
         WR:[["Targets","targets"],["Rec","receptions"],["Rec yds","receiving_yards"],["Snaps","snapPct"]],
@@ -148,15 +149,13 @@
         }).join("")}</tr>`).join("")}</tbody></table>`:"";
       const pts=valid(u)&&num(u.points)&&num(u.receptions)?
         `<b>${weeklyFantasyScore(u).toFixed(1)} ${({ppr:"PPR",half:"½ PPR",standard:"STD"})[weeklyScoringMode]} pts</b>`:"";
-      return `<div class="waiver-usage">${valid(u)?`<div class="waiver-game"><span>Wk ${u.week}</span>${pts}</div>`:""}
+      return `<div class="waiver-usage">${valid(u)?`<div class="waiver-game"><span>${team} Wk ${u.week}</span>${pts}</div>`:team}
         ${stats?`<div class="waiver-stats">${stats}</div>`:""}${trend}
         ${next?`<div class="waiver-game"><span>Next</span>${next}</div>`:""}</div>`;
     }
     function renderWaivers(){
       const content=document.querySelector("#weeklyFantasyContent");
       if(!content||sortMode!=="final"||resultsSubview!=="fantasy")return;
-      const meta=document.getElementById("waiverModeMeta");
-      if(meta)meta.textContent="Rostered";
       const week=selectedWaiverWeek();
       const entry=week!==null&&validWaiverPayload(waiverData)?waiverData.weeks[String(week)]:null;
       if(!entry){
@@ -175,22 +174,20 @@
         const rank=Number(p.rank)||index+1;
         const key=[week,p.name,p.team,p.position].join("|");
         return `<details data-waiver-key="${escapeHtml(key)}" ${expanded.has(key)?"open":""} class="waiver-entry" data-waiver-rank="${rank}">
-          <summary class="weekly-player waiver-player" aria-label="${escapeHtml(p.name)}. Show player quick take.">
+          <summary class="weekly-player waiver-player" aria-label="${escapeHtml(p.name)}. Show waiver details.">
             <span class="weekly-rank">${index+1}</span>
-            <div class="weekly-player-info"><div class="weekly-player-name">${escapeHtml(p.name)}</div>
-              <div class="fantasy-player-meta"><span class="fantasy-team">${escapeHtml(p.team)}</span><span class="fantasy-tag">${escapeHtml(p.position)}</span></div></div>
-            <span class="waiver-trailing"><span class="weekly-player-points" data-rostered="${escapeHtml(rosteredTier(p))}" title="Estimated rostered level (not a measured percentage)">${escapeHtml(rosteredTier(p).toUpperCase())}</span>
-              <span class="waiver-expand-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 6 4.5 4 4.5-4"/></svg></span></span>
+            ${weeklyPlayerInfo(p)}
+            <span class="waiver-trailing"><span class="waiver-expand-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 6 4.5 4 4.5-4"/></svg></span></span>
           </summary>
           <div class="waiver-quick-take">
             ${waiverUsageHtml(p,week)}
-            <span class="waiver-quick-label">Quick Take</span>
+            <div class="waiver-game waiver-rostered"><span>Rostered</span><span class="weekly-player-points" data-rostered="${escapeHtml(rosteredTier(p))}" title="Estimated rostered level (not a measured percentage)">${escapeHtml(rosteredTier(p).toUpperCase())}</span></div>
             <p class="waiver-quick-copy">${escapeHtml(p.summary||"Player scouting note not yet published for this week.")}</p>
           </div>
         </details>`;
       }).join(""):`<p class="weekly-progress">No ${escapeHtml(weeklyFantasyPosition)} picks in Week ${week}'s Top 10.</p>`;
       if(content.querySelector(".waiver-usage")){
-        content.insertAdjacentHTML("beforeend",'<p class="weekly-progress">Data via nflverse · nflfastR stats, schedules and Pro Football Reference offensive snaps. Points use your selected scoring format.</p>');
+        content.insertAdjacentHTML("beforeend",'<details class="data-credits"><summary>Data credits</summary><small>Stats and schedules via <a href="https://nflverse.nflverse.com/">nflverse</a> and <a href="https://www.nflfastr.com/">nflfastR</a>. Offensive snaps from <a href="https://www.pro-football-reference.com/">Pro Football Reference</a>.</small></details>');
       }
     }
 
@@ -1747,7 +1744,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         // Keep the actual toggle DOM mounted while switching between Games and
         // Top 10. Rebuilding the control on every click prevented CSS motion.
         if(!existingHeader||!existingContent||existingHeader.dataset.weekKey!==weekKey||existingContent.dataset.owner!==resultsSubview){
-          const subnav=resultsSubview==="games"?`<div class="results-inline-switch" role="group" aria-label="Results view"><button type="button" data-results-division="weekly" class="${resultsDivisionView==="weekly"?"active":""}">Weekly Games</button><button type="button" data-results-division="divisions" class="${resultsDivisionView==="divisions"?"active":""}">Divisions</button></div>`:`<div class="fantasy-view-top results-inline-switch" role="group" aria-label="Fantasy view"><button type="button" data-fantasy-mode="leaders" class="${weeklyFantasyMode==="leaders"?"active":""}" aria-pressed="${weeklyFantasyMode==="leaders"}">Leaders</button><button type="button" data-fantasy-mode="waivers" class="${weeklyFantasyMode==="waivers"?"active":""}" aria-pressed="${weeklyFantasyMode==="waivers"}">Waivers</button></div>`;
+          const subnav=resultsSubview==="games"?`<div class="results-inline-switch" role="group" aria-label="Results view"><button type="button" data-results-division="weekly" class="${resultsDivisionView==="weekly"?"active":""}">Weekly Games</button><button type="button" data-results-division="divisions" class="${resultsDivisionView==="divisions"?"active":""}">Divisions</button></div>`:`<div class="fantasy-view-top results-inline-switch" role="group" aria-label="Fantasy view"><button type="button" data-fantasy-mode="leaders" class="${weeklyFantasyMode==="leaders"?"active":""}" aria-pressed="${weeklyFantasyMode==="leaders"}">Leaders</button><button type="button" data-fantasy-mode="waivers" class="${weeklyFantasyMode==="waivers"?"active":""}" aria-pressed="${weeklyFantasyMode==="waivers"}">Waivers</button></div>${nativeWaiverReminderHandler()?`<button type="button" class="waiver-reminder-quick" data-waiver-reminder-quick aria-label="Enable weekly waiver reminders" aria-pressed="false" title="Weekly waiver reminders · Tuesdays at 6 PM Pacific"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button>`:''}`;
           scheduleEl.innerHTML=`<div class="results-section-header" data-week-key="${escapeHtml(weekKey)}">${subnav}</div><div class="results-content" data-owner="${resultsSubview}"></div>`;
         }
         scheduleEl.querySelectorAll("[data-results-division]").forEach(button=>{
@@ -1783,7 +1780,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
           }
         }
         if(resultsSubview==="fantasy"){
-          resultsContentEl.innerHTML=`<section class="weekly-leaders" id="weeklyFantasy" data-fantasy-mode="${weeklyFantasyMode}"><div class="weekly-controls"><div class="weekly-position" role="group" aria-label="Fantasy position filters">${["ALL","QB","RB","WR","TE","K"].map(pos=>`<button type="button" data-weekly-position="${pos}" class="${weeklyFantasyPosition===pos?"active":""}" aria-pressed="${weeklyFantasyPosition===pos}">${pos}</button>`).join("")}</div><div class="weekly-subcontrols"><div class="fantasy-mode-alerts">${nativeWaiverReminderHandler()?`<button type="button" class="waiver-reminder-quick" data-waiver-reminder-quick aria-label="Enable weekly waiver reminders" aria-pressed="false" title="Weekly waiver reminders · Tuesdays at 6 PM Pacific"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button>`:''}</div><button type="button" class="weekly-scoring-pill" data-cycle-scoring="true" aria-label="Change fantasy scoring format">${WEEKLY_SCORING_MODES.find(m=>m.key===weeklyScoringMode).label} ↻</button><span class="waiver-mode-meta" id="waiverModeMeta" title="Estimated rostered level; Low = more likely available, High = less likely available">Rostered</span></div></div><div id="weeklyFantasyContent" aria-live="polite">Loading weekly player stats…</div></section>`;
+          resultsContentEl.innerHTML=`<section class="weekly-leaders" id="weeklyFantasy" data-fantasy-mode="${weeklyFantasyMode}"><div class="weekly-controls"><div class="weekly-position" role="group" aria-label="Fantasy position filters">${["ALL","QB","RB","WR","TE","K"].map(pos=>`<button type="button" data-weekly-position="${pos}" class="${weeklyFantasyPosition===pos?"active":""}" aria-pressed="${weeklyFantasyPosition===pos}">${pos}</button>`).join("")}</div><div class="weekly-subcontrols"><button type="button" class="weekly-scoring-pill" data-cycle-scoring="true" aria-label="Change fantasy scoring format">${WEEKLY_SCORING_MODES.find(m=>m.key===weeklyScoringMode).label} ↻</button></div></div><div id="weeklyFantasyContent" aria-live="polite">Loading weekly player stats…</div></section>`;
           syncWaiverReminderQuickControl();
           if(weeklyFantasyMode==="waivers"){
             renderWaivers();
@@ -2576,7 +2573,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const filtered=weeklyFantasyPlayers.filter(p=>weeklyFantasyPosition==="ALL"||p.position===weeklyFantasyPosition).sort((a,b)=>weeklyFantasyScore(b)-weeklyFantasyScore(a)).slice(0,10);
       const progressEl=document.getElementById("weeklyProgress");
       if(progressEl)progressEl.innerHTML=`${escapeHtml(progress)}${notice}`;
-      el.innerHTML=(filtered.length?filtered.map((p,i)=>`<div class="weekly-player"><span class="weekly-rank">${i+1}</span><div class="weekly-player-info"><div class="weekly-player-name">${escapeHtml(p.name)}</div>${renderFantasyPlayerMeta(p)}</div><div class="weekly-player-points">${weeklyFantasyScore(p).toFixed(1)} PTS</div></div>`).join(""):`<p class="weekly-progress">${pending?"Loading player performances…":`No ${weeklyFantasyPosition==="ALL"?"player":"position"} stats available for this week yet.`}</p>`);
+      el.innerHTML=(filtered.length?filtered.map((p,i)=>`<div class="weekly-player"><span class="weekly-rank">${i+1}</span>${weeklyPlayerInfo(p)}<div class="weekly-player-points">${weeklyFantasyScore(p).toFixed(1)} PTS</div></div>`).join(""):`<p class="weekly-progress">${pending?"Loading player performances…":`No ${weeklyFantasyPosition==="ALL"?"player":"position"} stats available for this week yet.`}</p>`);
     }
     async function loadWeeklyFantasy({force=false}={}){
       const token=++weeklyFantasyRenderToken;
@@ -2911,6 +2908,11 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
 
     // One shared player identity + stat presentation for final game cards and Top 10.
     // The same badges and stat text are deliberately used in both views.
+    function weeklyPlayerInfo(player){
+      const line=player.line ? `<div class="fantasy-player-meta"><span class="fantasy-line">${escapeHtml(player.line)}</span></div>` : "";
+      return `<div class="weekly-player-info"><div class="weekly-player-name">${escapeHtml(player.name)}</div>${line}</div>`;
+    }
+
     function renderFantasyPlayerMeta(player){
       const team = player.teamAbbr ? `<span class="fantasy-team">${escapeHtml(player.teamAbbr)}</span>` : "";
       const position = player.position ? `<span class="fantasy-tag">${escapeHtml(player.position)}</span>` : "";
@@ -3654,7 +3656,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     // paint. Track its actual height instead of relying on a stale fallback.
     if(typeof ResizeObserver!=="undefined"){
       const headerNode=document.querySelector(".app-header");
-      if(headerNode)new ResizeObserver(updateHeaderOffset).observe(headerNode);
+      if(headerNode)new ResizeObserver(updateHeaderOffset).observe(headerNode,{box:"border-box"});
     }
 
 
