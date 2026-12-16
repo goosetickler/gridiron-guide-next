@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T12:13:11.887Z",
+  "generatedAt": "2026-12-16T05:04:44.945Z",
   "games": [
     {
       "id": "401910048",
@@ -2206,11 +2206,113 @@
       "sources": [
         "ESPN scoreboard/summary"
       ]
+    },
+    {
+      "id": "401910187",
+      "dateTime": "2026-12-26T18:00Z",
+      "home": "WSH",
+      "away": "POR",
+      "broadcasts": [
+        "NBA TV",
+        "KUNP 16",
+        "BlazerVision",
+        "MNMT"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910188",
+      "dateTime": "2026-12-26T20:30Z",
+      "home": "ATL",
+      "away": "CHA",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910189",
+      "dateTime": "2026-12-26T22:00Z",
+      "home": "UTAH",
+      "away": "IND",
+      "broadcasts": [
+        "KJZZ-TV",
+        "Jazz+",
+        "DAZN IND"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910190",
+      "dateTime": "2026-12-26T23:00Z",
+      "home": "BKN",
+      "away": "NO",
+      "broadcasts": [
+        "DAZN (YES)",
+        "GCSEN",
+        "Pelicans.com"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910191",
+      "dateTime": "2026-12-27T00:00Z",
+      "home": "ORL",
+      "away": "TOR",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910192",
+      "dateTime": "2026-12-27T01:00Z",
+      "home": "CHI",
+      "away": "DET",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910193",
+      "dateTime": "2026-12-27T01:00Z",
+      "home": "DAL",
+      "away": "PHX",
+      "broadcasts": [
+        "NBA TV",
+        "KFAA-TV",
+        "MavsTV",
+        "Arizona's Family 3TV",
+        "Suns Live"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910194",
+      "dateTime": "2026-12-27T03:30Z",
+      "home": "LAC",
+      "away": "MEM",
+      "broadcasts": [
+        "ClipperVision",
+        "DAZN MEM"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
     }
   ],
   "coverage": {
-    "total": 94,
+    "total": 96,
     "confirmed": 76,
-    "percent": 81
+    "percent": 79
   }
 }
