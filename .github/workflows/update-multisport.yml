@@ -46,6 +46,8 @@ jobs:
       - name: Check F1DB championship release
         id: f1
         continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/collect-f1-standings.py
       - name: Collect and validate each sport
         id: collect
