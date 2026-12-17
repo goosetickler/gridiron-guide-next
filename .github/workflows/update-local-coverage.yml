@@ -2,8 +2,12 @@ name: Update local NFL coverage
 
 on:
   schedule:
-    # Wednesday 20:23 UTC = 12:23 PM PST / 1:23 PM PDT.
-    - cron: '23 20 * * 3'
+    # Pacific Wednesday afternoon and evening, Thursday and Friday morning,
+    # then Sunday before the early games. January covers Week 18.
+    - cron: '23 20 * 9-12,1 3'
+    - cron: '37 4 * 9-12,1 4'
+    - cron: '17 15 * 9-12,1 4,5'
+    - cron: '23 13 * 9-12,1 0'
   workflow_dispatch:
   push:
     branches: [main]
@@ -33,6 +37,10 @@ jobs:
 
       - name: Refresh weekly regional coverage feed
         run: node scripts/update-local-coverage.mjs
+
+      - name: Report missing coverage
+        if: failure()
+        run: echo "Coverage refresh failed. No feed published. Check the source and collector logs." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Summarize coverage result
         run: |

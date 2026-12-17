@@ -101,23 +101,56 @@ export function parseCoverage(html) {
  return rows;
 }
 
-async function main() {
-  const current = JSON.parse(await fs.readFile(FEED, 'utf8'));
-  const res = await fetch(SPORTS_MAPS, { signal: AbortSignal.timeout(30000), headers: { 'user-agent': 'StreamlineCoverageUpdater/1.0' } });
-  if (!res.ok) throw new Error(`coverage source ${res.status}`);
-  const html = await res.text();
-  const tableRecords = parseCoverage(html);
-  const candidates = tableRecords.length ? tableRecords : extractJsonBlobs(html).flatMap(blob => walk(blob)).map(normalizeRecord).filter(Boolean);
-  if(tableRecords.length && new Set(tableRecords.map(r=>r.market)).size < 100) throw new Error('Incomplete market table; published coverage preserved');
+// Wednesday through Tuesday belong to the same Sunday coverage window.
+export function coverageWeek(now = new Date()) {
+  const days = Math.floor((now.getTime() - Date.UTC(2026, 8, 9)) / 86400000);
+  const week = Math.floor(days / 7) + 1;
+  if (week < 1 || week > 18) return null;
+  const sunday = new Date(Date.UTC(2026, 8, 13 + (week-1)*7));
+  const [year, month, day] = sunday.toISOString().slice(0,10).split('-');
+  return {week:String(week), path:'nfl-'+month+day+year+'.html'};
+}
 
-  // Fail-safe: never erase confirmed assignments when the upstream page exposes no
-  // machine-readable coverage payload. This keeps the app correct rather than guessing.
-  if (!candidates.length) {
-    current.checkedAt = new Date().toISOString();
-    current.automation = 'checked; no machine-readable assignments found; existing confirmed data preserved';
-    await fs.writeFile(FEED, JSON.stringify(current, null, 2) + '\n');
-    return;
+export function validateCoverage(rows, week) {
+  if (!rows.length || rows.some(r=>r.week !== week)) throw Error('Missing or stale Week '+week+' assignments');
+  const markets = new Set(rows.map(r=>r.market));
+  if (markets.size < 200) throw Error('Incomplete coverage: '+markets.size+' markets');
+  const seen = new Map();
+  for (const r of rows) {
+    const key = r.market+'|'+r.slot;
+    if (seen.has(key) && seen.get(key)!==r.game) throw Error('Conflicting assignments for '+key);
+    seen.set(key,r.game);
   }
+  for (const network of ['CBS','FOX']) {
+    if (!rows.some(r=>r.network===network)) throw Error('Missing '+network+' assignments');
+  }
+  return rows;
+}
+
+async function main() {
+  const expected = coverageWeek();
+  if (!expected) { console.log('Outside 2026 regular season'); return; }
+  const current = JSON.parse(await fs.readFile(FEED, 'utf8'));
+  if (current.season !== 2026) throw Error('Unexpected coverage season');
+  const urls = [SPORTS_MAPS];
+  if (!process.env.COVERAGE_SOURCE_URL) urls.push(new URL(expected.path, SPORTS_MAPS).href);
+  let candidates, source;
+  for (const url of urls) {
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { 'user-agent': 'StreamlineCoverageUpdater/1.0' } });
+      if (!res.ok) throw Error('HTTP '+res.status);
+      const html = await res.text();
+      const rows = parseCoverage(html);
+      const records = rows.length ? rows : extractJsonBlobs(html).flatMap(blob => walk(blob)).map(normalizeRecord).filter(Boolean);
+      candidates = validateCoverage(records, expected.week);
+      source = url;
+      break;
+    } catch (error) {
+      console.warn(url, error.message);
+    }
+  }
+  if (!candidates) throw Error('Week '+expected.week+' unavailable or incomplete; published coverage preserved');
+  console.log('Week '+expected.week+': '+candidates.length+' assignments from '+source);
 
   const weeks = structuredClone(current.weeks || {});
   // Replace the refreshed week's assignments so withdrawn slots cannot linger.
@@ -129,14 +162,15 @@ async function main() {
     weeks[c.week].markets[c.market][c.slot] = {
       game: c.game,
       station: c.station,
-      source: SPORTS_MAPS
+      source
     };
   }
+  if (JSON.stringify(weeks) === JSON.stringify(current.weeks)) return;
   const next = {
     ...current,
     updatedAt: new Date().toISOString(),
     checkedAt: new Date().toISOString(),
-    source: SPORTS_MAPS,
+    source,
     automation: `imported ${candidates.length} structured assignments`,
     weeks
   };
