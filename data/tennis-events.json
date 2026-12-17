@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T20:20:10.527Z",
+  "generatedAt": "2026-12-17T17:14:26.753Z",
   "games": [
     {
       "id": "tennis/wta:867-2026",
@@ -4883,55 +4883,44 @@
       "reportedNetworks": [],
       "matches": [
         {
-          "id": "WTA:187609",
+          "id": "WTA:187615",
           "tour": "WTA",
           "round": "Round 2",
-          "name": "Maria Timofeeva vs Greet Minnen",
-          "dateTime": "2026-12-16T19:50Z",
+          "name": "Sara Sorribes Tormo vs Alice Tubello",
+          "dateTime": "2026-12-17T16:55Z",
           "status": "in",
           "result": "",
           "score": "",
           "detail": ""
         },
         {
-          "id": "WTA:187608",
+          "id": "WTA:187604",
           "tour": "WTA",
-          "round": "Round 2",
-          "name": "Ekaterine Gorgodze vs Joanna Garland",
-          "dateTime": "2026-12-17T09:00Z",
+          "round": "Quarterfinal",
+          "name": "Greet Minnen vs Lisa Pigato",
+          "dateTime": "2026-12-18T10:30Z",
           "status": "pre",
           "result": "",
           "score": "",
           "detail": ""
         },
         {
-          "id": "WTA:187614",
+          "id": "WTA:187605",
           "tour": "WTA",
-          "round": "Round 2",
-          "name": "Vendula Valdmannova vs Zhang Shuai",
-          "dateTime": "2026-12-17T10:30Z",
+          "round": "Quarterfinal",
+          "name": "Jessika Ponchet vs Joanna Garland",
+          "dateTime": "2026-12-18T12:00Z",
           "status": "pre",
           "result": "",
           "score": "",
           "detail": ""
         },
         {
-          "id": "WTA:187606",
+          "id": "WTA:187611",
           "tour": "WTA",
-          "round": "Round 2",
-          "name": "Jenny Lim vs Aneta Kucmova",
-          "dateTime": "2026-12-17T11:30Z",
-          "status": "pre",
-          "result": "",
-          "score": "",
-          "detail": ""
-        },
-        {
-          "id": "WTA:187607",
-          "tour": "WTA",
-          "round": "Round 2",
-          "name": "Anna-Lena Friedsam vs Jessika Ponchet",
-          "dateTime": "2026-12-17T13:00Z",
+          "round": "Quarterfinal",
+          "name": "Jenny Lim vs Zhang Shuai",
+          "dateTime": "2026-12-18T13:00Z",
           "status": "pre",
           "result": "",
           "score": "",
@@ -4942,21 +4931,227 @@
           "tour": "WTA",
           "round": "Round 2",
           "name": "Mia Ristic vs Ekaterina Alexandrova",
-          "dateTime": "2026-12-17T14:30Z",
-          "status": "pre",
-          "result": "",
-          "score": "",
+          "dateTime": "2026-12-17T15:35Z",
+          "status": "post",
+          "players": [
+            {
+              "name": "Mia Ristic",
+              "country": "RS",
+              "sets": [
+                {
+                  "value": 5
+                },
+                {
+                  "value": 2
+                }
+              ]
+            },
+            {
+              "name": "Ekaterina Alexandrova",
+              "country": "RU",
+              "sets": [
+                {
+                  "value": 7
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
+          "winnerCountry": "RU",
+          "result": "Ekaterina Alexandrova",
+          "score": "7–5 6–2",
           "detail": ""
         },
         {
-          "id": "WTA:187615",
+          "id": "WTA:187607",
           "tour": "WTA",
           "round": "Round 2",
-          "name": "Sara Sorribes Tormo vs Alice Tubello",
-          "dateTime": "2026-12-17T16:00Z",
-          "status": "pre",
-          "result": "",
-          "score": "",
+          "name": "Anna-Lena Friedsam vs Jessika Ponchet",
+          "dateTime": "2026-12-17T13:50Z",
+          "status": "post",
+          "players": [
+            {
+              "name": "Anna-Lena Friedsam",
+              "country": "DE",
+              "sets": [
+                {
+                  "value": 3
+                },
+                {
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "name": "Jessika Ponchet",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
+          "winnerCountry": "FR",
+          "result": "Jessika Ponchet",
+          "score": "6–3 6–4",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187606",
+          "tour": "WTA",
+          "round": "Round 2",
+          "name": "Jenny Lim vs Aneta Kucmova",
+          "dateTime": "2026-12-17T12:30Z",
+          "status": "post",
+          "players": [
+            {
+              "name": "Jenny Lim",
+              "country": "FR",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "name": "Aneta Kucmova",
+              "country": "CZ",
+              "sets": [
+                {
+                  "value": 1
+                },
+                {
+                  "value": 1
+                }
+              ]
+            }
+          ],
+          "winnerCountry": "FR",
+          "result": "Jenny Lim",
+          "score": "6–1 6–1",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187614",
+          "tour": "WTA",
+          "round": "Round 2",
+          "name": "Vendula Valdmannova vs Zhang Shuai",
+          "dateTime": "2026-12-17T11:00Z",
+          "status": "post",
+          "players": [
+            {
+              "name": "Vendula Valdmannova",
+              "country": "CZ",
+              "sets": [
+                {
+                  "value": 2
+                },
+                {
+                  "value": 4
+                }
+              ]
+            },
+            {
+              "name": "Zhang Shuai",
+              "country": "CN",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
+          "winnerCountry": "CN",
+          "result": "Zhang Shuai",
+          "score": "6–2 6–4",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187608",
+          "tour": "WTA",
+          "round": "Round 2",
+          "name": "Ekaterine Gorgodze vs Joanna Garland",
+          "dateTime": "2026-12-17T09:05Z",
+          "status": "post",
+          "players": [
+            {
+              "name": "Ekaterine Gorgodze",
+              "country": "GE",
+              "sets": [
+                {
+                  "value": 3
+                },
+                {
+                  "value": 5
+                }
+              ]
+            },
+            {
+              "name": "Joanna Garland",
+              "country": "TW",
+              "sets": [
+                {
+                  "value": 6
+                },
+                {
+                  "value": 7
+                }
+              ]
+            }
+          ],
+          "winnerCountry": "TW",
+          "result": "Joanna Garland",
+          "score": "6–3 7–5",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187609",
+          "tour": "WTA",
+          "round": "Round 2",
+          "name": "Maria Timofeeva vs Greet Minnen",
+          "dateTime": "2026-12-16T19:50Z",
+          "status": "post",
+          "players": [
+            {
+              "name": "Maria Timofeeva",
+              "country": "UZ",
+              "sets": [
+                {
+                  "value": 5
+                },
+                {
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "name": "Greet Minnen",
+              "country": "BE",
+              "sets": [
+                {
+                  "value": 7
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
+          "winnerCountry": "BE",
+          "result": "Greet Minnen",
+          "score": "7–5 6–3",
           "detail": ""
         },
         {
@@ -5947,6 +6142,6 @@
     "confirmed": 0,
     "percent": 0,
     "withViewingOption": 10,
-    "completedMatches": 137
+    "completedMatches": 143
   }
 }
