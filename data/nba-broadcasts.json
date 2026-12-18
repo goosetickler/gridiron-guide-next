@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T17:14:24.791Z",
+  "generatedAt": "2026-12-18T16:49:42.975Z",
   "games": [
     {
       "id": "401910048",
@@ -2458,11 +2458,64 @@
       "sources": [
         "ESPN scoreboard/summary"
       ]
+    },
+    {
+      "id": "401910207",
+      "dateTime": "2026-12-29T00:30Z",
+      "home": "TOR",
+      "away": "NO",
+      "broadcasts": [
+        "GCSEN",
+        "Pelicans.com"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910208",
+      "dateTime": "2026-12-29T01:00Z",
+      "home": "BOS",
+      "away": "CLE",
+      "broadcasts": [
+        "NBC"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910209",
+      "dateTime": "2026-12-29T02:00Z",
+      "home": "PHX",
+      "away": "GS",
+      "broadcasts": [
+        "Arizona's Family CBS5",
+        "Suns Live",
+        "KPHE",
+        "KPHO"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910210",
+      "dateTime": "2026-12-29T03:30Z",
+      "home": "DEN",
+      "away": "MIN",
+      "broadcasts": [
+        "NBC",
+        "DAZN MIN"
+      ],
+      "sources": [
+        "ESPN scoreboard/summary"
+      ]
     }
   ],
   "coverage": {
-    "total": 97,
-    "confirmed": 79,
-    "percent": 81
+    "total": 99,
+    "confirmed": 81,
+    "percent": 82
   }
 }
