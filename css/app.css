@@ -2001,18 +2001,6 @@
   border:1px solid rgba(255,255,255,.13);
   box-shadow:inset 0 1px rgba(255,255,255,.055);
 }
-.media-actions .media-control.watch .media-name.media-provider-prime{background:#086f99;color:#baf3ff;border-color:#2188ad}
-.media-actions .media-control.watch .media-name.media-provider-paramount{background:#194a9f;color:#ecf4ff;border-color:#3670c4}
-.media-actions .media-control.watch .media-name.media-provider-peacock{background:#62368a;color:#f5eaff;border-color:#8556a7}
-.media-actions .media-control.watch .media-name.media-provider-espn{background:#902435;color:#fff2f3;border-color:#b63b50}
-.media-actions .media-control.watch .media-name.media-provider-fox{background:#ecf1fa;color:#153c72;border-color:#ffffff}
-.media-actions .media-control.watch .media-name.media-provider-hulu{background:#137b4b;color:#ceffe9;border-color:#249966}
-.media-actions .media-control.watch .media-name.media-provider-youtubetv{background:#a12039;color:#fff3f4;border-color:#d03b53}
-.media-actions .media-control.watch .media-name.media-provider-nflnetwork,
-.media-actions .media-control.watch .media-name.media-provider-nflplus{background:#1e3c67;color:#c1e9ff;border-color:#375b8a}
-.media-actions .media-control.watch .media-name.media-provider-directv{background:#14517a;color:#d0f2ff;border-color:#287da7}
-.media-actions .media-control.watch .media-name.media-provider-netflix{background:#211e27;color:#ff7283;border-color:#7a3643}
-.media-actions .media-control.watch .media-name.media-provider-sundayticket{background:#594a22;color:#ffeb97;border-color:#877032}
 @media(max-width:380px){
   .media-actions .media-control.watch .media-name{font-size:.66rem;padding:4px 5px;max-width:calc(100% - 57px)}
 }
@@ -2075,22 +2063,43 @@
 .media-panel[data-panel="watch"]{padding:6px;display:grid;gap:4px}
 .media-panel[data-panel="watch"][hidden]{display:none}
 .media-panel[data-panel="watch"] .media-option{position:relative;min-height:44px;padding:0;border:0;border-radius:9px;display:flex;align-items:center;justify-content:center;background:transparent;touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:var(--provider-ink,#a9dfff)}
-.media-panel[data-panel="watch"] .media-network-pill{display:flex;align-items:center;justify-content:center;width:100%;min-height:32px;padding:4px 28px;border:1px solid var(--provider-edge,#426786);border-radius:9px;background:var(--provider-fill,#132740);color:var(--provider-ink,#a9dfff);font-size:.72rem;font-weight:900;letter-spacing:.025em;text-transform:uppercase;box-shadow:inset 0 0 8px rgba(255,255,255,.025)}
+.media-panel[data-panel="watch"] .media-network-pill{display:flex;align-items:center;justify-content:center;width:100%;min-height:32px;padding:4px 28px;font-size:.72rem;font-weight:900;letter-spacing:.025em;text-transform:uppercase;}
+/* Share network colors across the compact button and expanded list. */
+.media-actions .media-control.watch .media-name,
+.media-panel[data-panel="watch"] .media-network-pill{
+  border:1px solid var(--provider-edge,#426786);
+  border-radius:9px;
+  background:var(--provider-fill,#132740);
+  color:var(--provider-ink,#a9dfff);
+  box-shadow:inset 0 0 8px rgba(255,255,255,.025);
+}
 .media-panel[data-panel="watch"] .media-option small{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:inherit;opacity:.85;pointer-events:none}
 .media-panel[data-panel="watch"] .media-option:active .media-network-pill{filter:brightness(1.25)}
 .media-panel .media-option:focus-visible{outline:2px solid var(--gg-selected-stroke);outline-offset:-2px}
 .media-panel[data-panel="listen"] .media-option{min-height:44px;padding:7px 10px}
+.media-actions .media-control.watch .media-name.media-provider-youtubetv,
 .media-panel[data-panel="watch"] .media-option:has(.media-provider-youtubetv){--provider-fill:#381522;--provider-ink:#ff8294;--provider-edge:#a74459}
+.media-actions .media-control.watch .media-name.media-provider-hulu,
 .media-panel[data-panel="watch"] .media-option:has(.media-provider-hulu){--provider-fill:#10372e;--provider-ink:#51efa7;--provider-edge:#288965}
+.media-actions .media-control.watch .media-name.media-provider-paramount,
 .media-panel[data-panel="watch"] .media-option:has(.media-provider-paramount){--provider-fill:#172b4c;--provider-ink:#9dbfff;--provider-edge:#426ba6}
+.media-actions .media-control.watch .media-name.media-provider-directv,
 .media-panel[data-panel="watch"] .media-option:has(.media-provider-directv){--provider-fill:#12304a;--provider-ink:#91d9ff;--provider-edge:#39779b}
+.media-actions .media-control.watch .media-name.media-provider-peacock,
 .media-panel[data-panel="watch"] .media-option:has(.media-provider-peacock){--provider-fill:#302344;--provider-ink:#d8b4ff;--provider-edge:#76549c}
+.media-actions .media-control.watch .media-name.media-provider-netflix,
 .media-panel[data-panel="watch"] .media-option:has(.media-provider-netflix){--provider-fill:#321b23;--provider-ink:#ff8290;--provider-edge:#914351}
+.media-actions .media-control.watch .media-name.media-provider-fox,
 .media-panel[data-panel="watch"] .media-option:has(.media-provider-fox){--provider-fill:#25364c;--provider-ink:#e0edff;--provider-edge:#6a88aa}
+.media-actions .media-control.watch .media-name.media-provider-espn,
 .media-panel[data-panel="watch"] .media-option:has(.media-provider-espn){--provider-fill:#381b28;--provider-ink:#ff9ba7;--provider-edge:#a34b5d}
+.media-actions .media-control.watch .media-name.media-provider-prime,
 .media-panel[data-panel="watch"] .media-option:has(.media-provider-prime){--provider-fill:#103346;--provider-ink:#83e1ff;--provider-edge:#337f9b}
+.media-actions .media-control.watch .media-name.media-provider-nflplus,
 .media-panel[data-panel="watch"] .media-option:has(.media-provider-nflplus){--provider-fill:#132740;--provider-ink:#99ddff;--provider-edge:#426786}
+.media-actions .media-control.watch .media-name.media-provider-nflnetwork,
 .media-panel[data-panel="watch"] .media-option:has(.media-provider-nflnetwork){--provider-fill:#132740;--provider-ink:#99ddff;--provider-edge:#426786}
+.media-actions .media-control.watch .media-name.media-provider-sundayticket,
 .media-panel[data-panel="watch"] .media-option:has(.media-provider-sundayticket){--provider-fill:#342d1d;--provider-ink:#f4d479;--provider-edge:#88743e}
 
 /* Results Weekly Games / Divisions: match the updated Fantasy selection palette. */
