@@ -1850,6 +1850,11 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     }
     // Home call first, away call second; NFL+ always offers the two audio calls
     // when a station's own stream doesn't carry the game in the listener's market.
+    function radioBadgeLabel(station){
+      const name=compactRadioLabel(station.label);
+      if(station.type==='subscription'||!station.team)return name;
+      return station.team+' '+name+(station.type==='radio-info'?' INFO':'');
+    }
     function compactRadioLabel(label){
       const labels={
         'Arizona 98.7':'98.7',
@@ -1910,13 +1915,13 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       // destination; the separate lower-right chevron expands the same options.
       // Keep existing openRadioForGame() and Watch's openProvider() untouched.
       const listen=showRadioBroadcasts&&radio.length
-        ? mediaControl('listen',compactRadioLabel(radio[0].label),'media-station-label',MEDIA_HEADPHONES_ICON,game,null,radio.length>1)
+        ? mediaControl('listen',radioBadgeLabel(radio[0]),'media-station-label',MEDIA_HEADPHONES_ICON,game,null,radio.length>1)
         : '';
       const gameArg=JSON.stringify(game).replace(/'/g,"&#39;");
       const watchOptions=watchAlternatives.length?ggMediaCard.panel({type:"watch",content:watchAlternatives.map(key=>`<button type="button" class="media-option" onclick='openProvider(${JSON.stringify(key)}, ${gameArg})'><span class="media-network-pill media-provider-${key}">${escapeHtml(key==='youtubetv'?'YOUTUBE TV':providerIconLabel(key))}</span><small>↗</small></button>`).join('')}):'';
       // The primary button launches index zero. Keep original indices for alternatives.
       const listenOptions=showRadioBroadcasts&&radio.length>1?ggMediaCard.panel({type:"listen",content:radio.slice(1).map((station,i)=>{
-        const label=compactRadioLabel(station.label)+(station.type==='radio-info'?' INFO':'');
+        const label=radioBadgeLabel(station);
         const description=[station.team,station.name,station.caption].join(' · ');
         return `<button type="button" class="media-option" aria-label="${escapeHtml(description)}" onclick='openRadioForGame(${gameArg},${i+1})'><span class="media-network-pill">${escapeHtml(label)}</span></button>`;
       }).join('')+'<div class="media-radio-notice">Local restrictions apply. NFL+ requires a subscription.</div>'}):'';

@@ -155,6 +155,6 @@ const ggNbaRadioRegistry={
 function ggNbaRadioOptions(g){
  const aliases={GS:"GSW",NY:"NYK",NO:"NOP",SA:"SAS",UTAH:"UTA",WSH:"WAS",BKN:"BKN",BRK:"BKN",PHO:"PHX"};
  const out=[{label:"SiriusXM",detail:"NBA schedule / subscription",url:"https://www.siriusxm.com/sports/nba"},{label:"League Pass Audio",detail:"Subscription",url:"https://www.nba.com/league-pass-purchase"}];
- for(const side of ["away","home"]){const key=String(g[side+"Abbr"]||"").toUpperCase();const r=ggNbaRadioRegistry[aliases[key]||key];if(r)out.push({label:r[0]+(r[1]?" · "+r[1]:""),detail:(side==="home"?"Home":"Away")+" radio · team site",url:"https://www.nba.com/"+r[2]})}
+ for(const side of ["away","home"]){const key=String(g[side+"Abbr"]||"").toUpperCase();const r=ggNbaRadioRegistry[aliases[key]||key];if(r)out.push({label:(r[0].toLowerCase().startsWith(r[2])?"":r[2].toUpperCase()+" ")+r[0]+(r[1]?" · "+r[1]:""),detail:(side==="home"?"Home":"Away")+" radio · team site",url:"https://www.nba.com/"+r[2]})}
  return out;
 }
