@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T01:13:17.050Z",
+  "generatedAt": "2026-12-19T15:56:37.476Z",
   "games": [
     {
       "id": "401910048",
@@ -1510,8 +1510,7 @@
       "sources": [
         "https://www.nba.com/gamenotes/warriors.pdf",
         "ESPN scoreboard"
-      ],
-      "scheduleSource": "https://www.scotiabankarena.com/events/team/toronto-raptors"
+      ]
     },
     {
       "id": "401910136",

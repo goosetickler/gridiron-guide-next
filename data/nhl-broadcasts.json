@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T16:49:45.173Z",
+  "generatedAt": "2026-12-19T15:56:38.936Z",
   "games": [
     {
       "id": "2026020417",
@@ -4576,12 +4576,18 @@
       "home": "OTT",
       "away": "CHI",
       "broadcasts": [
+        "ESPN+",
         "NHLN",
         "TSN5",
         "RDS",
         "CHSN"
       ],
       "feeds": [
+        {
+          "network": "ESPN+",
+          "country": "US",
+          "market": "N"
+        },
         {
           "network": "NHLN",
           "country": "US",
@@ -5139,12 +5145,18 @@
       "home": "CHI",
       "away": "OTT",
       "broadcasts": [
+        "ESPN+",
         "NHLN",
         "TSN5",
         "RDS",
         "CHSN"
       ],
       "feeds": [
+        {
+          "network": "ESPN+",
+          "country": "US",
+          "market": "N"
+        },
         {
           "network": "NHLN",
           "country": "US",
@@ -5424,11 +5436,17 @@
       "home": "TOR",
       "away": "WSH",
       "broadcasts": [
+        "ESPN+",
         "NHLN",
         "SN+",
         "MNMT"
       ],
       "feeds": [
+        {
+          "network": "ESPN+",
+          "country": "US",
+          "market": "N"
+        },
         {
           "network": "NHLN",
           "country": "US",
@@ -5934,8 +5952,8 @@
     }
   ],
   "coverage": {
-    "total": 54,
-    "confirmed": 54,
+    "total": 50,
+    "confirmed": 50,
     "percent": 100
   }
 }
