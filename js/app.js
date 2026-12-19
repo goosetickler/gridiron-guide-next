@@ -1850,6 +1850,11 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     }
     // Home call first, away call second; NFL+ always offers the two audio calls
     // when a station's own stream doesn't carry the game in the listener's market.
+    function nflRadioTint(station,game){
+      if(!station.side || station.type==='subscription')return '';
+      const abbr=game[station.side.toLowerCase()+'Abbr'];
+      return ggRadioTint({palette:TEAM_HELMET_COLORS[normalizeTeamAbbr(RADIO_ABBR_ALIASES[abbr]||abbr)]});
+    }
     function radioBadgeLabel(station){
       const name=compactRadioLabel(station.label);
       if(station.type==='subscription'||!station.team)return name;
@@ -1895,14 +1900,14 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       };
       return labels[label]||label;
     }
-    function mediaControl(type,label,cssClass,icon,game,providerKey,hasAlternatives=true){
+    function mediaControl(type,label,cssClass,icon,game,providerKey,hasAlternatives=true,badgeTint=""){
       const launch=type==='watch'
         ? `openProvider(${JSON.stringify(providerKey)}, ${JSON.stringify(game).replace(/'/g,"&#39;")})`
         : `openRadioForGame(${JSON.stringify(game).replace(/'/g,"&#39;")},0)`;
       const dropdown=hasAlternatives
         ? (window.ggMediaCard?.expand({label:`Show ${type} options`,icon:MEDIA_CHEVRON,handler:"toggleMediaOptions(this)"}) ?? `<button class="media-expand" type="button" aria-label="Show ${type} options" aria-expanded="false" onclick="toggleMediaOptions(this)">${MEDIA_CHEVRON}</button>`)
         : '';
-      return `<div class="media-control ${type}" data-media-type="${type}"><button class="media-launch" type="button" onclick='${launch}' aria-label="${type==='watch'?'Watch on':'Listen on'} ${escapeHtml(label)}"><span class="media-icon">${icon}</span><span class="media-name ${cssClass}">${escapeHtml(label)}</span></button>${dropdown}</div>`;
+      return `<div class="media-control ${type}" data-media-type="${type}"><button class="media-launch" type="button" onclick='${launch}' aria-label="${type==='watch'?'Watch on':'Listen on'} ${escapeHtml(label)}"><span class="media-icon">${icon}</span><span class="media-name ${cssClass}"${badgeTint}>${escapeHtml(label)}</span></button>${dropdown}</div>`;
     }
     function renderMediaActions(game,providerKeys,providerKey){
       if(!providerKeys.length&&!showRadioBroadcasts)return '';
@@ -1915,7 +1920,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       // destination; the separate lower-right chevron expands the same options.
       // Keep existing openRadioForGame() and Watch's openProvider() untouched.
       const listen=showRadioBroadcasts&&radio.length
-        ? mediaControl('listen',radioBadgeLabel(radio[0]),'media-station-label',MEDIA_HEADPHONES_ICON,game,null,radio.length>1)
+        ? mediaControl('listen',radioBadgeLabel(radio[0]),'media-station-label',MEDIA_HEADPHONES_ICON,game,null,radio.length>1,nflRadioTint(radio[0],game))
         : '';
       const gameArg=JSON.stringify(game).replace(/'/g,"&#39;");
       const watchOptions=watchAlternatives.length?ggMediaCard.panel({type:"watch",content:watchAlternatives.map(key=>`<button type="button" class="media-option" onclick='openProvider(${JSON.stringify(key)}, ${gameArg})'><span class="media-network-pill media-provider-${key}">${escapeHtml(key==='youtubetv'?'YOUTUBE TV':providerIconLabel(key))}</span><small>↗</small></button>`).join('')}):'';
@@ -1923,7 +1928,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const listenOptions=showRadioBroadcasts&&radio.length>1?ggMediaCard.panel({type:"listen",content:radio.slice(1).map((station,i)=>{
         const label=radioBadgeLabel(station);
         const description=[station.team,station.name,station.caption].join(' · ');
-        return `<button type="button" class="media-option" aria-label="${escapeHtml(description)}" onclick='openRadioForGame(${gameArg},${i+1})'><span class="media-network-pill">${escapeHtml(label)}</span></button>`;
+        return `<button type="button" class="media-option" aria-label="${escapeHtml(description)}" onclick='openRadioForGame(${gameArg},${i+1})'><span class="media-network-pill"${nflRadioTint(station,game)}>${escapeHtml(label)}</span></button>`;
       }).join('')+'<div class="media-radio-notice">Local restrictions apply. NFL+ requires a subscription.</div>'}):'';
       return `<div class="media-actions${!listen||!watch?' watch-only':''}">${watch}${listen}${watchOptions}${listenOptions}</div>`;
     }

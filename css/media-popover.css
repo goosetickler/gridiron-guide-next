@@ -115,3 +115,12 @@ body.gg-media-active #schedule .game-card:not(.gg-media-owner) {opacity:.48}
   text-wrap:balance;
   font-size:clamp(8px,2.35vw,10px)!important;
 }
+
+@supports (color:color-mix(in srgb,red,blue)) {
+  #schedule .game-card .media-actions .media-control.listen .media-name[style*="--radio-primary"],
+  #gg-media-menu.gg-listen .media-network-pill[style*="--radio-primary"] {
+    --provider-fill:color-mix(in srgb,var(--radio-primary) 28%,#081929);
+    --provider-edge:color-mix(in srgb,var(--radio-accent) 68%,#adc7df);
+    --provider-ink:color-mix(in srgb,var(--radio-accent) 18%,white);
+  }
+}

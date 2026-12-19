@@ -28,12 +28,12 @@ if(feed.market){regional=feed.market!=="N";if(!url)url="https://www.nhl.com/info
 // Free station directories and official streams; no guarantee of match-level rights.
 function ggSoccerRadio(league,g){
  const options=[];
- const add=(label,detail,url)=>options.push({label,detail,url});
+ const add=(label,detail,url,abbr)=>options.push({label,detail,url,league,abbr,colors:[]});
  if(league==="mls"){
  add("Radio.net","Free · MLS match radio directory; availability varies","https://www.radio.net/sport/mls");
  if([g?.homeAbbr,g?.awayAbbr].some(x=>["SJ","SJE"].includes(String(x).toUpperCase()))){
- add("KSFO 810","Free · San Jose English radio; selected matches","https://www.ksfo.com/");
- add("La Kaliente 1370","Free · San Jose Spanish radio","https://lakaliente1370am.com/");
+ add("KSFO 810","Free · San Jose English radio; selected matches","https://www.ksfo.com/","SJ");
+ add("La Kaliente 1370","Free · San Jose Spanish radio","https://lakaliente1370am.com/","SJ");
  }
  }else{
  add("Radio.net","Free · Premier League match radio directory; regional restrictions","https://www.radio.net/sport/premier-league");
@@ -62,7 +62,7 @@ function ggCfbShort(name,abbr){
 function ggCfbRadio(g){
  const sites={ALA:"https://rolltide.com",UGA:"https://georgiadogs.com",TEX:"https://texaslonghorns.com",OSU:"https://ohiostatebuckeyes.com",MICH:"https://mgoblue.com",ND:"https://fightingirish.com",ORE:"https://goducks.com",USC:"https://usctrojans.com",UCLA:"https://uclabruins.com",UTAH:"https://utahutes.com",BYU:"https://byucougars.com",TENN:"https://utsports.com",FLA:"https://floridagators.com",IOWA:"https://hawkeyesports.com",NEB:"https://huskers.com",OU:"https://soonersports.com",MISS:"https://olemisssports.com",MSST:"https://hailstate.com",LSU:"https://lsusports.net","TA&M":"https://12thman.com",TTU:"https://texastech.com",WASH:"https://gohuskies.com",IND:"https://iuhoosiers.com",MIA:"https://miamihurricanes.com",FSU:"https://seminoles.com",LOU:"https://gocards.com",MIZ:"https://mutigers.com",ARIZ:"https://arizonawildcats.com",HOU:"https://uhcougars.com",WAKE:"https://godeacs.com"};
  const out=[{label:"SiriusXM",detail:"Subscription · college football schedule",url:"https://www.siriusxm.com/sports/college-football"}];
- for(const side of ["away","home"]){const abbr=g[side+"Abbr"],name=g[side+"Team"];if(sites[abbr])out.push({label:ggCfbShort(name||abbr,abbr)+" Radio",detail:"Official school audio / availability varies",url:sites[abbr]});}
+ for(const side of ["away","home"]){const abbr=g[side+"Abbr"],name=g[side+"Team"];if(sites[abbr])out.push({league:"cfb",abbr,colors:[g[side+"Color"],g[side+"AltColor"]],label:ggCfbShort(name||abbr,abbr)+" Radio",detail:"Official school audio / availability varies",url:sites[abbr]});}
  out.push({label:"Radio.net",detail:"Free station directory · game rights vary",url:"https://www.radio.net/sport/college-football"});
  return out;
 }
