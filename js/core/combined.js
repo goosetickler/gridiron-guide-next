@@ -4,7 +4,7 @@
  const menu=$("previewSportMenu"),trigger=$("previewSport");
  const shortcut=document.createElement("button");
  shortcut.type="button";shortcut.dataset.combined="today";
- shortcut.innerHTML='<svg class="gg-league-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15h2m4 0h2"/></svg><span>All Sports Today</span>';
+ shortcut.innerHTML='<svg class="gg-league-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15h2m4 0h2"/></svg><span>Today</span>';
  menu.prepend(shortcut);
  shortcut.onclick=()=>{
    menu.hidden=true;trigger.setAttribute("aria-expanded","false");
@@ -14,13 +14,41 @@
    window.webkit?.messageHandlers?.sportHeader?.postMessage(document.querySelector(".preview-selectors").getBoundingClientRect().bottom);
    location.href=url.href;
  };
- if(!window.ggToday)return;
+ // Widget and waiver taps still belong to the full NFL dashboard.
+ const query=new URLSearchParams(location.search);
+ if(!window.ggToday){
+   if(query.get("league")==="nfl"&&query.has("ggOpen")){
+     const target=query.get("ggOpen");
+     query.delete("ggOpen");
+     try{history.replaceState(null,"","?"+query)}catch{}
+     // The dashboard needs its season schedule before choosing a week.
+     const openTarget=()=>{
+       if(!allGames.length)return;
+       ready.disconnect();
+       if(target==="waivers")window.gridironGuideOpenWaiversFromNotification();
+       else if(target)window.gridironGuideOpenGame(target);
+     };
+     const ready=new MutationObserver(openTarget);
+     ready.observe($("schedule"),{childList:true,subtree:true});
+     openTarget();
+   }
+   return;
+ }
+ function openNFL(target){
+   const url=new URL("./index.html",location.href);
+   url.searchParams.set("league","nfl");
+   url.searchParams.set("ggOpen",target);
+   location.replace(url.href);
+   return true;
+ }
+ window.gridironGuideOpenGame=openNFL;
+ window.gridironGuideOpenWaiversFromNotification=()=>openNFL("waivers");
  document.body.classList.add("combined-mode");
  const leagues=[...menu.querySelectorAll("[data-gg-league]")];
  for(const item of leagues)item.classList.remove("active");
  shortcut.classList.add("active");
  trigger.firstElementChild.innerHTML=shortcut.innerHTML;
- trigger.setAttribute("aria-label","All Sports Today");
+ trigger.setAttribute("aria-label","Today");
  const stamp=document.createElement("span");
  stamp.className="combined-stamp";
  $("previewWeek").after(stamp);
@@ -144,6 +172,8 @@
      if(!rows.has(id)&&cache?.length)rows.set(id,cache.filter(g=>date(g.dateTime)===day));
    }
    nflRows();
+   // Show the first available sports without waiting for a slow feed.
+   let paint=0;
    async function worker(){
      while(ids.length&&token===generation){
        const id=ids.shift();
@@ -156,10 +186,15 @@
            ensureSeasonalStreamingRights();
          }
          rows.set(id,games);
+         if(!paint)paint=setTimeout(()=>{
+           paint=0;
+           if(token===generation&&busy)render();
+         },150);
        }catch(error){if(token===generation)failures.add(id)}
      }
    }
    await Promise.all(Array.from({length:4},worker));
+   clearTimeout(paint);
    if(token===generation){
      busy=false;render();
      hydrateFantasyBlocks(rows.get("nfl")||[]);
