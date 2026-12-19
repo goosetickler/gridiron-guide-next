@@ -44,10 +44,10 @@
 #gg-media-menu .gg-choice-label {
   pointer-events:none;position:relative!important;inset:auto auto auto 7px!important;width:calc(100% - 6px)!important;
 }
-#schedule .game-card .media-actions .media-control.watch .media-name,
-#gg-media-menu.gg-watch .gg-choice-label {max-width:98px!important}
-#schedule .game-card .media-actions .media-control.watch .media-name,
-#gg-media-menu.gg-watch .media-network-pill {
+#schedule .game-card .media-actions .media-control .media-name,
+#gg-media-menu .gg-choice-label {max-width:112px!important}
+#schedule .game-card .media-actions .media-control .media-name,
+#gg-media-menu .media-network-pill {
   box-sizing:border-box!important;display:grid!important;place-content:center!important;
   background:var(--provider-fill,var(--network-fill,#25364c))!important;
   color:var(--provider-ink,var(--network-ink,#e0edff))!important;
@@ -66,9 +66,8 @@
 }
 #gg-media-menu .gg-choice+.gg-choice {border-top:1px solid #31485d}
 #gg-media-menu .gg-choice:is(:active,:focus-visible,:hover) {background:#1e394f}
-#gg-media-menu.gg-listen .gg-choice-label {padding:6px 0;overflow-wrap:anywhere}
-#gg-media-menu.gg-listen :is(small,.media-radio-team,.media-radio-notice) {display:block;font:500 10px/1.25 system-ui;color:#afc5da}
-#gg-media-menu .media-radio-notice {padding:8px}
+#gg-media-menu.gg-listen .media-radio-notice {display:block;font:500 10px/1.25 system-ui;color:#afc5da}
+#gg-media-menu .media-radio-notice {padding:8px;text-align:center;border-top:1px solid #31485d}
 body.gg-media-active #schedule .game-card:not(.gg-media-owner) {opacity:.48}
 @media(prefers-reduced-motion:no-preference){
   #gg-media-menu {animation:ggMenuFade 130ms ease-out}
@@ -90,8 +89,19 @@ body.gg-media-active #schedule .game-card:not(.gg-media-owner) {opacity:.48}
 #gg-media-menu .media-provider-sundayticket, #schedule .media-control.watch .media-provider-sundayticket{--provider-fill:#342d1d;--provider-ink:#f4d479;--provider-edge:#88743e}
 #gg-media-menu .media-network-pill {width:100%!important;max-width:none!important;margin:0!important}
 #gg-media-menu {display:block;overflow-x:hidden}
-#schedule .game-card .media-actions .media-control.listen .media-name {font-size:11px!important;white-space:normal!important;line-height:1.1!important}
 @media(max-width:355px){
+  #schedule .game-card .media-actions .media-control .media-name,
+  #gg-media-menu .media-network-pill {font-size:9px!important}
+}
+#schedule .game-card .media-actions .media-control.listen .media-name,
+#gg-media-menu.gg-listen .media-network-pill {
+  text-transform:uppercase;--provider-fill:#203950;--provider-ink:#deecfb;--provider-edge:#52718d;
+}
+/* Keep the full Paramount+ label together on compact phones. */
+@media(max-width:380px) {
   #schedule .game-card .media-actions .media-control.watch .media-name,
-  #gg-media-menu.gg-watch .media-network-pill {font-size:9px!important}
+  #gg-media-menu.gg-watch .media-network-pill {
+    font-size:clamp(7px,calc(4vw - 6px),9px)!important;
+    letter-spacing:0!important;
+  }
 }

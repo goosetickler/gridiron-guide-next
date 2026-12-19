@@ -1910,18 +1910,16 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       // destination; the separate lower-right chevron expands the same options.
       // Keep existing openRadioForGame() and Watch's openProvider() untouched.
       const listen=showRadioBroadcasts&&radio.length
-        ? mediaControl('listen',compactRadioLabel(radio[0].label),'media-station-label',MEDIA_HEADPHONES_ICON,game)
+        ? mediaControl('listen',compactRadioLabel(radio[0].label),'media-station-label',MEDIA_HEADPHONES_ICON,game,null,radio.length>1)
         : '';
       const gameArg=JSON.stringify(game).replace(/'/g,"&#39;");
       const watchOptions=watchAlternatives.length?ggMediaCard.panel({type:"watch",content:watchAlternatives.map(key=>`<button type="button" class="media-option" onclick='openProvider(${JSON.stringify(key)}, ${gameArg})'><span class="media-network-pill media-provider-${key}">${escapeHtml(key==='youtubetv'?'YOUTUBE TV':providerIconLabel(key))}</span><small>↗</small></button>`).join('')}):'';
-      // Radio is intentionally more descriptive: keep the recommended station
-      // as well as the away-team call and NFL+ in the menu, with full names.
-      const listenOptions=showRadioBroadcasts?ggMediaCard.panel({type:"listen",content:radio.map((station,i)=>{
-        const identity=station.type==='subscription'?'NFL+ · GAME AUDIO'
-          : station.type==='radio-info'?`${station.team} · RADIO INFORMATION`
-          : `${station.team} · ${station.side==='Home'?'OFFICIAL HOME RADIO':'OFFICIAL AWAY RADIO'}`;
-        return `<button type="button" class="media-option" onclick='openRadioForGame(${gameArg},${i})'><span class="media-radio-detail"><span class="media-radio-team">${escapeHtml(identity)}</span><span class="media-radio-station">${escapeHtml(station.name)}</span></span><small>${escapeHtml(station.caption)}</small></button>`;
-      }).join('')+'<div class="media-radio-notice">Game audio may be limited by market. NFL+ requires a subscription.</div>'}):'';
+      // The primary button launches index zero. Keep original indices for alternatives.
+      const listenOptions=showRadioBroadcasts&&radio.length>1?ggMediaCard.panel({type:"listen",content:radio.slice(1).map((station,i)=>{
+        const label=compactRadioLabel(station.label)+(station.type==='radio-info'?' INFO':'');
+        const description=[station.team,station.name,station.caption].join(' · ');
+        return `<button type="button" class="media-option" aria-label="${escapeHtml(description)}" onclick='openRadioForGame(${gameArg},${i+1})'><span class="media-network-pill">${escapeHtml(label)}</span></button>`;
+      }).join('')+'<div class="media-radio-notice">Local restrictions apply. NFL+ requires a subscription.</div>'}):'';
       return `<div class="media-actions${!listen||!watch?' watch-only':''}">${watch}${listen}${watchOptions}${listenOptions}</div>`;
     }
     function toggleMediaOptions(button){window.ggToggleMedia(button)}
@@ -2900,7 +2898,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       }).join("")}</div>`;
     }
     function providerIconLabel(key){
-      const labels = { prime:"PRIME", peacock:"PEACOCK", espn:"ESPN", paramount:"P+", directv:"DIRECTV", netflix:"NETFLIX", fox:"FOX", hulu:"HULU", nflnetwork:"NFL+", nflplus:"NFL+", youtubetv:"YT TV", sundayticket:"SUNDAY TICKET" };
+      const labels = { prime:"PRIME", peacock:"PEACOCK", espn:"ESPN", paramount:"PARAMOUNT+", directv:"DIRECTV", netflix:"NETFLIX", fox:"FOX", hulu:"HULU", nflnetwork:"NFL+", nflplus:"NFL+", youtubetv:"YT TV", sundayticket:"SUNDAY TICKET" };
       return labels[key] || key.toUpperCase();
     }
     function getGameResult(game){
