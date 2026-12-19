@@ -4,6 +4,9 @@
       if(game?.kickoffTbd && (!game.network || game.network==="TBD"))return [];
       const {networkClass,providers}=baseProvidersForNetwork(game);
       let keys=[...providers];
+      if (["ESPN","NFL_NETWORK"].includes(networkClass)) {
+        keys.push(...ggBundles.keys(getBroadcastNames(game)));
+      }
 
       // Streaming exclusives / special eligibility are independent additions.
       if(isParamountPlusGame(game) && networkClass!=="CBS") keys.push("paramount");

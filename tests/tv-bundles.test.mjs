@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+
+test('US bundles use exact channels, package and saved settings',()=>{
+  const plan={value:'both',addEventListener(){}};
+  const storage=new Map([['gridironGuide.enabledProviders.settings.v5','["hulu"]']]);
+  const window={};
+  const document={getElementById:id=>id==='slingPlan'?plan:{value:'sling'},
+    querySelector:selector=>({classList:{contains:()=>!selector.includes('fubo')}})};
+  vm.runInNewContext(readFileSync(new URL('../js/core/tv-bundles.js',import.meta.url),'utf8'),
+    {window,document,localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)}});
+  const {keys,extend}=window.ggBundles;
+  assert.deepEqual(JSON.parse(storage.get('gridironGuide.enabledProviders.settings.v5')),['hulu','fubo','sling']);
+  assert.deepEqual([...keys(['ESPN','ESPN2'])],['fubo','sling']);
+  assert.equal(keys(['FOX','ABC','NBC','CBS','ESPN+','Apple TV','Tennis Channel Plus','TBD']).length,0);
+  assert.equal(extend([{label:'ESPN',regional:true}]).length,1);
+  assert.equal(extend([{label:'ESPN'}])[0].key,'sling');
+  assert.deepEqual([...keys(['USA Net'])],['sling']);
+  assert.deepEqual([...keys(['Tennis Channel'])],['fubo']);
+  plan.value='blue';
+  assert.deepEqual([...keys(['ESPN'])],['fubo']);
+  plan.value='orange';
+  assert.deepEqual([...keys(['NFL Network','FS1'])],['fubo']);
+});

@@ -2077,6 +2077,10 @@
 .media-panel[data-panel="watch"] .media-option:active .media-network-pill{filter:brightness(1.25)}
 .media-panel .media-option:focus-visible{outline:2px solid var(--gg-selected-stroke);outline-offset:-2px}
 .media-panel[data-panel="listen"] .media-option{min-height:44px;padding:7px 10px}
+.media-actions .media-control.watch .media-name.media-provider-fubo,
+.media-panel[data-panel="watch"] .media-option:has(.media-provider-fubo){--provider-fill:#42251e;--provider-ink:#ffab84;--provider-edge:#a55939}
+.media-actions .media-control.watch .media-name.media-provider-sling,
+.media-panel[data-panel="watch"] .media-option:has(.media-provider-sling){--provider-fill:#103346;--provider-ink:#83e1ff;--provider-edge:#337b99}
 .media-actions .media-control.watch .media-name.media-provider-youtubetv,
 .media-panel[data-panel="watch"] .media-option:has(.media-provider-youtubetv){--provider-fill:#381522;--provider-ink:#ff8294;--provider-edge:#a74459}
 .media-actions .media-control.watch .media-name.media-provider-hulu,

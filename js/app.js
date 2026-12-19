@@ -198,7 +198,7 @@
     let weeklyFantasyLoaded=0;
     let weeklyFantasyExpected=0;
     let weeklyFantasyRenderToken=0;
-    const DEFAULT_ENABLED_PROVIDERS = ["youtubetv","hulu","paramount","directv","peacock","netflix","fox","espn","prime","nflplus"];
+    const DEFAULT_ENABLED_PROVIDERS = ["youtubetv","hulu","paramount","directv","peacock","netflix","fox","espn","prime","nflplus","fubo","sling"];
 
     // Deep link notes:
     // - Mobile launches are native-app-first; HTTPS is fallback only.
@@ -214,6 +214,7 @@
     // - ios: optional custom URL scheme. These can change and are not guaranteed.
     // - androidPackage: app package used to build Android intent links with fallback.
     const PROVIDER_LINKS = {
+      ...ggBundles.services,
       prime: {
         label:"Prime Video",
         web:"https://www.primevideo.com/sports",
@@ -2352,6 +2353,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         versionLabel.textContent=`Gridiron Guide · Version ${APP_VERSION}`;
         versionLabel.setAttribute("aria-label",`Gridiron Guide version ${APP_VERSION}`);
       }
+      document.getElementById("slingPlan").addEventListener("change",()=>renderSchedule());
       const preferredProviderEl=document.querySelector("#preferredProvider");
       if(preferredProviderEl){
         preferredProviderEl.value=preferredProvider;
