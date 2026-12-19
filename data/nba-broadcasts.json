@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T16:49:42.975Z",
+  "generatedAt": "2026-12-19T01:13:17.050Z",
   "games": [
     {
       "id": "401910048",
@@ -1440,6 +1440,7 @@
         "BlazerVision"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1454,6 +1455,7 @@
         "MavsTV"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1473,10 +1475,12 @@
       "home": "CHA",
       "away": "OKC",
       "broadcasts": [
+        "NBA League Pass",
         "KSBI",
         "Thunder App"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1486,9 +1490,11 @@
       "home": "WSH",
       "away": "NY",
       "broadcasts": [
+        "NBA League Pass",
         "MNMT"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1498,11 +1504,14 @@
       "home": "TOR",
       "away": "GS",
       "broadcasts": [
-        "Prime Video"
+        "Prime Video",
+        "NBC Sports Bay Area"
       ],
       "sources": [
-        "ESPN scoreboard/summary"
-      ]
+        "https://www.nba.com/gamenotes/warriors.pdf",
+        "ESPN scoreboard"
+      ],
+      "scheduleSource": "https://www.scotiabankarena.com/events/team/toronto-raptors"
     },
     {
       "id": "401910136",
@@ -1510,10 +1519,12 @@
       "home": "BOS",
       "away": "UTAH",
       "broadcasts": [
+        "NBA League Pass",
         "KJZZ-TV",
         "Jazz+"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1523,9 +1534,11 @@
       "home": "BKN",
       "away": "ORL",
       "broadcasts": [
+        "NBA League Pass",
         "DAZN (YES)"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1534,8 +1547,11 @@
       "dateTime": "2026-12-19T00:30Z",
       "home": "DET",
       "away": "CLE",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1545,10 +1561,12 @@
       "home": "MIA",
       "away": "LAC",
       "broadcasts": [
+        "NBA League Pass",
         "ClipperVision",
         "Prime Video"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1558,9 +1576,11 @@
       "home": "MEM",
       "away": "HOU",
       "broadcasts": [
+        "NBA League Pass",
         "DAZN MEM"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1570,12 +1590,14 @@
       "home": "MIL",
       "away": "PHX",
       "broadcasts": [
+        "NBA League Pass",
         "Suns Live",
         "Arizona's Family 3TV",
         "MyMi",
         "Bucks App"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1585,10 +1607,12 @@
       "home": "MIN",
       "away": "LAL",
       "broadcasts": [
+        "NBA League Pass",
         "Spectrum Sports Net",
         "Spectrum Sports Net +"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1598,10 +1622,12 @@
       "home": "NO",
       "away": "SAC",
       "broadcasts": [
+        "NBA League Pass",
         "GCSEN",
         "Pelicans.com"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1611,9 +1637,11 @@
       "home": "SA",
       "away": "CHI",
       "broadcasts": [
+        "NBA League Pass",
         "DAZN SAS"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1623,10 +1651,12 @@
       "home": "CHA",
       "away": "POR",
       "broadcasts": [
+        "NBA League Pass",
         "KUNP 16",
         "BlazerVision"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1635,8 +1665,11 @@
       "dateTime": "2026-12-20T00:00Z",
       "home": "ATL",
       "away": "ORL",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1646,10 +1679,12 @@
       "home": "DAL",
       "away": "CHI",
       "broadcasts": [
+        "NBA League Pass",
         "KFAA-TV",
         "MavsTV"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1664,6 +1699,7 @@
         "Spectrum Sports Net +"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1673,10 +1709,12 @@
       "home": "BKN",
       "away": "WSH",
       "broadcasts": [
-        "DAZN (YES)",
-        "MNMT"
+        "NBA League Pass",
+        "MNMT",
+        "DAZN (YES)"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1685,10 +1723,14 @@
       "dateTime": "2026-12-20T20:30Z",
       "home": "TOR",
       "away": "HOU",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
-      ]
+      ],
+      "scheduleSource": "https://www.scotiabankarena.com/events/team/toronto-raptors"
     },
     {
       "id": "401910151",
@@ -1696,11 +1738,13 @@
       "home": "MEM",
       "away": "PHX",
       "broadcasts": [
+        "NBA League Pass",
         "Suns Live",
         "Arizona's Family 3TV",
         "DAZN MEM"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1710,11 +1754,13 @@
       "home": "CLE",
       "away": "UTAH",
       "broadcasts": [
-        "DAZN CLE",
+        "NBA League Pass",
         "KJZZ-TV",
-        "Jazz+"
+        "Jazz+",
+        "DAZN CLE"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1723,8 +1769,11 @@
       "dateTime": "2026-12-20T23:00Z",
       "home": "MIA",
       "away": "SAC",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1734,10 +1783,12 @@
       "home": "ATL",
       "away": "OKC",
       "broadcasts": [
+        "NBA League Pass",
         "KSBI",
         "Thunder App"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1747,11 +1798,13 @@
       "home": "NO",
       "away": "SA",
       "broadcasts": [
+        "NBA League Pass",
+        "DAZN SAS",
         "GCSEN",
-        "Pelicans.com",
-        "DAZN SAS"
+        "Pelicans.com"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1760,8 +1813,11 @@
       "dateTime": "2026-12-21T01:00Z",
       "home": "BOS",
       "away": "DET",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1771,11 +1827,14 @@
       "home": "MIL",
       "away": "GS",
       "broadcasts": [
+        "NBC Sports Bay Area",
+        "NBA League Pass",
         "MyMi",
         "Bucks App"
       ],
       "sources": [
-        "ESPN scoreboard/summary"
+        "https://www.nba.com/gamenotes/warriors.pdf",
+        "ESPN scoreboard"
       ]
     },
     {
@@ -1784,10 +1843,12 @@
       "home": "LAC",
       "away": "IND",
       "broadcasts": [
-        "ClipperVision",
-        "DAZN IND"
+        "NBA League Pass",
+        "DAZN IND",
+        "ClipperVision"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1796,8 +1857,11 @@
       "dateTime": "2026-12-22T00:00Z",
       "home": "CHA",
       "away": "PHI",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1810,6 +1874,7 @@
         "NBCSN"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1818,8 +1883,11 @@
       "dateTime": "2026-12-22T00:00Z",
       "home": "ORL",
       "away": "SAC",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1829,11 +1897,13 @@
       "home": "BKN",
       "away": "POR",
       "broadcasts": [
+        "NBA League Pass",
         "KUNP 16",
         "BlazerVision",
         "DAZN (YES)"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1842,8 +1912,11 @@
       "dateTime": "2026-12-22T00:30Z",
       "home": "MIA",
       "away": "CHI",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1853,12 +1926,14 @@
       "home": "MIN",
       "away": "PHX",
       "broadcasts": [
+        "NBA League Pass",
         "Suns Live",
         "Arizona's Family CBS5",
         "KPHE",
         "KPHO"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1868,11 +1943,13 @@
       "home": "NO",
       "away": "MEM",
       "broadcasts": [
+        "NBA League Pass",
+        "DAZN MEM",
         "GCSEN",
-        "Pelicans.com",
-        "DAZN MEM"
+        "Pelicans.com"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1882,11 +1959,13 @@
       "home": "SA",
       "away": "MIL",
       "broadcasts": [
-        "DAZN SAS",
+        "NBA League Pass",
         "MyMi",
-        "Bucks App"
+        "Bucks App",
+        "DAZN SAS"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1902,6 +1981,7 @@
         "DAZN IND"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1911,9 +1991,11 @@
       "home": "LAC",
       "away": "DEN",
       "broadcasts": [
+        "NBA League Pass",
         "ClipperVision"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1923,9 +2005,11 @@
       "home": "WSH",
       "away": "TOR",
       "broadcasts": [
+        "NBA League Pass",
         "MNMT"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1940,6 +2024,7 @@
         "Thunder App"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1950,11 +2035,13 @@
       "away": "DAL",
       "broadcasts": [
         "NBC",
+        "NBC Sports Bay Area",
         "KFAA-TV",
         "MavsTV"
       ],
       "sources": [
-        "ESPN scoreboard/summary"
+        "https://www.nba.com/gamenotes/warriors.pdf",
+        "ESPN scoreboard"
       ]
     },
     {
@@ -1962,8 +2049,11 @@
       "dateTime": "2026-12-24T00:00Z",
       "home": "ATL",
       "away": "DET",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1972,8 +2062,11 @@
       "dateTime": "2026-12-24T00:00Z",
       "home": "ORL",
       "away": "CHA",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1983,9 +2076,11 @@
       "home": "WSH",
       "away": "CLE",
       "broadcasts": [
+        "NBA League Pass",
         "MNMT"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1995,9 +2090,11 @@
       "home": "BOS",
       "away": "POR",
       "broadcasts": [
+        "NBA League Pass",
         "BlazerVision"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2007,9 +2104,11 @@
       "home": "BKN",
       "away": "SA",
       "broadcasts": [
+        "NBA League Pass",
         "DAZN (YES)"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2018,8 +2117,11 @@
       "dateTime": "2026-12-24T00:30Z",
       "home": "MIA",
       "away": "CHI",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2029,10 +2131,12 @@
       "home": "NY",
       "away": "UTAH",
       "broadcasts": [
+        "NBA League Pass",
         "KJZZ-TV",
         "Jazz+"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2045,6 +2149,7 @@
         "Prime Video"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2053,8 +2158,11 @@
       "dateTime": "2026-12-24T01:00Z",
       "home": "MEM",
       "away": "TOR",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2064,11 +2172,13 @@
       "home": "MIL",
       "away": "MIN",
       "broadcasts": [
+        "NBA League Pass",
+        "DAZN MIN",
         "MyMi",
-        "Bucks App",
-        "DAZN MIN"
+        "Bucks App"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2078,12 +2188,14 @@
       "home": "NO",
       "away": "OKC",
       "broadcasts": [
+        "NBA League Pass",
         "KSBI",
         "Thunder App",
         "GCSEN",
         "Pelicans.com"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2093,14 +2205,16 @@
       "home": "PHX",
       "away": "IND",
       "broadcasts": [
+        "NBA League Pass",
+        "DAZN IND",
         "Suns Live",
         "Arizona's Family CBS5",
         "KPHE",
         "KPHO",
-        "Arizona's Family 3TV",
-        "DAZN IND"
+        "Arizona's Family 3TV"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2115,6 +2229,7 @@
         "Spectrum Sports Net +"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2124,10 +2239,12 @@
       "home": "SAC",
       "away": "DAL",
       "broadcasts": [
+        "NBA League Pass",
         "KFAA-TV",
         "MavsTV"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2137,10 +2254,13 @@
       "home": "LAC",
       "away": "GS",
       "broadcasts": [
+        "NBC Sports Bay Area",
+        "NBA League Pass",
         "ClipperVision"
       ],
       "sources": [
-        "ESPN scoreboard/summary"
+        "https://www.nba.com/gamenotes/warriors.pdf",
+        "ESPN scoreboard"
       ]
     },
     {
@@ -2153,6 +2273,7 @@
         "ESPN"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2166,6 +2287,7 @@
         "ESPN"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2179,6 +2301,7 @@
         "ESPN"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2192,6 +2315,7 @@
         "ESPN"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2205,7 +2329,8 @@
         "ESPN"
       ],
       "sources": [
-        "ESPN scoreboard/summary"
+        "https://www.nba.com/gamenotes/warriors.pdf",
+        "ESPN scoreboard"
       ]
     },
     {
@@ -2214,12 +2339,14 @@
       "home": "WSH",
       "away": "POR",
       "broadcasts": [
-        "NBA TV",
+        "NBA League Pass",
         "KUNP 16",
         "BlazerVision",
-        "MNMT"
+        "MNMT",
+        "NBA TV"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2228,8 +2355,11 @@
       "dateTime": "2026-12-26T20:30Z",
       "home": "ATL",
       "away": "CHA",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2239,11 +2369,13 @@
       "home": "UTAH",
       "away": "IND",
       "broadcasts": [
+        "NBA League Pass",
+        "DAZN IND",
         "KJZZ-TV",
-        "Jazz+",
-        "DAZN IND"
+        "Jazz+"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2253,11 +2385,13 @@
       "home": "BKN",
       "away": "NO",
       "broadcasts": [
-        "DAZN (YES)",
+        "NBA League Pass",
         "GCSEN",
-        "Pelicans.com"
+        "Pelicans.com",
+        "DAZN (YES)"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2266,8 +2400,11 @@
       "dateTime": "2026-12-27T00:00Z",
       "home": "ORL",
       "away": "TOR",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2276,8 +2413,11 @@
       "dateTime": "2026-12-27T01:00Z",
       "home": "CHI",
       "away": "DET",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2295,6 +2435,7 @@
         "Arizona's Family 3TV"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2304,10 +2445,12 @@
       "home": "LAC",
       "away": "MEM",
       "broadcasts": [
-        "ClipperVision",
-        "DAZN MEM"
+        "NBA League Pass",
+        "DAZN MEM",
+        "ClipperVision"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2317,10 +2460,12 @@
       "home": "HOU",
       "away": "OKC",
       "broadcasts": [
+        "NBA League Pass",
         "KSBI",
         "Thunder App"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2330,10 +2475,12 @@
       "home": "CLE",
       "away": "WSH",
       "broadcasts": [
-        "DAZN CLE",
-        "MNMT"
+        "NBA League Pass",
+        "MNMT",
+        "DAZN CLE"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2342,8 +2489,11 @@
       "dateTime": "2026-12-27T23:00Z",
       "home": "MIA",
       "away": "CHA",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2353,9 +2503,11 @@
       "home": "NY",
       "away": "BKN",
       "broadcasts": [
+        "NBA League Pass",
         "DAZN (YES)"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2365,10 +2517,12 @@
       "home": "ORL",
       "away": "MIL",
       "broadcasts": [
+        "NBA League Pass",
         "MyMi",
         "Bucks App"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2378,10 +2532,12 @@
       "home": "SAC",
       "away": "UTAH",
       "broadcasts": [
+        "NBA League Pass",
         "KJZZ-TV",
         "Jazz+"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2391,9 +2547,11 @@
       "home": "DET",
       "away": "POR",
       "broadcasts": [
+        "NBA League Pass",
         "BlazerVision"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2403,9 +2561,11 @@
       "home": "SA",
       "away": "ATL",
       "broadcasts": [
+        "NBA League Pass",
         "DAZN SAS"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2415,9 +2575,11 @@
       "home": "DEN",
       "away": "IND",
       "broadcasts": [
+        "NBA League Pass",
         "DAZN IND"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2427,10 +2589,13 @@
       "home": "GS",
       "away": "MIN",
       "broadcasts": [
+        "NBC Sports Bay Area",
+        "NBA League Pass",
         "DAZN MIN"
       ],
       "sources": [
-        "ESPN scoreboard/summary"
+        "https://www.nba.com/gamenotes/warriors.pdf",
+        "ESPN scoreboard"
       ]
     },
     {
@@ -2439,9 +2604,11 @@
       "home": "LAC",
       "away": "PHI",
       "broadcasts": [
+        "NBA League Pass",
         "ClipperVision"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2451,11 +2618,13 @@
       "home": "LAL",
       "away": "MEM",
       "broadcasts": [
+        "NBA TV",
         "Spectrum Sports Net",
         "Spectrum Sports Net +",
         "DAZN MEM"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2465,12 +2634,15 @@
       "home": "TOR",
       "away": "NO",
       "broadcasts": [
+        "NBA League Pass",
         "GCSEN",
         "Pelicans.com"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
-      ]
+      ],
+      "scheduleSource": "https://www.scotiabankarena.com/events/team/toronto-raptors"
     },
     {
       "id": "401910208",
@@ -2481,6 +2653,7 @@
         "NBC"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2490,13 +2663,16 @@
       "home": "PHX",
       "away": "GS",
       "broadcasts": [
+        "NBC Sports Bay Area",
+        "NBA League Pass",
         "Arizona's Family CBS5",
         "Suns Live",
         "KPHE",
         "KPHO"
       ],
       "sources": [
-        "ESPN scoreboard/summary"
+        "https://www.nba.com/gamenotes/warriors.pdf",
+        "ESPN scoreboard"
       ]
     },
     {
@@ -2509,13 +2685,135 @@
         "DAZN MIN"
       ],
       "sources": [
+        "ESPN scoreboard",
         "ESPN scoreboard/summary"
+      ]
+    },
+    {
+      "id": "401910211",
+      "dateTime": "2026-12-30T00:00Z",
+      "home": "ATL",
+      "away": "CHI",
+      "broadcasts": [
+        "NBA League Pass"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910212",
+      "dateTime": "2026-12-30T00:00Z",
+      "home": "CHA",
+      "away": "ORL",
+      "broadcasts": [
+        "NBA League Pass"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910213",
+      "dateTime": "2026-12-30T00:00Z",
+      "home": "IND",
+      "away": "LAC",
+      "broadcasts": [
+        "NBA League Pass",
+        "ClipperVision",
+        "DAZN IND"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910214",
+      "dateTime": "2026-12-30T01:00Z",
+      "home": "DAL",
+      "away": "MIA",
+      "broadcasts": [
+        "NBC"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910215",
+      "dateTime": "2026-12-30T01:00Z",
+      "home": "MEM",
+      "away": "SA",
+      "broadcasts": [
+        "NBA League Pass",
+        "DAZN SAS",
+        "DAZN MEM"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910216",
+      "dateTime": "2026-12-30T01:00Z",
+      "home": "OKC",
+      "away": "MIL",
+      "broadcasts": [
+        "NBA League Pass",
+        "MyMi",
+        "Bucks App",
+        "KSBI",
+        "Thunder App"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910217",
+      "dateTime": "2026-12-30T03:00Z",
+      "home": "POR",
+      "away": "BKN",
+      "broadcasts": [
+        "NBA League Pass",
+        "DAZN (YES)",
+        "KUNP 16",
+        "BlazerVision"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910218",
+      "dateTime": "2026-12-30T03:00Z",
+      "home": "SAC",
+      "away": "PHI",
+      "broadcasts": [
+        "NBA League Pass"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910219",
+      "dateTime": "2026-12-30T03:30Z",
+      "home": "LAL",
+      "away": "HOU",
+      "broadcasts": [
+        "NBC",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "sources": [
+        "ESPN scoreboard"
       ]
     }
   ],
   "coverage": {
-    "total": 99,
-    "confirmed": 81,
-    "percent": 82
+    "total": 95,
+    "confirmed": 94,
+    "percent": 99
   }
 }

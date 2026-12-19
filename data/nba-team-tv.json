@@ -1,0 +1,16 @@
+[
+  {
+    "source": "https://www.nba.com/gamenotes/warriors.pdf",
+    "checked": "2026-12-18",
+    "team": "GSW",
+    "games": [
+      ["2026-12-19T00:00Z", "GSW", "TOR", ["Prime Video", "NBC Sports Bay Area"]],
+      ["2026-12-21T01:00Z", "GSW", "MIL", ["NBC Sports Bay Area"]],
+      ["2026-12-23T03:30Z", "DAL", "GSW", ["NBC", "NBC Sports Bay Area"]],
+      ["2026-12-24T03:30Z", "GSW", "LAC", ["NBC Sports Bay Area"]],
+      ["2026-12-26T03:30Z", "DEN", "GSW", ["ABC"]],
+      ["2026-12-28T01:30Z", "MIN", "GSW", ["NBC Sports Bay Area"]],
+      ["2026-12-29T02:00Z", "GSW", "PHX", ["NBC Sports Bay Area"]]
+    ]
+  }
+]

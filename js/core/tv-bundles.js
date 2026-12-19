@@ -37,10 +37,14 @@ window.ggBundles = (() => {
   }
   function extend(list) {
     const matches = keys(list.filter(p=>!p.regional).map(p=>p.raw || p.label));
+    // A regional feed is an alternative in its footprint only, never the default.
+    const bayArea = !matches.includes("fubo") && list.some(p=>p.regional && p.network==="NBC Sports Bay Area");
+    if (bayArea) matches.push("fubo");
     if (!matches.length) return list;
     const extra = matches.filter(key=>document.querySelector('[data-provider="'+key+'"]')?.classList.contains("active"))
-      .map(key=>({key,label:services[key].label,url:services[key].web}));
-    const preferred = document.getElementById("preferredProvider").value;
+      .map(key=>({key,label:key==="fubo" && bayArea ? "Fubo · Bay Area" : services[key].label,url:services[key].web}));
+    const choice = document.getElementById("preferredProvider").value;
+    const preferred = bayArea && choice==="fubo" ? "" : choice;
     return [...extra.filter(p=>p.key===preferred),...list,...extra.filter(p=>p.key!==preferred)];
   }
   return {services,keys,extend};
