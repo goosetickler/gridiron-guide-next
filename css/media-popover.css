@@ -73,18 +73,7 @@ body.gg-media-active #schedule .game-card:not(.gg-media-owner) {opacity:.48}
   #gg-media-menu {animation:ggMenuFade 130ms ease-out}
   @keyframes ggMenuFade {from{opacity:0}to{opacity:1}}
 }
-#gg-media-menu .media-provider-fubo, #schedule .media-control.watch .media-provider-fubo{--provider-fill:#42251e;--provider-ink:#ffab84;--provider-edge:#a55939}
-#gg-media-menu .media-provider-sling, #schedule .media-control.watch .media-provider-sling{--provider-fill:#103e52;--provider-ink:#79ddff;--provider-edge:#448ca8}
-#gg-media-menu .media-provider-youtubetv, #schedule .media-control.watch .media-provider-youtubetv{--provider-fill:#381522;--provider-ink:#ff8294;--provider-edge:#a74459}
-#gg-media-menu .media-provider-hulu, #schedule .media-control.watch .media-provider-hulu{--provider-fill:#10372e;--provider-ink:#51efa7;--provider-edge:#288965}
-#gg-media-menu .media-provider-paramount, #schedule .media-control.watch .media-provider-paramount{--provider-fill:#172b4c;--provider-ink:#9dbfff;--provider-edge:#426ba6}
-#gg-media-menu .media-provider-directv, #schedule .media-control.watch .media-provider-directv{--provider-fill:#12304a;--provider-ink:#91d9ff;--provider-edge:#39779b}
-#gg-media-menu .media-provider-peacock, #schedule .media-control.watch .media-provider-peacock{--provider-fill:#302344;--provider-ink:#d8b4ff;--provider-edge:#76549c}
-#gg-media-menu .media-provider-netflix, #schedule .media-control.watch .media-provider-netflix{--provider-fill:#321b23;--provider-ink:#ff8290;--provider-edge:#914351}
-#gg-media-menu .media-provider-fox, #schedule .media-control.watch .media-provider-fox{--provider-fill:#25364c;--provider-ink:#e0edff;--provider-edge:#6a88aa}
-#gg-media-menu .media-provider-espn, #schedule .media-control.watch .media-provider-espn{--provider-fill:#381b28;--provider-ink:#ff9ba7;--provider-edge:#a34b5d}
-#gg-media-menu .media-provider-prime, #schedule .media-control.watch .media-provider-prime{--provider-fill:#103346;--provider-ink:#83e1ff;--provider-edge:#337f9b}
-#gg-media-menu .media-provider-nflplus, #schedule .media-control.watch .media-provider-nflplus{--provider-fill:#132740;--provider-ink:#99ddff;--provider-edge:#426786}
+
 #gg-media-menu .media-provider-nflnetwork, #schedule .media-control.watch .media-provider-nflnetwork{--provider-fill:#132740;--provider-ink:#99ddff;--provider-edge:#426786}
 #gg-media-menu .media-provider-sundayticket, #schedule .media-control.watch .media-provider-sundayticket{--provider-fill:#342d1d;--provider-ink:#f4d479;--provider-edge:#88743e}
 #gg-media-menu .media-network-pill {width:100%!important;max-width:none!important;margin:0!important}
@@ -131,3 +120,61 @@ body.gg-media-active #schedule .game-card:not(.gg-media-owner) {opacity:.48}
     --provider-ink:color-mix(in srgb,var(--radio-accent) 18%,white);
   }
 }
+body.provider-chip-refresh .settings-provider[data-provider="prime"].active,
+#gg-media-menu .media-provider-prime, #schedule .media-control.watch .media-provider-prime {
+  --provider-fill:#00a8e1;--provider-ink:#06151c;--provider-edge:#39c4ef;
+}
+body.provider-chip-refresh .settings-provider[data-provider="peacock"].active,
+#gg-media-menu .media-provider-peacock, #schedule .media-control.watch .media-provider-peacock {
+  --provider-fill:#5b2b82;--provider-ink:#fff;--provider-edge:#76509a;
+}
+body.provider-chip-refresh .settings-provider[data-provider="espn"].active,
+#gg-media-menu .media-provider-espn, #schedule .media-control.watch .media-provider-espn {
+  --provider-fill:#b51f2e;--provider-ink:#fff;--provider-edge:#d04a56;
+}
+body.provider-chip-refresh .settings-provider[data-provider="paramount"].active,
+#gg-media-menu .media-provider-paramount, #schedule .media-control.watch .media-provider-paramount {
+  --provider-fill:#1557d6;--provider-ink:#fff;--provider-edge:#4c83e6;
+}
+body.provider-chip-refresh .settings-provider[data-provider="directv"].active,
+#gg-media-menu .media-provider-directv, #schedule .media-control.watch .media-provider-directv {
+  --provider-fill:#12395b;--provider-ink:#9edcff;--provider-edge:#285a80;
+}
+body.provider-chip-refresh .settings-provider[data-provider="netflix"].active,
+#gg-media-menu .media-provider-netflix, #schedule .media-control.watch .media-provider-netflix {
+  --provider-fill:#1b1b1b;--provider-ink:#ff4a55;--provider-edge:rgba(255,74,85,.42);
+}
+body.provider-chip-refresh .settings-provider[data-provider="fox"].active,
+#gg-media-menu .media-provider-fox, #schedule .media-control.watch .media-provider-fox {
+  --provider-fill:#f4f7fb;--provider-ink:#123f78;--provider-edge:#c7d6e7;
+}
+body.provider-chip-refresh .settings-provider[data-provider="fubo"].active,
+#gg-media-menu .media-provider-fubo, #schedule .media-control.watch .media-provider-fubo {
+  --provider-fill:#ff7846;--provider-ink:#231008;--provider-edge:#ff9a70;
+}
+body.provider-chip-refresh .settings-provider[data-provider="sling"].active,
+#gg-media-menu .media-provider-sling, #schedule .media-control.watch .media-provider-sling {
+  --provider-fill:#45c5ed;--provider-ink:#062334;--provider-edge:#80ddff;
+}
+body.provider-chip-refresh .settings-provider[data-provider="hulu"].active,
+#gg-media-menu .media-provider-hulu, #schedule .media-control.watch .media-provider-hulu {
+  --provider-fill:#1ce783;--provider-ink:#07140d;--provider-edge:#50ef9e;
+}
+body.provider-chip-refresh .settings-provider[data-provider="nflplus"].active,
+#gg-media-menu .media-provider-nflplus, #schedule .media-control.watch .media-provider-nflplus {
+  --provider-fill:#10233d;--provider-ink:#8fdcff;--provider-edge:#315779;
+}
+body.provider-chip-refresh .settings-provider[data-provider="youtubetv"].active,
+#gg-media-menu .media-provider-youtubetv, #schedule .media-control.watch .media-provider-youtubetv {
+  --provider-fill:#ff0033;--provider-ink:#fff;--provider-edge:#ff405f;
+}
+body.provider-chip-refresh .settings-provider[data-provider="apple"].active,
+#gg-media-menu .media-provider-apple, #schedule .media-control.watch .media-provider-apple {
+  --provider-fill:#111114;--provider-ink:#fff;--provider-edge:#666b74;
+}
+
+body.provider-chip-refresh .settings-provider[data-provider].active {
+  background:var(--provider-fill);color:var(--provider-ink);border-color:var(--provider-edge);
+}
+body #previewWeekMenu,body #previewSportMenu {scrollbar-width:none;overflow-x:hidden}
+body #previewWeekMenu::-webkit-scrollbar,body #previewSportMenu::-webkit-scrollbar {display:none;width:0}

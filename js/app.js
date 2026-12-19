@@ -198,7 +198,7 @@
     let weeklyFantasyLoaded=0;
     let weeklyFantasyExpected=0;
     let weeklyFantasyRenderToken=0;
-    const DEFAULT_ENABLED_PROVIDERS = ["youtubetv","hulu","paramount","directv","peacock","netflix","fox","espn","prime","nflplus","fubo","sling"];
+    const DEFAULT_ENABLED_PROVIDERS = ["youtubetv","hulu","paramount","directv","peacock","netflix","fox","espn","prime","nflplus","fubo","sling","apple"];
 
     // Deep link notes:
     // - Mobile launches are native-app-first; HTTPS is fallback only.
@@ -3324,14 +3324,19 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         buildScheduleWeeks();
         const orderedWeeks=[...scheduleWeeks];
         const currentWeekKey = findCurrentScheduleWeek()?.key;
-        menu.innerHTML=orderedWeeks.map(w=>`<button type="button" data-nav-week="${escapeHtml(w.key)}"${w.key===currentWeekKey?' aria-current="date"':''} class="${w.key===selectedScheduleWeek?"active":""}">${escapeHtml(nflWeekSelectorLabel(w))}</button>`).join("");
+        menu.innerHTML=orderedWeeks.map(w=>`<button type="button" data-nav-week="${escapeHtml(w.key)}"${w.min?` data-count-week="${ggDiscovery.monday(ggDiscovery.key(w.min))}"`:""}${w.key===currentWeekKey?' aria-current="date"':''} class="${w.key===selectedScheduleWeek?"active":""}">${escapeHtml(nflWeekSelectorLabel(w))}</button>`).join("");
         const selected=menu.querySelector(".active");
         if(selected)requestAnimationFrame(()=>{menu.scrollTop=Math.max(0,selected.offsetTop-8);});
       }
       menu.hidden=!opening;
       (kind==="week"?document.getElementById("previewWeek"):document.querySelector(`[data-dashboard='${kind}']`))?.setAttribute("aria-expanded",String(opening));
     }
-    window.ggNflRemainingCount=(start)=>allGames.length?ggDiscovery.count(allGames.filter(g=>scheduleWeekKey(g)===(start?scheduleWeeks.find(w=>w.min&&ggDiscovery.monday(ggDiscovery.key(w.min))===start)?.key:selectedScheduleWeek)),"nfl"):null;
+    window.ggNflRemainingCount=start=>{
+      if(!allGames.length)return null;
+      // Resolve the date once per menu row, outside the season-wide filter.
+      const key=start?scheduleWeeks.find(w=>w.min&&ggDiscovery.monday(ggDiscovery.key(w.min))===start)?.key:selectedScheduleWeek;
+      return key?ggDiscovery.count(allGames.filter(g=>scheduleWeekKey(g)===key),"nfl"):0;
+    };
     function syncDashboardNavigation(){
       const selectedWeek=scheduleWeeks.find(w=>w.key===selectedScheduleWeek);if(selectedWeek?.min)ggWeekSelection.set(ggDiscovery.monday(ggDiscovery.key(selectedWeek.min)));window.dispatchEvent(new Event("gg-discovery-update"));
       const selected=dashboardDestination()==="games"?gamesSubview:dashboardDestination();

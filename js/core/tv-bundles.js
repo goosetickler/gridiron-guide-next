@@ -22,6 +22,12 @@ window.ggBundles = (() => {
         localStorage.setItem(pref,JSON.stringify([...new Set([...saved,...Object.keys(services)])]));
       localStorage.setItem("gridironGuide.bundles.v1","1");
     }
+    if (!localStorage.getItem("gridironGuide.appleTV.v1")) {
+      const current = JSON.parse(localStorage.getItem(pref) || "null");
+      if (Array.isArray(current) && !current.includes("apple"))
+        localStorage.setItem(pref,JSON.stringify([...current,"apple"]));
+      localStorage.setItem("gridironGuide.appleTV.v1","1");
+    }
     const value = localStorage.getItem(planKey);
     if (["orange","blue","both"].includes(value)) plan.value = value;
   } catch {}
@@ -35,7 +41,14 @@ window.ggBundles = (() => {
         (plan.value!=="orange" && blue.has(c)))) result.push("sling");
     return result;
   }
+  function appleEnabled() {
+    return document.querySelector('[data-provider="apple"]')?.classList.contains("active") ?? true;
+  }
   function extend(list) {
+    const apple = p=>/^(apple tv|mls season pass)/i.test(p.label);
+    if (!appleEnabled()) list=list.filter(p=>!apple(p));
+    else if (document.getElementById("preferredProvider").value==="apple")
+      list=[...list.filter(apple),...list.filter(p=>!apple(p))];
     const matches = keys(list.filter(p=>!p.regional).map(p=>p.raw || p.label));
     // A regional feed is an alternative in its footprint only, never the default.
     const bayArea = !matches.includes("fubo") && list.some(p=>p.regional && p.network==="NBC Sports Bay Area");
@@ -47,5 +60,5 @@ window.ggBundles = (() => {
     const preferred = bayArea && choice==="fubo" ? "" : choice;
     return [...extra.filter(p=>p.key===preferred),...list,...extra.filter(p=>p.key!==preferred)];
   }
-  return {services,keys,extend};
+  return {services,keys,extend,appleEnabled};
 })();
