@@ -693,5 +693,6 @@ const ggBundledTeamColors = {
   }
 };
 
+window.ggTeamPalette = (league,abbr) => ggBundledTeamColors[league]?.[String(abbr).toUpperCase()];
 window.ggTeamIcon = ggTeamIcon;
 })();

@@ -1,8 +1,9 @@
 // Use the same palette as the team icon. Shared services keep the neutral badge.
 function ggRadioTint(station) {
   const {palette,league,abbr,colors} = station;
-  const bundled = league && ggBundledTeamColors[league]?.[abbr];
-  const [base,accent] = palette || (colors || []).map((c,i)=>c || bundled?.[i]);
+  if (!palette && (!league || !abbr)) return "";
+  const bundled = !palette && window.ggTeamPalette?.(league,abbr);
+  const [base,accent] = palette || [0,1].map(i=>colors?.[i] || bundled?.[i]);
   const hex = c => /^#?[0-9a-f]{6}$/i.test(c) ? "#" + c.replace(/^#/,"") : "";
   const primary = hex(base);
   if (!primary) return "";

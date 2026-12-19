@@ -46,3 +46,14 @@ test('soccer normalization keeps zero score, clock and isolated identity',()=>{c
 test('soccer providers never invent NFL access',()=>{const c=setup();assert.equal(c.ggSoccerProviders({broadcasts:[]}).length,0);assert.equal(c.ggSoccerProviders({broadcasts:['Apple TV','Apple TV']}).length,1);assert.equal(c.ggSoccerProviders({broadcasts:['Peacock']})[0].label,'Peacock')});
 test('soccer date query spans adjacent dates at month boundary',()=>{const c=setup();assert.equal(c.ggSoccerDateRange('2026-12-01'),'20261130-20261202')});
 test('soccer fetch isolates league and local date',async()=>{const c=setup();let url;const e=event('2',new Date(2026,10,28,12).toISOString());const games=await c.ggSoccerFetch('epl','2026-11-28',async u=>{url=u;return {events:[e]}});assert.match(url,/soccer\/eng\.1\/scoreboard/);assert.equal(games.length,1);assert.equal(games[0].leagueId,'epl')});
+
+test('team radio colors work with scoped icons and fall back when the palette is unavailable',()=>{
+  const ctx=vm.createContext({window:{addEventListener(){}},document:{addEventListener(){}}});
+  vm.runInContext(source('js/core/media-popover.js'),ctx);
+  const station={league:'nba',abbr:'TOR',colors:[]};
+  assert.equal(ctx.ggRadioTint(station),'');
+  vm.runInContext(source('js/core/team-icons.js'),ctx);
+  assert.match(ctx.ggRadioTint(station),/--radio-primary:#[0-9a-f]{6}/i);
+  assert.equal(ctx.ggRadioTint({label:'SiriusXM'}),'');
+  assert.equal(ctx.ggRadioTint({league:'cfb',abbr:'UNKNOWN'}),'');
+});
