@@ -120,6 +120,13 @@ body.gg-media-active #schedule .game-card:not(.gg-media-owner) {opacity:.48}
   #schedule .game-card .media-actions .media-control.listen .media-name[style*="--radio-primary"],
   #gg-media-menu.gg-listen .media-network-pill[style*="--radio-primary"] {
     --provider-fill:color-mix(in srgb,var(--radio-primary) 28%,#081929);
+  }
+  /* Reserve the team accent border and text for the expanded station list. */
+  #schedule .game-card .media-actions .media-control.listen .media-name[style*="--radio-primary"] {
+    --provider-edge:#52718d;
+    --provider-ink:#fff;
+  }
+  #gg-media-menu.gg-listen .media-network-pill[style*="--radio-primary"] {
     --provider-edge:color-mix(in srgb,var(--radio-accent) 68%,#adc7df);
     --provider-ink:color-mix(in srgb,var(--radio-accent) 18%,white);
   }
