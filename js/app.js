@@ -198,7 +198,7 @@
     let weeklyFantasyLoaded=0;
     let weeklyFantasyExpected=0;
     let weeklyFantasyRenderToken=0;
-    const DEFAULT_ENABLED_PROVIDERS = ["youtubetv","hulu","paramount","directv","peacock","netflix","fox","espn","prime","nflplus","fubo","sling","apple"];
+    const DEFAULT_ENABLED_PROVIDERS = ["youtubetv","hulu","paramount","directv","peacock","netflix","fox","espn","prime","nflplus","fubo","sling","apple","hbomax"];
 
     // Deep link notes:
     // - Mobile launches are native-app-first; HTTPS is fallback only.
@@ -214,6 +214,7 @@
     // - ios: optional custom URL scheme. These can change and are not guaranteed.
     // - androidPackage: app package used to build Android intent links with fallback.
     const PROVIDER_LINKS = {
+      ...Object.fromEntries(Object.entries(ggBundles.channels).map(([key,[label,web]])=>[key,{label,web,iosUniversal:web,androidWeb:web}])),
       ...ggBundles.services,
       prime: {
         label:"Prime Video",
@@ -232,7 +233,7 @@
         androidWeb:"https://www.peacocktv.com/deeplink",androidPackage:"com.peacocktv.peacockandroid"
       },
       espn: {
-        label:"ESPN / ABC",
+        label:"ESPN",
         web:"https://www.espn.com/",
         iosUniversal:"https://www.espn.com/watch/",
         ios:"espn://",
@@ -306,7 +307,7 @@
     const NETWORK_TO_PROVIDER = {
       "prime video":"prime", "prime":"prime", "amazon":"prime",
       "nbc":"peacock", "peacock":"peacock",
-      "espn":"espn", "abc":"espn",
+      "espn":"espn", "abc":"abc",
       "cbs":"paramount", "paramount":"paramount",
       "fox":"fox",
       "hulu":"hulu",
@@ -333,7 +334,7 @@
       FOX_REGIONAL: ["fox","youtubetv","hulu"],
       FOX_LOCAL: ["youtubetv","hulu"],
       ESPN: ["espn","youtubetv","hulu","nflplus"],
-      ABC: ["espn","youtubetv","hulu","nflplus"],
+      ABC: ["abc","youtubetv","hulu","nflplus"],
       NFL_NETWORK: ["nflplus","youtubetv","hulu"],
       PRIME: ["prime","nflplus"],
       NETFLIX: ["netflix","nflplus"],
@@ -1926,12 +1927,15 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       return `<div class="media-control ${type}" data-media-type="${type}"><button class="media-launch" type="button" onclick='${launch}' aria-label="${type==='watch'?'Watch on':'Listen on'} ${escapeHtml(label)}"><span class="media-icon">${icon}</span><span class="media-name ${cssClass}"${badgeTint}>${escapeHtml(label)}</span></button>${dropdown}</div>`;
     }
     function renderMediaActions(game,providerKeys,providerKey){
-      if(!providerKeys.length&&!showRadioBroadcasts)return '';
+      const unlinked=!providerKeys.length&&classifyBroadcastNetwork(game)==="UNKNOWN"
+        ? ggBundles.fallback(getBroadcastNames(game)) : "";
+      if(!providerKeys.length&&!showRadioBroadcasts&&!unlinked)return '';
       const radio=radioOptionsForGame(game);
       // The selected provider is already shown on the primary Watch button;
       // reserve its dropdown for alternative destinations only.
       const watchAlternatives=providerKeys.filter(key=>key!==providerKey);
-      const watch=providerKeys.length?mediaControl('watch',(providerKey==='youtubetv'?'YOUTUBE TV':providerIconLabel(providerKey)),`media-provider-${providerKey}`,MEDIA_PLAY_ICON,game,providerKey,watchAlternatives.length>0):'';
+      const watch=providerKeys.length?mediaControl('watch',(providerKey==='youtubetv'?'YOUTUBE TV':providerIconLabel(providerKey)),`media-provider-${providerKey}`,MEDIA_PLAY_ICON,game,providerKey,watchAlternatives.length>0)
+        : unlinked?`<div class="media-control watch gg-unconfirmed"><span class="media-name">${escapeHtml(unlinked)}</span></div>`:'';
       // Match Watch: the station name/headphones launch the recommended radio
       // destination; the separate lower-right chevron expands the same options.
       // Keep existing openRadioForGame() and Watch's openProvider() untouched.
@@ -2496,7 +2500,11 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     function matchup(g,a,h){return String(g.awayAbbr||"").toUpperCase()===a&&String(g.homeAbbr||"").toUpperCase()===h;}
     function getEnabledProviderKeysForGame(game){
       const detected=getProviderKeysForGame(game);
-      return detected.filter(key=>key==="sundayticket"?sundayTicketEnabled:enabledProviders.includes(key));
+      for(const name of getBroadcastNames(game)){
+        const direct=ggBundles.channel(name);
+        if(direct&&!detected.includes(direct.key))detected.push(direct.key);
+      }
+      return detected.filter(key=>key==="sundayticket"?sundayTicketEnabled:["abc","tnt","tbs","trutv"].includes(key)||enabledProviders.includes(key));
     }
 
     function weeklyFantasyGames(){
@@ -2923,7 +2931,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       }).join("")}</div>`;
     }
     function providerIconLabel(key){
-      const labels = { prime:"PRIME", peacock:"PEACOCK", espn:"ESPN", paramount:"PARAMOUNT+", directv:"DIRECTV", netflix:"NETFLIX", fox:"FOX", hulu:"HULU", nflnetwork:"NFL+", nflplus:"NFL+", youtubetv:"YT TV", sundayticket:"SUNDAY TICKET" };
+      const labels = { hbomax:"HBO MAX", prime:"PRIME", peacock:"PEACOCK", espn:"ESPN", paramount:"PARAMOUNT+", directv:"DIRECTV", netflix:"NETFLIX", fox:"FOX", hulu:"HULU", nflnetwork:"NFL+", nflplus:"NFL+", youtubetv:"YT TV", sundayticket:"SUNDAY TICKET" };
       return labels[key] || key.toUpperCase();
     }
     function getGameResult(game){

@@ -4,7 +4,9 @@ function ggTeamSportProviders(league,g){return league==="nba"?ggNbaProviders(g):
 function ggTeamSportRadio(league,g){return league==="cfb"?ggCfbRadio(g):league==="nba"?ggNbaRadioOptions(g):league==="nhl"?[{label:"SiriusXM",detail:"NHL schedule / subscription",url:"https://www.siriusxm.com/sports/nhl"},{label:"NHL Gamecenter",detail:"Game audio availability varies",url:"https://www.nhl.com/scores"}]:league==="mls"||league==="epl"?ggSoccerRadio(league,g):league==="f1"?[{label:"XM F1",detail:"Channel 835 / subscription; session coverage varies",url:"https://www.siriusxm.com/channels/f1-on-siriusxm"}]:[]}
 function ggNhlProviders(g){const out=new Map();for(const feed of (g.nhlFeeds|| (g.broadcasts||[]).map(network=>({network})))){const n=feed.network.trim();let label=n,url="",regional=false;
 const extra=/^(Mammoth\+|Utah16|SCRIPPS|BN\+|STLNHL|The Spot|DSN|CBJHN|CBJNHL|Wild\+|MINNHL|ABTV|FOXLA\+|SN-PIT|HHN|CARNHL|MNMT2|WWHO|KTVD)$/i;
-if(extra.test(n)){url="https://www.nhl.com/info/where-to-watch";regional=true}
+const direct=globalThis.ggBundles?.channel?.(n);
+if(direct){label=direct.label;url=direct.url}
+else if(extra.test(n)){url="https://www.nhl.com/info/where-to-watch";regional=true}
 else if(/^NHLN$/i.test(n)){label="NHL Network";url="https://www.nhl.com/network"}
 else if(/^HBO MAX$/i.test(n)){label="HBO Max";url="https://www.hbomax.com/"}
 else if(/^Disney\+$/i.test(n)){url="https://www.disneyplus.com/"}

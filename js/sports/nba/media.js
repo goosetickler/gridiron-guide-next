@@ -22,7 +22,7 @@ function ggNbaProviders(game){
  [/^(amazon(?: prime(?: video)?)?|prime(?: video)?)$/i,"Prime Video","https://www.primevideo.com/",2],
  [/^peacock(?: premium)?$/i,"Peacock","https://www.peacocktv.com/",2],
  [/^(?:nbc|nba on nbc)$/i,"NBC","https://www.nbc.com/live",1],
- [/^(?:abc|espn on abc)$/i,"ABC","https://www.espn.com/watch/",1],
+ [/^(?:abc|espn on abc)$/i,"ABC","https://abc.com/watch-live",1],
  [/^espn(?:2|3|\+)?$/i,null,"https://www.espn.com/watch/",1],
  [/^(?:nbcsn|nbc sports network)$/i,"NBCSN","https://www.nbc.com/live",1],
  [/^nba\s*tv$/i,"NBA TV","https://www.nba.com/watch",2],
@@ -50,7 +50,7 @@ function ggNbaProviders(game){
  [/^tsn(?:\+|[1-5])?$/i,null,"https://www.tsn.ca/",4],
  [/^local10\+ platinum$/i,"Local10+","https://www.nba.com/heat",4]
  ];const out=new Map();
- for(const raw of game.broadcasts||[]){if(typeof raw!=="string")continue;const name=raw.trim().replace(/\s+/g," ");for(const [pattern,label,url,rank] of rules){if(!pattern.test(name))continue;const network=label||name.toUpperCase();out.set(network,{label:network,network,url,rank,raw,regional:rank===4});break}}
+ for(const raw of game.broadcasts||[]){if(typeof raw!=="string")continue;const name=raw.trim().replace(/\s+/g," ");const direct=globalThis.ggBundles?.channel?.(name);if(direct){out.set(direct.label,{...direct,rank:1,raw,regional:false});continue}for(const [pattern,label,url,rank] of rules){if(!pattern.test(name))continue;const network=label||name.toUpperCase();out.set(network,{label:network,network,url,rank,raw,regional:rank===4});break}}
  const providers=[...out.values()];
  const hasRegional=providers.some(p=>p.regional);
  const hasLeaguePass=providers.some(p=>p.network==="League Pass");

@@ -12,7 +12,7 @@ test('US bundles use exact channels, package and saved settings',()=>{
   vm.runInNewContext(readFileSync(new URL('../js/core/tv-bundles.js',import.meta.url),'utf8'),
     {window,document,localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)}});
   const {keys,extend}=window.ggBundles;
-  assert.deepEqual(JSON.parse(storage.get('gridironGuide.enabledProviders.settings.v5')),['hulu','fubo','sling','apple']);
+  assert.deepEqual(JSON.parse(storage.get('gridironGuide.enabledProviders.settings.v5')),['hulu','fubo','sling','apple','hbomax']);
   assert.deepEqual([...keys(['ESPN','ESPN2'])],['fubo','sling']);
   assert.equal(keys(['FOX','ABC','NBC','CBS','ESPN+','Apple TV','Tennis Channel Plus','TBD']).length,0);
   assert.equal(extend([{label:'ESPN',regional:true}]).length,1);
@@ -28,7 +28,7 @@ test('US bundles use exact channels, package and saved settings',()=>{
 });
 
 test('Apple TV preference persists and only affects matching feeds',()=>{
-  const storage=new Map([['gridironGuide.bundles.v1','1'],['gridironGuide.appleTV.v1','1'],['gridironGuide.enabledProviders.settings.v5','["fox"]']]);
+  const storage=new Map([['gridironGuide.hboMax.v1','1'],['gridironGuide.bundles.v1','1'],['gridironGuide.appleTV.v1','1'],['gridironGuide.enabledProviders.settings.v5','["fox"]']]);
   const window={};
   let active=false;
   const document={getElementById:id=>id==='slingPlan'?{addEventListener(){}}:{value:'apple'},
@@ -41,4 +41,27 @@ test('Apple TV preference persists and only affects matching feeds',()=>{
   active=true;
   assert.equal(window.ggBundles.extend(feeds)[0],feeds[1]);
   assert.equal(window.ggBundles.extend([feeds[0]]).length,1);
+});
+
+test('CFP simulcasts require matching teams and time, and HBO Max can be disabled',()=>{
+  const window={};
+  let active=true;
+  const document={getElementById:id=>id==='slingPlan'?{addEventListener(){}}:{value:'hbomax'},
+    querySelector:s=>({classList:{contains:()=>active&&s.includes('hbomax')}})};
+  vm.runInNewContext(readFileSync(new URL('../js/core/tv-bundles.js',import.meta.url),'utf8'),
+    {window,document,localStorage:{getItem:()=>null,setItem(){}}});
+  const {extend,channel,namesFor,fallback}=window.ggBundles;
+  assert.equal(new URL(channel('ABC').url).hostname,'abc.com');
+  for(const [awayAbbr,homeAbbr,dateTime] of [['BOIS','TEX','2026-12-19T20:30Z'],['TTU','MIA','2026-12-20T00:30Z']]){
+    const game={awayAbbr,homeAbbr,dateTime,broadcasts:['TNT']};
+    const feeds=namesFor(game,'cfb').map(channel);
+    assert.deepEqual([...feeds].map(p=>p.key),['tnt','tbs','trutv','hbomax']);
+    active=true;
+    assert.equal(extend(feeds)[0].key,'hbomax');
+    active=false;
+    assert.equal(extend(feeds).length,3);
+    assert.equal(namesFor({...game,homeAbbr:'OTHER'},'cfb').length,1);
+    assert.equal(namesFor({...game,dateTime:'2026-12-20'},'cfb').length,1);
+  }
+  assert.equal(fallback(['TBD','Local 12']),'Local 12');
 });

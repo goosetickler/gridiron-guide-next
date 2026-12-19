@@ -178,3 +178,9 @@ body.provider-chip-refresh .settings-provider[data-provider].active {
 }
 body #previewWeekMenu,body #previewSportMenu {scrollbar-width:none;overflow-x:hidden}
 body #previewWeekMenu::-webkit-scrollbar,body #previewSportMenu::-webkit-scrollbar {display:none;width:0}
+#gg-media-menu .media-provider-abc, #schedule .media-control.watch .media-provider-abc {--provider-fill:#121417;--provider-ink:#fff;--provider-edge:#ccc}
+#gg-media-menu .media-provider-tnt, #schedule .media-control.watch .media-provider-tnt {--provider-fill:#eee;--provider-ink:#111;--provider-edge:#fff}
+#gg-media-menu .media-provider-tbs, #schedule .media-control.watch .media-provider-tbs {--provider-fill:#1260b8;--provider-ink:#fff;--provider-edge:#519df1}
+#gg-media-menu .media-provider-trutv, #schedule .media-control.watch .media-provider-trutv {--provider-fill:#99d939;--provider-ink:#10210c;--provider-edge:#bcf276}
+body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
+#gg-media-menu .media-provider-hbomax, #schedule .media-control.watch .media-provider-hbomax {--provider-fill:#09090b;--provider-ink:#fff;--provider-edge:#75757f}

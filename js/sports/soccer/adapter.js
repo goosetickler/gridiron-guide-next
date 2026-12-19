@@ -46,6 +46,8 @@ async function ggSoccerFetch(leagueId,day,request=fetchJson){
 function ggSoccerProviders(game){
   const names=game.broadcasts||[],out=new Map();
   for(const name of names){
+    const direct=globalThis.ggBundles?.channel?.(name);
+    if(direct){out.set(direct.label,direct);continue}
     let p=null;
     if(game.leagueId==="cfb"){const n=name.trim();if(/^(SEC Network|SECN|ACCN|ACC Network|ESPNU|ESPN News|ESPNEWS|SECN\+|ACCNX)$/i.test(n))p=[n,"https://www.espn.com/watch/"];else if(/^(CBS|CBS Sports Network|CBSSN)$/i.test(n))p=[n,"https://www.cbssports.com/watch/"];else if(/^(BTN|Big Ten Network)$/i.test(n))p=[n,"https://www.foxsports.com/live"];else if(/^CW$/i.test(n))p=[n,"https://www.cwtv.com/"];if(p){out.set(p[0],{label:p[0],url:p[1]});continue;}}
     if(/^dazn\b/i.test(name.trim()))continue;
@@ -59,7 +61,8 @@ function ggSoccerProviders(game){
     else if(/nbcs|nbc sports/i.test(name))p=[name,"https://www.nbcsports.com/"];
     else if(/amazon|prime video/i.test(name))p=["Prime Video","https://www.primevideo.com/"];
     else if(/league pass/i.test(name))p=["League Pass","https://www.nba.com/watch/league-pass"];
-    else if(/^abc$|^espn(?:2|3)?$/i.test(name))p=[name,"https://www.espn.com/watch/"];
+    else if(/^abc$/i.test(name))p=["ABC","https://abc.com/watch-live"];
+    else if(/^espn(?:2|3)?$/i.test(name))p=[name,"https://www.espn.com/watch/"];
     else if(/apple tv|mls season pass/i.test(name))p=["Apple TV","https://tv.apple.com/"];
     else if(/peacock/i.test(name))p=["Peacock","https://www.peacocktv.com/"];
     else if(/usa net|^usa$|\bnbc\b|universo|telemundo/i.test(name))p=[name,"https://www.nbc.com/live"];

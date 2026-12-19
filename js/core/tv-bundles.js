@@ -28,6 +28,12 @@ window.ggBundles = (() => {
         localStorage.setItem(pref,JSON.stringify([...current,"apple"]));
       localStorage.setItem("gridironGuide.appleTV.v1","1");
     }
+    if (!localStorage.getItem("gridironGuide.hboMax.v1")) {
+      const current = JSON.parse(localStorage.getItem(pref) || "null");
+      if (Array.isArray(current) && !current.includes("hbomax"))
+        localStorage.setItem(pref,JSON.stringify([...current,"hbomax"]));
+      localStorage.setItem("gridironGuide.hboMax.v1","1");
+    }
     const value = localStorage.getItem(planKey);
     if (["orange","blue","both"].includes(value)) plan.value = value;
   } catch {}
@@ -44,7 +50,42 @@ window.ggBundles = (() => {
   function appleEnabled() {
     return document.querySelector('[data-provider="apple"]')?.classList.contains("active") ?? true;
   }
+  const channels = {
+    abc:["ABC","https://abc.com/watch-live"],
+    tnt:["TNT","https://www.tntdrama.com/watchtnt"],
+    tbs:["TBS","https://www.tbs.com/watchtbs"],
+    trutv:["truTV","https://www.trutv.com/watchtrutv"],
+    hbomax:["HBO Max","https://www.hbomax.com/"]
+  };
+  function channel(name){
+    const key=String(name||"").toLowerCase().replace(/\s/g,"").replace(/^max$/,"hbomax").replace(/^espnonabc$/,"abc");
+    if(!Object.hasOwn(channels,key))return null;
+    const [label,url]=channels[key];
+    return {label,url,network:label,key};
+  }
+  function namesFor(game,league){
+    const names=[...(game.broadcasts||[])];
+    // Official CFP simulcasts. Match both teams and kickoff, never infer rights from TNT alone.
+    // https://collegefootballplayoff.com/documents/download/2026/12/7/2027_CFP_Bracket_Horizontal.pdf
+    if(league==="cfb"){
+      const kickoff=Date.parse(game.dateTime);
+      const pair=game.awayAbbr+"-"+game.homeAbbr;
+      if((pair==="BOIS-TEX" && kickoff===Date.parse("2026-12-19T20:30Z")) ||
+         (pair==="TTU-MIA" && kickoff===Date.parse("2026-12-20T00:30Z")))
+        names.push("TNT","TBS","truTV","HBO Max");
+    }
+    return [...new Set(names)];
+  }
+  function fallback(names){
+    return names.filter(n=>typeof n==="string" && n.trim() && !/^(?:tv )?(?:tbd|tba|unknown|none|n\/a|mymi)$/i.test(n.trim()))
+      .map(n=>n.trim()).join(" · ");
+  }
   function extend(list) {
+    list=list.map(p=>{const match=channel(p.label);return match?{...p,...match}:p});
+    const max=document.querySelector('[data-provider="hbomax"]');
+    if(max&&!max.classList.contains("active"))list=list.filter(p=>p.key!=="hbomax");
+    else if(document.getElementById("preferredProvider").value==="hbomax")
+      list.sort((a,b)=>Number(b.key==="hbomax")-Number(a.key==="hbomax"));
     const apple = p=>/^(apple tv|mls season pass)/i.test(p.label);
     if (!appleEnabled()) list=list.filter(p=>!apple(p));
     else if (document.getElementById("preferredProvider").value==="apple")
@@ -60,5 +101,5 @@ window.ggBundles = (() => {
     const preferred = bayArea && choice==="fubo" ? "" : choice;
     return [...extra.filter(p=>p.key===preferred),...list,...extra.filter(p=>p.key!==preferred)];
   }
-  return {services,keys,extend,appleEnabled};
+  return {services,keys,extend,appleEnabled,channel,namesFor,fallback,channels};
 })();
