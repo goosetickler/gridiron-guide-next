@@ -1,0 +1,97 @@
+/* The divider sits at 28px. The chevron is centered in the final 28px.
+   Offset the label by 7px (half the chevron's inset) in both grids. */
+#schedule .game-card .media-actions .media-control {
+  position:relative!important;display:flex!important;align-items:center!important;
+  height:46px!important;min-height:46px!important;padding:0!important;gap:0!important;
+}
+#schedule .game-card .media-actions .media-control .media-launch,
+#gg-media-menu .gg-choice {
+  display:grid!important;grid-template-columns:28px minmax(0,1fr)!important;
+  align-items:center!important;justify-items:center!important;gap:0!important;
+  padding:0!important;margin:0!important;min-width:0!important;box-sizing:border-box!important;
+}
+#schedule .game-card .media-actions .media-control .media-launch {
+  overflow:visible!important;width:auto!important;flex:1 1 0!important;height:100%!important;
+}
+#schedule .game-card .media-actions .media-control .media-expand {
+  position:static!important;flex:0 0 28px!important;width:28px!important;height:100%!important;
+  display:grid!important;place-items:center!important;padding:0!important;margin:0!important;
+  background:transparent!important;border:none!important;transform:none!important;
+}
+#schedule .game-card .media-actions .media-control .media-chevron {
+  position:static!important;width:15px!important;height:15px!important;margin:0!important;transform:none!important;
+}
+#schedule .game-card .media-actions .media-control.gg-open {
+  border-color:#60eac0!important;box-shadow:0 0 0 2px #60eac029!important;
+}
+#schedule .game-card .media-actions .media-control.gg-open .media-chevron {
+  transform:rotate(180deg)!important;color:#60eac0!important;
+}
+#schedule .game-card .media-actions .media-control .media-icon,
+#gg-media-menu .media-icon {
+  display:grid!important;place-items:center!important;width:28px!important;height:22px!important;
+  box-sizing:border-box!important;border-right:1px solid #39566d!important;
+  color:#deecfb!important;padding:0!important;margin:0!important;
+}
+#schedule .game-card .media-actions .media-control .media-icon svg,
+#gg-media-menu .media-icon svg {width:18px!important;height:18px!important}
+#schedule .game-card .media-actions .media-control .media-name,
+#gg-media-menu .gg-choice-label {
+  position:static!important;transform:none!important;flex:none!important;margin:0!important;
+  min-width:0!important;text-align:center!important;width:calc(100% - 6px)!important;
+}
+#schedule .game-card .media-actions .media-control:has(.media-expand) .media-name,
+#gg-media-menu .gg-choice-label {
+  pointer-events:none;position:relative!important;inset:auto auto auto 7px!important;width:calc(100% - 6px)!important;
+}
+#schedule .game-card .media-actions .media-control.watch .media-name,
+#gg-media-menu.gg-watch .gg-choice-label {max-width:98px!important}
+#schedule .game-card .media-actions .media-control.watch .media-name,
+#gg-media-menu.gg-watch .media-network-pill {
+  box-sizing:border-box!important;display:grid!important;place-content:center!important;
+  background:var(--provider-fill,var(--network-fill,#25364c))!important;
+  color:var(--provider-ink,var(--network-ink,#e0edff))!important;
+  border:1px solid var(--provider-edge,var(--network-accent,#6a88aa))!important;
+  border-radius:8px!important;min-height:30px!important;height:auto!important;
+  padding:2px!important;white-space:normal!important;overflow-wrap:anywhere;
+  font:900 10px/1.12 system-ui!important;text-align:center!important;letter-spacing:.15px!important;
+}
+#gg-media-menu {
+  position:fixed;z-index:99999;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;
+  background:#142a3e;border:1px solid #38987e;border-radius:13px;box-shadow:0 12px 28px #0009;
+}
+#gg-media-menu .gg-choice {
+  width:100%;padding-right:28px!important;min-height:46px;color:#deecfb;background:transparent;
+  border:0;border-radius:0;text-decoration:none;font:800 12px/1.15 system-ui;cursor:pointer;
+}
+#gg-media-menu .gg-choice+.gg-choice {border-top:1px solid #31485d}
+#gg-media-menu .gg-choice:is(:active,:focus-visible,:hover) {background:#1e394f}
+#gg-media-menu.gg-listen .gg-choice-label {padding:6px 0;overflow-wrap:anywhere}
+#gg-media-menu.gg-listen :is(small,.media-radio-team,.media-radio-notice) {display:block;font:500 10px/1.25 system-ui;color:#afc5da}
+#gg-media-menu .media-radio-notice {padding:8px}
+body.gg-media-active #schedule .game-card:not(.gg-media-owner) {opacity:.48}
+@media(prefers-reduced-motion:no-preference){
+  #gg-media-menu {animation:ggMenuFade 130ms ease-out}
+  @keyframes ggMenuFade {from{opacity:0}to{opacity:1}}
+}
+#gg-media-menu .media-provider-fubo, #schedule .media-control.watch .media-provider-fubo{--provider-fill:#42251e;--provider-ink:#ffab84;--provider-edge:#a55939}
+#gg-media-menu .media-provider-sling, #schedule .media-control.watch .media-provider-sling{--provider-fill:#103e52;--provider-ink:#79ddff;--provider-edge:#448ca8}
+#gg-media-menu .media-provider-youtubetv, #schedule .media-control.watch .media-provider-youtubetv{--provider-fill:#381522;--provider-ink:#ff8294;--provider-edge:#a74459}
+#gg-media-menu .media-provider-hulu, #schedule .media-control.watch .media-provider-hulu{--provider-fill:#10372e;--provider-ink:#51efa7;--provider-edge:#288965}
+#gg-media-menu .media-provider-paramount, #schedule .media-control.watch .media-provider-paramount{--provider-fill:#172b4c;--provider-ink:#9dbfff;--provider-edge:#426ba6}
+#gg-media-menu .media-provider-directv, #schedule .media-control.watch .media-provider-directv{--provider-fill:#12304a;--provider-ink:#91d9ff;--provider-edge:#39779b}
+#gg-media-menu .media-provider-peacock, #schedule .media-control.watch .media-provider-peacock{--provider-fill:#302344;--provider-ink:#d8b4ff;--provider-edge:#76549c}
+#gg-media-menu .media-provider-netflix, #schedule .media-control.watch .media-provider-netflix{--provider-fill:#321b23;--provider-ink:#ff8290;--provider-edge:#914351}
+#gg-media-menu .media-provider-fox, #schedule .media-control.watch .media-provider-fox{--provider-fill:#25364c;--provider-ink:#e0edff;--provider-edge:#6a88aa}
+#gg-media-menu .media-provider-espn, #schedule .media-control.watch .media-provider-espn{--provider-fill:#381b28;--provider-ink:#ff9ba7;--provider-edge:#a34b5d}
+#gg-media-menu .media-provider-prime, #schedule .media-control.watch .media-provider-prime{--provider-fill:#103346;--provider-ink:#83e1ff;--provider-edge:#337f9b}
+#gg-media-menu .media-provider-nflplus, #schedule .media-control.watch .media-provider-nflplus{--provider-fill:#132740;--provider-ink:#99ddff;--provider-edge:#426786}
+#gg-media-menu .media-provider-nflnetwork, #schedule .media-control.watch .media-provider-nflnetwork{--provider-fill:#132740;--provider-ink:#99ddff;--provider-edge:#426786}
+#gg-media-menu .media-provider-sundayticket, #schedule .media-control.watch .media-provider-sundayticket{--provider-fill:#342d1d;--provider-ink:#f4d479;--provider-edge:#88743e}
+#gg-media-menu .media-network-pill {width:100%!important;max-width:none!important;margin:0!important}
+#gg-media-menu {display:block;overflow-x:hidden}
+#schedule .game-card .media-actions .media-control.listen .media-name {font-size:11px!important;white-space:normal!important;line-height:1.1!important}
+@media(max-width:355px){
+  #schedule .game-card .media-actions .media-control.watch .media-name,
+  #gg-media-menu.gg-watch .media-network-pill {font-size:9px!important}
+}

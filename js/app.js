@@ -1905,7 +1905,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       // The selected provider is already shown on the primary Watch button;
       // reserve its dropdown for alternative destinations only.
       const watchAlternatives=providerKeys.filter(key=>key!==providerKey);
-      const watch=providerKeys.length?mediaControl('watch',providerIconLabel(providerKey),`media-provider-${providerKey}`,MEDIA_PLAY_ICON,game,providerKey,watchAlternatives.length>0):'';
+      const watch=providerKeys.length?mediaControl('watch',(providerKey==='youtubetv'?'YOUTUBE TV':providerIconLabel(providerKey)),`media-provider-${providerKey}`,MEDIA_PLAY_ICON,game,providerKey,watchAlternatives.length>0):'';
       // Match Watch: the station name/headphones launch the recommended radio
       // destination; the separate lower-right chevron expands the same options.
       // Keep existing openRadioForGame() and Watch's openProvider() untouched.
@@ -1913,7 +1913,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         ? mediaControl('listen',compactRadioLabel(radio[0].label),'media-station-label',MEDIA_HEADPHONES_ICON,game)
         : '';
       const gameArg=JSON.stringify(game).replace(/'/g,"&#39;");
-      const watchOptions=watchAlternatives.length?ggMediaCard.panel({type:"watch",content:watchAlternatives.map(key=>`<button type="button" class="media-option" onclick='openProvider(${JSON.stringify(key)}, ${gameArg})'><span class="media-network-pill media-provider-${key}">${escapeHtml(providerIconLabel(key))}</span><small>↗</small></button>`).join('')}):'';
+      const watchOptions=watchAlternatives.length?ggMediaCard.panel({type:"watch",content:watchAlternatives.map(key=>`<button type="button" class="media-option" onclick='openProvider(${JSON.stringify(key)}, ${gameArg})'><span class="media-network-pill media-provider-${key}">${escapeHtml(key==='youtubetv'?'YOUTUBE TV':providerIconLabel(key))}</span><small>↗</small></button>`).join('')}):'';
       // Radio is intentionally more descriptive: keep the recommended station
       // as well as the away-team call and NFL+ in the menu, with full names.
       const listenOptions=showRadioBroadcasts?ggMediaCard.panel({type:"listen",content:radio.map((station,i)=>{
@@ -1924,48 +1924,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       }).join('')+'<div class="media-radio-notice">Game audio may be limited by market. NFL+ requires a subscription.</div>'}):'';
       return `<div class="media-actions${!listen||!watch?' watch-only':''}">${watch}${listen}${watchOptions}${listenOptions}</div>`;
     }
-    // Lightweight dropdown feedback: animate only compositor-friendly visual
-    // properties. The old height animation reflowed the game-card stack every
-    // frame and could stutter on phones. Navigation handlers are unaffected.
-    function setMediaPanelVisibility(panel,open,animate=true){
-      if(!panel)return;
-      if(panel._mediaTransition){panel._mediaTransition.cancel();panel._mediaTransition=null;}
-      const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-      if(!animate||reduced||!panel.animate){panel.hidden=!open;return;}
-      if(open){
-        panel.hidden=false;
-        const transition=panel.animate([
-          {opacity:0,transform:'translate3d(0,-3px,0) scaleY(.975)'},
-          {opacity:1,transform:'translate3d(0,0,0) scaleY(1)'}
-        ],{duration:130,easing:'ease-out'});
-        panel._mediaTransition=transition;
-        transition.onfinish=()=>{if(panel._mediaTransition===transition)panel._mediaTransition=null;};
-      }else if(!panel.hidden){
-        const transition=panel.animate([
-          {opacity:1,transform:'translate3d(0,0,0) scaleY(1)'},
-          {opacity:0,transform:'translate3d(0,-2px,0) scaleY(.98)'}
-        ],{duration:95,easing:'ease-in'});
-        panel._mediaTransition=transition;
-        transition.onfinish=()=>{
-          if(panel._mediaTransition===transition){panel.hidden=true;panel._mediaTransition=null;}
-        };
-      }
-    }
-    function toggleMediaOptions(button){
-      const row=button.closest('.media-actions');const control=button.closest('.media-control');
-      if(!row||!control)return;
-      const type=control.dataset.mediaType;const panel=row.querySelector(`.media-panel[data-panel="${type}"]`);
-      if(!panel)return;
-      // Use the selection state so rapid taps can reverse an in-flight animation.
-      const opening=!control.classList.contains('expanded');
-      row.querySelectorAll('.media-panel').forEach(p=>{
-        // Close other menus immediately when switching type to avoid overlapping panels.
-        if(p!==panel)setMediaPanelVisibility(p,false,false);
-      });
-      row.querySelectorAll('.media-control').forEach(c=>ggMediaCard.setExpanded(c,false));
-      setMediaPanelVisibility(panel,opening,true);
-      if(opening)ggMediaCard.setExpanded(control,true);
-    }
+    function toggleMediaOptions(button){window.ggToggleMedia(button)}
     function openRadioForGame(game,index){
       const station=radioOptionsForGame(game)[index];if(!station)return;
       // Radio is additive: do not modify the production openProvider() / WKWebView launch policy.

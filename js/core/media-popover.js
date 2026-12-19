@@ -1,0 +1,93 @@
+(() => {
+  let current;
+  function close() {
+    if (!current) return;
+    const {menu, button, control, observer} = current;
+    current = null;
+    observer.disconnect();
+    menu.remove();
+    control.classList.remove("gg-open");
+    button.setAttribute("aria-expanded","false");
+    button.removeAttribute("aria-controls");
+    document.body.classList.remove("gg-media-active");
+    document.querySelector(".gg-media-owner")?.classList.remove("gg-media-owner");
+  }
+  function position() {
+    if (!current) return;
+    const {menu,control} = current;
+    const rect = control.getBoundingClientRect();
+    if (!rect.width) return close();
+    const viewport = window.visualViewport;
+    const top = (viewport?.offsetTop || 0) + 10;
+    const bottom = top + (viewport?.height || innerHeight) - 20;
+    const below = bottom - rect.bottom - 6;
+    const above = rect.top - top - 6;
+    menu.style.width = rect.width + "px";
+    const up = below < menu.scrollHeight + 2 && above > below;
+    menu.style.maxHeight = Math.max(0,up ? above : below) + "px";
+    menu.style.left = rect.left + "px";
+    menu.style.top = (up ? rect.top - menu.offsetHeight - 6 : rect.bottom + 6) + "px";
+  }
+  window.ggToggleMedia = button => {
+    const same = current?.button === button;
+    close();
+    if (same) return;
+    const control = button.closest(".media-control");
+    const type = control.classList.contains("watch") ? "watch" : "listen";
+    const panel = control.closest(".media-actions").querySelector('.media-panel[data-panel="'+type+'"],.media-panel:not([data-panel])');
+    if (!panel) return;
+    const menu = document.createElement("div");
+    menu.id = "gg-media-menu";
+    menu.className = "gg-popup gg-" + type;
+    menu.setAttribute("role","group");
+    menu.setAttribute("aria-label",button.getAttribute("aria-label"));
+    for (const item of panel.children) {
+      const row = item.cloneNode(true);
+      if (row.matches(".media-option")) {
+        row.className = "gg-choice";
+        if (type === "watch") row.querySelector("small")?.remove();
+        const label = document.createElement("span");
+        label.className = "gg-choice-label";
+        label.append(...row.childNodes);
+        row.append(control.querySelector(".media-icon").cloneNode(true),label);
+      }
+      menu.append(row);
+    }
+    const observer = new MutationObserver(() => {
+      if (!button.isConnected || !panel.isConnected) close();
+      else position();
+    });
+    current = {menu,button,control,observer};
+    control.classList.add("gg-open");
+    control.closest(".game-card")?.classList.add("gg-media-owner");
+    button.setAttribute("aria-expanded","true");
+    button.setAttribute("aria-controls",menu.id);
+    document.body.classList.add("gg-media-active");
+    document.body.append(menu);
+    position();
+    observer.observe(document.querySelector("#schedule") || control.parentNode,{childList:true,subtree:true});
+    if (button.matches(":focus-visible")) menu.querySelector(".gg-choice")?.focus({preventScroll:true});
+  };
+  document.addEventListener("click", e => {
+    if (!current || e.target.closest(".media-expand")) return;
+    if (current.menu.contains(e.target)) {
+      if (e.target.closest(".gg-choice")) queueMicrotask(close);
+      return;
+    }
+    close();
+    e.preventDefault();
+    e.stopPropagation();
+  },true);
+  document.addEventListener("keydown", e => {
+    if (current && e.key === "Escape") {
+      const {button} = current;
+      close();
+      button.focus({preventScroll:true});
+    }
+  });
+  document.addEventListener("scroll", e => {
+    if (current && !current.menu.contains(e.target)) close();
+  },true);
+  window.addEventListener("resize",position);
+  window.addEventListener("pagehide",close);
+})();
