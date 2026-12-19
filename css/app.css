@@ -997,6 +997,8 @@
     body.provider-chip-refresh .settings-provider[data-provider="directv"].active{background:#12395b;color:#9edcff;border-color:#285a80}
     body.provider-chip-refresh .settings-provider[data-provider="netflix"].active{background:#1b1b1b;color:#ff4a55;border-color:rgba(255,74,85,.42)}
     body.provider-chip-refresh .settings-provider[data-provider="fox"].active{background:#f4f7fb;color:#123f78;border-color:#c7d6e7}
+    body.provider-chip-refresh .settings-provider[data-provider="fubo"].active{background:#ff7846;color:#231008;border-color:#ff9a70}
+    body.provider-chip-refresh .settings-provider[data-provider="sling"].active{background:#45c5ed;color:#062334;border-color:#80ddff}
     body.provider-chip-refresh .settings-provider[data-provider="hulu"].active{background:#1ce783;color:#07140d;border-color:#50ef9e}
     body.provider-chip-refresh .settings-provider[data-provider="nflplus"].active{background:#10233d;color:#8fdcff;border-color:#315779}
     body.provider-chip-refresh .settings-provider[data-provider="youtubetv"].active{background:#ff0033;color:#fff;border-color:#ff405f}

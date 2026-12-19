@@ -19,6 +19,8 @@ test('US bundles use exact channels, package and saved settings',()=>{
   assert.equal(extend([{label:'ESPN'}])[0].key,'sling');
   assert.deepEqual([...keys(['USA Net'])],['sling']);
   assert.deepEqual([...keys(['Tennis Channel'])],['fubo']);
+  assert.deepEqual([...keys(['NBA TV','NBC Sports Network'])],['fubo']);
+  assert.equal(keys(['NBA League Pass','Spectrum SportsNet','Prime Video']).length,0);
   plan.value='blue';
   assert.deepEqual([...keys(['ESPN'])],['fubo']);
   plan.value='orange';

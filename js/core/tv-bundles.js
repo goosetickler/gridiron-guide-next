@@ -8,7 +8,7 @@ window.ggBundles = (() => {
   };
   const fubo = new Set(["ESPN","ESPN2","ESPNU","ESPNEWS","FS1","FS2","NFLNETWORK",
     "ACCNETWORK","ACCN","SECNETWORK","SECN","BTN","BIGTENNETWORK","BIG10NETWORK",
-    "CBSSPORTSNETWORK","CBSSN","TENNISCHANNEL","ION","FUBOSPORTSNETWORK","NBCSN","UNIVERSO"]);
+    "CBSSPORTSNETWORK","CBSSN","TENNISCHANNEL","ION","FUBOSPORTSNETWORK","NBCSN","NBCSPORTSNETWORK","NBATV","UNIVERSO"]);
   const orange = new Set(["ESPN","ESPN2"]);
   const blue = new Set(["FS1","NFLNETWORK","USA","USANET","USANETWORK","TNT","TBS","TRUTV"]);
   const pref = "gridironGuide.enabledProviders.settings.v5";
