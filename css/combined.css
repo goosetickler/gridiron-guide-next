@@ -2,7 +2,9 @@ body #previewSportMenu button[data-combined],body.combined-mode #previewSport {f
 #previewSportMenu [data-combined] svg,body.combined-mode #previewSport svg {color:#64dfbc!important}
 body #previewSportMenu button[data-combined]::after {background:#59958e!important;height:1px!important;opacity:.8}
 .combined-mode #previewWeek,.combined-mode .preview-filters:not(.combined-filters){display:none!important}
-.combined-stamp {display:flex;align-items:center;justify-content:center;font-size:.84rem;font-weight:800;height:40px;color:#c5d4e7}
+#todayDays {max-height:min(55dvh,340px);overflow-y:auto;overscroll-behavior:contain}
+#todayDays button {white-space:nowrap;min-height:44px}
+#todayDays button[aria-current="date"]:not(.active)::before {content:"";position:absolute;left:5px;top:50%;transform:translateY(-50%);background:#64dfbc;width:5px;height:5px;border-radius:50%}
 body.combined-mode .combined-filters{display:grid!important;grid-template-columns:.8fr .9fr 1.22fr 1.08fr!important;gap:2px!important}
 body.combined-mode .combined-filters button{display:flex;align-items:center;justify-content:center;gap:3px;font-size:clamp(10px,3.1vw,13px)!important;padding-inline:0!important}
 .combined-filters button span{background:#36465b;border-radius:12px;font-size:.85em;min-width:1.4em;line-height:1.45}
@@ -38,3 +40,12 @@ body #schedule .teams-row .center-score:has(> .vs:only-child){
  .gg-leader-full:has(+.gg-leader-short){display:none}
  .gg-leader-short{display:inline;font-size:.92em}
 }
+body #todayDays {position:absolute;inset:calc(100% + 7px) 0 auto;z-index:120;padding:6px;background:#172332;border:1px solid #47766f;border-radius:16px;box-shadow:0 12px 28px #0007}
+body #todayDays button {position:relative;width:100%;display:flex;align-items:center;justify-content:flex-start;background:transparent;border:1px solid transparent;border-radius:10px;color:#c5d4e7;padding:0 13px;font-weight:800;font-size:13px}
+body #todayDays button.active {background:linear-gradient(115deg,#14554f,#10394a);border-color:#64dfbc;color:white}
+body #todayDays button:active {background:#214958}
+body .preview-date-wrap:has(> #todayDays) {position:relative}
+body button[aria-controls="todayDays"][aria-expanded="true"] {border-color:#64dfbc}
+body button[aria-controls="todayDays"] .selector-grab-handle {position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);width:40px;height:9px;background:#829aad;border:3px solid #132336;border-radius:8px}
+body button[aria-controls="todayDays"] {position:relative}
+body button[aria-controls="todayDays"][aria-expanded="true"] .selector-grab-handle {background:#64dfbc}

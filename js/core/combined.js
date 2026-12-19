@@ -49,9 +49,57 @@
  shortcut.classList.add("active");
  trigger.firstElementChild.innerHTML=shortcut.innerHTML;
  trigger.setAttribute("aria-label","Today");
- const stamp=document.createElement("span");
- stamp.className="combined-stamp";
- $("previewWeek").after(stamp);
+ const picker=document.createElement("button"),days=document.createElement("div");
+ picker.type="button";picker.className="selector-trigger";
+ picker.setAttribute("aria-controls","todayDays");
+ picker.innerHTML='<span></span><span class="selector-grab-handle" aria-hidden="true"></span>';
+ const stamp=picker.firstElementChild;
+ days.id="todayDays";days.className="results-nav-menu";
+ $("previewWeek").after(picker,days);
+ function setOpen(open){
+   picker.setAttribute("aria-expanded",String(open));
+   days.hidden=!open;
+ }
+ setOpen(false);
+ picker.onclick=()=>setOpen(days.hidden);
+ document.addEventListener("click",e=>{
+   if(!picker.contains(e.target)&&!days.contains(e.target))setOpen(false);
+ },true);
+ document.addEventListener("keydown",e=>{
+   if(e.key==="Escape"&&!days.hidden){setOpen(false);picker.focus()}
+ });
+ let calendarStart="",selected="";
+ function syncDays(){
+   const now=new Date(),today=date(now);
+   if(calendarStart!==today){
+     calendarStart=today;
+     setOpen(false);
+     days.replaceChildren();
+     // Local noon keeps calendar arithmetic independent of daylight saving.
+     now.setHours(12,0,0,0);
+     for(let n=now.getDay()||7;n<=7;n++,now.setDate(now.getDate()+1)){
+       const option=document.createElement("button"),key=date(now);
+       option.type="button";option.dataset.day=key;
+       option.textContent=now.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+       if(key===today)option.setAttribute("aria-current","date");
+       option.onclick=()=>{
+         setOpen(false);picker.focus();
+         if(date(new Date())!==calendarStart){load();return}
+         if(day===key)return;
+         selected=key;filter="all";load();resetPageScrollForNavigation();
+       };
+       days.append(option);
+     }
+   }
+   const active=[...days.children].find(b=>b.dataset.day===selected)||days.firstElementChild;
+   selected=active.dataset.day;
+   for(const b of days.children){
+     b.classList.toggle("active",b===active);
+     b.setAttribute("aria-pressed",String(b===active));
+   }
+   stamp.textContent=active.textContent;
+   return selected;
+ }
  const feed=$("schedule"),nav=document.createElement("nav");
  nav.className="preview-filters combined-filters";
  nav.setAttribute("aria-label","Today's games");
@@ -122,8 +170,8 @@
      }catch(error){console.error("Today card",id,error);failures.add(id)}
    }
    previous.forEach(el=>el.remove());
-   const empty={all:"No more events scheduled today.",live:"No live events right now.",favorites:"No favorite teams playing today. Choose teams in Settings.",results:"No completed events yet."};
-   note.textContent=busy?(index?"":"Loading today’s games…"):failures.size?"Couldn’t refresh "+[...failures].map(id=>({cfb:"NCAA",epl:"Premier League"}[id]||id.toUpperCase())).join(", ")+".":index?"":empty[filter];
+   const empty={all:"No upcoming or live events for this day.",live:"No live events right now.",favorites:"No favorite teams playing on this day. Choose teams in Settings.",results:"No completed events yet."};
+   note.textContent=busy?(index?"":"Loading games…"):failures.size?"Couldn’t refresh "+[...failures].map(id=>({cfb:"NCAA",epl:"Premier League"}[id]||id.toUpperCase())).join(", ")+".":index?"":empty[filter];
    note.hidden=!note.textContent;
  }
  feed.addEventListener("click",e=>{
@@ -163,10 +211,10 @@
    render();
  }
  async function load(){
-   const token=++generation,d=date(new Date()),ids=leagues.map(b=>b.dataset.ggLeague);
+   const token=++generation,d=syncDays(),ids=leagues.map(b=>b.dataset.ggLeague);
    if(day!==d)rows.clear();
    day=d;busy=true;failures.clear();
-   stamp.textContent=new Date().toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+   nav.setAttribute("aria-label","Games for "+stamp.textContent);
    for(const id of ids){
      const cache=ggDiscovery.cachedRows(id,ggDiscovery.week());
      if(!rows.has(id)&&cache?.length)rows.set(id,cache.filter(g=>date(g.dateTime)===day));
@@ -201,8 +249,8 @@
    }
  }
  window.addEventListener("gg-today-nfl",nflRows);
- const refresh=()=>{if(!busy&&!document.hidden&&navigator.onLine!==false)load()};
- $("refreshBtn").setAttribute("aria-label","Refresh today’s games");
+ const refresh=()=>{if(!document.hidden&&(calendarStart!==date(new Date())||(!busy&&navigator.onLine!==false)))load()};
+ $("refreshBtn").setAttribute("aria-label","Refresh games");
  $("refreshBtn").addEventListener("click",e=>{e.stopImmediatePropagation();load()},true);
  document.addEventListener("visibilitychange",refresh);
  window.addEventListener("online",refresh);
