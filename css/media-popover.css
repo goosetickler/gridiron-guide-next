@@ -102,6 +102,6 @@ body.gg-media-active #schedule .game-card:not(.gg-media-owner) {opacity:.48}
   #schedule .game-card .media-actions .media-control.watch .media-name,
   #gg-media-menu.gg-watch .media-network-pill {
     font-size:clamp(7px,calc(4vw - 6px),9px)!important;
-    letter-spacing:0!important;
+    letter-spacing:-.2px!important;padding-inline:0!important;
   }
 }
