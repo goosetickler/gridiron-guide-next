@@ -57,3 +57,15 @@ test('team radio colors work with scoped icons and fall back when the palette is
   assert.equal(ctx.ggRadioTint({label:'SiriusXM'}),'');
   assert.equal(ctx.ggRadioTint({league:'cfb',abbr:'UNKNOWN'}),'');
 });
+
+test('NHL and NBA recover when ranges and the primary daily feed fail',async()=>{
+ const c=setup();
+ for(const league of ['nhl','nba']){
+  const games=await c.ggSoccerFetch(league,'2026-11-28',async url=>{
+   if(new URL(url).hostname!=='site.web.api.espn.com'||!url.endsWith('?dates=20261128'))throw Error('Unavailable');
+   return {events:[event('2',new Date(2026,10,28,12).toISOString())]};
+  });
+  assert.equal(games.length,1);
+  assert.equal(games[0].leagueId,league);
+ }
+});

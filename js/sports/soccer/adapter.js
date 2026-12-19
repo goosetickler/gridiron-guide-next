@@ -35,6 +35,10 @@ async function ggSoccerFetch(leagueId,day,request=fetchJson){
   const range=ggSoccerDateRange(day),query="?dates="+range+"&limit=200";
   const urls=[league.scoreboard+query,league.scoreboard.replace("site.api.espn.com","site.web.api.espn.com")+query,league.scoreboard+"?dates="+day.replace(/-/g,"")];
   if(leagueId==="cfb"){const d=new Date(day+"T12:00:00"),next=new Date(d);next.setDate(d.getDate()+1);const dates=[day,ggLocalDateKey(next)];const raw=await Promise.all(dates.map(x=>request(league.scoreboard+"?groups=80&limit=500&dates="+x.replace(/-/g,""))));if(raw.some(r=>!Array.isArray(r?.events)))throw Error("Invalid college scoreboard");return ggSoccerNormalize({events:raw.flatMap(r=>r.events)},leagueId).filter(g=>ggLocalDateKey(g.dateTime)===day);}
+  // A range request can fail on both hosts while individual dates still work.
+  if(leagueId==="nba"||leagueId==="nhl"){
+    urls.push(league.scoreboard.replace("site.api.espn.com","site.web.api.espn.com")+"?dates="+day.replace(/-/g,""));
+  }
   const errors=[];
   for(const url of urls){
     try{const raw=await request(url);if(!Array.isArray(raw?.events))throw Error("Invalid ESPN response: missing events");const games=ggSoccerNormalize(raw,leagueId).filter(g=>ggLocalDateKey(g.dateTime)===day);
