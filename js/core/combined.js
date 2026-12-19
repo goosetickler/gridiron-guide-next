@@ -77,7 +77,9 @@
      days.replaceChildren();
      // Local noon keeps calendar arithmetic independent of daylight saving.
      now.setHours(12,0,0,0);
-     for(let n=now.getDay()||7;n<=7;n++,now.setDate(now.getDate()+1)){
+     // End on Monday so Monday Night Football stays with the weekend.
+     const daysUntilMonday=(8-now.getDay())%7;
+     for(let n=0;n<=daysUntilMonday;n++,now.setDate(now.getDate()+1)){
        const option=document.createElement("button"),key=date(now);
        option.type="button";option.dataset.day=key;
        option.textContent=now.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
