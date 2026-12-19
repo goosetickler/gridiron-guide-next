@@ -2478,22 +2478,12 @@
   margin-bottom:10px;
 }
 .game-card.live-game{border-color:rgba(255,94,121,.48)}
-/* Favorite cards: restrained gold neon, preserving the normal card depth. */
-.game-card.favorite-game{
-  border-color:rgba(255,209,102,.82);
-  box-shadow:inset 0 1px 0 rgba(255,225,155,.16),inset 0 0 0 1px rgba(255,209,102,.12),0 5px 17px rgba(0,0,0,.25),0 0 8px rgba(255,193,75,.08);
+/* Follow the alpha contour without adding layout space or tinting the card. */
+#schedule .game-card .team-stack .favorite-icon {
+  filter:drop-shadow(1px 0 0 #ffd166) drop-shadow(-1px 0 0 #ffd166)
+         drop-shadow(0 1px 0 #ffd166) drop-shadow(0 -1px 0 #ffd166)
+         drop-shadow(0 0 3px rgba(255,193,75,.42)) !important;
 }
-/* A faint perimeter halo instead of a repeated corner spotlight. */
-.game-card.favorite-game::before{
-  inset:0;
-  border-radius:inherit;
-  background:none;
-  box-shadow:0 0 10px rgba(255,193,75,.14);
-  opacity:.45;
-  animation:gg-favorite-ambient 8s ease-in-out infinite alternate;
-}
-@keyframes gg-favorite-ambient{from{opacity:.35}to{opacity:.75}}
-@media(prefers-reduced-motion:reduce){.game-card.favorite-game::before{animation:none;opacity:.55}}
 .game-card .media-control:not(.expanded):not(:focus-within){border-color:rgba(114,153,191,.29);box-shadow:inset 0 1px rgba(255,255,255,.025)}
 .game-card .fantasy-block:not([open]),
 .game-card.results-final-card .fantasy-block:not([open]){

@@ -23,6 +23,7 @@
 
 
 function ggTeamIcon(game, side, league) {
+  const favorite = window.ggIsFavorite?.(league,game[side+"Abbr"]) ? " favorite-icon" : "";
   function tint(value, fallback) {
     const hex = String(value || "").replace(/^#/, "");
     return /^[0-9a-f]{6}$/i.test(hex) ? "#" + hex : fallback;
@@ -32,7 +33,7 @@ function ggTeamIcon(game, side, league) {
   const secondary = tint(game[side + "AltColor"], tint(palette[1], "#d6e2ed"));
   if (league === "cfb") {
     const face = side === "home" ? " face-left" : "";
-    return '<img class="team-helmet' + face + '" alt="" src="' + ggHelmetUrl(primary, secondary) + '">';
+    return '<img class="team-helmet' + favorite + face + '" alt="" src="' + ggHelmetUrl(primary, secondary) + '">';
   }
 
   let drawing;
@@ -53,7 +54,7 @@ function ggTeamIcon(game, side, league) {
 
   }
   if (!drawing) return "";
-  return '<svg class="gg-club-crest gg-equipment-icon" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#a5b4c4" stroke-width="1.4" stroke-linejoin="round">' + drawing + '</g></svg>';
+  return '<svg class="gg-club-crest gg-equipment-icon' + favorite + '" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#a5b4c4" stroke-width="1.4" stroke-linejoin="round">' + drawing + '</g></svg>';
 }
 
 const ggBundledTeamColors = {

@@ -1508,6 +1508,22 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     function isFavoriteGame(game){
       return isFavoriteTeam("NFL",game?.awayAbbr)||isFavoriteTeam("NFL",game?.homeAbbr);
     }
+    // Refresh each side in place so open panels and scroll position survive.
+    document.addEventListener("DOMContentLoaded",()=>{
+      window.ggFavoriteChanged?.(()=>{
+        favoriteTeams=readFavoriteTeams();
+        const byId=new Map(allGames.map(game=>[String(game.id),game]));
+        for(const card of scheduleEl.querySelectorAll(".game-card[data-game-id]")){
+          const game=byId.get(card.dataset.gameId);
+          if(!game)continue;
+          for(const row of card.querySelectorAll("[data-team-side]")){
+            row.querySelector(".team-helmet")?.classList.toggle("favorite-icon",
+              isFavoriteTeam("NFL",game[row.dataset.teamSide+"Abbr"]));
+          }
+        }
+        syncWidgetDataWithNative();
+      });
+    },{once:true});
     function nativeWidgetHandler(){return window.webkit?.messageHandlers?.syncWidgetData||null;}
     function isNationalWidgetGame(game){
       return ["NETFLIX","PRIME","PEACOCK_EXCLUSIVE","NFL_NETWORK","ESPN","NBC","ABC","FOX_NATIONAL"]
@@ -1948,7 +1964,6 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const providerIcons = isFinal ? "" : renderProviderIcons(providerKeys, providerKey, game);
       const fantasyBlock = renderFantasyBlock(game);
       const liveClass = isLive ? " live-game" : "";
-      const favoriteClass = isFavoriteGame(game) ? " favorite-game" : "";
       const winnerSideClass = isFinal && result.away === "winner" ? " away-winner" : (isFinal && result.home === "winner" ? " home-winner" : "");
       const statusClass = isLive ? "live" : (isFinal ? "final" : "scheduled");
       const isResultsFinal = isFinal && sortMode === "final";
@@ -1966,7 +1981,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const showCardHeader=!isResultsFinal || Boolean(localBadge || statusBadge);
       const actionRow = isFinal ? "" : renderMediaActions(game,providerKeys,providerKey);
       return `
-        <article class="game-card${isResultsFinal ? " results-final-card" : ""}${liveClass}${favoriteClass}${winnerSideClass}" data-game-id="${escapeHtml(String(game.id))}" aria-label="${escapeHtml(isResultsFinal ? `Final: ${game.awayTeam} ${game.awayScore ?? ""}, ${game.homeTeam} ${game.homeScore ?? ""}${isOvertimeFinal ? ", overtime" : ""}` : matchup)}">
+        <article class="game-card${isResultsFinal ? " results-final-card" : ""}${liveClass}${winnerSideClass}" data-game-id="${escapeHtml(String(game.id))}" aria-label="${escapeHtml(isResultsFinal ? `Final: ${game.awayTeam} ${game.awayScore ?? ""}, ${game.homeTeam} ${game.homeScore ?? ""}${isOvertimeFinal ? ", overtime" : ""}` : matchup)}">
           ${showCardHeader ? `<div class="game-top">
             <div class="time">${isResultsFinal ? "" : `${followButton}<span>${formatKickoff(game)}</span>`}</div>
             <div class="game-clock-top" data-game-field="clock">${isLive ? getClockLine(game) : ""}</div>
@@ -2969,16 +2984,16 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       return url;
     }
 
-    function renderTeamHelmet(abbr, name, side){
+    function renderTeamHelmet(abbr, name, side, favorite=false){
       const key=normalizeTeamAbbr(abbr);
       const src=getTeamHelmetUrl(key);
       const directionClass=side==="home"?" face-left":"";
-      return `<img class="team-helmet${directionClass}" src="${src}" alt="${escapeHtml(name||key)} helmet" loading="lazy" decoding="async">`;
+      return `<img class="team-helmet${directionClass}${favorite?" favorite-icon":""}" src="${src}" alt="${escapeHtml(name||key)} helmet" loading="lazy" decoding="async">`;
     }
     function renderTeam(abbr, name, logo, side, record, hasPossession, result){
       const shortName = teamShortName(name, abbr);
       // Intentionally ignore third-party logo URLs in this alternate build.
-      const logoHtml = renderTeamHelmet(abbr, name, side);
+      const logoHtml = renderTeamHelmet(abbr, name, side, isFavoriteTeam("NFL",abbr));
       const possessionHtml = hasPossession ? `<span class="possession" title="Possession">🏈</span>` : "";
       const recordHtml = record ? `<div class="team-record">${escapeHtml(record)}</div>` : "";
       const labelHtml = ggTeamCard.label(shortName,Array.from(shortName.toUpperCase()).reduce((n,ch)=>n+("MW".includes(ch)?.91:"IJ".includes(ch)?.39:ch===" "?.35:.72),0)+.25);
