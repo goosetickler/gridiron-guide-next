@@ -1,181 +1,179 @@
-// Cross-sport shortcuts share the current document and its in-flight schedule requests.
+// Today shares the NFL shell's native controls and the individual league renderers.
 (()=>{
- const byId=id=>document.getElementById(id);
- const menu=byId("previewSportMenu"), trigger=byId("previewSport");
+ const $=id=>document.getElementById(id);
+ const menu=$("previewSportMenu"),trigger=$("previewSport");
+ const shortcut=document.createElement("button");
+ shortcut.type="button";shortcut.dataset.combined="today";
+ shortcut.innerHTML='<svg class="gg-league-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15h2m4 0h2"/></svg><span>All Sports Today</span>';
+ menu.prepend(shortcut);
+ shortcut.onclick=()=>{
+   menu.hidden=true;trigger.setAttribute("aria-expanded","false");
+   if(window.ggToday)return;
+   const url=new URL("./index.html",location.href);
+   url.search="?v=full19&league=today&switch=1";
+   window.webkit?.messageHandlers?.sportHeader?.postMessage(document.querySelector(".preview-selectors").getBoundingClientRect().bottom);
+   location.href=url.href;
+ };
+ if(!window.ggToday)return;
+ document.body.classList.add("combined-mode");
  const leagues=[...menu.querySelectorAll("[data-gg-league]")];
- const labels={favorites:"Favorites",live:"Live Now",today:"All Sports Today"};
- const paths={favorites:"M12 2l3 6.5 7 .9-5.2 5 1.3 7-6.1-3.5-6.1 3.5 1.3-7-5.2-5 7-.9Z",live:"M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M12 11a1 1 0 1 0 .1 0Z",today:"M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15h2m4 0h2"};
- const feed=document.createElement("section");
- feed.id="ggCombined";
- feed.hidden=true;
- byId("schedule").before(feed);
- const caption=document.createElement("span");
- caption.className="combined-label";
- trigger.append(caption);
+ for(const item of leagues)item.classList.remove("active");
+ shortcut.classList.add("active");
+ trigger.firstElementChild.innerHTML=shortcut.innerHTML;
+ trigger.setAttribute("aria-label","All Sports Today");
  const stamp=document.createElement("span");
  stamp.className="combined-stamp";
- byId("previewWeek").after(stamp);
- const anchor=menu.firstElementChild;
- let mode="",generation=0,busy=false,baseline="",today="";
- const rows=new Map(),failures=new Set();
+ $("previewWeek").after(stamp);
+ const feed=$("schedule"),nav=document.createElement("nav");
+ nav.className="preview-filters combined-filters";
+ nav.setAttribute("aria-label","Today's games");
+ document.querySelector(".preview-filters").after(nav);
+ let filter="all",day="",generation=0,busy=false;
+ const rows=new Map(),contexts=new Map(),failures=new Set();
  const date=ggDiscovery.key;
- const shift=(key,n)=>{const d=new Date(key+"T12:00:00");d.setDate(d.getDate()+n);return date(d)};
- const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
- const fmt=(d,opts)=>new Date(d).toLocaleString("en-US",opts);
- const names={cfb:"NCAA",epl:"Premier League",tennis:"Tennis"};
- const name=id=>names[id]||id.toUpperCase();
- function favorites(){
-   try{return JSON.parse(localStorage.getItem("gridironGuide.favoriteTeams.v1")||"[]")}catch{return []}
+ const note=document.createElement("p");
+ note.className="combined-note";
+ note.setAttribute("role","status");
+ feed.after(note);
+ const buttons={};
+ for(const [key,label] of Object.entries({all:"All",live:"Live",favorites:"Favorites",results:"Results"})){
+   const btn=document.createElement("button");
+   btn.type="button";btn.dataset.todayFilter=key;
+   btn.innerHTML=label+" <span></span>";
+   btn.onclick=()=>{filter=key;render();resetPageScrollForNavigation()};
+   buttons[key]=btn;nav.append(btn);
  }
- function sizeHeader(){
-   if(document.body.classList.contains("gg-soccer-mode")){
-     document.body.style.setProperty("--gg-soccer-header",document.querySelector(".app-header").offsetHeight+"px");
-   }
- }
- function active(){
-   for(const b of menu.querySelectorAll("button")){
-     const selected=mode?b.dataset.combined===mode:b.dataset.ggLeague===window.ggSelectedLeague;
-     b.classList.toggle("active",selected);
-     b.setAttribute("aria-pressed",String(selected));
-   }
- }
- for(const [id,label] of Object.entries(labels)){
-   const b=document.createElement("button");
-   b.type="button";b.dataset.combined=id;
-   b.innerHTML='<svg class="gg-league-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[id]+'"/></svg><span>'+label+'</span>';
-   menu.insertBefore(b,anchor);
-   b.onclick=()=>{
-     menu.hidden=true;trigger.setAttribute("aria-expanded","false");
-     mode=id;
-     caption.innerHTML=b.innerHTML;
-     document.body.classList.add("combined-mode");
-     feed.hidden=false;
-     active();sizeHeader();window.scrollTo(0,0);load(true);
-   };
- }
- function exit(){
-   generation++;mode="";busy=false;feed.hidden=true;
-   document.body.classList.remove("combined-mode");active();sizeHeader();
- }
- menu.addEventListener("click",e=>{
-   if(mode&&e.target.closest("[data-gg-league]"))exit();
- },true);
- trigger.addEventListener("click",()=>{if(!menu.hidden){active();menu.scrollTop=0}});
- const clock={hour:"numeric",minute:"2-digit"};
- function card({g,id}){
-   const live=g.status==="in",final=g.status==="post";
-   const time=live?"LIVE":final?"Final":g.startDate?"Tournament":g.status==="calendar"?"Race weekend":fmt(g.dateTime,clock);
-   const when=mode==="favorites"?fmt(g.dateTime,{weekday:"short"})+" · ":"";
-   const title=g.eventName||[g.raceName,g.session].filter(Boolean).join(" · ");
-   const side=k=>'<span>'+esc(g[k+"Team"]||g[k+"Abbr"]||"TBD")+'</span>';
-   const score=(live||final)?esc(g.awayScore??"–")+" @ "+esc(g.homeScore??"–"):"@";
-   const teams=title?'<strong>'+esc(title)+'</strong>':'<strong class="combined-teams">'+side("away")+'<b>'+score+'</b>'+side("home")+'</strong>';
-   const net=(g.networks||g.broadcasts||[g.network]).filter(n=>typeof n==="string"&&n!=="TBD").slice(0,2).join(" · ");
-   return '<button type="button" class="combined-game" data-id="'+esc(g.id)+'" data-league="'+id+'" data-state="'+esc(g.status)+'" data-day="'+date(g.dateTime)+'"><span class="combined-meta"><span>'+name(id)+'</span><span '+(live?'class="combined-live"':'')+'>'+esc(when+time)+'</span></span>'+teams+'<span class="combined-foot">'+esc(net||"View schedule")+' <span>›</span></span></button>';
+ function context(id){
+   if(!contexts.has(id))contexts.set(id,ggCardContext(id,{
+     get games(){return rows.get(id)||[]},
+     get radioVisible(){return showRadioBroadcasts},
+     broadcastFilter:"all"
+   }));
+   return contexts.get(id);
  }
  function render(){
-   const list=[];
+   const lists={all:[],live:[],favorites:[],results:[]};
+   let favorites=[];
+   try{favorites=JSON.parse(localStorage.getItem("gridironGuide.favoriteTeams.v1")||"[]")}catch{}
    for(const [id,games] of rows){
      for(const g of games){
-       if(!date(g.dateTime))continue;
-       if(mode==="favorites"&&id!=="f1"&&!["home","away"].some(k=>window.ggIsFavorite?.(id,g[k+"Abbr"])))continue;
-       if(mode==="live"&&g.status!=="in")continue;
-       list.push({id,g});
+       const item={id,g};
+       if(["post","completed","final"].includes(g.status))lists.results.push(item);
+       else if(ggDiscovery.remaining(g,id)){
+         lists.all.push(item);
+         if(["in","live"].includes(g.status))lists.live.push(item);
+       }else continue;
+       if(favorites.some(t=>t.league===id.toUpperCase()&&(id==="f1"||[g.homeAbbr,g.awayAbbr].includes(t.id))))lists.favorites.push(item);
      }
    }
-   list.sort((a,b)=>Date.parse(a.g.dateTime)-Date.parse(b.g.dateTime));
-   const empty=mode==="favorites"&&!favorites().length?"Choose favorite teams in Settings.":mode==="favorites"?"No favorite teams scheduled this week.":mode==="live"?"No live events right now.":"No events scheduled today.";
-   const note=busy?"Updating schedules…":failures.size?"Couldn’t refresh "+[...failures].map(name).join(", ")+".":list.length?"":empty;
-   const html=list.map(card).join("")+(note?'<p role="status">'+esc(note)+'</p>':"");
-   if(html!==baseline){feed.innerHTML=html;baseline=html}
+   for(const [key,btn] of Object.entries(buttons)){
+     btn.classList.toggle("active",key===filter);
+     btn.setAttribute("aria-pressed",String(key===filter));
+     btn.firstElementChild.textContent=lists[key].length;
+   }
+   const list=lists[filter].sort((a,b)=>Date.parse(a.g.dateTime)-Date.parse(b.g.dateTime)||a.id.localeCompare(b.id));
+   const previous=new Map([...feed.children].map(el=>[el.dataset.todayKey,el]));
+   let index=0;
+   for(const {id,g} of list){
+     const key=id+":"+g.id;
+     let group=previous.get(key);
+     try{
+       const html=id==="nfl"?renderGameCard(g):context(id).card(g);
+       if(!group){
+         group=document.createElement("div");
+         group.dataset.todayKey=key;group.dataset.sport=id;
+         group.className=id==="nfl"?"combined-nfl":"combined-sport gg-soccer-mode gg-"+id+"-mode";
+       }
+       if(group.original!==html){
+         group.innerHTML=html;group.original=html;
+         const expanded=group.querySelector('.gg-leader-toggle[aria-expanded=true]');
+         if(expanded)context(id).fillLeaders(expanded.closest(".gg-leaders"));
+       }
+       if(feed.children[index]!==group)feed.insertBefore(group,feed.children[index]||null);
+       previous.delete(key);index++;
+     }catch(error){console.error("Today card",id,error);failures.add(id)}
+   }
+   previous.forEach(el=>el.remove());
+   const empty={all:"No more events scheduled today.",live:"No live events right now.",favorites:"No favorite teams playing today. Choose teams in Settings.",results:"No completed events yet."};
+   note.textContent=busy?(index?"":"Loading today’s games…"):failures.size?"Couldn’t refresh "+[...failures].map(id=>({cfb:"NCAA",epl:"Premier League"}[id]||id.toUpperCase())).join(", ")+".":index?"":empty[filter];
+   note.hidden=!note.textContent;
  }
- async function fetchRows(id,day,week,weekly){
-   if(id==="f1"&&typeof ggF1Fetch!=="function"){
-     return f1WeekendsFor(week).filter(([d])=>weekly||(d<=day&&shift(d,2)>=day)).map(([d,place])=>({dateTime:d+"T12:00:00",id:"f1:"+d,raceName:place+" Grand Prix",status:"calendar"}));
+ feed.addEventListener("click",e=>{
+   const group=e.target.closest(".combined-sport");
+   if(!group)return;
+   const media=e.target.closest(".media-expand");
+   if(media){ggToggleMedia(media);return}
+   const toggle=e.target.closest(".gg-leader-toggle");
+   if(!toggle)return;
+   const el=toggle.closest(".gg-leaders"),body=el.querySelector(".gg-leader-body");
+   const ctx=context(group.dataset.sport),open=body.hidden;
+   body.hidden=!open;toggle.setAttribute("aria-expanded",String(open));
+   if(open){ctx.leaderOpen.add(el.dataset.leaderId);ctx.fillLeaders(el)}
+   else ctx.leaderOpen.delete(el.dataset.leaderId);
+ });
+ async function schedule(id,d){
+   if(id==="f1"){
+     if(typeof ggF1Fetch==="function")return ggF1Fetch(d);
+     return f1WeekendsFor(ggDiscovery.monday(d)).filter(([start])=>start<=d&&Date.parse(d)-Date.parse(start)<=172800000)
+       .map(([start,place])=>({dateTime:start+"T12:00:00",date:start,id:"f1:"+start,raceName:place+" Grand Prix",session:"Race weekend",venue:place,status:"calendar",sessions:[]}));
    }
-   if(weekly&&id!=="f1"){
-     try{return await ggSoccerWeekFetch(id,week,ggScheduleRequest)}catch{}
+   if(ggEventSport(id))return ggEventFetch(id,d,ggScheduleRequest);
+   if(id==="nfl"){
+     const url=GG_LEAGUES.nfl.scoreboard+"?dates="+d.replaceAll("-","");
+     const raw=await ggScheduleRequest(url).catch(()=>ggScheduleRequest(url.replace("site.api.","site.web.api.")));
+     if(!Array.isArray(raw.events))throw Error("Invalid NFL schedule");
+     return normalizeEspn(raw,new Set()).filter(g=>date(g.dateTime)===d);
    }
-   const days=weekly?Array.from({length:7},(_,i)=>shift(week,i)):[day];
-   const games=new Map();
-   for(const d of days){
-     let batch;
-     if(id==="f1")batch=await ggF1Fetch(d);
-     else if(ggEventSport(id))batch=await ggEventFetch(id,d,ggScheduleRequest);
-     else batch=await ggSoccerFetch(id,d,ggScheduleRequest);
-     for(const g of batch)games.set(g.id,g);
-   }
-   return [...games.values()];
+   const games=await ggSoccerFetch(id,d,ggScheduleRequest);
+   if(id==="nba")ggNbaMergeOfficial(games,await ggNbaOfficialGames(ggScheduleRequest));
+   if(id==="nhl")ggNhlMergeOfficial(games,await ggNhlOfficialGames(ggScheduleRequest));
+   return games;
  }
- async function load(reset=false,force=false){
-   if(!mode)return;
-   const token=++generation,day=date(new Date()),week=ggDiscovery.week(),weekly=mode==="favorites";
-   if(reset||day!==today){rows.clear();baseline="";feed.replaceChildren()}
-   today=day;busy=true;failures.clear();
-   stamp.textContent=weekly?ggWeekSelection.label(week):fmt(new Date(),{weekday:"short",month:"short",day:"numeric"});
-   const ids=leagues.map(b=>b.dataset.ggLeague).filter(id=>!weekly||favorites().some(t=>t.league===id.toUpperCase()));
-   for(const id of ids){
-     const cached=ggDiscovery.cachedRows(id,week);
-     if(!rows.has(id)&&cached?.length)rows.set(id,cached.filter(g=>weekly||date(g.dateTime)===day));
-   }
+ function nflRows(){
+   const games=allGames.filter(g=>date(g.dateTime)===day);
+   if(games.length&&!rows.has("nfl"))rows.set("nfl",games);
    render();
+ }
+ async function load(){
+   const token=++generation,d=date(new Date()),ids=leagues.map(b=>b.dataset.ggLeague);
+   if(day!==d)rows.clear();
+   day=d;busy=true;failures.clear();
+   stamp.textContent=new Date().toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+   for(const id of ids){
+     const cache=ggDiscovery.cachedRows(id,ggDiscovery.week());
+     if(!rows.has(id)&&cache?.length)rows.set(id,cache.filter(g=>date(g.dateTime)===day));
+   }
+   nflRows();
    async function worker(){
-     while(token===generation&&ids.length){
+     while(ids.length&&token===generation){
        const id=ids.shift();
        try{
-         // Refresh only today's scores after the initial weekly load.
-         const prior=rows.get(id);
-         const daily=weekly&&!reset&&!force&&prior?.length&&id!=="f1";
-         const games=await fetchRows(id,day,week,weekly&&!daily);
-         if(daily)games.push(...prior.filter(g=>date(g.dateTime)!==day&&!games.some(next=>next.id===g.id)));
-         if(token===generation)rows.set(id,games);
-       }catch{if(token===generation)failures.add(id)}
-       if(token===generation)render();
+         const games=await schedule(id,d);
+         if(token!==generation)continue;
+         if(id==="nfl"){
+           const updates=new Map(games.map(g=>[String(g.id),g]));
+           allGames=allGames.filter(g=>!updates.has(String(g.id))).concat(games).sort(sortByDate);
+           ensureSeasonalStreamingRights();
+         }
+         rows.set(id,games);
+       }catch(error){if(token===generation)failures.add(id)}
      }
    }
-   await Promise.all(Array.from({length:3},worker));
-   if(token===generation){busy=false;render()}
+   await Promise.all(Array.from({length:4},worker));
+   if(token===generation){
+     busy=false;render();
+     hydrateFantasyBlocks(rows.get("nfl")||[]);
+   }
  }
- byId("refreshBtn").addEventListener("click",e=>{
-   if(mode){e.stopImmediatePropagation();load(false,true)}
- },true);
- const refresh=()=>{if(mode&&!busy&&!document.hidden&&navigator.onLine!==false)load(date(new Date())!==today)};
- setInterval(refresh,60000);
+ window.addEventListener("gg-today-nfl",nflRows);
+ const refresh=()=>{if(!busy&&!document.hidden&&navigator.onLine!==false)load()};
+ $("refreshBtn").setAttribute("aria-label","Refresh today’s games");
+ $("refreshBtn").addEventListener("click",e=>{e.stopImmediatePropagation();load()},true);
  document.addEventListener("visibilitychange",refresh);
  window.addEventListener("online",refresh);
- new MutationObserver(()=>{if(mode==="favorites"&&byId("settingsOverlay").getAttribute("aria-hidden")==="true")load(true)})
-   .observe(byId("settingsOverlay"),{attributes:true,attributeFilter:["aria-hidden"]});
- const targetKey="gg.combined.target";
- feed.onclick=e=>{
-   const b=e.target.closest("[data-league]");
-   if(!b)return;
-   const {league,id,state,day}=b.dataset;
-   const week=ggDiscovery.monday(league==="tennis"?today:day);
-   const dest={league,id,state};
-   try{sessionStorage.setItem(targetKey,JSON.stringify(dest))}catch{}
-   ggWeekSelection.set(week);
-   if(league===window.ggSelectedLeague){location.reload();return}
-   menu.querySelector('[data-gg-league="'+league+'"]').click();
- };
- let target;
- try{target=JSON.parse(sessionStorage.getItem(targetKey));sessionStorage.removeItem(targetKey)}catch{}
- if(target?.league===window.ggSelectedLeague){
-   const schedule=byId("schedule");
-   let regional=false;
-   const find=()=>{
-     const item=[...schedule.querySelectorAll("[data-game-id],[data-gg-card-key]")].find(n=>n.dataset.gameId===target.id||n.dataset.ggCardKey===target.league+":"+target.id);
-     if(item){
-       observer.disconnect();
-       requestAnimationFrame(()=>window.scrollBy(0,item.getBoundingClientRect().top-document.querySelector(".app-header").getBoundingClientRect().bottom-8));
-     }else if(!regional&&schedule.querySelector(".game-card,.soccer-empty")&&target.state==="pre"){
-       regional=true;document.querySelector('[data-nba-broadcast="regional"]')?.click();
-     }
-   };
-   const observer=new MutationObserver(find);
-   observer.observe(schedule,{childList:true,subtree:true});
-   setTimeout(()=>observer.disconnect(),15000);
-   if(target.state==="post")document.querySelector('[data-nba-broadcast="results"],[data-dashboard="results"]')?.click();
-   else if(target.state==="in")document.querySelector('[data-nba-broadcast="live"],[data-dashboard="live"]')?.click();
-   find();
- }
+ window.addEventListener("gridironGuideNativeResume",refresh);
+ new MutationObserver(()=>{if($("settingsOverlay").getAttribute("aria-hidden")==="true")render()})
+   .observe($("settingsOverlay"),{attributes:true,attributeFilter:["aria-hidden"]});
+ setInterval(refresh,60000);
+ load();
 })();

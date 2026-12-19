@@ -1730,6 +1730,12 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     }
 
     function renderSchedule(){
+      if(window.ggToday){
+        syncFollowedGamesWithNative();
+        syncWidgetDataWithNative();
+        window.dispatchEvent(new Event("gg-today-nfl"));
+        return;
+      }
       if(sortMode==="live"){sortMode="kickoff";gamesSubview="live";}
       const remainingLocalCount=remainingConfirmedLocalGames().length;
       updatePreviewCounts();
@@ -1970,7 +1976,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const liveClass = isLive ? " live-game" : "";
       const winnerSideClass = isFinal && result.away === "winner" ? " away-winner" : (isFinal && result.home === "winner" ? " home-winner" : "");
       const statusClass = isLive ? "live" : (isFinal ? "final" : "scheduled");
-      const isResultsFinal = isFinal && sortMode === "final";
+      const isResultsFinal = isFinal && (window.ggToday || sortMode === "final");
       const isOvertimeFinal = isResultsFinal && (Number(game.period) > 4 || /\b(?:OT|overtime)\b/i.test(String(game.statusDetail || "")));
       const localBadge = isResultsFinal ? "" : renderConfirmedLocalBadge(game);
       const followed=isGameFollowed(game.id);
@@ -3590,6 +3596,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     }
 
     function handleNativeResume(){
+      if(window.ggToday)return;
       // Week browsing is deliberately session-only. Returning to the app always
       // restores the actual current week instead of preserving an older manual
       // selection from the suspended web view.
@@ -3607,6 +3614,13 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
 
     async function bootstrapSchedule(){
       const cached=readSeasonScheduleCache();
+      // Today refreshes NFL through its own daily request. Keep the season
+      // available for local assignments, alerts and the widget.
+      if(window.ggToday){
+        allGames=cached?.games||buildEmbeddedScheduleFallback();
+        ensureSeasonalStreamingRights();
+        return;
+      }
 
       if(cached?.games?.length){
         // Paint immediately from cache, even if the cache is stale. Network
