@@ -2473,7 +2473,7 @@
 /* Game-card hierarchy + Snowline-style attached fantasy drawer, 1.0.5 */
 .game-card{
   overflow:visible;
-  border-color:rgba(128,165,206,.36);
+  border-color:rgba(128,165,206,.29);
   box-shadow:inset 0 1px 0 rgba(180,213,248,.085),0 5px 17px rgba(0,0,0,.25);
   margin-bottom:10px;
 }
@@ -2484,7 +2484,7 @@
          drop-shadow(0 1px 0 #ffd166) drop-shadow(0 -1px 0 #ffd166)
          drop-shadow(0 0 3px rgba(255,193,75,.42)) !important;
 }
-.game-card .media-control:not(.expanded):not(:focus-within){border-color:rgba(114,153,191,.29);box-shadow:inset 0 1px rgba(255,255,255,.025)}
+.game-card .media-control:not(.expanded):not(.gg-open):not(:focus-within){border-color:rgba(114,153,191,.23);box-shadow:inset 0 1px rgba(255,255,255,.025)}
 .game-card .fantasy-block:not([open]),
 .game-card.results-final-card .fantasy-block:not([open]){
   position:relative;z-index:2;width:max-content;max-width:calc(100% - 24px);
@@ -2876,3 +2876,6 @@ body.gg-soccer-mode .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);h
   ::view-transition-new(gg-header){animation:none;opacity:1;mix-blend-mode:normal}
   ::view-transition-group(root){animation-duration:150ms}
 }
+
+.game-top .time .kickoff-time {color:#e1ebf8;font-size:1.06em;font-weight:850}
+.game-top .time .kickoff-time > span {color:#b7c4d7;font-weight:650}

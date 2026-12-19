@@ -1987,7 +1987,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       return `
         <article class="game-card${isResultsFinal ? " results-final-card" : ""}${liveClass}${winnerSideClass}" data-game-id="${escapeHtml(String(game.id))}" aria-label="${escapeHtml(isResultsFinal ? `Final: ${game.awayTeam} ${game.awayScore ?? ""}, ${game.homeTeam} ${game.homeScore ?? ""}${isOvertimeFinal ? ", overtime" : ""}` : matchup)}">
           ${showCardHeader ? `<div class="game-top">
-            <div class="time">${isResultsFinal ? "" : `${followButton}<span>${formatKickoff(game)}</span>`}</div>
+            <div class="time">${isResultsFinal ? "" : `${followButton}${isLive||isFinal?escapeHtml(formatKickoff(game)):ggTeamCard.kickoff(escapeHtml(formatKickoff(game)))}`}</div>
             <div class="game-clock-top" data-game-field="clock">${isLive ? getClockLine(game) : ""}</div>
             <div class="badges">${localBadge}${statusBadge}</div>
           </div>` : ""}
@@ -2002,7 +2002,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
                 game.possessionAbbr === game.awayAbbr,
                 result.away
             )}
-            ${ggTeamCard.scoreboard(ggTeamCard.score({side:"away",value:game.awayScore,result:result.away}),ggTeamCard.score({side:"home",value:game.homeScore,result:result.home}))}
+            ${!isLive&&!isFinal?ggTeamCard.scoreboard("",""):ggTeamCard.scoreboard(ggTeamCard.score({side:"away",value:game.awayScore,result:result.away}),ggTeamCard.score({side:"home",value:game.homeScore,result:result.home}))}
           ${renderTeam(
               game.homeAbbr,
               game.homeTeam,
