@@ -1,7 +1,7 @@
 {
   "version": 1,
   "season": 2026,
-  "updatedAt": "2026-12-18T19:45:33.774Z",
+  "updatedAt": "2026-12-20T17:51:20.483Z",
   "source": "https://thesportsmaps.com/nfl/",
   "weeks": {
     "8": {
@@ -9362,7 +9362,7 @@
             "source": "https://thesportsmaps.com/nfl/"
           },
           "FOX:EARLY": {
-            "game": "MIA@GB",
+            "game": "CIN@CAR",
             "station": "",
             "source": "https://thesportsmaps.com/nfl/"
           }
@@ -11001,7 +11001,7 @@
         },
         "Lake Charles": {
           "CBS:EARLY": {
-            "game": "CLE@NYG",
+            "game": "JAX@HOU",
             "station": "",
             "source": "https://thesportsmaps.com/nfl/"
           },
@@ -12532,6 +12532,6 @@
       }
     }
   },
-  "checkedAt": "2026-12-18T19:45:33.774Z",
+  "checkedAt": "2026-12-20T17:51:20.483Z",
   "automation": "imported 630 structured assignments"
 }
