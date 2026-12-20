@@ -22,4 +22,34 @@
 .gg-match small{white-space:pre-line;color:#bad1e7;text-align:right;line-height:1.5;font-size:.7rem;font-weight:850}
 .gg-match:has(.on-air){border-color:#db4264}
 .gg-match .on-air{color:#ff6786}
-.gg-entry b{font-size:.74rem;color:#aebed3;margin-left:auto;font-weight:750}.gg-match:has(.gg-entry:only-child b) small{display:none}
+.gg-entry b{font-size:.74rem;color:#aebed3;margin-left:auto;font-weight:750}
+.gg-bracket{container-type:inline-size;position:relative}
+.gg-bracket>p:first-of-type{padding-right:78px;min-height:28px;display:flex;align-items:center;margin-bottom:4px}
+.gg-slide{position:absolute;right:0;top:44px;display:flex;gap:4px}
+.gg-slide button{background:#15293e;color:#63e6c2;border:1px solid #375369;border-radius:10px;width:34px;height:32px;font:bold 22px/1 system-ui;padding:0 0 4px}
+.gg-slide button:disabled{opacity:.4}
+.gg-draw{--bridge:24px;display:flex;gap:var(--bridge);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#43657e transparent;padding-bottom:4px}
+.gg-draw .gg-round{scroll-snap-align:start;flex:0 0 max(154px,calc((100% - var(--bridge))/2));min-width:0}
+.gg-draw h3{margin:8px 0 4px;font-size:.69rem}
+.gg-nodes{position:relative}
+.gg-draw .gg-nodes{height:calc(var(--slots)*98px);display:flex;flex-direction:column}
+.gg-links{position:absolute;left:100%;width:var(--bridge);height:100%;top:0;color:#508d91;pointer-events:none}
+.gg-draw .gg-node{flex:1;display:flex;align-items:center;min-height:0}
+.gg-draw .gg-match{width:100%;box-sizing:border-box;margin:0;border-radius:12px;padding:2px 6px;display:block;position:relative}
+.gg-draw .gg-match>div{width:100%}
+.gg-draw .gg-entry{min-height:36px;gap:4px;font-size:.78rem;line-height:1.1}
+.gg-draw .gg-entry i{width:13px;font-size:.64rem}
+.gg-draw .gg-entry .team-helmet{width:23px;height:23px}
+.gg-draw .gg-entry b{font-size:.61rem;white-space:nowrap}
+.gg-draw .gg-entry strong{font-size:.85rem}
+.gg-draw .gg-slot{padding-left:3px;font-size:.72rem}
+.gg-draw .gg-match small{display:block;position:absolute;left:6px;top:-16px;font-size:.6rem;white-space:normal}
+.gg-draw .gg-match:has(.gg-entry:only-child){border-color:#448b83}
+.gg-draw .gg-match:has(.gg-entry:only-child) small{color:var(--accent)}
+.gg-draw .gg-round:last-child .gg-match{border-color:#52b9a7;background:linear-gradient(135deg,#133638,#112236)}
+.gg-bracket>.gg-round .gg-nodes .gg-entry{min-height:34px;font-size:.82rem}
+.gg-bracket>.gg-round .team-helmet{width:26px;height:26px}
+@container(min-width:520px){.gg-draw .gg-round{flex-basis:calc((100% - 48px)/3)}}
+@container(min-width:700px){.gg-draw .gg-round{flex-basis:calc((100% - 72px)/4)}.gg-slide:has(button:disabled+button:disabled){display:none}}
+.gg-draw .gg-entry span:not(.gg-slot){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gg-draw .gg-entry i,.gg-draw .gg-entry strong{flex:none}
+@container(min-width:700px){.gg-bracket>.gg-round .gg-match>div{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.gg-bracket>.gg-round .gg-entry+.gg-entry{border-top:none}}

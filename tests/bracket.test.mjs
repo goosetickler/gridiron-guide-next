@@ -32,3 +32,11 @@ test('Generic renderer supports a 16-team regional draw and zero scores',()=>{
  assert.match(html,/School 16/);
  assert.match(html,/<strong>0<\/strong>/);
 });
+test('Regional bracket connects eight opening games through a single regional final',()=>{
+ const rounds=[8,4,2,1].map(n=>({title:String(n),games:Array.from({length:n},()=>({sides:[{},{}]}))}));
+ const html=markup(rounds,String,String);
+ assert.equal(html.match(/gg-links/g).length,3);
+ assert.equal(html.match(/gg-match/g).length,15);
+ assert.ok(html.includes('M0 6.25H50V12.5H100'));
+ assert.ok(html.includes('M0 18.75H50V12.5H100'));
+});
