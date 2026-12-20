@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T15:56:38.936Z",
+  "generatedAt": "2026-12-20T16:12:12.120Z",
   "games": [
     {
       "id": "2026020417",
@@ -5952,8 +5952,8 @@
     }
   ],
   "coverage": {
-    "total": 50,
-    "confirmed": 50,
+    "total": 42,
+    "confirmed": 42,
     "percent": 100
   }
 }

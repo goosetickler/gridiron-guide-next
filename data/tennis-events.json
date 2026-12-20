@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T15:56:39.445Z",
+  "generatedAt": "2026-12-20T16:12:12.625Z",
   "games": [
     {
       "id": "tennis/wta:867-2026",
@@ -4883,11 +4883,11 @@
       "reportedNetworks": [],
       "matches": [
         {
-          "id": "WTA:187617",
+          "id": "WTA:187618",
           "tour": "WTA",
-          "round": "Semifinal",
-          "name": "Zhang Shuai vs Ekaterina Alexandrova",
-          "dateTime": "2026-12-19T15:35Z",
+          "round": "Final",
+          "name": "Joanna Garland vs Ekaterina Alexandrova",
+          "dateTime": "2026-12-20T15:00Z",
           "status": "in",
           "result": "",
           "score": "",
@@ -4898,10 +4898,75 @@
           "tour": "WTA",
           "round": "Semifinal",
           "name": "Greet Minnen vs Joanna Garland",
-          "dateTime": "2026-12-19T17:30Z",
-          "status": "pre",
-          "result": "",
-          "score": "",
+          "dateTime": "2026-12-19T17:40Z",
+          "status": "post",
+          "players": [
+            {
+              "name": "Greet Minnen",
+              "country": "BE",
+              "sets": [
+                {
+                  "value": 5
+                },
+                {
+                  "value": 5
+                }
+              ]
+            },
+            {
+              "name": "Joanna Garland",
+              "country": "TW",
+              "sets": [
+                {
+                  "value": 7
+                },
+                {
+                  "value": 7
+                }
+              ]
+            }
+          ],
+          "winnerCountry": "TW",
+          "result": "Joanna Garland",
+          "score": "7–5 7–5",
+          "detail": ""
+        },
+        {
+          "id": "WTA:187617",
+          "tour": "WTA",
+          "round": "Semifinal",
+          "name": "Zhang Shuai vs Ekaterina Alexandrova",
+          "dateTime": "2026-12-19T15:35Z",
+          "status": "post",
+          "players": [
+            {
+              "name": "Zhang Shuai",
+              "country": "CN",
+              "sets": [
+                {
+                  "value": 5
+                },
+                {
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "name": "Ekaterina Alexandrova",
+              "country": "RU",
+              "sets": [
+                {
+                  "value": 7
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
+          "winnerCountry": "RU",
+          "result": "Ekaterina Alexandrova",
+          "score": "7–5 6–3",
           "detail": ""
         },
         {
@@ -6310,6 +6375,6 @@
     "confirmed": 0,
     "percent": 0,
     "withViewingOption": 10,
-    "completedMatches": 148
+    "completedMatches": 150
   }
 }

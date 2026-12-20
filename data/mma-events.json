@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T15:56:39.105Z",
+  "generatedAt": "2026-12-20T16:12:12.277Z",
   "games": [
     {
       "id": "mma/ufc:600061665",
@@ -73,7 +73,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261115-20270220&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261116-20270221&limit=200"
     },
     {
       "id": "mma:2026-12-05T15:00:00.000Z:ufc-fight-night-adesanya-vs-magomedov",
@@ -239,7 +239,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261115-20270220&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261116-20270221&limit=200"
     },
     {
       "id": "mma:2026-12-12T22:00:00.000Z:ufc-335-oliveira-vs-lopes",
@@ -317,90 +317,90 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261115-20270220&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261116-20270221&limit=200"
     },
     {
       "id": "mma:2026-12-19T16:00:00.000Z:pfl-lyon-lapilus-vs-mckee",
       "dateTime": "2026-12-19T16:00Z",
       "eventName": "PFL Lyon: Lapilus vs. McKee",
-      "status": "pre",
+      "status": "post",
       "venue": "LDLC Arena",
       "fights": [
         {
           "name": "Miracle Chipito vs Mathilde Aschenbrenner",
-          "result": "",
-          "detail": "Sat, December 19th at 11:00 AM EST"
+          "result": "Mathilde Aschenbrenner",
+          "detail": "Final"
         },
         {
           "name": "Lorenzo Parente vs Stiven Shehu",
-          "result": "",
-          "detail": "Sat, December 19th at 11:00 AM EST"
+          "result": "Stiven Shehu",
+          "detail": "Final"
         },
         {
           "name": "Zakaria Hamou vs Amin Bouazza",
-          "result": "",
-          "detail": "Sat, December 19th at 11:00 AM EST"
+          "result": "Zakaria Hamou",
+          "detail": "Final"
         },
         {
           "name": "Ciarán Clarke vs Gocha Shainidze",
-          "result": "",
-          "detail": "Sat, December 19th at 11:00 AM EST"
+          "result": "Gocha Shainidze",
+          "detail": "Final"
         },
         {
           "name": "Adam Meskini vs Brandon Brachet",
-          "result": "",
-          "detail": "Sat, December 19th at 11:00 AM EST"
+          "result": "Brandon Brachet",
+          "detail": "Final"
         },
         {
           "name": "Luciano Pereira vs Mauricio Partida",
-          "result": "",
-          "detail": "Sat, December 19th at 11:00 AM EST"
+          "result": "Mauricio Partida",
+          "detail": "Final"
         },
         {
           "name": "Dean Garnett vs Bryce Meredith",
-          "result": "",
-          "detail": "Sat, December 19th at 11:00 AM EST"
+          "result": "Bryce Meredith",
+          "detail": "Final"
         },
         {
           "name": "Coby Bradford vs Bafode Gassama",
-          "result": "",
-          "detail": "Sat, December 19th at 11:00 AM EST"
+          "result": "Bafode Gassama",
+          "detail": "Final"
         },
         {
           "name": "Jack Cartwright vs Baris Adiguzel",
-          "result": "",
-          "detail": "Sat, December 19th at 11:00 AM EST"
+          "result": "Baris Adiguzel",
+          "detail": "Final"
         },
         {
           "name": "Fabian Edwards vs Ilian Bouafia",
-          "result": "",
-          "detail": "Sat, December 19th at 3:00 PM EST"
+          "result": "Fabian Edwards",
+          "detail": "Final"
         },
         {
           "name": "Alex Lohoré vs Oualy Tandia",
-          "result": "",
-          "detail": "Sat, December 19th at 3:00 PM EST"
+          "result": "Alex Lohoré",
+          "detail": "Final"
         },
         {
           "name": "Abdoul Abdouraguimov vs Andreeas Binder",
-          "result": "",
-          "detail": "Sat, December 19th at 3:00 PM EST"
+          "result": "Abdoul Abdouraguimov",
+          "detail": "Final"
         },
         {
           "name": "Bryan Battle vs Boris Mbarga Atangana",
-          "result": "",
-          "detail": "Sat, December 19th at 3:00 PM EST"
+          "result": "Bryan Battle",
+          "detail": "Final"
         },
         {
           "name": "Taylor Lapilus vs Mitch McKee",
-          "result": "",
-          "detail": "Sat, December 19th at 3:00 PM EST"
+          "result": "Taylor Lapilus",
+          "detail": "Final"
         }
       ],
       "networks": [
         "ESPN+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/pfl/scoreboard?dates=20261115-20270220&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/pfl/scoreboard?dates=20261116-20270221&limit=200"
     },
     {
       "id": "mma:2027-01-16T23:00:00.000Z:ufc-fight-night-rodriguez-vs-garcia",
@@ -478,7 +478,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261115-20270220&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261116-20270221&limit=200"
     },
     {
       "id": "mma:2027-01-23T23:00:00.000Z:ufc-fight-night-bonfim-vs-brady",
@@ -619,7 +619,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261115-20270220&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261116-20270221&limit=200"
     },
     {
       "id": "mma:2027-01-30T23:00:00.000Z:ufc-336-van-vs-kape",
@@ -677,7 +677,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261115-20270220&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261116-20270221&limit=200"
     },
     {
       "id": "mma:2027-02-06T19:00:00.000Z:ufc-fight-night-salkilld-vs-saint-denis",
@@ -755,7 +755,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261115-20270220&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261116-20270221&limit=200"
     },
     {
       "id": "mma/ufc:600062901",
@@ -764,6 +764,11 @@
       "status": "pre",
       "venue": "Rocket Arena",
       "fights": [
+        {
+          "name": "Vicente Luque vs Michal Oleksiejczuk",
+          "result": "",
+          "detail": "Sat, February 13th at 5:00 PM EST"
+        },
         {
           "name": "Ryan Loder vs Cezary Oleksiejczuk",
           "result": "",
@@ -808,7 +813,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261115-20270220&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261116-20270221&limit=200"
     }
   ],
   "coverage": {
