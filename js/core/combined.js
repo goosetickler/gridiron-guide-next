@@ -1,12 +1,24 @@
 // The published schedule supplies viewing options. Only the selected day's
 // singles matches determine whether a tournament is live or finished in Today.
 async function ggTodayEvents(league,day,request,previous){
- const games=await ggEventFetch(league,day,request,previous);
+ // Some scoreboard hosts reject browser requests while the alternate
+ // ESPN endpoint still provides the same event and competition IDs.
+ async function scoreboard(url){
+   if(!url.startsWith("https://site.api.espn.com/"))return request(url);
+   const read=async endpoint=>{
+     const data=await request(endpoint);
+     if(!Array.isArray(data?.events))throw Error("Invalid event scoreboard");
+     return data;
+   };
+   try{return await read(url)}
+   catch{return read(url.replace("site.api.","site.web.api."))}
+ }
+ const games=await ggEventFetch(league,day,scoreboard,previous);
  if(!games.length||!["mma","tennis"].includes(league))return games;
  const prior=new Map(previous.filter(g=>g.status==="post").map(g=>[g.id,g]));
  if(league==="mma"){
    if(!games.some(g=>g.status!=="post"&&Date.parse(g.dateTime)<=Date.now()))return games.map(g=>prior.get(g.id)||g);
-   const live=await ggEventLiveFetch(league,day,request).catch(()=>[]);
+   const live=await ggEventLiveFetch(league,day,scoreboard).catch(()=>[]);
    const key=name=>String(name).toLowerCase().replace(/[^a-z0-9]/g,"");
    return games.map(g=>{
      if(g.status==="post")return g;
@@ -19,7 +31,7 @@ async function ggTodayEvents(league,day,request,previous){
  const feeds=new Map();
  async function singles(tour){
    const url="https://site.api.espn.com/apis/site/v2/sports/tennis/"+tour.toLowerCase()+"/scoreboard?dates="+day.replaceAll("-","");
-   if(!feeds.has(url))feeds.set(url,request(url).then(data=>data.events||[]).catch(()=>[]));
+   if(!feeds.has(url))feeds.set(url,scoreboard(url).then(data=>data.events||[]).catch(()=>[]));
    return feeds.get(url);
  }
  return Promise.all(games.map(async g=>{
@@ -268,6 +280,21 @@ async function ggTodayEvents(league,day,request,previous){
    if(games.length&&!rows.has("nfl"))rows.set("nfl",games);
    render();
  }
+ // Keep one week of day-specific results apart from tournament-wide caches.
+ function eventSnapshot(id,d,games){
+   const key="gridironGuide.today.results.v1."+id;
+   try{
+     const saved=JSON.parse(localStorage.getItem(key)||"{}");
+     if(!games)return Array.isArray(saved[d])?saved[d]:[];
+     const finished=games.filter(g=>g.status==="post");
+     if(!finished.length)return;
+     for(const old of Object.keys(saved))if(old<date(new Date()))delete saved[old];
+     saved[d]=finished;
+     const data=JSON.stringify(saved);
+     if(localStorage.getItem(key)!==data)localStorage.setItem(key,data);
+   }catch{}
+   return [];
+ }
  async function load(fresh=false){
    // A suspended request may still be pending when iOS resumes. Give the
    // new batch its own deduplication map and ignore older generations.
@@ -277,6 +304,11 @@ async function ggTodayEvents(league,day,request,previous){
    day=d;busy=true;failures.clear();
    nav.setAttribute("aria-label","Games for "+stamp.textContent);
    for(const id of ids){
+     if(id==="mma"||id==="tennis"){
+       const saved=eventSnapshot(id,d);
+       if(!rows.has(id)&&saved.length)rows.set(id,saved);
+       if(id==="tennis")continue;
+     }
      const cache=ggDiscovery.cachedRows(id,ggDiscovery.week());
      if(!rows.has(id)&&cache?.length)rows.set(id,cache.filter(g=>date(g.dateTime)===day));
    }
@@ -294,6 +326,7 @@ async function ggTodayEvents(league,day,request,previous){
            allGames=allGames.filter(g=>!updates.has(String(g.id))).concat(games).sort(sortByDate);
            ensureSeasonalStreamingRights();
          }
+         if(id==="mma"||id==="tennis")eventSnapshot(id,d,games);
          rows.set(id,games);
          if(!paint)paint=setTimeout(()=>{
            paint=0;

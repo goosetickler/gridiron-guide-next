@@ -30,3 +30,16 @@ test('Today updates scheduled MMA cards without losing provider info',async()=>{
   assert.equal(card.networks[0],'ESPN+');
   assert.equal((await fixture(game)('mma','2020-01-01',null,[card]))[0].status,'post');
 });
+test('Today retries blocked event requests on the alternate scoreboard host',async()=>{
+  const load=fixture({id:'tennis/wta:1',tour:'WTA',status:'in',matches:[]});
+  const hosts=[];
+  const [card]=await load('tennis','2026-12-19',async url=>{
+    hosts.push(new URL(url).hostname);
+    if(hosts.length===1)throw new TypeError('Failed to fetch');
+    return {events:[{id:1,groupings:[{grouping:{slug:'singles'},competitions:[
+      {id:2,date:'2026-12-19T11:00Z',status:{type:{completed:true}},competitors:['A','B'].map(displayName=>({athlete:{displayName}}))}
+    ]}]}]};
+  },[]);
+  assert.deepEqual(hosts,['site.api.espn.com','site.web.api.espn.com']);
+  assert.equal(card.status,'post');
+});
