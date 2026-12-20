@@ -60,6 +60,8 @@
 
 .gg-draw::-webkit-scrollbar{display:none}
 .gg-bracket .gg-draw h3{margin:5px 0 14px;font-size:.68rem;letter-spacing:.065em;white-space:nowrap}
+/* The single-team NFL bye leaves extra room in its centered matchup slot. */
+.gg-bracket:has(> .gg-conf-head) .gg-draw h3{margin-bottom:-1px}
 .gg-draw{padding-top:7px}
 .division-team-cell .team-helmet{width:30px;height:26px;min-width:30px}.division-team-cell .division-team-name{white-space:normal;font-size:clamp(.83rem,3.28vw,.93rem)}
 .division-table :is(th,td):not(:first-child){white-space:nowrap}@media(max-width:360px){.division-table td:not(:first-child){font-size:.72rem;padding-inline:2px}.division-team-cell{gap:4px}}
