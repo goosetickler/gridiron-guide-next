@@ -61,9 +61,14 @@ jobs:
             fi
           done
           echo "failed=$failed" >> "$GITHUB_OUTPUT"
+      - name: Check official NFL playoff seeds
+        id: nfl_seeds
+        continue-on-error: true
+        run: python3 scripts/collect-nfl-seeds.py
       - name: Publish successful updates
         run: |
           if test -f data/f1-standings.json; then git add data/f1-standings.json; fi
+          git add data/nfl-seeds-*.json
           git add data/nba-broadcasts.json data/nhl-broadcasts.json data/mma-events.json
           for file in data/tennis-events.json; do
             if test -f "$file"; then git add "$file"; fi
@@ -74,5 +79,5 @@ jobs:
           git commit -m "Refresh GG multisport data"
           git push
       - name: Report partial collection failures
-        if: steps.collect.outputs.failed == '1' || steps.f1.outcome == 'failure'
+        if: steps.collect.outputs.failed == '1' || steps.f1.outcome == 'failure' || steps.nfl_seeds.outcome == 'failure'
         run: exit 1
