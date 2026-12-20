@@ -189,22 +189,22 @@
    if(open){ctx.leaderOpen.add(el.dataset.leaderId);ctx.fillLeaders(el)}
    else ctx.leaderOpen.delete(el.dataset.leaderId);
  });
- async function schedule(id,d){
+ async function schedule(id,d,request){
    if(id==="f1"){
      if(typeof ggF1Fetch==="function")return ggF1Fetch(d);
      return f1WeekendsFor(ggDiscovery.monday(d)).filter(([start])=>start<=d&&Date.parse(d)-Date.parse(start)<=172800000)
        .map(([start,place])=>({dateTime:start+"T12:00:00",date:start,id:"f1:"+start,raceName:place+" Grand Prix",session:"Race weekend",venue:place,status:"calendar",sessions:[]}));
    }
-   if(ggEventSport(id))return ggEventFetch(id,d,ggScheduleRequest);
+   if(ggEventSport(id))return ggEventFetch(id,d,request);
    if(id==="nfl"){
      const url=GG_LEAGUES.nfl.scoreboard+"?dates="+d.replaceAll("-","");
-     const raw=await ggScheduleRequest(url).catch(()=>ggScheduleRequest(url.replace("site.api.","site.web.api.")));
+     const raw=await request(url).catch(()=>request(url.replace("site.api.","site.web.api.")));
      if(!Array.isArray(raw.events))throw Error("Invalid NFL schedule");
      return normalizeEspn(raw,new Set()).filter(g=>date(g.dateTime)===d);
    }
-   const games=await ggSoccerFetch(id,d,ggScheduleRequest);
-   if(id==="nba")ggNbaMergeOfficial(games,await ggNbaOfficialGames(ggScheduleRequest));
-   if(id==="nhl")ggNhlMergeOfficial(games,await ggNhlOfficialGames(ggScheduleRequest));
+   const games=await ggSoccerFetch(id,d,request);
+   if(id==="nba")ggNbaMergeOfficial(games,await ggNbaOfficialGames(request));
+   if(id==="nhl")ggNhlMergeOfficial(games,await ggNhlOfficialGames(request));
    return games;
  }
  function nflRows(){
@@ -212,7 +212,10 @@
    if(games.length&&!rows.has("nfl"))rows.set("nfl",games);
    render();
  }
- async function load(){
+ async function load(fresh=false){
+   // A suspended request may still be pending when iOS resumes. Give the
+   // new batch its own deduplication map and ignore older generations.
+   const request=fresh?createScheduleRequest():ggScheduleRequest;
    const token=++generation,d=syncDays(),ids=leagues.map(b=>b.dataset.ggLeague);
    if(day!==d)rows.clear();
    day=d;busy=true;failures.clear();
@@ -228,7 +231,7 @@
      while(ids.length&&token===generation){
        const id=ids.shift();
        try{
-         const games=await schedule(id,d);
+         const games=await schedule(id,d,request);
          if(token!==generation)continue;
          if(id==="nfl"){
            const updates=new Map(games.map(g=>[String(g.id),g]));
@@ -251,12 +254,22 @@
    }
  }
  window.addEventListener("gg-today-nfl",nflRows);
+ let lastResume=-Infinity;
+ function resume(){
+   if(document.hidden){lastResume=-Infinity;return}
+   const now=performance.now();
+   // WebKit can deliver visibility and native activation together.
+   if(now-lastResume<1000&&calendarStart===date(new Date()))return;
+   lastResume=now;
+   load(true);
+ }
+ window.addEventListener("pageshow",event=>{if(event.persisted)resume()});
  const refresh=()=>{if(!document.hidden&&(calendarStart!==date(new Date())||(!busy&&navigator.onLine!==false)))load()};
  $("refreshBtn").setAttribute("aria-label","Refresh games");
- $("refreshBtn").addEventListener("click",e=>{e.stopImmediatePropagation();load()},true);
- document.addEventListener("visibilitychange",refresh);
- window.addEventListener("online",refresh);
- window.addEventListener("gridironGuideNativeResume",refresh);
+ $("refreshBtn").addEventListener("click",e=>{e.stopImmediatePropagation();load(true)},true);
+ document.addEventListener("visibilitychange",resume);
+ window.addEventListener("online",resume);
+ window.addEventListener("gridironGuideNativeResume",resume);
  new MutationObserver(()=>{if($("settingsOverlay").getAttribute("aria-hidden")==="true")render()})
    .observe($("settingsOverlay"),{attributes:true,attributeFilter:["aria-hidden"]});
  setInterval(refresh,60000);

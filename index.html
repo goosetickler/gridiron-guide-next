@@ -302,7 +302,8 @@ body #previewWeekMenu button[aria-current="date"]:not(.active)::before {
 
   <script>
 function ggCardTime(g){const d=new Date(g?.dateTime||g);if(!Number.isFinite(+d)||g?.kickoffTbd)return "DATE / TIME TBD";const day=d.toLocaleDateString("en-US",{weekday:"short"}).toUpperCase();return day+(g?.timeTbd?" · TIME TBD":" "+d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}).toUpperCase());}
-const ggScheduleRequest=(()=>{const pending=new Map();return url=>{const key=new URL(url,location.href).href;if(pending.has(key))return pending.get(key);const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);const p=fetch(key,{cache:"no-store",signal:controller.signal}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).finally(()=>{clearTimeout(timer);pending.delete(key)});pending.set(key,p);return p}})();
+function createScheduleRequest(){const pending=new Map();return url=>{const key=new URL(url,location.href).href;if(pending.has(key))return pending.get(key);const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);const p=fetch(key,{cache:"no-store",signal:controller.signal}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).finally(()=>{clearTimeout(timer);pending.delete(key)});pending.set(key,p);return p}}
+const ggScheduleRequest=createScheduleRequest();
 function ggScheduleTTL(start){const today=ggDiscovery.key(new Date()),end=new Date(start+"T12:00:00");end.setDate(end.getDate()+6);return ggDiscovery.key(end)<today?86400000:start>today?21600000:900000;}
 const ggDiscovery=(()=>{
  const prefix="gridironGuide.next.soccer.schedule.v1.", memory=new Map();
@@ -604,5 +605,5 @@ setInterval(warm,900000);setTimeout(()=>warm(true),100);})();</script><script>
   for(const element of [header,...rows])observer.observe(element,{box:"border-box"});
   update();
 })();
-</script><script src="./js/core/combined.js?v=5"></script></body>
+</script><script src="./js/core/combined.js?v=6"></script></body>
 </html>
