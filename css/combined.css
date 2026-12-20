@@ -83,3 +83,12 @@ body:has(#ggPullHint:not([hidden])) #schedule:empty + .combined-note{visibility:
 #schedule :is(.results-content,.gg-cfp-switch + .games-content) > .day-group:first-child .games > .game-card:first-child{
   scroll-snap-align:none;
 }
+
+.combined-filters button{touch-action:manipulation;transition:none}
+/* Keep measured heights for snapping and let open menus escape their cards. */
+@supports (content-visibility:auto) and selector(:has(*)){
+  .combined-mode #schedule>[data-sport]:not(:has(.media-control.expanded,:focus)){
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 175px;
+  }
+}

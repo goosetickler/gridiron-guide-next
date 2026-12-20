@@ -145,12 +145,14 @@ function ggTodayNflMerge(incoming,previous){
    btn.type="button";btn.dataset.todayFilter=key;
    btn.innerHTML=label+" <span></span>";
    btn.onclick=()=>{
+     // The first card can snap a few pixels below the page origin.
+     const resetScroll=scrollY>12;
      if(filter!==key){
        filter=key;
        if(mountedCounts&&(key==="all"||key==="live")){syncFilter();showNote(mountedCounts[key])}
        else render();
      }
-     resetPageScrollForNavigation();
+     if(resetScroll)resetPageScrollForNavigation();
    };
    buttons[key]=btn;nav.append(btn);
  }
