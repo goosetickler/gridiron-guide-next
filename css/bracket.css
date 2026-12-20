@@ -59,7 +59,15 @@
 @container(min-width:700px){.gg-bracket>.gg-round .gg-match>div{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.gg-bracket>.gg-round .gg-entry+.gg-entry{border-top:none}}
 
 .gg-draw::-webkit-scrollbar{display:none}
-.gg-draw h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gg-bracket .gg-draw h3{margin:5px 0 14px;font-size:.68rem;letter-spacing:.065em;white-space:nowrap}
 .gg-draw{padding-top:7px}
 .division-team-cell .team-helmet{width:30px;height:26px;min-width:30px}.division-team-cell .division-team-name{white-space:normal;font-size:clamp(.83rem,3.28vw,.93rem)}
 .division-table :is(th,td):not(:first-child){white-space:nowrap}@media(max-width:360px){.division-table td:not(:first-child){font-size:.72rem;padding-inline:2px}.division-team-cell{gap:4px}}
+
+#schedule .gg-cfp-switch{width:100%;box-sizing:border-box;margin:0 0 10px}
+#schedule .gg-cfp{min-width:0;width:100%;max-width:100%}
+.gg-cfp .gg-draw .gg-entry span:not(.gg-slot){font-size:clamp(.71rem,3.2vw,.83rem);white-space:normal}
+.gg-cfp .gg-draw .gg-entry{line-height:1.05}
+.gg-cfp .gg-draw .gg-match small{top:-15px}
+.gg-cfp .gg-draw .gg-nodes{height:calc(var(--slots)*104px)}
+@container(max-width:315px){.gg-cfp .gg-draw .gg-entry .team-helmet{width:25px;height:25px}.gg-cfp .gg-draw .gg-entry strong{font-size:.78rem}.gg-cfp .gg-draw .gg-entry{gap:2px}}
