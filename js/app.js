@@ -1303,6 +1303,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     // Thin fetch wrapper. cache:"no-store" helps avoid stale scores/status,
     // especially while games are live.
     async function fetchJson(url){
+      if(url.startsWith(ESPN_BASE+"?"))return ggScoreboardRequest(url);
       const res = await fetch(url, { cache:"no-store" });
       if(!res.ok) throw new Error(`${res.status} ${url}`);
       return await res.json();

@@ -54,3 +54,6 @@ body button[aria-controls="todayDays"][aria-expanded="true"] .selector-grab-hand
 #schedule .gg-season-title span:first-child{text-align:right}
 #schedule .gg-season-title span:last-child{text-align:left}
 #schedule .team-stack .gg-result-record{display:block;white-space:nowrap;text-align:center;margin-top:4px;font-size:clamp(10px,2.8vw,12px);line-height:1.1}
+
+html {overscroll-behavior-y:contain}
+#ggPullHint:not([hidden]){position:fixed;left:50%;z-index:9999;pointer-events:none;padding:8px 16px;background:#132738;color:#64dfbc;border:1px solid #41796e;border-radius:20px;font-size:13px;font-weight:750;white-space:nowrap;box-shadow:0 4px 14px #0005}

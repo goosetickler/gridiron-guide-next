@@ -78,12 +78,16 @@ async function ggTodayEvents(league,day,request,previous){
    menu.hidden=true;trigger.setAttribute("aria-expanded","false");
    if(window.ggToday)return;
    const url=new URL("./index.html",location.href);
-   url.search="?v=full19&league=today&switch=1";
+   url.search="?v=mobile20&league=today&switch=1";
    window.webkit?.messageHandlers?.sportHeader?.postMessage(document.querySelector(".preview-selectors").getBoundingClientRect().bottom);
    location.href=url.href;
  };
  // Widget and waiver taps still belong to the full NFL dashboard.
  const query=new URLSearchParams(location.search);
+ // Keep direct links intact. An internal switch selects this document only.
+ if(query.get("switch")==="1"&&!query.has("ggOpen")){
+   try{history.replaceState(history.state,"","?v=mobile20")}catch{}
+ }
  if(!window.ggToday){
    if(query.get("league")==="nfl"&&query.has("ggOpen")){
      const target=query.get("ggOpen");
@@ -266,7 +270,7 @@ async function ggTodayEvents(league,day,request,previous){
    if(ggEventSport(id))return ggTodayEvents(id,d,request,rows.get(id)||[]);
    if(id==="nfl"){
      const url=GG_LEAGUES.nfl.scoreboard+"?dates="+d.replaceAll("-","");
-     const raw=await request(url).catch(()=>request(url.replace("site.api.","site.web.api.")));
+     const raw=await ggScoreboardRequest(url,request);
      if(!Array.isArray(raw.events))throw Error("Invalid NFL schedule");
      return normalizeEspn(raw,new Set()).filter(g=>date(g.dateTime)===d);
    }
@@ -355,7 +359,11 @@ async function ggTodayEvents(league,day,request,previous){
  window.addEventListener("pageshow",event=>{if(event.persisted)resume()});
  const refresh=()=>{if(!document.hidden&&(calendarStart!==date(new Date())||(!busy&&navigator.onLine!==false)))load()};
  $("refreshBtn").setAttribute("aria-label","Refresh games");
- $("refreshBtn").addEventListener("click",e=>{e.stopImmediatePropagation();load(true)},true);
+ $("refreshBtn").addEventListener("click",e=>{e.stopImmediatePropagation();
+   const button=e.currentTarget;
+   if(button.disabled)return;
+   button.disabled=true;button.setAttribute("aria-busy","true");
+   load(true).finally(()=>{button.disabled=false;button.removeAttribute("aria-busy")})},true);
  document.addEventListener("visibilitychange",resume);
  window.addEventListener("online",resume);
  window.addEventListener("gridironGuideNativeResume",resume);
@@ -363,4 +371,51 @@ async function ggTodayEvents(league,day,request,previous){
    .observe($("settingsOverlay"),{attributes:true,attributeFilter:["aria-hidden"]});
  setInterval(refresh,60000);
  load();
+})();
+
+// Pull invokes the same action as the toolbar. Never capture normal scrolling,
+// multi-touch, open menus, or gestures that start partway down the list.
+(()=>{
+ const button=document.getElementById("refreshBtn");
+ if(!button)return;
+ const hint=document.createElement("div");
+ hint.id="ggPullHint";
+ hint.hidden=true;
+ hint.setAttribute("role","status");
+ document.body.append(hint);
+ const threshold=76;
+ let start=null,armed=false;
+ function reset(){
+   start=null;armed=false;hint.hidden=true;
+   document.removeEventListener("touchmove",move);
+ }
+ function move(e){
+   if(!start||e.touches.length!==1||scrollY>1||!e.cancelable)return reset();
+   const t=e.touches[0],dy=t.clientY-start.y,dx=Math.abs(t.clientX-start.x);
+   if(dy<0||dx>Math.max(7,dy))return reset();
+   if(dy<4&&!armed){hint.hidden=true;return}
+   e.preventDefault();
+   armed=dy>=threshold;
+   hint.hidden=false;
+   hint.textContent=armed?"Release to refresh":"Pull to refresh";
+   hint.style.transform="translate(-50%,"+Math.min(32,dy*.38)+"px)";
+ }
+ document.addEventListener("touchstart",e=>{
+   reset();
+   if(e.touches.length!==1||scrollY>1||button.disabled||button.getAttribute("aria-busy")==="true"||
+      !e.target.closest("#schedule,main,.app-header,.combined-note")||
+      e.target.closest("input,select,textarea,.results-nav-menu,.media-panel,.settings-scroll-body")||
+      document.querySelector('#settingsOverlay[aria-hidden="false"],.results-nav-menu:not([hidden]),.media-control.expanded'))return;
+   const t=e.touches[0];
+   start={x:t.clientX,y:t.clientY};
+   hint.style.top=(document.querySelector(".app-header")?.getBoundingClientRect().bottom||60)+"px";
+   document.addEventListener("touchmove",move,{passive:false});
+ },{passive:true});
+ document.addEventListener("touchend",e=>{
+   const run=armed&&!e.touches.length&&scrollY<=1;
+   reset();
+   if(run){if(e.cancelable)e.preventDefault();button.click()}
+ },{passive:false});
+ document.addEventListener("touchcancel",reset,{passive:true});
+ document.addEventListener("visibilitychange",reset);
 })();
