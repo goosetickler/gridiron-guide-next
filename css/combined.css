@@ -73,3 +73,13 @@ html {overscroll-behavior-y:contain}
 body:has(#ggPullHint.refreshing) .app-header .refresh[aria-busy="true"]::before{display:none}
 body:has(#ggPullHint.refreshing) .app-header .refresh[aria-busy="true"]{color:#e6efff;background:#132638;border-color:#314c62}
 body:has(#ggPullHint:not([hidden])) #schedule:empty + .combined-note{visibility:hidden}
+
+.combined-mode #schedule.today-live-only>[data-sport]:not(.today-active-game){display:none!important}
+/* Snap to the Results controls at the beginning of the list. */
+#schedule > :is(.results-section-header:not(.games-section-header),.gg-cfp-switch){
+  scroll-snap-align:start;
+  scroll-margin-top:12px;
+}
+#schedule :is(.results-content,.gg-cfp-switch + .games-content) > .day-group:first-child .games > .game-card:first-child{
+  scroll-snap-align:none;
+}

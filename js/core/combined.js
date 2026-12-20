@@ -128,12 +128,30 @@ function ggTodayNflMerge(incoming,previous){
  note.className="combined-note";
  note.setAttribute("role","status");
  feed.after(note);
+ // Live is a subset of All. Reuse the mounted cards until the next
+ // data/settings render, including their loaded images and expanded stats.
+ let mountedCounts=null;
+ function syncFilter(){
+   for(const [key,btn] of Object.entries(buttons)){
+     btn.classList.toggle("active",key===filter);
+     btn.setAttribute("aria-pressed",String(key===filter));
+   }
+   feed.classList.toggle("today-live-only",filter==="live");
+
+ }
  const buttons={};
  for(const [key,label] of Object.entries({all:"All",live:"Live",favorites:"Favorites",results:"Results"})){
    const btn=document.createElement("button");
    btn.type="button";btn.dataset.todayFilter=key;
    btn.innerHTML=label+" <span></span>";
-   btn.onclick=()=>{filter=key;render();resetPageScrollForNavigation()};
+   btn.onclick=()=>{
+     if(filter!==key){
+       filter=key;
+       if(mountedCounts&&(key==="all"||key==="live")){syncFilter();showNote(mountedCounts[key])}
+       else render();
+     }
+     resetPageScrollForNavigation();
+   };
    buttons[key]=btn;nav.append(btn);
  }
  function context(id){
@@ -159,12 +177,14 @@ function ggTodayNflMerge(incoming,previous){
        if(favorites.some(t=>t.league===id.toUpperCase()&&(id==="f1"||[g.homeAbbr,g.awayAbbr].includes(t.id))))lists.favorites.push(item);
      }
    }
+   syncFilter();
    for(const [key,btn] of Object.entries(buttons)){
-     btn.classList.toggle("active",key===filter);
-     btn.setAttribute("aria-pressed",String(key===filter));
-     btn.firstElementChild.textContent=lists[key].length;
+     const count=String(lists[key].length);
+     if(btn.firstElementChild.textContent!==count)btn.firstElementChild.textContent=count;
    }
-   const list=lists[filter].sort((a,b)=>Date.parse(a.g.dateTime)-Date.parse(b.g.dateTime)||a.id.localeCompare(b.id));
+   const shared=filter==="all"||filter==="live";
+   mountedCounts=shared?{all:0,live:0}:null;
+   const list=lists[shared?"all":filter].sort((a,b)=>Date.parse(a.g.dateTime)-Date.parse(b.g.dateTime)||a.id.localeCompare(b.id));
    const previous=new Map([...feed.children].map(el=>[el.dataset.todayKey,el]));
    let index=0;
    for(const {id,g} of list){
@@ -177,6 +197,8 @@ function ggTodayNflMerge(incoming,previous){
          group.dataset.todayKey=key;group.dataset.sport=id;
          group.className=id==="nfl"?"combined-nfl":"combined-sport gg-soccer-mode gg-"+id+"-mode";
        }
+       const live=g.status==="in"||g.status==="live";
+       group.classList.toggle("today-active-game",live);
        if(group.original!==html){
          group.innerHTML=html;group.original=html;
          const expanded=group.querySelector('.gg-leader-toggle[aria-expanded=true]');
@@ -184,9 +206,13 @@ function ggTodayNflMerge(incoming,previous){
        }
        if(feed.children[index]!==group)feed.insertBefore(group,feed.children[index]||null);
        previous.delete(key);index++;
+       if(shared){mountedCounts.all++;if(live)mountedCounts.live++}
      }catch(error){console.error("Today card",id,error);failures.add(id)}
    }
    previous.forEach(el=>el.remove());
+   showNote(shared?mountedCounts[filter]:index);
+ }
+ function showNote(index){
    const empty={all:"No upcoming or live events for this day.",live:"No live events right now.",favorites:"No favorite teams playing on this day. Choose teams in Settings.",results:"No completed events yet."};
    note.textContent=busy?(index?"":"Loading games…"):failures.size?"Couldn’t refresh "+[...failures].map(id=>({cfb:"NCAA",epl:"Premier League"}[id]||id.toUpperCase())).join(", ")+".":index?"":empty[filter];
    note.hidden=!note.textContent;
