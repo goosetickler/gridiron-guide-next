@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
-const source=readFileSync(new URL('../js/core/combined.js',import.meta.url),'utf8');
+const source=readFileSync(new URL('../js/core/event-sports.js',import.meta.url),'utf8');
 function fixture(game,live=[]){
   const ctx={ggLocalDateKey:d=>d.slice(0,10),ggEventFetch:async()=>[game],ggEventLiveFetch:async()=>live};
-  vm.runInNewContext(source.split('// Today shares')[0],ctx);
+  vm.runInNewContext(source.slice(source.indexOf('async function ggTodayEvents')),ctx);
   return ctx.ggTodayEvents;
 }
 test('Today separates completed tennis sessions from the next day',async()=>{

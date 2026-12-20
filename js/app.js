@@ -3707,7 +3707,6 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       }
 
       refreshBtnEl.disabled=true;
-      refreshBtnEl.textContent="Updating…";
       refreshBtnEl.setAttribute("aria-busy","true");
       showToast("Updating game data");
 
@@ -3719,7 +3718,6 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         // Keep a short post-request cooldown so rapid taps cannot immediately
         // start another network request as soon as the first one completes.
         manualRefreshCooldownUntil=Date.now()+MANUAL_REFRESH_COOLDOWN_MS;
-        refreshBtnEl.textContent="Refresh";
         refreshBtnEl.removeAttribute("aria-busy");
         manualRefreshResetTimer=setTimeout(()=>{
           refreshBtnEl.disabled=false;

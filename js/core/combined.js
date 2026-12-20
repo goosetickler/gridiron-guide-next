@@ -1,71 +1,3 @@
-// The published schedule supplies viewing options. Only the selected day's
-// singles matches determine whether a tournament is live or finished in Today.
-async function ggTodayEvents(league,day,request,previous){
- // Some scoreboard hosts reject browser requests while the alternate
- // ESPN endpoint still provides the same event and competition IDs.
- async function scoreboard(url){
-   if(!url.startsWith("https://site.api.espn.com/"))return request(url);
-   const read=async endpoint=>{
-     const data=await request(endpoint);
-     if(!Array.isArray(data?.events))throw Error("Invalid event scoreboard");
-     return data;
-   };
-   try{return await read(url)}
-   catch{return read(url.replace("site.api.","site.web.api."))}
- }
- const games=await ggEventFetch(league,day,scoreboard,previous);
- if(!games.length||!["mma","tennis"].includes(league))return games;
- const prior=new Map(previous.filter(g=>g.status==="post").map(g=>[g.id,g]));
- if(league==="mma"){
-   if(!games.some(g=>g.status!=="post"&&Date.parse(g.dateTime)<=Date.now()))return games.map(g=>prior.get(g.id)||g);
-   const live=await ggEventLiveFetch(league,day,scoreboard).catch(()=>[]);
-   const key=name=>String(name).toLowerCase().replace(/[^a-z0-9]/g,"");
-   return games.map(g=>{
-     if(g.status==="post")return g;
-     if(prior.has(g.id))return prior.get(g.id);
-     const match=live.find(e=>e.id===g.id||key(e.eventName)===key(g.eventName));
-     if(!match||!["post","in"].includes(match.status))return g;
-     return {...g,status:match.status,fights:match.fights.length?match.fights:g.fights};
-   });
- }
- const feeds=new Map();
- async function singles(tour){
-   const url="https://site.api.espn.com/apis/site/v2/sports/tennis/"+tour.toLowerCase()+"/scoreboard?dates="+day.replaceAll("-","");
-   if(!feeds.has(url))feeds.set(url,scoreboard(url).then(data=>data.events||[]).catch(()=>[]));
-   return feeds.get(url);
- }
- return Promise.all(games.map(async g=>{
-   const matches=new Map((g.matches||[]).map(m=>[m.id,m]));
-   for(const m of prior.get(g.id)?.matches||[])if(m.status==="post")matches.set(m.id,m);
-   const tours=new Set([g.tour,...(g.matches||[]).map(m=>m.tour)].filter(t=>["ATP","WTA"].includes(t)));
-   for(const tour of tours){
-     for(const event of await singles(tour)){
-       const courts=(event.groupings||[]).filter(x=>/singles/i.test(x.grouping?.slug||x.grouping?.displayName)).flatMap(x=>x.competitions||[]);
-       if(g.id!=="tennis/"+tour.toLowerCase()+":"+event.id&&!courts.some(c=>matches.has(tour+":"+c.id)))continue;
-       for(const c of courts){
-         const id=tour+":"+c.id,old=matches.get(id),type=c.status?.type;
-         if(!type||!c.id||c.timeValid===false||!c.date)continue;
-         const players=c.competitors||[],winner=players.find(p=>p.winner),other=players.find(p=>p!==winner);
-         const name=old?.name||players.map(p=>p.athlete?.displayName).filter(Boolean).join(" vs ");
-         if(!name||/\b(TBD|TBA)\b/i.test(name))continue;
-         const status=type.completed||type.state==="post"?"post":type.state;
-         if(old?.status==="post"&&status!=="post")continue;
-         const score=(winner?.linescores||[]).map((s,i)=>{
-           const b=other?.linescores?.[i]?.value;
-           return Number.isFinite(s.value)&&Number.isFinite(b)&&(s.value||b)?s.value+"–"+b:"";
-         }).filter(Boolean).join(" ");
-         matches.set(id,{...old,id,tour,name,dateTime:c.date,status,round:c.round?.displayName||old?.round,
-           result:winner?.athlete?.displayName||old?.result||"",score:score||old?.score||""});
-       }
-     }
-   }
-   const daily=[...matches.values()].filter(m=>m.dateTime&&ggLocalDateKey(m.dateTime)===day);
-   if(!daily.length)return {...g,status:g.status==="post"?"post":"pre",matches:[]};
-   const status=daily.some(m=>m.status==="in")?"in":daily.every(m=>m.status==="post")?"post":"pre";
-   return {...g,matches:daily,status,dateTime:daily[0].dateTime};
- }));
-}
-
 // Today shares the NFL shell's native controls and the individual league renderers.
 (()=>{
  const $=id=>document.getElementById(id);
@@ -403,7 +335,7 @@ async function ggTodayEvents(league,day,request,previous){
  document.addEventListener("touchstart",e=>{
    reset();
    if(e.touches.length!==1||scrollY>1||button.disabled||button.getAttribute("aria-busy")==="true"||
-      !e.target.closest("#schedule,main,.app-header,.combined-note")||
+      (e.target!==document.body&&e.target!==document.documentElement&&!e.target.closest("#schedule,main,.app-header,.combined-note"))||
       e.target.closest("input,select,textarea,.results-nav-menu,.media-panel,.settings-scroll-body")||
       document.querySelector('#settingsOverlay[aria-hidden="false"],.results-nav-menu:not([hidden]),.media-control.expanded'))return;
    const t=e.touches[0];
