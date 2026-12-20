@@ -1,7 +1,7 @@
 {
   "version": 1,
   "season": 2026,
-  "updatedAt": "2026-12-20T05:17:17Z",
+  "updatedAt": "2026-12-20T22:18:16.216Z",
   "teams": {
     "SF": "division",
     "LAC": "eliminated",
@@ -11,12 +11,19 @@
     "ATL": "eliminated",
     "NO": "eliminated",
     "BUF": "division",
-    "PHI": "eliminated"
+    "PHI": "eliminated",
+    "JAX": "division",
+    "CAR": "division",
+    "BAL": "eliminated",
+    "IND": "eliminated",
+    "TB": "eliminated"
   },
   "sources": [
     "https://fantasy-www.nfl.com/news/playoff-clinching-scenarios-week-15-2026-nfl-season",
     "https://www.nfl.com/standings/playoff-picture?seasonType=POST",
     "https://www.nfl.com/news/bills-clinch-afc-east-playoff-berth-win-bears",
-    "https://www.nfl.com/standings/playoff-picture"
+    "https://www.nfl.com/standings/playoff-picture",
+    "https://www.nfl.com/standings/division/2026/reg/",
+    "https://www.nfl.com/standings/conference/2026/reg/"
   ]
 }
