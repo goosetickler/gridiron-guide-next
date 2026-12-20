@@ -56,4 +56,20 @@ body button[aria-controls="todayDays"][aria-expanded="true"] .selector-grab-hand
 #schedule .team-stack .gg-result-record{display:block;white-space:nowrap;text-align:center;margin-top:4px;font-size:clamp(10px,2.8vw,12px);line-height:1.1}
 
 html {overscroll-behavior-y:contain}
-#ggPullHint:not([hidden]){position:fixed;left:50%;z-index:9999;pointer-events:none;padding:8px 16px;background:#132738;color:#64dfbc;border:1px solid #41796e;border-radius:20px;font-size:13px;font-weight:750;white-space:nowrap;box-shadow:0 4px 14px #0005}
+#ggPullHint:not([hidden]){
+  position:fixed;left:50%;z-index:9999;pointer-events:none;
+  display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+  color:#64dfbc;background:#132738;border:1px solid #41796e;
+  box-shadow:0 4px 14px #0006;
+}
+#ggPullHint svg{width:28px;height:28px;transform:rotate(var(--turn,0deg))}
+#ggPullHint span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#ggPullHint.armed{background:#64dfbc;color:#102738;border-color:#8ff4d7}
+#ggPullHint.refreshing svg{animation:ggPullSpin .78s linear infinite}
+#ggPullHint.refreshing path{display:none}
+@keyframes ggPullSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#ggPullHint svg{animation:none!important;transform:none}}
+/* The pull ring provides feedback in place of the toolbar spinner. */
+body:has(#ggPullHint.refreshing) .app-header .refresh[aria-busy="true"]::before{display:none}
+body:has(#ggPullHint.refreshing) .app-header .refresh[aria-busy="true"]{color:#e6efff;background:#132638;border-color:#314c62}
+body:has(#ggPullHint:not([hidden])) #schedule:empty + .combined-note{visibility:hidden}

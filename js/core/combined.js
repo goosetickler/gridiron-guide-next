@@ -314,27 +314,56 @@
  hint.id="ggPullHint";
  hint.hidden=true;
  hint.setAttribute("role","status");
+ hint.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="16" cy="16" r="11" opacity=".18"/><circle class="pull-arc" cx="16" cy="16" r="11" pathLength="100" stroke-dasharray="100" transform="rotate(-90 16 16)"/><path d="M13 1.8L17 5l-4 3.2" stroke-linejoin="round"/></svg><span></span>';
+ const arc=hint.querySelector(".pull-arc"),status=hint.querySelector("span");
  document.body.append(hint);
  const threshold=76;
- let start=null,armed=false;
+ let start=null,armed=false,refreshing=false;
+ function refresh(){
+   refreshing=true;
+   hint.hidden=false;
+   hint.className="refreshing";
+   hint.style.transform="translate(-50%,12px)";
+   arc.setAttribute("stroke-dashoffset","25");
+   status.textContent="Refreshing";
+   const began=performance.now();
+   // All league handlers expose the lifetime of the request on the toolbar.
+   const observer=new MutationObserver(finish);
+   function finish(){
+     if(button.getAttribute("aria-busy")==="true")return;
+     observer.disconnect();
+     setTimeout(()=>{
+       refreshing=false;hint.hidden=true;hint.className="";status.textContent="";
+     },Math.max(0,450-(performance.now()-began)));
+   }
+   button.click();
+   if(button.getAttribute("aria-busy")==="true")observer.observe(button,{attributes:true,attributeFilter:["aria-busy"]});
+   else finish();
+ }
  function reset(){
-   start=null;armed=false;hint.hidden=true;
+   start=null;armed=false;
+   if(!refreshing){hint.hidden=true;hint.className="";status.textContent=""}
    document.removeEventListener("touchmove",move);
  }
  function move(e){
    if(!start||e.touches.length!==1||scrollY>1||!e.cancelable)return reset();
    const t=e.touches[0],dy=t.clientY-start.y,dx=Math.abs(t.clientX-start.x);
    if(dy<0||dx>Math.max(7,dy))return reset();
-   if(dy<4&&!armed){hint.hidden=true;return}
+   if(dy<4){armed=false;hint.hidden=true;return}
    e.preventDefault();
    armed=dy>=threshold;
    hint.hidden=false;
-   hint.textContent=armed?"Release to refresh":"Pull to refresh";
-   hint.style.transform="translate(-50%,"+Math.min(32,dy*.38)+"px)";
+   const progress=Math.min(1,dy/threshold);
+   hint.classList.toggle("armed",armed);
+   const label=armed?"Release to refresh":"Pull to refresh";
+   if(status.textContent!==label)status.textContent=label;
+   arc.setAttribute("stroke-dashoffset",String(80*progress-92));
+   hint.style.setProperty("--turn",Math.round(360*progress-90)+"deg");
+   hint.style.transform="translate(-50%,"+Math.min(24,dy*.32-10)+"px) scale("+(.72+.28*progress)+")";
  }
  document.addEventListener("touchstart",e=>{
    reset();
-   if(e.touches.length!==1||scrollY>1||button.disabled||button.getAttribute("aria-busy")==="true"||
+   if(refreshing||e.touches.length!==1||scrollY>1||button.disabled||button.getAttribute("aria-busy")==="true"||
       (e.target!==document.body&&e.target!==document.documentElement&&!e.target.closest("#schedule,main,.app-header,.combined-note"))||
       e.target.closest("input,select,textarea,.results-nav-menu,.media-panel,.settings-scroll-body")||
       document.querySelector('#settingsOverlay[aria-hidden="false"],.results-nav-menu:not([hidden]),.media-control.expanded'))return;
@@ -346,7 +375,7 @@
  document.addEventListener("touchend",e=>{
    const run=armed&&!e.touches.length&&scrollY<=1;
    reset();
-   if(run){if(e.cancelable)e.preventDefault();button.click()}
+   if(run){if(e.cancelable)e.preventDefault();refresh()}
  },{passive:false});
  document.addEventListener("touchcancel",reset,{passive:true});
  document.addEventListener("visibilitychange",reset);
