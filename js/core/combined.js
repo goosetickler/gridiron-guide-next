@@ -250,6 +250,20 @@ function ggTodayNflMerge(incoming,previous){
    }catch{}
    return [];
  }
+ // Today loads one date, but the sport selector counts the full NFL week.
+ async function syncNflBadge(token,d){
+   buildScheduleWeeks();
+   const start=ggWeekSelection.get();
+   const week=scheduleWeeks.find(w=>w.min&&ggDiscovery.monday(ggDiscovery.key(w.min))===start);
+   if(!week||!allGames.some(g=>scheduleWeekKey(g)===week.key&&date(g.dateTime)!==d&&
+       Date.parse(g.dateTime)<=Date.now()&&ggDiscovery.remaining(g,"nfl")))return;
+   const finish=ggDiscovery.begin("nfl",start);
+   try{
+     const updates=await fetchCurrentWeekState();
+     if(token!==generation)return;
+     mergeWeekState(updates.filter(g=>scheduleWeekKey(g)===week.key&&date(g.dateTime)!==d));
+   }finally{finish()}
+ }
  async function load(fresh=false){
    // A suspended request may still be pending when iOS resumes. Give the
    // new batch its own deduplication map and ignore older generations.
@@ -269,6 +283,7 @@ function ggTodayNflMerge(incoming,previous){
      if(!rows.has(id)&&cache?.length)rows.set(id,cache.filter(g=>date(g.dateTime)===day));
    }
    nflRows();
+   void syncNflBadge(token,d);
    // Show the first available sports without waiting for a slow feed.
    let paint=0;
    async function worker(){
@@ -284,6 +299,8 @@ function ggTodayNflMerge(incoming,previous){
            const updates=new Map(games.map(g=>[String(g.id),g]));
            allGames=allGames.filter(g=>!updates.has(String(g.id))).concat(games).sort(sortByDate);
            ensureSeasonalStreamingRights();
+           buildScheduleWeeks();
+           window.dispatchEvent(new Event("gg-discovery-update"));
          }
          if(id==="mma"||id==="tennis")eventSnapshot(id,d,games);
          rows.set(id,games);
