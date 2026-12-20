@@ -14,7 +14,7 @@ function ggBracketMarkup(rounds, participant, escape){
         <div class="gg-node"><div class="gg-match">
           <div>${sides.map(({id,placeholder,score})=>`
             <div class="gg-entry ${id&&winner===id?"won":""}">
-              ${id?participant(id):`<span class="gg-slot">${escape(placeholder||"TBD")}</span>`}
+              ${id?participant(id):`<span class="gg-slot" role="img" aria-label="${escape(placeholder||"To be determined")}">TBD</span>`}
               ${score!=null?`<strong>${escape(String(score))}</strong>`:""}
             </div>`).join("")}</div>
           ${label?`<small class="${live?"on-air":""}">${escape(label)}</small>`:""}

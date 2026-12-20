@@ -101,7 +101,7 @@ function renderNflPlayoffs(host){
   host.innerHTML=`<div class="gg-bracket">${ggConferenceHeader(year+" Playoffs",conf)}
     ${ggBracketMarkup(rounds,participant,esc)}
     ${!post.length&&field[conf].length>7?ggBracketMarkup([{title:"On the bubble",games:[{sides:field[conf].slice(7).map(id=>({id}))}]}],participant,esc):""}
-    <footer>Seeds via <a href="https://www.nfl.com/standings/playoff-picture" target="_blank" rel="noopener">NFL.com</a> · Checked ${checked}</footer></div>`;
+    <details class="data-credits"><summary>Data Credits</summary><small>Seeds via <a href="https://www.nfl.com/standings/playoff-picture" target="_blank" rel="noopener">NFL.com</a> · Checked ${checked}</small></details></div>`;
   const draw=host.querySelector(".gg-draw");
   draw.scrollLeft=previous;
 }
