@@ -373,10 +373,22 @@ function ggTodayNflMerge(incoming,previous){
  function reset(){
    start=null;armed=false;
    if(!refreshing){hint.hidden=true;hint.className="";status.textContent=""}
-   document.removeEventListener("touchmove",move);
+ }
+ // The first card can snap a few pixels past the document origin.
+ function atListTop(){
+   if(scrollY<=1)return true;
+   if(scrollY>48)return false;
+   const edge=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+     ||document.querySelector(".preview-filters")?.getBoundingClientRect().bottom+3;
+   for(const card of document.querySelectorAll("#schedule .game-card, #schedule .results-final-card")){
+     const rect=card.getBoundingClientRect();
+     if(rect.height)return rect.top>=edge-2;
+   }
+   return false;
  }
  function move(e){
-   if(!start||e.touches.length!==1||scrollY>1||!e.cancelable)return reset();
+   if(!start)return;
+   if(e.touches.length!==1||scrollY>start.limit||!e.cancelable)return reset();
    const t=e.touches[0],dy=t.clientY-start.y,dx=Math.abs(t.clientX-start.x);
    if(dy<0||dx>Math.max(7,dy))return reset();
    if(dy<4){armed=false;hint.hidden=true;return}
@@ -393,17 +405,17 @@ function ggTodayNflMerge(incoming,previous){
  }
  document.addEventListener("touchstart",e=>{
    reset();
-   if(refreshing||e.touches.length!==1||scrollY>1||button.disabled||button.getAttribute("aria-busy")==="true"||
+   if(refreshing||e.touches.length!==1||!atListTop()||button.disabled||button.getAttribute("aria-busy")==="true"||
       (e.target!==document.body&&e.target!==document.documentElement&&!e.target.closest("#schedule,main,.app-header,.combined-note"))||
       e.target.closest("input,select,textarea,.results-nav-menu,.media-panel,.settings-scroll-body")||
       document.querySelector('#settingsOverlay[aria-hidden="false"],.results-nav-menu:not([hidden]),.media-control.expanded'))return;
    const t=e.touches[0];
-   start={x:t.clientX,y:t.clientY};
+   start={x:t.clientX,y:t.clientY,limit:Math.max(0,scrollY)+1};
    hint.style.top=(document.querySelector(".app-header")?.getBoundingClientRect().bottom||60)+"px";
-   document.addEventListener("touchmove",move,{passive:false});
  },{passive:true});
+ document.addEventListener("touchmove",move,{passive:false});
  document.addEventListener("touchend",e=>{
-   const run=armed&&!e.touches.length&&scrollY<=1;
+   const run=armed&&!e.touches.length&&scrollY<=start.limit;
    reset();
    if(run){if(e.cancelable)e.preventDefault();refresh()}
  },{passive:false});
