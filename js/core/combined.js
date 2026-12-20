@@ -1,3 +1,14 @@
+// Never let a stale or partial NFL response undo a confirmed final.
+// A subsequent final can still correct scores and records.
+function ggTodayNflMerge(incoming,previous){
+ const final=g=>["post","completed","final"].includes(g.status);
+ const byId=new Map(previous.filter(final).map(g=>[String(g.id),g]));
+ for(const g of incoming){
+   const id=String(g.id);
+   if(!byId.has(id)||final(g))byId.set(id,g);
+ }
+ return [...byId.values()];
+}
 // Today shares the NFL shell's native controls and the individual league renderers.
 (()=>{
  const $=id=>document.getElementById(id);
@@ -211,9 +222,17 @@
    if(id==="nhl")ggNhlMergeOfficial(games,await ggNhlOfficialGames(request));
    return games;
  }
+ let pendingNfl=null;
  function nflRows(){
-   const games=allGames.filter(g=>date(g.dateTime)===day);
-   if(games.length&&!rows.has("nfl"))rows.set("nfl",games);
+   if(!rows.has("nfl")){
+     const season=allGames.filter(g=>date(g.dateTime)===day);
+     const cache=(ggDiscovery.cachedRows("nfl",ggDiscovery.week())||[]).filter(g=>date(g.dateTime)===day);
+     const saved=eventSnapshot("nfl",day);
+     const known=ggTodayNflMerge(saved,ggTodayNflMerge(season,cache));
+     pendingNfl=known;
+     // Kickoff only determines whether to wait for verification, never a result.
+     rows.set("nfl",known.filter(g=>navigator.onLine===false||isFinalGame(g)||Date.parse(g.dateTime)>Date.now()));
+   }
    render();
  }
  // Keep one week of day-specific results apart from tournament-wide caches.
@@ -240,6 +259,7 @@
    day=d;busy=true;failures.clear();
    nav.setAttribute("aria-label","Games for "+stamp.textContent);
    for(const id of ids){
+     if(id==="nfl")continue;
      if(id==="mma"||id==="tennis"){
        const saved=eventSnapshot(id,d);
        if(!rows.has(id)&&saved.length)rows.set(id,saved);
@@ -255,9 +275,12 @@
      while(ids.length&&token===generation){
        const id=ids.shift();
        try{
-         const games=await schedule(id,d,request);
+         let games=await schedule(id,d,request);
          if(token!==generation)continue;
          if(id==="nfl"){
+           games=ggTodayNflMerge(games,rows.get(id)||[]);
+           pendingNfl=null;
+           eventSnapshot(id,d,games);
            const updates=new Map(games.map(g=>[String(g.id),g]));
            allGames=allGames.filter(g=>!updates.has(String(g.id))).concat(games).sort(sortByDate);
            ensureSeasonalStreamingRights();
@@ -268,7 +291,14 @@
            paint=0;
            if(token===generation&&busy)render();
          },150);
-       }catch(error){if(token===generation)failures.add(id)}
+       }catch(error){
+         if(token!==generation)continue;
+         failures.add(id);
+         if(id==="nfl"&&pendingNfl){
+           rows.set(id,pendingNfl);
+           pendingNfl=null;
+         }
+       }
      }
    }
    await Promise.all(Array.from({length:4},worker));
