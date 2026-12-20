@@ -1,3 +1,8 @@
+function ggConferenceHeader(title,conf){
+  return `<header class="gg-conf-head"><span>${title}</span>
+    <div class="results-inline-switch" role="group" aria-label="Conference">${["AFC","NFC"].map(c=>`<button type="button" data-results-conference="${c}" class="${conf===c?"active":""}" aria-pressed="${conf===c}">${c}</button>`).join("")}</div></header>`;
+}
+
 // Match the published postseason schedule first. Reseed only after all
 // Wild Card winners are known. Never advance a live leader.
 function ggNflBracket(field,conf,post,members=field){
@@ -89,27 +94,32 @@ function renderNflPlayoffs(host){
   rounds[0].games.unshift(...bye.games);
   rounds[0].reseed=true;
   rounds[0].title="Wild Card";
-  rounds[1].note="Wild Card winners are reseeded. The lowest remaining seed visits No. 1.";
+  delete rounds[1].note;
   rounds[2].title=conf+" title";
   const previous=host.querySelector(".gg-draw")?.scrollLeft||0;
   const checked=new Date(data.checked).toLocaleDateString("en-US",{month:"short",day:"numeric"});
-  host.innerHTML=`<div class="gg-bracket"><header><span>${year} Playoffs</span>
-    <div class="results-inline-switch" role="group" aria-label="Conference">${["AFC","NFC"].map(c=>`<button type="button" data-bracket-conf="${c}" class="${conf===c?"active":""}" aria-pressed="${conf===c}">${c}</button>`).join("")}</div></header>
-    <p>${post.length?"Postseason schedule · Unscheduled matchups projected":"Projected · If the season ended today"}</p>
-    <div class="gg-slide"><button type="button" aria-label="Previous round">‹</button><button type="button" aria-label="Next round">›</button></div>
+  host.innerHTML=`<div class="gg-bracket">${ggConferenceHeader(year+" Playoffs",conf)}
+    <nav class="gg-round-nav" aria-label="Playoff rounds">${rounds.map(r=>`<button type="button">${esc(r.title)}</button>`).join("")}</nav>
     ${ggBracketMarkup(rounds,participant,esc)}
     ${!post.length&&field[conf].length>7?ggBracketMarkup([{title:"On the bubble",games:[{sides:field[conf].slice(7).map(id=>({id}))}]}],participant,esc):""}
     <footer>Seeds via <a href="https://www.nfl.com/standings/playoff-picture" target="_blank" rel="noopener">NFL.com</a> · Checked ${checked}</footer></div>`;
   const draw=host.querySelector(".gg-draw");
-  const [back,forward]=host.querySelectorAll(".gg-slide button");
+  const nav=host.querySelector(".gg-round-nav");
+  const tabs=[...nav.children];
+  const columns=[...draw.children];
+  const step=()=>columns[1].offsetLeft-columns[0].offsetLeft;
   const sync=()=>{
-    back.disabled=draw.scrollLeft<2;
-    forward.disabled=draw.scrollLeft+draw.clientWidth>=draw.scrollWidth-2;
+    const x=draw.scrollLeft, width=step();
+    tabs.forEach((tab,i)=>{
+      const middle=i*width+columns[i].offsetWidth/2-x;
+      tab.setAttribute("aria-pressed",String(middle>=0&&middle<=draw.clientWidth));
+    });
+    const range=draw.scrollWidth-draw.clientWidth;
+    nav.scrollLeft=range>0?x/range*(nav.scrollWidth-nav.clientWidth):0;
   };
-  [back,forward].forEach((button,i)=>button.onclick=()=>{
-    const columns=draw.children;
-    draw.scrollBy({left:(i?1:-1)*(columns[1].offsetLeft-columns[0].offsetLeft),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
-  });
+  tabs.forEach((tab,i)=>tab.onclick=()=>draw.scrollTo({
+    left:i*step(),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"
+  }));
   draw.scrollLeft=previous;
   draw.onscroll=sync;
   new ResizeObserver(sync).observe(draw);

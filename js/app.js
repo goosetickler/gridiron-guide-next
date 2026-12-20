@@ -1724,9 +1724,9 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const fmt=a=>a.join("–");
 
       host.dataset.display="divisions";
-      host.innerHTML=`${completed===0?'<p class="division-note">No completed regular-season games available.</p>':seasonGames<200?'<p class="division-note">Partial season data — standings may be incomplete.</p>':''}`+[resultsConferenceView].map(conf=>{
+      host.innerHTML=ggConferenceHeader(getSeasonYear()+" Standings",resultsConferenceView)+`${completed===0?'<p class="division-note">No completed regular-season games available.</p>':seasonGames<200?'<p class="division-note">Partial season data — standings may be incomplete.</p>':''}`+[resultsConferenceView].map(conf=>{
         const divisions=groups.filter(g=>g.conference===conf);
-        return `<section class="division-conference"><div class="division-grid">${divisions.map((group,index)=>`<div class="division-card">${index===0?`<div class="division-card-header"><div class="division-conference-toggle" role="group" aria-label="Conference"><button type="button" data-results-conference="AFC" class="${resultsConferenceView==="AFC"?"active":""}" aria-pressed="${resultsConferenceView==="AFC"}">AFC</button><button type="button" data-results-conference="NFC" class="${resultsConferenceView==="NFC"?"active":""}" aria-pressed="${resultsConferenceView==="NFC"}">NFC</button></div></div>`:""}<table class="division-table"><thead><tr><th scope="col" aria-label="${escapeHtml(group.name)} teams" class="division-card-title">${escapeHtml(group.name)}</th><th scope="col">W–L–T</th><th>DIV</th></tr></thead><tbody>${group.entries.map(e=>`<tr><td><span class="division-team-cell">${renderTeamHelmet(e.id,e.name,"away")}<span class="division-team-name">${escapeHtml(e.name)}</span></span></td><td>${fmt(e.overall)}</td><td class="division-record">${fmt(e.division)}</td></tr>`).join("")}</tbody></table></div>`).join("")}</div></section>`;
+        return `<section class="division-conference"><div class="division-grid">${divisions.map((group,index)=>`<div class="division-card"><table class="division-table"><thead><tr><th scope="col" aria-label="${escapeHtml(group.name)} teams" class="division-card-title">${escapeHtml(group.name)}</th><th scope="col">W–L–T</th><th>DIV</th></tr></thead><tbody>${group.entries.map(e=>`<tr><td><span class="division-team-cell">${renderTeamHelmet(e.id,e.name,"away")}<span class="division-team-name">${escapeHtml(e.name)}</span></span></td><td>${fmt(e.overall)}</td><td class="division-record">${fmt(e.division)}</td></tr>`).join("")}</tbody></table></div>`).join("")}</div></section>`;
       }).join("");
     }
 
@@ -2660,21 +2660,12 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       }
       const conferenceButton=event.target.closest("[data-results-conference]");
       if(conferenceButton){
-        if(sortMode!=="final"||resultsSubview!=="games"||resultsDivisionView!=="divisions")return;
+        if(sortMode!=="final"||resultsSubview!=="games")return;
         resultsConferenceView=conferenceButton.dataset.resultsConference==="NFC"?"NFC":"AFC";
         localStorage.setItem("gridironGuide.resultsConferenceView.v1",resultsConferenceView);
-        renderDivisionStandings();
-        scheduleEl.querySelectorAll("[data-results-conference]").forEach(b=>{const active=b.dataset.resultsConference===resultsConferenceView;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
-        const pressed=scheduleEl.querySelector(`[data-results-conference="${resultsConferenceView}"]`);
-        if(pressed){pressed.classList.remove("squish-pop");void pressed.offsetWidth;pressed.classList.add("squish-pop");}
-        return;
-      }
-      const bracketButton=event.target.closest("[data-bracket-conf]");
-      if(bracketButton){
-        resultsConferenceView=bracketButton.dataset.bracketConf;
-        localStorage.setItem("gridironGuide.resultsConferenceView.v1",resultsConferenceView);
-        renderNflPlayoffs(bracketButton.closest(".results-content"));
-        scheduleEl.querySelector('[data-bracket-conf="'+resultsConferenceView+'"]')?.focus({preventScroll:true});
+        if(resultsDivisionView==="playoffs")renderNflPlayoffs(conferenceButton.closest(".results-content"));
+        else renderDivisionStandings();
+        scheduleEl.querySelector('.gg-conf-head [data-results-conference="'+resultsConferenceView+'"]')?.focus({preventScroll:true});
         return;
       }
       const divisionButton=event.target.closest("[data-results-division]");
