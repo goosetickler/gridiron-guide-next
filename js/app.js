@@ -3517,6 +3517,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         const updates=await fetchCurrentWeekState();
         await waitForFantasyMotion();
         if(updates.length){
+          window.ggScheduleUpdated();
           const beforeSignature=visibleGameSignature();
           const changes=mergeWeekState(updates);
           if(changes.length){
@@ -3569,6 +3570,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
           ensureSeasonalStreamingRights({force:true});
           renderWeekNavigator();
           renderSchedule();
+          window.ggScheduleUpdated();
           // The season response already includes current score/status state. Let the
           // normal current-week scheduler handle the next lightweight refresh.
           return true;

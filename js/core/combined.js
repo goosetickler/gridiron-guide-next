@@ -441,6 +441,7 @@ function ggTodaySportCounts(all){
    clearTimeout(paint);
    if(token===generation){
      busy=false;
+     if(!failures.size)window.ggScheduleUpdated();
      backgroundRender();
    }
  }
