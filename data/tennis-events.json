@@ -1,1388 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20T16:12:12.625Z",
+  "generatedAt": "2026-12-21T20:17:36.877Z",
   "games": [
-    {
-      "id": "tennis/wta:867-2026",
-      "eventName": "IEB+ Argentina Open",
-      "dateTime": "2026-11-22T05:00Z",
-      "startDate": "2026-11-22",
-      "endDate": "2026-11-29",
-      "tour": "WTA",
-      "category": "",
-      "venue": "Buenos Aires, Argentina",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261129-20270118&limit=200",
-      "networks": [],
-      "reportedNetworks": [],
-      "matches": [
-        {
-          "id": "WTA:186843",
-          "tour": "WTA",
-          "round": "Final",
-          "name": "Guiomar Maristany Zuleta De Reales vs Veronika Erjavec",
-          "dateTime": "2026-11-29T16:10Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Guiomar Maristany Zuleta De Reales",
-              "country": "ES",
-              "sets": [
-                {
-                  "value": 4
-                },
-                {
-                  "value": 4
-                }
-              ]
-            },
-            {
-              "name": "Veronika Erjavec",
-              "country": "SI",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "SI",
-          "result": "Veronika Erjavec",
-          "score": "6–4 6–4",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186842",
-          "tour": "WTA",
-          "round": "Semifinal",
-          "name": "Julia Riera vs Veronika Erjavec",
-          "dateTime": "2026-11-28T17:00Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Julia Riera",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 6,
-                  "tiebreak": 4
-                },
-                {
-                  "value": 1
-                }
-              ]
-            },
-            {
-              "name": "Veronika Erjavec",
-              "country": "SI",
-              "sets": [
-                {
-                  "value": 7,
-                  "tiebreak": 7
-                },
-                {
-                  "value": 6
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "SI",
-          "result": "Veronika Erjavec",
-          "score": "7–6 6–1",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186841",
-          "tour": "WTA",
-          "round": "Semifinal",
-          "name": "Varvara Lepchenko vs Guiomar Maristany Zuleta De Reales",
-          "dateTime": "2026-11-28T15:10Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Varvara Lepchenko",
-              "country": "US",
-              "sets": [
-                {
-                  "value": 0
-                },
-                {
-                  "value": 2
-                }
-              ]
-            },
-            {
-              "name": "Guiomar Maristany Zuleta De Reales",
-              "country": "ES",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "ES",
-          "result": "Guiomar Maristany Zuleta De Reales",
-          "score": "6–0 6–2",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186831",
-          "tour": "WTA",
-          "round": "Quarterfinal",
-          "name": "Julia Riera vs Alicia Herrero Linana",
-          "dateTime": "2026-11-27T22:05Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Julia Riera",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 7
-                },
-                {
-                  "value": 6
-                }
-              ]
-            },
-            {
-              "name": "Alicia Herrero Linana",
-              "country": "ES",
-              "sets": [
-                {
-                  "value": 5
-                },
-                {
-                  "value": 1
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "AR",
-          "result": "Julia Riera",
-          "score": "7–5 6–1",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186830",
-          "tour": "WTA",
-          "round": "Quarterfinal",
-          "name": "Maria Lourdes Carle vs Guiomar Maristany Zuleta De Reales",
-          "dateTime": "2026-11-27T19:35Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Maria Lourdes Carle",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 3
-                },
-                {
-                  "value": 6
-                },
-                {
-                  "value": 3
-                }
-              ]
-            },
-            {
-              "name": "Guiomar Maristany Zuleta De Reales",
-              "country": "ES",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 3
-                },
-                {
-                  "value": 6
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "ES",
-          "result": "Guiomar Maristany Zuleta De Reales",
-          "score": "6–3 3–6 6–3",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186832",
-          "tour": "WTA",
-          "round": "Quarterfinal",
-          "name": "Veronika Erjavec vs Carole Monnet",
-          "dateTime": "2026-11-27T18:30Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Veronika Erjavec",
-              "country": "SI",
-              "sets": []
-            },
-            {
-              "name": "Carole Monnet",
-              "country": "FR",
-              "sets": []
-            }
-          ],
-          "winnerCountry": "SI",
-          "result": "Veronika Erjavec",
-          "score": "",
-          "detail": "Walkover"
-        },
-        {
-          "id": "WTA:186829",
-          "tour": "WTA",
-          "round": "Quarterfinal",
-          "name": "Laura Samson vs Varvara Lepchenko",
-          "dateTime": "2026-11-27T18:05Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Laura Samson",
-              "country": "CZ",
-              "sets": [
-                {
-                  "value": 3
-                },
-                {
-                  "value": 7,
-                  "tiebreak": 7
-                },
-                {
-                  "value": 4
-                }
-              ]
-            },
-            {
-              "name": "Varvara Lepchenko",
-              "country": "US",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6,
-                  "tiebreak": 0
-                },
-                {
-                  "value": 6
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "US",
-          "result": "Varvara Lepchenko",
-          "score": "6–3 6–7 6–4",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186835",
-          "tour": "WTA",
-          "round": "Round 2",
-          "name": "Nadia Podoroska vs Maria Lourdes Carle",
-          "dateTime": "2026-11-26T21:50Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Nadia Podoroska",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 4
-                },
-                {
-                  "value": 6,
-                  "tiebreak": 4
-                }
-              ]
-            },
-            {
-              "name": "Maria Lourdes Carle",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 7,
-                  "tiebreak": 7
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "AR",
-          "result": "Maria Lourdes Carle",
-          "score": "6–4 7–6",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186833",
-          "tour": "WTA",
-          "round": "Round 2",
-          "name": "Laura Samson vs Irene Burillo",
-          "dateTime": "2026-11-26T20:05Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Laura Samson",
-              "country": "CZ",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            },
-            {
-              "name": "Irene Burillo",
-              "country": "ES",
-              "sets": [
-                {
-                  "value": 3
-                },
-                {
-                  "value": 3
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "CZ",
-          "result": "Laura Samson",
-          "score": "6–3 6–3",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186836",
-          "tour": "WTA",
-          "round": "Round 2",
-          "name": "Nuria Brancaccio vs Guiomar Maristany Zuleta De Reales",
-          "dateTime": "2026-11-26T18:05Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Nuria Brancaccio",
-              "country": "IT",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 3
-                },
-                {
-                  "value": 1
-                }
-              ]
-            },
-            {
-              "name": "Guiomar Maristany Zuleta De Reales",
-              "country": "ES",
-              "sets": [
-                {
-                  "value": 1
-                },
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "ES",
-          "result": "Guiomar Maristany Zuleta De Reales",
-          "score": "1–6 6–3 6–1",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186834",
-          "tour": "WTA",
-          "round": "Round 2",
-          "name": "Varvara Lepchenko vs Sofia Costoulas",
-          "dateTime": "2026-11-26T18:05Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Varvara Lepchenko",
-              "country": "US",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6,
-                  "tiebreak": 0
-                },
-                {
-                  "value": 7
-                }
-              ]
-            },
-            {
-              "name": "Sofia Costoulas",
-              "country": "BE",
-              "sets": [
-                {
-                  "value": 3
-                },
-                {
-                  "value": 7,
-                  "tiebreak": 7
-                },
-                {
-                  "value": 5
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "US",
-          "result": "Varvara Lepchenko",
-          "score": "6–3 6–7 7–5",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186840",
-          "tour": "WTA",
-          "round": "Round 2",
-          "name": "Carole Monnet vs Solana Sierra",
-          "dateTime": "2026-11-25T22:05Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Carole Monnet",
-              "country": "FR",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            },
-            {
-              "name": "Solana Sierra",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 4
-                },
-                {
-                  "value": 3
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "FR",
-          "result": "Carole Monnet",
-          "score": "6–4 6–3",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186837",
-          "tour": "WTA",
-          "round": "Round 2",
-          "name": "Julia Riera vs Ipek Oz",
-          "dateTime": "2026-11-25T19:35Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Julia Riera",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 5
-                },
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            },
-            {
-              "name": "Ipek Oz",
-              "country": "TR",
-              "sets": [
-                {
-                  "value": 7
-                },
-                {
-                  "value": 3
-                },
-                {
-                  "value": 2
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "AR",
-          "result": "Julia Riera",
-          "score": "5–7 6–3 6–2",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186838",
-          "tour": "WTA",
-          "round": "Round 2",
-          "name": "Ariana Geerlings vs Alicia Herrero Linana",
-          "dateTime": "2026-11-25T19:00Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Ariana Geerlings",
-              "country": "ES",
-              "sets": [
-                {
-                  "value": 5
-                },
-                {
-                  "value": 5
-                }
-              ]
-            },
-            {
-              "name": "Alicia Herrero Linana",
-              "country": "ES",
-              "sets": [
-                {
-                  "value": 7
-                },
-                {
-                  "value": 7
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "ES",
-          "result": "Alicia Herrero Linana",
-          "score": "7–5 7–5",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186828",
-          "tour": "WTA",
-          "round": "Round 1",
-          "name": "Maria Lourdes Carle vs Sol Ailin Larraya Guidi",
-          "dateTime": "2026-11-25T18:05Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Maria Lourdes Carle",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            },
-            {
-              "name": "Sol Ailin Larraya Guidi",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 3
-                },
-                {
-                  "value": 1
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "AR",
-          "result": "Maria Lourdes Carle",
-          "score": "6–3 6–1",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186839",
-          "tour": "WTA",
-          "round": "Round 2",
-          "name": "Veronika Erjavec vs Martina Trevisan",
-          "dateTime": "2026-11-25T18:00Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Veronika Erjavec",
-              "country": "SI",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 3
-                }
-              ]
-            },
-            {
-              "name": "Martina Trevisan",
-              "country": "IT",
-              "sets": [
-                {
-                  "value": 0
-                },
-                {
-                  "value": 1
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "SI",
-          "result": "Veronika Erjavec",
-          "score": "6–0 3–1",
-          "detail": "Retired"
-        },
-        {
-          "id": "WTA:186827",
-          "tour": "WTA",
-          "round": "Round 1",
-          "name": "Leyre Romero Gormaz vs Nadia Podoroska",
-          "dateTime": "2026-11-24T20:30Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Leyre Romero Gormaz",
-              "country": "ES",
-              "sets": [
-                {
-                  "value": 6,
-                  "tiebreak": 4
-                },
-                {
-                  "value": 0
-                }
-              ]
-            },
-            {
-              "name": "Nadia Podoroska",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 7,
-                  "tiebreak": 7
-                },
-                {
-                  "value": 6
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "AR",
-          "result": "Nadia Podoroska",
-          "score": "7–6 6–0",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186825",
-          "tour": "WTA",
-          "round": "Round 1",
-          "name": "Sofia Costoulas vs Polona Hercog",
-          "dateTime": "2026-11-24T19:45Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Sofia Costoulas",
-              "country": "BE",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 4
-                }
-              ]
-            },
-            {
-              "name": "Polona Hercog",
-              "country": "SI",
-              "sets": [
-                {
-                  "value": 2
-                },
-                {
-                  "value": 2
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "BE",
-          "result": "Sofia Costoulas",
-          "score": "6–2 4–2",
-          "detail": "Retired"
-        },
-        {
-          "id": "WTA:186821",
-          "tour": "WTA",
-          "round": "Round 1",
-          "name": "Irene Burillo vs Lourdes Ayala",
-          "dateTime": "2026-11-24T18:05Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Irene Burillo",
-              "country": "ES",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            },
-            {
-              "name": "Lourdes Ayala",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 2
-                },
-                {
-                  "value": 2
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "ES",
-          "result": "Irene Burillo",
-          "score": "6–2 6–2",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186826",
-          "tour": "WTA",
-          "round": "Round 1",
-          "name": "Victoria Jimenez Kasintseva vs Solana Sierra",
-          "dateTime": "2026-11-24T18:05Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Victoria Jimenez Kasintseva",
-              "country": "AD",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6,
-                  "tiebreak": 1
-                },
-                {
-                  "value": 0
-                }
-              ]
-            },
-            {
-              "name": "Solana Sierra",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 1
-                },
-                {
-                  "value": 7,
-                  "tiebreak": 7
-                },
-                {
-                  "value": 2
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "AR",
-          "result": "Solana Sierra",
-          "score": "1–6 7–6 2–0",
-          "detail": "Retired"
-        },
-        {
-          "id": "WTA:186818",
-          "tour": "WTA",
-          "round": "Round 1",
-          "name": "Alicia Herrero Linana vs Lucia Bronzetti",
-          "dateTime": "2026-11-24T15:55Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Alicia Herrero Linana",
-              "country": "ES",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            },
-            {
-              "name": "Lucia Bronzetti",
-              "country": "IT",
-              "sets": [
-                {
-                  "value": 1
-                },
-                {
-                  "value": 2
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "ES",
-          "result": "Alicia Herrero Linana",
-          "score": "6–1 6–2",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186814",
-          "tour": "WTA",
-          "round": "Round 1",
-          "name": "Luna Maria Cinalli vs Guiomar Maristany Zuleta De Reales",
-          "dateTime": "2026-11-24T15:45Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Luna Maria Cinalli",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 1
-                },
-                {
-                  "value": 1
-                }
-              ]
-            },
-            {
-              "name": "Guiomar Maristany Zuleta De Reales",
-              "country": "ES",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "ES",
-          "result": "Guiomar Maristany Zuleta De Reales",
-          "score": "6–1 6–1",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186819",
-          "tour": "WTA",
-          "round": "Round 1",
-          "name": "Laura Samson vs Victoria Bosio",
-          "dateTime": "2026-11-24T14:05Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Laura Samson",
-              "country": "CZ",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            },
-            {
-              "name": "Victoria Bosio",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 4
-                },
-                {
-                  "value": 2
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "CZ",
-          "result": "Laura Samson",
-          "score": "6–4 6–2",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186820",
-          "tour": "WTA",
-          "round": "Round 1",
-          "name": "Veronika Erjavec vs Zhibek Kulambayeva",
-          "dateTime": "2026-11-24T14:05Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Veronika Erjavec",
-              "country": "SI",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            },
-            {
-              "name": "Zhibek Kulambayeva",
-              "country": "KZ",
-              "sets": [
-                {
-                  "value": 2
-                },
-                {
-                  "value": 4
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "SI",
-          "result": "Veronika Erjavec",
-          "score": "6–2 6–4",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186815",
-          "tour": "WTA",
-          "round": "Round 1",
-          "name": "Julia Riera vs Despina Papamichail",
-          "dateTime": "2026-11-23T19:05Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Julia Riera",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 7
-                }
-              ]
-            },
-            {
-              "name": "Despina Papamichail",
-              "country": "GR",
-              "sets": [
-                {
-                  "value": 2
-                },
-                {
-                  "value": 5
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "AR",
-          "result": "Julia Riera",
-          "score": "6–2 7–5",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186823",
-          "tour": "WTA",
-          "round": "Round 1",
-          "name": "Abigail Rencheli vs Varvara Lepchenko",
-          "dateTime": "2026-11-23T17:05Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Abigail Rencheli",
-              "country": "US",
-              "sets": [
-                {
-                  "value": 3
-                },
-                {
-                  "value": 2
-                }
-              ]
-            },
-            {
-              "name": "Varvara Lepchenko",
-              "country": "US",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "US",
-          "result": "Varvara Lepchenko",
-          "score": "6–3 6–2",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186813",
-          "tour": "WTA",
-          "round": "Round 1",
-          "name": "Anastasia Zolotareva vs Nuria Brancaccio",
-          "dateTime": "2026-11-23T16:40Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Anastasia Zolotareva",
-              "country": "RU",
-              "sets": [
-                {
-                  "value": 1
-                },
-                {
-                  "value": 2
-                }
-              ]
-            },
-            {
-              "name": "Nuria Brancaccio",
-              "country": "IT",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "IT",
-          "result": "Nuria Brancaccio",
-          "score": "6–1 6–2",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186816",
-          "tour": "WTA",
-          "round": "Round 1",
-          "name": "Ipek Oz vs Alexandra Osborne",
-          "dateTime": "2026-11-23T15:25Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Ipek Oz",
-              "country": "TR",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            },
-            {
-              "name": "Alexandra Osborne",
-              "country": "AU",
-              "sets": [
-                {
-                  "value": 4
-                },
-                {
-                  "value": 3
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "TR",
-          "result": "Ipek Oz",
-          "score": "6–4 6–3",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186817",
-          "tour": "WTA",
-          "round": "Round 1",
-          "name": "Ariana Geerlings vs Josefina Estevez",
-          "dateTime": "2026-11-23T15:20Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Ariana Geerlings",
-              "country": "ES",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            },
-            {
-              "name": "Josefina Estevez",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 2
-                },
-                {
-                  "value": 2
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "ES",
-          "result": "Ariana Geerlings",
-          "score": "6–2 6–2",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186824",
-          "tour": "WTA",
-          "round": "Round 1",
-          "name": "Carole Monnet vs Berta Bonardi",
-          "dateTime": "2026-11-23T14:05Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Carole Monnet",
-              "country": "FR",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            },
-            {
-              "name": "Berta Bonardi",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 2
-                },
-                {
-                  "value": 0
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "FR",
-          "result": "Carole Monnet",
-          "score": "6–2 6–0",
-          "detail": ""
-        },
-        {
-          "id": "WTA:186822",
-          "tour": "WTA",
-          "round": "Round 1",
-          "name": "Ayana Akli vs Martina Trevisan",
-          "dateTime": "2026-11-23T14:00Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Ayana Akli",
-              "country": "US",
-              "sets": [
-                {
-                  "value": 1
-                },
-                {
-                  "value": 2
-                }
-              ]
-            },
-            {
-              "name": "Martina Trevisan",
-              "country": "IT",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "IT",
-          "result": "Martina Trevisan",
-          "score": "6–1 6–2",
-          "detail": ""
-        },
-        {
-          "id": "WTA:187578",
-          "tour": "WTA",
-          "round": "Qualifying Final",
-          "name": "Guadalupe Rondinoni vs Zhibek Kulambayeva",
-          "dateTime": "2026-11-22T17:05Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Guadalupe Rondinoni",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 1
-                },
-                {
-                  "value": 0
-                }
-              ]
-            },
-            {
-              "name": "Zhibek Kulambayeva",
-              "country": "KZ",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "KZ",
-          "result": "Zhibek Kulambayeva",
-          "score": "6–1 6–0",
-          "detail": ""
-        },
-        {
-          "id": "WTA:187577",
-          "tour": "WTA",
-          "round": "Qualifying Final",
-          "name": "Marina Bulbarella vs Lourdes Ayala",
-          "dateTime": "2026-11-22T16:35Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Marina Bulbarella",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 2
-                },
-                {
-                  "value": 3
-                }
-              ]
-            },
-            {
-              "name": "Lourdes Ayala",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "AR",
-          "result": "Lourdes Ayala",
-          "score": "6–2 6–3",
-          "detail": ""
-        },
-        {
-          "id": "WTA:187580",
-          "tour": "WTA",
-          "round": "Qualifying Final",
-          "name": "Camila Markus vs Josefina Estevez",
-          "dateTime": "2026-11-22T15:05Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Camila Markus",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 1
-                },
-                {
-                  "value": 0
-                }
-              ]
-            },
-            {
-              "name": "Josefina Estevez",
-              "country": "AR",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "AR",
-          "result": "Josefina Estevez",
-          "score": "6–1 6–0",
-          "detail": ""
-        },
-        {
-          "id": "WTA:187579",
-          "tour": "WTA",
-          "round": "Qualifying Final",
-          "name": "Alexandra Osborne vs Abigail Rencheli",
-          "dateTime": "2026-11-22T15:05Z",
-          "status": "post",
-          "players": [
-            {
-              "name": "Alexandra Osborne",
-              "country": "AU",
-              "sets": [
-                {
-                  "value": 4
-                },
-                {
-                  "value": 4
-                }
-              ]
-            },
-            {
-              "name": "Abigail Rencheli",
-              "country": "US",
-              "sets": [
-                {
-                  "value": 6
-                },
-                {
-                  "value": 6
-                }
-              ]
-            }
-          ],
-          "winnerCountry": "US",
-          "result": "Abigail Rencheli",
-          "score": "6–4 6–4",
-          "detail": ""
-        }
-      ],
-      "fights": [],
-      "status": "post"
-    },
     {
       "id": "tennis/wta:801-2026",
       "eventName": "Open Angers Loire Trélazé",
@@ -1392,7 +11,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Angers, France",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261129-20270118&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261206-20270125&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
@@ -2682,7 +1301,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Quito, Ecuador",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261129-20270118&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261206-20270125&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
@@ -4112,7 +2731,7 @@
       "tour": "ATP",
       "category": "",
       "venue": "Reggio Calabria, Italy",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261129-20270118&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261206-20270125&limit=200",
       "networks": [
         "Tennis TV"
       ],
@@ -4876,7 +3495,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Limoges, France",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261129-20270118&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261206-20270125&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
@@ -4888,9 +3507,44 @@
           "round": "Final",
           "name": "Joanna Garland vs Ekaterina Alexandrova",
           "dateTime": "2026-12-20T15:00Z",
-          "status": "in",
-          "result": "",
-          "score": "",
+          "status": "post",
+          "players": [
+            {
+              "name": "Joanna Garland",
+              "country": "TW",
+              "sets": [
+                {
+                  "value": 6,
+                  "tiebreak": 5
+                },
+                {
+                  "value": 6
+                },
+                {
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "name": "Ekaterina Alexandrova",
+              "country": "RU",
+              "sets": [
+                {
+                  "value": 7,
+                  "tiebreak": 7
+                },
+                {
+                  "value": 4
+                },
+                {
+                  "value": 6
+                }
+              ]
+            }
+          ],
+          "winnerCountry": "RU",
+          "result": "Ekaterina Alexandrova",
+          "score": "7–6 4–6 6–3",
           "detail": ""
         },
         {
@@ -6218,7 +4872,7 @@
       "rightsSource": "https://www.wtatennis.com/streaming/125",
       "broadcastConfidence": "rights",
       "broadcastSource": "https://www.wtatennis.com/streaming/125",
-      "status": "in"
+      "status": "post"
     },
     {
       "id": "tennis/atp:970-2027",
@@ -6228,8 +4882,8 @@
       "endDate": "2027-01-10",
       "tour": "ATP/WTA",
       "category": "",
-      "venue": "Brisbane, New Zealand",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261129-20270118&limit=200",
+      "venue": "Brisbane, Australia",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261206-20270125&limit=200",
       "networks": [
         "Tennis TV",
         "Tennis Channel App"
@@ -6252,7 +4906,7 @@
       "tour": "ATP/WTA",
       "category": "",
       "venue": "Auckland, New Zealand",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261129-20270118&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261206-20270125&limit=200",
       "networks": [
         "Tennis TV",
         "Tennis Channel App"
@@ -6275,7 +4929,7 @@
       "tour": "ATP",
       "category": "",
       "venue": "Hong Kong, Hong Kong, China",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261129-20270118&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261206-20270125&limit=200",
       "networks": [
         "Tennis TV"
       ],
@@ -6296,7 +4950,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Canberra, Australia",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261129-20270118&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261206-20270125&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
@@ -6317,7 +4971,7 @@
       "tour": "ATP/WTA",
       "category": "",
       "venue": "Adelaide, Australia",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261129-20270118&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261206-20270125&limit=200",
       "networks": [
         "Tennis TV",
         "Tennis Channel App"
@@ -6340,7 +4994,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Hobart, Australia",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261129-20270118&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261206-20270125&limit=200",
       "networks": [
         "Tennis Channel App"
       ],
@@ -6362,11 +5016,32 @@
       "tour": "ATP/WTA",
       "category": "",
       "venue": "Melbourne, Australia",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261129-20270118&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261206-20270125&limit=200",
       "networks": [],
       "reportedNetworks": [],
       "matches": [],
       "fights": [],
+      "status": "pre"
+    },
+    {
+      "id": "tennis/wta:1055-2027",
+      "eventName": "125 Philippine Women's Open",
+      "dateTime": "2027-01-25T05:00Z",
+      "startDate": "2027-01-25",
+      "endDate": "2027-01-30",
+      "tour": "WTA",
+      "category": "",
+      "venue": "Manila, Philippines",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261206-20270125&limit=200",
+      "networks": [
+        "WTA Unlocked"
+      ],
+      "reportedNetworks": [],
+      "matches": [],
+      "fights": [],
+      "rightsSource": "https://www.wtatennis.com/streaming/125",
+      "broadcastConfidence": "rights",
+      "broadcastSource": "https://www.wtatennis.com/streaming/125",
       "status": "pre"
     }
   ],
@@ -6374,7 +5049,7 @@
     "total": 12,
     "confirmed": 0,
     "percent": 0,
-    "withViewingOption": 10,
-    "completedMatches": 150
+    "withViewingOption": 11,
+    "completedMatches": 116
   }
 }
