@@ -14,7 +14,6 @@ body.combined-mode .combined-filters button{display:flex;align-items:center;just
 .combined-mode #schedule .game-card{margin:0!important}
 .combined-sport .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);height:clamp(30px,8.5vw,38px);flex:none}
 .combined-note{text-align:center;color:#b6c7dc;font-size:.86rem}
-.combined-mode #schedule .combined-sport .team-name-fit{font-size:min(.86rem,calc(65cqi / var(--gg-name-width,6)));text-overflow:clip}
 
 /* Use the former score space only when the matchup has a lone @. */
 body #schedule .game-card .teams-row:has(.center-score > .vs:only-child){
