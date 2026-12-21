@@ -62,7 +62,8 @@
 }
 #gg-media-menu {
   position:fixed;z-index:99999;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;
-  background:transparent;border:0;box-shadow:none;
+  background:#172230;border:0;border-radius:14px;
+  box-shadow:0 0 0 1px #ffffff21,0 5px 12px #0005,0 14px 30px #0007;
 }
 #gg-media-menu .gg-choice {
   width:100%;padding-right:28px!important;min-height:46px;color:#deecfb;background:transparent;
@@ -70,7 +71,6 @@
 }
 #gg-media-menu.gg-listen .media-radio-notice {display:block;font:500 10px/1.25 system-ui;color:#afc5da}
 #gg-media-menu .media-radio-notice {padding:8px;text-align:center;background:#142a3e;border-radius:13px;margin-top:1.5px}
-body.gg-media-active #schedule .game-card:not(.gg-media-owner) {opacity:.48}
 @media(prefers-reduced-motion:no-preference){
   #gg-media-menu {animation:ggMenuFade 130ms ease-out}
   @keyframes ggMenuFade {from{opacity:0}to{opacity:1}}

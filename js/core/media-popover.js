@@ -20,8 +20,6 @@ function ggRadioTint(station) {
     control.classList.remove("gg-open");
     button.setAttribute("aria-expanded","false");
     button.removeAttribute("aria-controls");
-    document.body.classList.remove("gg-media-active");
-    document.querySelector(".gg-media-owner")?.classList.remove("gg-media-owner");
   }
   function position() {
     if (!current) return;
@@ -72,10 +70,8 @@ function ggRadioTint(station) {
     });
     current = {menu,button,control,observer};
     control.classList.add("gg-open");
-    control.closest(".game-card")?.classList.add("gg-media-owner");
     button.setAttribute("aria-expanded","true");
     button.setAttribute("aria-controls",menu.id);
-    document.body.classList.add("gg-media-active");
     document.body.append(menu);
     position();
     observer.observe(document.querySelector("#schedule") || control.parentNode,{childList:true,subtree:true});

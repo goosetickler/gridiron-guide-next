@@ -497,15 +497,17 @@ function ggTodaySportCounts(all){
  let start=null,armed=false,refreshing=false;
  const manual=document.getElementById("settingsRefresh");
  if(manual){
-   const sync=()=>{manual.disabled=button.disabled||button.getAttribute("aria-busy")==="true"};
+   const sync=()=>{
+     const busy=button.getAttribute("aria-busy")==="true";
+     manual.disabled=button.disabled||busy;
+     manual.setAttribute("aria-busy",String(busy));
+     manual.querySelector("span").textContent=busy?"Refreshing…":"Refresh schedule";
+   };
    new MutationObserver(sync).observe(button,{attributes:true,attributeFilter:["disabled","aria-busy"]});
    sync();
    manual.addEventListener("click",()=>{
      if(refreshing||button.disabled||button.getAttribute("aria-busy")==="true")return;
-     document.getElementById("settingsCloseBtn").click();
-     document.getElementById("settingsBtn").focus({preventScroll:true});
-     hint.style.top=(document.querySelector(".app-header").getBoundingClientRect().bottom)+"px";
-     refresh();
+     button.click();
    });
  }
  function refresh(){
