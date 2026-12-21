@@ -115,3 +115,14 @@ body:has(#ggPullHint:not([hidden])) #schedule:empty + .combined-note{visibility:
   html:has(body.combined-mode){scroll-snap-type:none!important}
 }
 html:has(body.combined-mode){overscroll-behavior-y:none}
+
+/* Keep LIVE readable during swipes. Fade a fixed halo only at rest. */
+.combined-mode .badge.live{animation:none;position:relative}
+@media (prefers-reduced-motion:no-preference){
+  .combined-mode #schedule:not(.today-moving) .badge.live::after{
+    content:"";position:absolute;inset:-1px;border-radius:inherit;
+    box-shadow:0 0 0 7px rgba(255,54,95,.13);pointer-events:none;
+    animation:today-live-glow 1.15s ease-in-out infinite;
+  }
+  @keyframes today-live-glow{0%,100%{opacity:0}50%{opacity:1}}
+}

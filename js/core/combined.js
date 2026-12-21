@@ -143,7 +143,19 @@ function ggTodayNflMerge(incoming,previous){
  // Let a filter tap and the following swipe finish before background
  // reconciliation. Bound the wait so sustained scrolling cannot starve scores.
  let quietUntil=0,queuedPaint=0;
- function interacting(){quietUntil=performance.now()+240}
+ let motionTimer=0;
+ function settle(){
+   const remaining=quietUntil-performance.now();
+   if(remaining>0){motionTimer=setTimeout(settle,Math.ceil(remaining));return}
+   motionTimer=0;
+   feed.classList.remove("today-moving");
+ }
+ function interacting(){
+   quietUntil=performance.now()+240;
+   if(motionTimer)return;
+   feed.classList.add("today-moving");
+   motionTimer=setTimeout(settle,240);
+ }
  nav.addEventListener("click",interacting,true);
  feed.addEventListener("touchstart",interacting,{passive:true});
  window.addEventListener("scroll",interacting,{passive:true});
