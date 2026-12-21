@@ -2897,3 +2897,33 @@ body.gg-soccer-mode .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);h
 
 .game-top .time .kickoff-time {color:#e1ebf8;font-size:1.06em;font-weight:850}
 .game-top .time .kickoff-time > span {color:#b7c4d7;font-weight:650}
+
+/* Shared final results. The marker occupies the existing separator slot. */
+#schedule .game-card .team-row.winner,
+#schedule .game-card .team-row.loser {opacity:1;background:transparent;box-shadow:none}
+#schedule .game-card:is(.away-winner,.home-winner) .teams-row::before {content:none}
+#schedule .game-card .team-row.winner .team-name,
+#schedule .game-card .center-score > .team-score.winner,
+.tennis-result .player.won, .gg-event-stat-text .gg-event-winner,
+.gg-draw .gg-entry.won, .gg-f1-result-card > .gg-f1-standing.won {color:#fff}
+#schedule .game-card .team-row.loser .team-name,
+#schedule .game-card .center-score > .team-score.loser,
+.tennis-result .player:has(~ .won), .tennis-result .won ~ .player,
+.gg-match:has(.won) .gg-entry:not(.won),
+.gg-f1-result-card > .gg-f1-standing:not(.won),
+.gg-event-stat-text:has(.gg-event-winner) .fantasy-player-name {color:#aab6c9}
+.game-card .team-row.loser .team-stack > :not(.team-record,.favorite-icon),
+.gg-match:has(.won) .gg-entry:not(.won) .team-helmet {opacity:.78}
+#schedule .game-card .center-score:has(> .winner) > .vs {
+  color:transparent!important;display:grid;place-items:center;font-size:0!important;
+  line-height:0;text-shadow:none;
+}
+#schedule .center-score:has(> .winner) > .vs::before,
+.tennis-result .player.won > span::before,
+.gg-event-winner::before, .gg-entry.won strong::before,
+.gg-f1-result-card > .gg-f1-standing.won > div::before {
+  content:"";display:inline-block;width:0;height:0;vertical-align:middle;
+  border-block:5px solid transparent;border-left:7px solid white;margin-right:5px;
+}
+#schedule .center-score:has(> .winner) > .vs::before {margin:0;grid-area:1/1}
+#schedule .center-score > .winner + .vs::before {transform:rotate(180deg)}
