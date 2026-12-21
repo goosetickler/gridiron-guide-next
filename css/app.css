@@ -2927,3 +2927,14 @@ body.gg-soccer-mode .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);h
 }
 #schedule .center-score:has(> .winner) > .vs::before {margin:0;grid-area:1/1}
 #schedule .center-score > .winner + .vs::before {transform:rotate(180deg)}
+
+/* Let records extend below the label without widening the mask column. */
+#schedule .gg-hockey-card .team-stack{width:38px;flex:0 0 38px}
+#schedule .gg-hockey-card .team-name .team-name-fit{font-size:min(.86rem,calc(100cqi / var(--gg-name-width)))}
+@media(max-width:370px){
+  #schedule .gg-hockey-card .team-stack{width:32px;flex-basis:32px}
+  #schedule .gg-hockey-card .team-record{font-size:.6rem}
+  #schedule .gg-hockey-card .teams-row:has(.team-score){grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr)!important;gap:2px}
+  #schedule .gg-hockey-card .center-score:has(.team-score){grid-template-columns:27px 14px 27px!important;width:72px!important;min-width:72px!important;gap:2px!important}
+  #schedule .gg-hockey-card .team-score{font-size:1.08rem!important}
+}
