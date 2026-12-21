@@ -2,7 +2,7 @@
    Offset the label by 7px (half the chevron's inset) in both grids. */
 #schedule .game-card .media-actions .media-control {
   position:relative!important;display:flex!important;align-items:center!important;
-  height:46px!important;min-height:46px!important;padding:0!important;gap:0!important;
+  height:44px!important;min-height:44px!important;padding:0!important;gap:0!important;
 }
 #schedule .game-card .media-actions .media-control .media-launch,
 #gg-media-menu .gg-choice {
@@ -230,9 +230,10 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
 #gg-media-menu.gg-listen{border-color:#405970}
 #schedule .game-card .media-actions .media-control:has(:focus-visible){outline:2px solid #c4def6;outline-offset:2px}
 
-/* Keep provider colors on the full tap target and align with the Watch control. */
+/* Keep a 44px tap target with a 3px visual gap between provider fills. */
+#gg-media-menu.gg-watch{background:#0e1a28;border-color:#30455a}
 #gg-media-menu.gg-watch .gg-choice{
-  position:relative;isolation:isolate;grid-template-columns:28px minmax(0,1fr) 28px!important;
+  position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr)!important;min-height:44px;border:0;
   padding:0!important;overflow:hidden;
 }
 #gg-media-menu.gg-watch .gg-choice .gg-choice-label{
@@ -243,12 +244,9 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
   border:0!important;box-shadow:none!important;font-size:clamp(9px,2.65vw,12px)!important;
 }
 #gg-media-menu.gg-watch .gg-choice .media-network-pill::before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  content:"";position:absolute;inset:1.5px 0;border-radius:8px;filter:saturate(.72) brightness(.94);z-index:-1;pointer-events:none;
   background:var(--provider-fill,var(--network-fill,#25364c));
 }
-#gg-media-menu.gg-watch .gg-choice .media-icon{border:none!important}
-#gg-media-menu.gg-watch .gg-choice .media-icon svg path{
-  fill:white;stroke:#060b13;stroke-width:2;paint-order:stroke fill;stroke-linejoin:round;
-}
+#gg-media-menu.gg-watch .gg-choice .media-icon{display:none!important}
 #gg-media-menu.gg-watch .gg-choice:is(:hover,:active){filter:brightness(.9)}
 #gg-media-menu.gg-watch .gg-choice:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:inset 0 0 0 5px #102238}
