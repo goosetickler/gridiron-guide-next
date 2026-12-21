@@ -13,6 +13,10 @@
 #schedule .game-card .media-actions .media-control .media-launch {
   overflow:visible!important;width:auto!important;flex:1 1 0!important;height:100%!important;
 }
+/* Balance the play icon without reducing the single provider's tap area. */
+#schedule .game-card .media-actions .media-control.watch:not(:has(.media-expand)) .media-launch {
+  grid-template-columns:28px minmax(0,1fr) 28px!important;
+}
 #schedule .game-card .media-actions .media-control .media-expand {
   position:static!important;flex:0 0 28px!important;width:28px!important;height:100%!important;
   display:grid!important;place-items:center!important;padding:0!important;margin:0!important;
