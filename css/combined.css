@@ -88,13 +88,6 @@ body:has(#ggPullHint:not([hidden])) #schedule:empty + .combined-note{visibility:
 .combined-filters button{touch-action:manipulation;transition:none}
 /* Reserve space while later batches build their first cards. */
 .combined-mode #schedule [data-today-key]:empty{min-height:175px}
-/* Keep measured heights for snapping and let open menus escape their cards. */
-@supports (content-visibility:auto) and selector(:has(*)){
-  .combined-mode #schedule [data-today-key]:not(:empty):not(:has(.media-control.expanded,:focus)){
-    content-visibility:auto;
-    contain-intrinsic-block-size:auto 175px;
-  }
-}
 /* Collapse the scheduled tail in one step without dropping its layout tree. */
 @supports (content-visibility:hidden){
   .today-upcoming.today-collapsed{
@@ -109,12 +102,15 @@ body:has(#ggPullHint:not([hidden])) #schedule:empty + .combined-note{visibility:
   }
 }
 
-/* Today can change list length mid-gesture. Avoid re-snapping to a
-   different game when switching filters or receiving a final score. */
-@media (pointer:coarse){
-  html:has(body.combined-mode){scroll-snap-type:none!important}
+/* Today uses actual card heights and free scrolling for every input type. */
+html:has(body.combined-mode),body.combined-mode{
+  scroll-snap-type:none!important;
+  overscroll-behavior-y:none;
 }
-html:has(body.combined-mode){overscroll-behavior-y:none}
+.combined-mode #schedule .game-card{
+  scroll-snap-align:none!important;
+  scroll-snap-stop:normal;
+}
 
 /* Keep LIVE readable during swipes. Fade a fixed halo only at rest. */
 .combined-mode .badge.live{animation:none;position:relative}
