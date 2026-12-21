@@ -1961,7 +1961,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         const label=radioBadgeLabel(station);
         const description=[station.team,station.name,station.caption].join(' · ');
         return `<button type="button" class="media-option" aria-label="${escapeHtml(description)}" onclick='openRadioForGame(${gameArg},${i+1})'><span class="media-network-pill"${nflRadioTint(station,game)}>${escapeHtml(label)}</span></button>`;
-      }).join('')+'<div class="media-radio-notice">Local restrictions apply. NFL+ requires a subscription.</div>'}):'';
+      }).join('')}):'';
       return `<div class="media-actions${!listen||!watch?' watch-only':''}">${watch}${listen}${watchOptions}${listenOptions}</div>`;
     }
     function toggleMediaOptions(button){window.ggToggleMedia(button)}
