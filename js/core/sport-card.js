@@ -1,8 +1,9 @@
 /* Multisport card renderer. View state and adapter helpers are supplied by the caller. */
 // Estimate uppercase glyph widths without measuring layout during card rendering.
 function ggHockeyNameWidth(name){
-  return Array.from(name.toUpperCase()).reduce((width,ch)=>
-    width+("MW".includes(ch)?.98:"I ".includes(ch)?.35:"JLT".includes(ch)?.61:.77),.32);
+  // Size by the longest word so two-word nicknames can wrap naturally.
+  return Math.max(...name.toUpperCase().split(/\s+/).map(word=>Array.from(word).reduce((width,ch)=>
+    width+("MW".includes(ch)?.98:"I ".includes(ch)?.35:"JLT".includes(ch)?.61:.77),.32)));
 }
 window.ggRenderSportCard=function(g,{league,regionalSport,broadcastFilter,radioVisible,esc,pill,renderRadio,leaderMarkup,ggCardTime,nbaType,ggClubShort}){
 function watchMenu(providers){
