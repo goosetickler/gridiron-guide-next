@@ -10,7 +10,7 @@ body.combined-mode .combined-filters button{display:flex;align-items:center;just
 .combined-filters button span{background:#36465b;border-radius:12px;font-size:.85em;min-width:1.4em;line-height:1.45}
 .combined-filters button.active span{background:#64dfbc;color:#102b28}
 .combined-mode #schedule {display:grid;gap:var(--gg-card-gap,12px)}
-.combined-mode #schedule>[data-sport]{min-width:0}
+.combined-mode #schedule [data-sport]{min-width:0}
 .combined-mode #schedule .game-card{margin:0!important}
 .combined-sport .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);height:clamp(30px,8.5vw,38px);flex:none}
 .combined-note{text-align:center;color:#b6c7dc;font-size:.86rem}
@@ -74,7 +74,8 @@ body:has(#ggPullHint.refreshing) .app-header .refresh[aria-busy="true"]::before{
 body:has(#ggPullHint.refreshing) .app-header .refresh[aria-busy="true"]{color:#e6efff;background:#132638;border-color:#314c62}
 body:has(#ggPullHint:not([hidden])) #schedule:empty + .combined-note{visibility:hidden}
 
-.combined-mode #schedule.today-live-only>[data-sport]:not(.today-active-game){display:none!important}
+.today-upcoming{display:grid;gap:var(--gg-card-gap,12px);min-width:0}
+.today-upcoming.today-collapsed{display:none}
 /* Snap to the Results controls at the beginning of the list. */
 #schedule > :is(.results-section-header:not(.games-section-header),.gg-cfp-switch){
   scroll-snap-align:start;
@@ -85,10 +86,25 @@ body:has(#ggPullHint:not([hidden])) #schedule:empty + .combined-note{visibility:
 }
 
 .combined-filters button{touch-action:manipulation;transition:none}
+/* Reserve space while later batches build their first cards. */
+.combined-mode #schedule [data-today-key]:empty{min-height:175px}
 /* Keep measured heights for snapping and let open menus escape their cards. */
 @supports (content-visibility:auto) and selector(:has(*)){
-  .combined-mode #schedule>[data-sport]:not(:has(.media-control.expanded,:focus)){
+  .combined-mode #schedule [data-today-key]:not(:empty):not(:has(.media-control.expanded,:focus)){
     content-visibility:auto;
     contain-intrinsic-block-size:auto 175px;
+  }
+}
+/* Collapse the scheduled tail in one step without dropping its layout tree. */
+@supports (content-visibility:hidden){
+  .today-upcoming.today-collapsed{
+    display:grid;
+    position:absolute;
+    top:0;
+    height:0;
+    overflow:hidden;
+    visibility:hidden;
+    content-visibility:hidden;
+    pointer-events:none;
   }
 }

@@ -134,9 +134,10 @@ function ggTodayNflMerge(incoming,previous){
  function syncFilter(){
    for(const [key,btn] of Object.entries(buttons)){
      btn.classList.toggle("active",key===filter);
-     btn.setAttribute("aria-pressed",String(key===filter));
+     if(btn.getAttribute("aria-pressed")!==String(key===filter))btn.setAttribute("aria-pressed",String(key===filter));
    }
-   feed.classList.toggle("today-live-only",filter==="live");
+   upcoming.classList.toggle("today-collapsed",filter==="live");
+   for(const group of interleaved)if(group.hidden!==(filter==="live"))group.hidden=filter==="live";
 
  }
  const buttons={};
@@ -164,6 +165,43 @@ function ggTodayNflMerge(incoming,previous){
    }));
    return contexts.get(id);
  }
+ // Keep one day's card nodes, including detached Favorites and Results.
+ const cards=new Map(),upcoming=document.createElement("div");
+ upcoming.className="today-upcoming";
+ let batch=0;
+ const interleaved=[];
+ function updateCard(group,id,g){
+   // Settings changes invalidate the cache separately from scoreboard data.
+   const signature=JSON.stringify(g);
+   if(group.signature===signature)return;
+   const html=id==="nfl"?renderGameCard(g):context(id).card(g);
+   if(group.original!==html){
+     if(!patchLiveFields(group,html)){
+       const next=document.createElement("template");
+       next.innerHTML=html;
+       if(group.firstElementChild)ggMediaCard.restore(group,next.content);
+       group.replaceChildren(next.content);
+       const expanded=group.querySelector('.gg-leader-toggle[aria-expanded=true]');
+       if(expanded)context(id).fillLeaders(expanded.closest(".gg-leaders"));
+     }
+     group.original=html;
+   }
+   group.signature=signature;
+ }
+ // Patch text only when the rest of the generated card matches exactly.
+ function patchLiveFields(group,html){
+   if(!group.original||!group.classList.contains("today-active-game"))return false;
+   const fields=/(<span [^>]*data-score-side="(?:away|home)"[^>]*>|<div class="game-clock-top"[^>]*>)[^<]*/g;
+   if(group.original.replace(fields,"$1")!==html.replace(fields,"$1"))return false;
+   const next=document.createElement("template");
+   next.innerHTML=html;
+   const selectors=['[data-score-side="away"]','[data-score-side="home"]','.game-clock-top'];
+   for(const sel of selectors){
+     const field=next.content.querySelector(sel);
+     if(field)ggCardRefresh.text(group.querySelector(sel),field.textContent);
+   }
+   return true;
+ }
  function render(){
    const lists={all:[],live:[],favorites:[],results:[]};
    let favorites=[];
@@ -185,34 +223,60 @@ function ggTodayNflMerge(incoming,previous){
      if(btn.firstElementChild.textContent!==count)btn.firstElementChild.textContent=count;
    }
    const shared=filter==="all"||filter==="live";
-   mountedCounts=shared?{all:0,live:0}:null;
    const list=lists[shared?"all":filter].sort((a,b)=>Date.parse(a.g.dateTime)-Date.parse(b.g.dateTime)||a.id.localeCompare(b.id));
-   const previous=new Map([...feed.children].map(el=>[el.dataset.todayKey,el]));
-   let index=0;
-   for(const {id,g} of list){
-     const key=id+":"+g.id;
-     let group=previous.get(key);
-     try{
-       const html=id==="nfl"?renderGameCard(g):context(id).card(g);
-       if(!group){
-         group=document.createElement("div");
-         group.dataset.todayKey=key;group.dataset.sport=id;
-         group.className=id==="nfl"?"combined-nfl":"combined-sport gg-soccer-mode gg-"+id+"-mode";
-       }
-       const live=g.status==="in"||g.status==="live";
-       group.classList.toggle("today-active-game",live);
-       if(group.original!==html){
-         group.innerHTML=html;group.original=html;
-         const expanded=group.querySelector('.gg-leader-toggle[aria-expanded=true]');
-         if(expanded)context(id).fillLeaders(expanded.closest(".gg-leaders"));
-       }
-       if(feed.children[index]!==group)feed.insertBefore(group,feed.children[index]||null);
-       previous.delete(key);index++;
-       if(shared){mountedCounts.all++;if(live)mountedCounts.live++}
-     }catch(error){console.error("Today card",id,error);failures.add(id)}
+   const token=++batch;
+   const wanted=new Set(list.map(({id,g})=>id+":"+g.id)),jobs=[],later=[];
+   interleaved.length=0;
+   for(const [key,group] of cards){
+     if(!wanted.has(key)&&group.parentNode)group.remove();
    }
-   previous.forEach(el=>el.remove());
-   showNote(shared?mountedCounts[filter]:index);
+   let direct=0,pending=0;
+   // Only group the trailing scheduled games. This preserves time order
+   // even when a delayed start falls between two live games.
+   let lastLive=list.length-1;
+   if(shared)while(lastLive>=0&&!["in","live"].includes(list[lastLive].g.status))lastLive--;
+   for(const [i,{id,g}] of list.entries()){
+     const key=id+":"+g.id;
+     let group=cards.get(key);
+     if(!group){
+       group=document.createElement("div");
+       group.dataset.todayKey=key;group.dataset.sport=id;
+       group.className=id==="nfl"?"combined-nfl":"combined-sport gg-soccer-mode gg-"+id+"-mode";
+       cards.set(key,group);
+     }
+     const live=g.status==="in"||g.status==="live";
+     group.classList.toggle("today-active-game",live);
+     const trailing=i>lastLive;
+     const parent=trailing?upcoming:feed;
+     const index=trailing?pending++:direct++;
+     const separate=shared&&!trailing&&!live;
+     if(separate)interleaved.push(group);
+     if(group.hidden!==(separate&&filter==="live"))group.hidden=separate&&filter==="live";
+     if(parent.children[index]!==group)parent.insertBefore(group,parent.children[index]||null);
+     (live?jobs:later).push({group,id,g});
+   }
+   if(pending){if(upcoming.parentNode!==feed)feed.append(upcoming)}
+   else upcoming.remove();
+   mountedCounts=shared?{all:lists.all.length,live:lists.live.length}:null;
+   showNote(lists[filter].length);
+   jobs.push(...later);
+   let cursor=0;
+   function paint(){
+     if(token!==batch)return;
+     // Yield between short batches. A newer render supersedes queued work.
+     const start=performance.now();
+     while(cursor<jobs.length){
+       const {group,id,g}=jobs[cursor++];
+       try{updateCard(group,id,g)}
+       catch(error){console.error("Today card",id,error);failures.add(id)}
+       if(cursor<jobs.length&&performance.now()-start>=4){
+         requestAnimationFrame(paint);
+         return;
+       }
+     }
+     if(!busy&&feed.querySelector(".fantasy-block[open]"))hydrateFantasyBlocks(rows.get("nfl")||[]);
+   }
+   paint();
  }
  function showNote(index){
    const empty={all:"No upcoming or live events for this day.",live:"No live events right now.",favorites:"No favorite teams playing on this day. Choose teams in Settings.",results:"No completed events yet."};
@@ -297,7 +361,7 @@ function ggTodayNflMerge(incoming,previous){
    // new batch its own deduplication map and ignore older generations.
    const request=fresh?createScheduleRequest():ggScheduleRequest;
    const token=++generation,d=syncDays(),ids=leagues.map(b=>b.dataset.ggLeague);
-   if(day!==d)rows.clear();
+   if(day!==d){rows.clear();cards.clear();feed.replaceChildren();upcoming.replaceChildren()}
    day=d;busy=true;failures.clear();
    nav.setAttribute("aria-label","Games for "+stamp.textContent);
    for(const id of ids){
@@ -350,10 +414,12 @@ function ggTodayNflMerge(incoming,previous){
    clearTimeout(paint);
    if(token===generation){
      busy=false;render();
-     hydrateFantasyBlocks(rows.get("nfl")||[]);
    }
  }
- window.addEventListener("gg-today-nfl",nflRows);
+ window.addEventListener("gg-today-nfl",()=>{
+   for(const group of cards.values())if(group.dataset.sport==="nfl")group.signature=null;
+   nflRows();
+ });
  let lastResume=-Infinity;
  function resume(){
    if(document.hidden){lastResume=-Infinity;return}
@@ -374,7 +440,10 @@ function ggTodayNflMerge(incoming,previous){
  document.addEventListener("visibilitychange",resume);
  window.addEventListener("online",resume);
  window.addEventListener("gridironGuideNativeResume",resume);
- new MutationObserver(()=>{if($("settingsOverlay").getAttribute("aria-hidden")==="true")render()})
+ new MutationObserver(()=>{if($("settingsOverlay").getAttribute("aria-hidden")==="true"){
+   for(const group of cards.values())group.signature=null;
+   render();
+ }})
    .observe($("settingsOverlay"),{attributes:true,attributeFilter:["aria-hidden"]});
  setInterval(refresh,60000);
  load();
