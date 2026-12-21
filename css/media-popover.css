@@ -184,3 +184,48 @@ body #previewWeekMenu::-webkit-scrollbar,body #previewSportMenu::-webkit-scrollb
 #gg-media-menu .media-provider-trutv, #schedule .media-control.watch .media-provider-trutv {--provider-fill:#99d939;--provider-ink:#10210c;--provider-edge:#bcf276}
 body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
 #gg-media-menu .media-provider-hbomax, #schedule .media-control.watch .media-provider-hbomax {--provider-fill:#09090b;--provider-ink:#fff;--provider-edge:#75757f}
+
+/* Watch menus use a neutral edge. Retain a separate keyboard focus cue. */
+#schedule .game-card .media-actions .media-control.watch.gg-open {
+  border-color:#49637c!important;box-shadow:none!important;
+}
+#schedule .game-card .media-actions .media-control.watch.gg-open .media-chevron{color:#cadced!important}
+#gg-media-menu.gg-watch{border-color:#405970}
+#schedule .game-card .media-actions .media-control.watch:has(:focus-visible){
+  outline:2px solid #c4def6;outline-offset:2px;
+}
+
+/* The provider's color belongs to the entire split control. */
+#schedule .game-card .media-actions .media-control:has(.media-launch){
+  isolation:isolate;overflow:hidden!important;background:#14283c!important;
+  border:1px solid #344d65!important;box-shadow:none!important;
+}
+#schedule .game-card .media-actions .media-control .media-launch{
+  position:static!important;transform:none!important;z-index:auto!important;
+  background:transparent!important;
+}
+#schedule .game-card .media-actions .media-control .media-launch .media-name{
+  position:static!important;inset:auto!important;background:transparent!important;
+  width:100%!important;max-width:none!important;border:0!important;box-shadow:none!important;
+  font-size:clamp(9px,2.65vw,12px)!important;text-wrap:balance;
+}
+#schedule .game-card .media-actions .media-control.watch .media-launch .media-name::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--provider-fill,var(--network-fill,#25364c));
+}
+#schedule .game-card .media-actions .media-control.listen .media-launch .media-name{
+  color:#f3f7fc!important;font-size:clamp(9px,2.45vw,11px)!important;
+}
+#schedule .game-card .media-actions .media-control .media-icon{border:0!important}
+#schedule .game-card .media-actions .media-control.watch .media-icon svg path{
+  fill:white;stroke:#060b13;stroke-width:2;paint-order:stroke fill;stroke-linejoin:round;
+}
+#schedule .game-card .media-actions .media-control.watch .media-chevron{
+  color:white!important;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #0009);
+}
+#schedule .game-card .media-actions .media-control.listen.gg-open{
+  border-color:#49637c!important;box-shadow:none!important;
+}
+#schedule .game-card .media-actions .media-control.listen.gg-open .media-chevron{color:#cadced!important}
+#gg-media-menu.gg-listen{border-color:#405970}
+#schedule .game-card .media-actions .media-control:has(:focus-visible){outline:2px solid #c4def6;outline-offset:2px}

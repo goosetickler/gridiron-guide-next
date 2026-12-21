@@ -22,8 +22,6 @@ body #schedule .game-card .teams-row:has(.center-score > .vs:only-child){
 body #schedule .teams-row .center-score:has(> .vs:only-child){
   min-width:0!important;width:24px!important;grid-template-columns:1fr 18px 1fr!important;gap:0!important;
 }
-#schedule .teams-row:has(.center-score > .vs:only-child) .team-name{text-align:center}
-#schedule .teams-row:has(.center-score > .vs:only-child) .gg-cfb-team-label{align-items:center}
 #schedule .gg-team-leader-grid{column-gap:0}
 #schedule .gg-team-leader-column:first-child{padding-right:10px}
 #schedule .gg-team-leader-column+.gg-team-leader-column{padding-left:10px}
@@ -52,7 +50,6 @@ body button[aria-controls="todayDays"][aria-expanded="true"] .selector-grab-hand
 #schedule .gg-season-title{display:grid;grid-template-columns:1fr 1fr;column-gap:.36em}
 #schedule .gg-season-title span:first-child{text-align:right}
 #schedule .gg-season-title span:last-child{text-align:left}
-#schedule .team-stack .gg-result-record{display:block;white-space:nowrap;text-align:center;margin-top:4px;font-size:clamp(10px,2.8vw,12px);line-height:1.1}
 
 html {overscroll-behavior-y:contain}
 #ggPullHint:not([hidden]){
