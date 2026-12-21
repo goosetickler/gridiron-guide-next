@@ -31,13 +31,15 @@ function ggRadioTint(station) {
     const viewport = window.visualViewport;
     const top = (viewport?.offsetTop || 0) + 10;
     const bottom = top + (viewport?.height || innerHeight) - 20;
-    const below = bottom - rect.bottom - 6;
-    const above = rect.top - top - 6;
+    // The option fill is inset another 1.5px for a total visual gap of 3px.
+    const gap = 1.5;
+    const below = bottom - rect.bottom - gap;
+    const above = rect.top - top - gap;
     menu.style.width = rect.width + "px";
-    const up = below < menu.scrollHeight + 2 && above > below;
+    const up = below < menu.scrollHeight && above > below;
     menu.style.maxHeight = Math.max(0,up ? above : below) + "px";
     menu.style.left = rect.left + "px";
-    menu.style.top = (up ? rect.top - menu.offsetHeight - 6 : rect.bottom + 6) + "px";
+    menu.style.top = (up ? rect.top - menu.getBoundingClientRect().height - gap : rect.bottom + gap) + "px";
   }
   window.ggToggleMedia = button => {
     const same = current?.button === button;
