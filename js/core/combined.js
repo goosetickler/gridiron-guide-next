@@ -494,6 +494,19 @@ function ggTodaySportCounts(all){
  const passivePull=!!window.ggToday&&CSS.supports("overscroll-behavior-y","none");
  const threshold=76;
  let start=null,armed=false,refreshing=false;
+ const manual=document.getElementById("settingsRefresh");
+ if(manual){
+   const sync=()=>{manual.disabled=button.disabled||button.getAttribute("aria-busy")==="true"};
+   new MutationObserver(sync).observe(button,{attributes:true,attributeFilter:["disabled","aria-busy"]});
+   sync();
+   manual.addEventListener("click",()=>{
+     if(refreshing||button.disabled||button.getAttribute("aria-busy")==="true")return;
+     document.getElementById("settingsCloseBtn").click();
+     document.getElementById("settingsBtn").focus({preventScroll:true});
+     hint.style.top=(document.querySelector(".app-header").getBoundingClientRect().bottom)+"px";
+     refresh();
+   });
+ }
  function refresh(){
    refreshing=true;
    hint.hidden=false;

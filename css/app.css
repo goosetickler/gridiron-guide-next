@@ -2977,3 +2977,17 @@ body.gg-soccer-mode .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);h
     font-size:.9375rem;gap:1px!important;
   }
 }
+
+/* Keep the wordmark's existing container width and move the gear to the edge. */
+@media (hover:none) and (pointer:coarse){
+  .app-header #refreshBtn{visibility:hidden;order:-1;pointer-events:none}
+}
+.settings-refresh{
+  width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;
+  gap:8px;margin:0 0 12px;border-radius:14px;cursor:pointer;
+  background:var(--gg-control-surface);border:1px solid var(--gg-control-edge);
+  color:var(--gg-control-text);font:inherit;font-size:.9rem;font-weight:800;
+}
+.settings-refresh svg{color:var(--green)}
+.settings-refresh:disabled{opacity:.55;cursor:default}
+.settings-refresh:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
