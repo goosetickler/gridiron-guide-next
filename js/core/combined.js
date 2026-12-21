@@ -140,6 +140,24 @@ function ggTodayNflMerge(incoming,previous){
    for(const group of interleaved)if(group.hidden!==(filter==="live"))group.hidden=filter==="live";
 
  }
+ // Let a filter tap and the following swipe finish before background
+ // reconciliation. Bound the wait so sustained scrolling cannot starve scores.
+ let quietUntil=0,queuedPaint=0;
+ function interacting(){quietUntil=performance.now()+240}
+ nav.addEventListener("click",interacting,true);
+ feed.addEventListener("touchstart",interacting,{passive:true});
+ window.addEventListener("scroll",interacting,{passive:true});
+ function backgroundRender(){
+   if(queuedPaint)return;
+   const deadline=performance.now()+750;
+   function flush(){
+     const wait=Math.min(deadline,quietUntil)-performance.now();
+     if(wait>0){queuedPaint=setTimeout(flush,Math.ceil(wait));return}
+     queuedPaint=0;
+     render();
+   }
+   flush();
+ }
  const buttons={};
  for(const [key,label] of Object.entries({all:"All",live:"Live",favorites:"Favorites",results:"Results"})){
    const btn=document.createElement("button");
@@ -153,7 +171,7 @@ function ggTodayNflMerge(incoming,previous){
        if(mountedCounts&&(key==="all"||key==="live")){syncFilter();showNote(mountedCounts[key])}
        else render();
      }
-     if(resetScroll)resetPageScrollForNavigation();
+     if(resetScroll)window.scrollTo(0,0);
    };
    buttons[key]=btn;nav.append(btn);
  }
@@ -203,6 +221,7 @@ function ggTodayNflMerge(incoming,previous){
    return true;
  }
  function render(){
+   clearTimeout(queuedPaint);queuedPaint=0;
    const lists={all:[],live:[],favorites:[],results:[]};
    let favorites=[];
    try{favorites=JSON.parse(localStorage.getItem("gridironGuide.favoriteTeams.v1")||"[]")}catch{}
@@ -325,7 +344,8 @@ function ggTodayNflMerge(incoming,previous){
      // Kickoff only determines whether to wait for verification, never a result.
      rows.set("nfl",known.filter(g=>navigator.onLine===false||isFinalGame(g)||Date.parse(g.dateTime)>Date.now()));
    }
-   render();
+   if(feed.childElementCount)backgroundRender();
+   else render();
  }
  // Keep one week of day-specific results apart from tournament-wide caches.
  function eventSnapshot(id,d,games){
@@ -361,20 +381,21 @@ function ggTodayNflMerge(incoming,previous){
    // new batch its own deduplication map and ignore older generations.
    const request=fresh?createScheduleRequest():ggScheduleRequest;
    const token=++generation,d=syncDays(),ids=leagues.map(b=>b.dataset.ggLeague);
-   if(day!==d){rows.clear();cards.clear();feed.replaceChildren();upcoming.replaceChildren()}
+   const sameDay=day===d;
+   if(!sameDay){mountedCounts=null;rows.clear();cards.clear();feed.replaceChildren();upcoming.replaceChildren()}
    day=d;busy=true;failures.clear();
    nav.setAttribute("aria-label","Games for "+stamp.textContent);
    for(const id of ids){
-     if(id==="nfl")continue;
+     if(id==="nfl"||rows.has(id))continue;
      if(id==="mma"||id==="tennis"){
        const saved=eventSnapshot(id,d);
-       if(!rows.has(id)&&saved.length)rows.set(id,saved);
+       if(saved.length)rows.set(id,saved);
        if(id==="tennis")continue;
      }
      const cache=ggDiscovery.cachedRows(id,ggDiscovery.week());
      if(!rows.has(id)&&cache?.length)rows.set(id,cache.filter(g=>date(g.dateTime)===day));
    }
-   nflRows();
+   if(!sameDay||!rows.has("nfl"))nflRows();
    void syncNflBadge(token,d);
    // Show the first available sports without waiting for a slow feed.
    let paint=0;
@@ -398,7 +419,7 @@ function ggTodayNflMerge(incoming,previous){
          rows.set(id,games);
          if(!paint)paint=setTimeout(()=>{
            paint=0;
-           if(token===generation&&busy)render();
+           if(token===generation&&busy)backgroundRender();
          },150);
        }catch(error){
          if(token!==generation)continue;
@@ -413,7 +434,8 @@ function ggTodayNflMerge(incoming,previous){
    await Promise.all(Array.from({length:4},worker));
    clearTimeout(paint);
    if(token===generation){
-     busy=false;render();
+     busy=false;
+     backgroundRender();
    }
  }
  window.addEventListener("gg-today-nfl",()=>{
@@ -461,6 +483,9 @@ function ggTodayNflMerge(incoming,previous){
  hint.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="16" cy="16" r="11" opacity=".18"/><circle class="pull-arc" cx="16" cy="16" r="11" pathLength="100" stroke-dasharray="100" transform="rotate(-90 16 16)"/><path d="M13 1.8L17 5l-4 3.2" stroke-linejoin="round"/></svg><span></span>';
  const arc=hint.querySelector(".pull-arc"),status=hint.querySelector("span");
  document.body.append(hint);
+ // At the document origin, overscroll containment keeps the pull local
+ // without a blocking touchmove listener on every card.
+ const passivePull=!!window.ggToday&&CSS.supports("overscroll-behavior-y","none");
  const threshold=76;
  let start=null,armed=false,refreshing=false;
  function refresh(){
@@ -491,6 +516,7 @@ function ggTodayNflMerge(incoming,previous){
  // The first card can snap a few pixels past the document origin.
  function atListTop(){
    if(scrollY<=1)return true;
+   if(passivePull&&matchMedia("(pointer:coarse)").matches)return scrollY<=12;
    if(scrollY>48)return false;
    const edge=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
      ||document.querySelector(".preview-filters")?.getBoundingClientRect().bottom+3;
@@ -502,11 +528,11 @@ function ggTodayNflMerge(incoming,previous){
  }
  function move(e){
    if(!start)return;
-   if(e.touches.length!==1||scrollY>start.limit||!e.cancelable)return reset();
+   if(e.touches.length!==1||scrollY>start.limit||(!passivePull&&!e.cancelable))return reset();
    const t=e.touches[0],dy=t.clientY-start.y,dx=Math.abs(t.clientX-start.x);
    if(dy<0||dx>Math.max(7,dy))return reset();
    if(dy<4){armed=false;hint.hidden=true;return}
-   e.preventDefault();
+   if(!passivePull)e.preventDefault();
    armed=dy>=threshold;
    hint.hidden=false;
    const progress=Math.min(1,dy/threshold);
@@ -527,12 +553,12 @@ function ggTodayNflMerge(incoming,previous){
    start={x:t.clientX,y:t.clientY,limit:Math.max(0,scrollY)+1};
    hint.style.top=(document.querySelector(".app-header")?.getBoundingClientRect().bottom||60)+"px";
  },{passive:true});
- document.addEventListener("touchmove",move,{passive:false});
+ document.addEventListener("touchmove",move,{passive:passivePull});
  document.addEventListener("touchend",e=>{
    const run=armed&&!e.touches.length&&scrollY<=start.limit;
    reset();
-   if(run){if(e.cancelable)e.preventDefault();refresh()}
- },{passive:false});
+   if(run){if(!passivePull&&e.cancelable)e.preventDefault();refresh()}
+ },{passive:passivePull});
  document.addEventListener("touchcancel",reset,{passive:true});
  document.addEventListener("visibilitychange",reset);
 })();
