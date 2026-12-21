@@ -2955,3 +2955,25 @@ body.gg-soccer-mode .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);h
  #schedule .game-card .teams-row .center-score>.team-score{font-size:1rem!important}
  #schedule .game-card .teams-row .center-score>.vs{width:12px!important;min-width:12px!important}
 }
+
+/* Match the score tracks to the actual tabular digit width, including on Today. */
+:is(body.gg-nba-mode #schedule,#schedule .gg-nba-mode) .game-card .teams-row:has(.team-score){
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+}
+:is(body.gg-nba-mode #schedule,#schedule .gg-nba-mode) .game-card .teams-row .center-score:has(>.team-score){
+  font-size:clamp(1rem,5vw,1.6rem);font-weight:1000;font-variant-numeric:tabular-nums;
+  grid-template-columns:3ch 14px 3ch!important;gap:3px!important;
+  width:max-content!important;min-width:0!important;
+}
+:is(body.gg-nba-mode #schedule,#schedule .gg-nba-mode) .game-card .teams-row .center-score>.team-score{
+  font:inherit!important;font-variant-numeric:tabular-nums!important;line-height:1!important;
+  width:100%!important;min-width:0!important;max-width:none!important;white-space:nowrap;
+}
+:is(body.gg-nba-mode #schedule,#schedule .gg-nba-mode) .game-card .teams-row .center-score:has(>.team-score)>.vs{
+  width:14px!important;min-width:14px!important;font-size:12px;
+}
+@media(max-width:360px){
+  :is(body.gg-nba-mode #schedule,#schedule .gg-nba-mode) .game-card .teams-row .center-score:has(>.team-score){
+    font-size:.9375rem;gap:1px!important;
+  }
+}
