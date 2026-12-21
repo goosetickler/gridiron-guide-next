@@ -2939,23 +2939,13 @@ body.gg-soccer-mode .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);h
   #schedule .gg-hockey-card .team-score{font-size:clamp(1.08rem,5.5vw,1.5rem)!important}
 }
 
-/* Give long labels the whole team column when the score leaves little room. */
+/* Keep the icon and record in one fixed column regardless of name length. */
 @media(max-width:480px){
  #schedule .game-card .teams-row{gap:2px}
  #schedule .game-card .team-row{padding-inline:0;gap:3px;min-width:0}
  #schedule .game-card .team-stack{width:36px}
  #schedule .game-card .team-record{font-size:.64rem}
  #schedule .game-card .team-row .team-name{overflow:hidden}
- #schedule .teams-row:is(:has(.team-score):has(.long-card-name),:has(.extra-long-card-name)) .team-row{
-  display:flex;flex-direction:column;justify-content:center;gap:1px
- }
- #schedule .teams-row:is(:has(.team-score):has(.long-card-name),:has(.extra-long-card-name)) .team-stack{
-  order:-1;flex-direction:row;width:auto;gap:4px;flex:none
- }
- #schedule .teams-row:is(:has(.team-score):has(.long-card-name),:has(.extra-long-card-name)) .team-row.home .team-stack{flex-direction:row-reverse}
- #schedule .teams-row:is(:has(.team-score):has(.long-card-name),:has(.extra-long-card-name)) :is(.team-name,.gg-cfb-team-label){
-  width:100%;text-align:center;align-items:center;flex:none;padding:0
- }
 }
 @media(max-width:360px){
  #schedule .game-card .teams-row:has(.team-score){grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}
