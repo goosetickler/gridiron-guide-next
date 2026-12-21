@@ -229,3 +229,26 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
 #schedule .game-card .media-actions .media-control.listen.gg-open .media-chevron{color:#cadced!important}
 #gg-media-menu.gg-listen{border-color:#405970}
 #schedule .game-card .media-actions .media-control:has(:focus-visible){outline:2px solid #c4def6;outline-offset:2px}
+
+/* Keep provider colors on the full tap target and align with the Watch control. */
+#gg-media-menu.gg-watch .gg-choice{
+  position:relative;isolation:isolate;grid-template-columns:28px minmax(0,1fr) 28px!important;
+  padding:0!important;overflow:hidden;
+}
+#gg-media-menu.gg-watch .gg-choice .gg-choice-label{
+  position:static!important;width:100%!important;max-width:none!important;
+}
+#gg-media-menu.gg-watch .gg-choice .media-network-pill{
+  position:static!important;transform:none!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;font-size:clamp(9px,2.65vw,12px)!important;
+}
+#gg-media-menu.gg-watch .gg-choice .media-network-pill::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--provider-fill,var(--network-fill,#25364c));
+}
+#gg-media-menu.gg-watch .gg-choice .media-icon{border:none!important}
+#gg-media-menu.gg-watch .gg-choice .media-icon svg path{
+  fill:white;stroke:#060b13;stroke-width:2;paint-order:stroke fill;stroke-linejoin:round;
+}
+#gg-media-menu.gg-watch .gg-choice:is(:hover,:active){filter:brightness(.9)}
+#gg-media-menu.gg-watch .gg-choice:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:inset 0 0 0 5px #102238}
