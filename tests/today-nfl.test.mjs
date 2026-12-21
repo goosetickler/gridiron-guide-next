@@ -18,3 +18,13 @@ test('live scores, final corrections and future games still update',()=>{
   for(const [i,row] of rows.entries())assert.equal(row,incoming[i]);
   assert.equal(rows.length,3);
 });
+
+test('Today sport badges partition the selected day All list and reset on date changes',()=>{
+  const counts=vm.runInNewContext(source.split('// Today shares')[0]+'\nggTodaySportCounts');
+  const monday=counts([{id:'nfl'},{id:'nba'},{id:'nba'},{id:'nhl'}]);
+  assert.equal(monday.get('nfl'),1);
+  assert.equal(monday.get('nba'),2);
+  assert.equal([...monday.values()].reduce((a,b)=>a+b,0),4);
+  assert.equal(counts([{id:'nhl'}]).has('nfl'),false);
+  assert.equal(counts([]).size,0);
+});
