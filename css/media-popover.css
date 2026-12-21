@@ -190,7 +190,6 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
   border-color:#49637c!important;box-shadow:none!important;
 }
 #schedule .game-card .media-actions .media-control.watch.gg-open .media-chevron{color:#cadced!important}
-#gg-media-menu.gg-watch{border-color:#405970}
 #schedule .game-card .media-actions .media-control.watch:has(:focus-visible){
   outline:2px solid #c4def6;outline-offset:2px;
 }
@@ -231,7 +230,7 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
 #schedule .game-card .media-actions .media-control:has(:focus-visible){outline:2px solid #c4def6;outline-offset:2px}
 
 /* Keep a 44px tap target with a 3px visual gap between provider fills. */
-#gg-media-menu.gg-watch{background:#0e1a28;border-color:#30455a}
+#gg-media-menu.gg-watch{background:#0e1a28;border:0}
 #gg-media-menu.gg-watch .gg-choice{
   position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr)!important;min-height:44px;border:0;
   padding:0!important;overflow:hidden;
@@ -244,8 +243,12 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
   border:0!important;box-shadow:none!important;font-size:clamp(9px,2.65vw,12px)!important;
 }
 #gg-media-menu.gg-watch .gg-choice .media-network-pill::before{
-  content:"";position:absolute;inset:1.5px 0;border-radius:8px;filter:saturate(.72) brightness(.94);z-index:-1;pointer-events:none;
+  content:"";position:absolute;inset:1.5px 0;border-radius:13px;filter:saturate(.72) brightness(.94);z-index:-1;pointer-events:none;
   background:var(--provider-fill,var(--network-fill,#25364c));
+}
+#gg-media-menu.gg-watch .gg-choice::after{
+  content:"";position:absolute;inset:1.5px 0;pointer-events:none;
+  border:1px solid rgba(255,255,255,.18);border-radius:13px;
 }
 #gg-media-menu.gg-watch .gg-choice .media-icon{display:none!important}
 #gg-media-menu.gg-watch .gg-choice:is(:hover,:active){filter:brightness(.9)}
