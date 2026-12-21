@@ -143,19 +143,8 @@ function ggTodayNflMerge(incoming,previous){
  // Let a filter tap and the following swipe finish before background
  // reconciliation. Bound the wait so sustained scrolling cannot starve scores.
  let quietUntil=0,queuedPaint=0;
- let motionTimer=0;
- function settle(){
-   const remaining=quietUntil-performance.now();
-   if(remaining>0){motionTimer=setTimeout(settle,Math.ceil(remaining));return}
-   motionTimer=0;
-   feed.classList.remove("today-moving");
- }
- function interacting(){
-   quietUntil=performance.now()+240;
-   if(motionTimer)return;
-   feed.classList.add("today-moving");
-   motionTimer=setTimeout(settle,240);
- }
+ // Keep scrolling free of DOM and animation changes.
+ function interacting(){quietUntil=performance.now()+240}
  nav.addEventListener("click",interacting,true);
  feed.addEventListener("touchstart",interacting,{passive:true});
  window.addEventListener("scroll",interacting,{passive:true});
@@ -176,7 +165,7 @@ function ggTodayNflMerge(incoming,previous){
    btn.type="button";btn.dataset.todayFilter=key;
    btn.innerHTML=label+" <span></span>";
    btn.onclick=()=>{
-     // The first card can snap a few pixels below the page origin.
+     // Ignore fractional offsets at the top of the feed.
      const resetScroll=scrollY>12;
      if(filter!==key){
        filter=key;
@@ -523,12 +512,12 @@ function ggTodayNflMerge(incoming,previous){
  }
  function reset(){
    start=null;armed=false;
-   if(!refreshing){hint.hidden=true;hint.className="";status.textContent=""}
+   if(!refreshing&&!hint.hidden){hint.hidden=true;hint.className="";status.textContent=""}
  }
  // The first card can snap a few pixels past the document origin.
  function atListTop(){
    if(scrollY<=1)return true;
-   if(passivePull&&matchMedia("(pointer:coarse)").matches)return scrollY<=12;
+   if(window.ggToday)return scrollY<=12;
    if(scrollY>48)return false;
    const edge=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
      ||document.querySelector(".preview-filters")?.getBoundingClientRect().bottom+3;
@@ -545,6 +534,7 @@ function ggTodayNflMerge(incoming,previous){
    if(dy<0||dx>Math.max(7,dy))return reset();
    if(dy<4){armed=false;hint.hidden=true;return}
    if(!passivePull)e.preventDefault();
+   if(hint.hidden)hint.style.top=(document.querySelector(".app-header")?.getBoundingClientRect().bottom||60)+"px";
    armed=dy>=threshold;
    hint.hidden=false;
    const progress=Math.min(1,dy/threshold);
@@ -563,7 +553,6 @@ function ggTodayNflMerge(incoming,previous){
       document.querySelector('#settingsOverlay[aria-hidden="false"],.results-nav-menu:not([hidden]),.media-control.expanded'))return;
    const t=e.touches[0];
    start={x:t.clientX,y:t.clientY,limit:Math.max(0,scrollY)+1};
-   hint.style.top=(document.querySelector(".app-header")?.getBoundingClientRect().bottom||60)+"px";
  },{passive:true});
  document.addEventListener("touchmove",move,{passive:passivePull});
  document.addEventListener("touchend",e=>{

@@ -112,13 +112,13 @@ html:has(body.combined-mode),body.combined-mode{
   scroll-snap-stop:normal;
 }
 
-/* Keep LIVE readable during swipes. Fade a fixed halo only at rest. */
-.combined-mode .badge.live{animation:none;position:relative}
-@media (prefers-reduced-motion:no-preference){
-  .combined-mode #schedule:not(.today-moving) .badge.live::after{
-    content:"";position:absolute;inset:-1px;border-radius:inherit;
-    box-shadow:0 0 0 7px rgba(255,54,95,.13);pointer-events:none;
-    animation:today-live-glow 1.15s ease-in-out infinite;
-  }
-  @keyframes today-live-glow{0%,100%{opacity:0}50%{opacity:1}}
+/* Keep scroll surfaces static, including the first frame of each swipe. */
+.combined-mode .badge.live{animation:none}
+body.combined-mode::before{display:none}
+.combined-mode #schedule .game-card{
+  box-shadow:inset 0 1px 0 rgba(180,213,248,.085);
+}
+.combined-mode #schedule .game-card::before{display:none}
+.combined-mode #schedule :is(.team-helmet,.team-logo,.gg-club-crest,.gg-equipment-icon):not(.favorite-icon){
+  filter:none;
 }
