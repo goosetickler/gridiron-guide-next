@@ -1,7 +1,7 @@
 {
   "version": 1,
   "season": 2026,
-  "updatedAt": "2026-12-21T04:14:15Z",
+  "updatedAt": "2026-12-22T14:53:16Z",
   "teams": {
     "SF": "division",
     "LAC": "eliminated",
@@ -17,7 +17,10 @@
     "BAL": "eliminated",
     "IND": "eliminated",
     "TB": "eliminated",
-    "DAL": "eliminated"
+    "DAL": "eliminated",
+    "HOU": "eliminated",
+    "LV": "eliminated",
+    "NYJ": "eliminated"
   },
   "sources": [
     "https://fantasy-www.nfl.com/news/playoff-clinching-scenarios-week-15-2026-nfl-season",
@@ -26,6 +29,7 @@
     "https://www.nfl.com/standings/playoff-picture",
     "https://www.nfl.com/standings/division/2026/reg/",
     "https://www.nfl.com/standings/conference/2026/reg/",
-    "https://www.nfl.com/games/cowboys-at-rams-2026-reg-15"
+    "https://www.nfl.com/games/cowboys-at-rams-2026-reg-15",
+    "https://www.nfl.com/games/patriots-at-chiefs-2026-reg-15"
   ]
 }
