@@ -156,6 +156,8 @@
     function renderWaivers(){
       const content=document.querySelector("#weeklyFantasyContent");
       if(!content||sortMode!=="final"||resultsSubview!=="fantasy")return;
+      const panel=content.closest("#weeklyFantasy");
+      document.getElementById("waiverCredits")?.remove();
       const week=selectedWaiverWeek();
       const entry=week!==null&&validWaiverPayload(waiverData)?waiverData.weeks[String(week)]:null;
       if(!entry){
@@ -187,7 +189,7 @@
         </details>`;
       }).join(""):`<p class="weekly-progress">No ${escapeHtml(weeklyFantasyPosition)} picks in Week ${week}'s Top 10.</p>`;
       if(content.querySelector(".waiver-usage")){
-        content.insertAdjacentHTML("beforeend",'<details class="data-credits"><summary>Data credits</summary><small>Stats and schedules via <a href="https://nflverse.nflverse.com/">nflverse</a> and <a href="https://www.nflfastr.com/">nflfastR</a>. Offensive snaps from <a href="https://www.pro-football-reference.com/">Pro Football Reference</a>.</small></details>');
+        panel.insertAdjacentHTML("afterend",'<details id="waiverCredits" class="data-credits"><summary>Data credits</summary><small>Stats and schedules via <a href="https://nflverse.nflverse.com/">nflverse</a> and <a href="https://www.nflfastr.com/">nflfastR</a>. Offensive snaps from <a href="https://www.pro-football-reference.com/">Pro Football Reference</a>.</small></details>');
       }
     }
 
@@ -2568,6 +2570,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const el=document.querySelector("#weeklyFantasyContent");
       if(!el||sortMode!=="final"||resultsSubview!=="fantasy")return;
       if(weeklyFantasyMode==="waivers"){renderWaivers();return;}
+      document.getElementById("waiverCredits")?.remove();
       const weekGames=allGames.filter(game=>!selectedScheduleWeek||scheduleWeekKey(game)===selectedScheduleWeek);
       const finished=weekGames.filter(isFinalGame).length;
       const remaining=weekGames.length-finished;

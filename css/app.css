@@ -1516,6 +1516,8 @@
 #weeklyFantasy .fantasy-mode-switch button:active{transform:scale(.96)}
 #weeklyFantasy .fantasy-mode-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #weeklyFantasy[data-fantasy-mode="waivers"] .weekly-subcontrols{display:none}
+#weeklyFantasy[data-fantasy-mode="waivers"] .weekly-position{grid-column:1/-1}
+#waiverCredits{margin:4px 12px 0}
 #weeklyFantasy .weekly-subcontrols{justify-content:flex-end}
 #weeklyFantasy .waiver-rostered{
   color:#b6c6da;font-size:.72rem;font-weight:700;padding:8px 0;
