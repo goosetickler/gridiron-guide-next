@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T20:17:34.627Z",
+  "generatedAt": "2026-12-22T17:59:47.508Z",
   "games": [
     {
       "id": "401909452",
@@ -1581,6 +1581,7 @@
       ],
       "sources": [
         "ESPN scoreboard",
+        "ESPN summary",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1701,7 +1702,8 @@
       "away": "SA",
       "broadcasts": [
         "ABC",
-        "ESPN"
+        "ESPN",
+        "ERADM"
       ],
       "sources": [
         "ESPN scoreboard",
@@ -2442,11 +2444,88 @@
       "sources": [
         "ESPN scoreboard"
       ]
+    },
+    {
+      "id": "401910235",
+      "dateTime": "2027-01-01T22:00Z",
+      "home": "WSH",
+      "away": "SA",
+      "broadcasts": [
+        "NBA TV",
+        "DAZN SAS",
+        "MNMT"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910236",
+      "dateTime": "2027-01-02T00:30Z",
+      "home": "DET",
+      "away": "ORL",
+      "broadcasts": [
+        "NBA TV"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910237",
+      "dateTime": "2027-01-02T00:30Z",
+      "home": "TOR",
+      "away": "LAC",
+      "broadcasts": [
+        "ClipperVision"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910238",
+      "dateTime": "2027-01-02T01:00Z",
+      "home": "MIL",
+      "away": "PHI",
+      "broadcasts": [
+        "MyMi",
+        "Bucks App"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910239",
+      "dateTime": "2027-01-02T01:30Z",
+      "home": "HOU",
+      "away": "DAL",
+      "broadcasts": [
+        "KFAA-TV",
+        "MavsTV"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910240",
+      "dateTime": "2027-01-02T02:30Z",
+      "home": "UTAH",
+      "away": "BOS",
+      "broadcasts": [
+        "KJZZ-TV",
+        "Jazz+"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
     }
   ],
   "coverage": {
-    "total": 95,
-    "confirmed": 95,
+    "total": 97,
+    "confirmed": 97,
     "percent": 100
   }
 }
