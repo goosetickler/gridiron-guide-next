@@ -1419,11 +1419,11 @@
 #schedule .games-content .day-heading,
 #schedule .results-content .day-heading{display:none!important}
 
-/* Fantasy: six equal-width position choices, then progress + scoring mode. */
+/* Fantasy: keep scoring width stable when cycling between formats. */
 #weeklyFantasy{padding:10px 12px 11px!important}
 #weeklyFantasy > .weekly-controls{
-  display:flex!important;flex-direction:column!important;align-items:stretch!important;
-  gap:7px!important;width:100%!important;margin:0 0 5px!important
+  display:grid!important;grid-template-columns:minmax(0,1fr) 5.4rem;align-items:stretch!important;
+  width:100%!important
 }
 #weeklyFantasy > .weekly-controls > .weekly-position{
   display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;
@@ -1470,13 +1470,13 @@
 #weeklyFantasy > .weekly-controls{gap:5px!important;margin-bottom:3px!important}
 #weeklyFantasy .weekly-position button{padding:7px 0!important}
 #weeklyFantasy .weekly-subcontrols{min-height:31px!important}
-#weeklyFantasy .weekly-subcontrols .weekly-scoring-pill{padding:6px 11px!important}
+#weeklyFantasy .weekly-subcontrols .weekly-scoring-pill{width:100%;height:100%;padding:5px 2px!important}
 @media (max-width:390px){
   .dashboard-nav .sort-tab{height:50px!important}
   .dashboard-nav .nav-icon svg{width:22px;height:22px}
   #weeklyFantasy{padding-inline:10px!important}
   #weeklyFantasy .weekly-position button{padding:5.5px 0!important}
-  #weeklyFantasy .weekly-subcontrols .weekly-scoring-pill{padding:6px 8px!important}
+  #weeklyFantasy > .weekly-controls{grid-template-columns:minmax(0,1fr) 4.9rem;gap:4px!important}
 }
 
 /* Counter contrast correction: Games uses the same neutral badge as the other
@@ -2774,7 +2774,7 @@ body{width:100%;max-width:100%;box-sizing:border-box;overflow-x:clip!important}
 #previewWeekMenu button{height:auto;min-height:38px;border:1px solid transparent;border-radius:11px;background:transparent;color:#c2ccda;text-align:center;padding:11px 6px;font-weight:900;font-size:.78rem;-webkit-tap-highlight-color:transparent;transition:transform 250ms cubic-bezier(.2,1.7,.3,1)}
 #previewWeekMenu button.active{background:var(--gg-selected-fill)!important;border-color:var(--gg-selected-stroke)!important;color:#f7fffc!important}
 #previewWeekMenu button:active{transform:scaleX(1.06) scaleY(.86);transition-duration:75ms}
-.app-header:has(#previewWeekMenu:not([hidden])){overflow:visible!important}
+.app-header:has(#previewWeekMenu:not([hidden]),#todayDays:not([hidden])){overflow:visible!important}
 @media(prefers-reduced-motion:reduce){#previewWeekMenu button,#previewWeek svg{transition:none}#previewWeekMenu button:active{transform:none}}
 
 
