@@ -16,7 +16,7 @@ function ggRadioTint(station) {
     const {menu, button, control, observer} = current;
     current = null;
     observer.disconnect();
-    menu.remove();
+    menu.parentElement.remove();
     control.classList.remove("gg-open");
     button.setAttribute("aria-expanded","false");
     button.removeAttribute("aria-controls");
@@ -33,12 +33,13 @@ function ggRadioTint(station) {
     const gap = 1.5;
     const below = bottom - rect.bottom - gap;
     const above = rect.top - top - gap;
-    menu.style.width = rect.width + "px";
+    const frame=menu.parentElement;
+    frame.style.width = rect.width + "px";
     const up = below < menu.scrollHeight && above > below;
-    menu.toggleAttribute("data-opens-up",up);
+    frame.toggleAttribute("data-opens-up",up);
     menu.style.maxHeight = Math.max(0,up ? above : below) + "px";
-    menu.style.left = rect.left + "px";
-    menu.style.top = (up ? rect.top - menu.getBoundingClientRect().height - gap : rect.bottom + gap) + "px";
+    frame.style.left = rect.left + "px";
+    frame.style.top = (up ? rect.top - menu.getBoundingClientRect().height - gap : rect.bottom + gap) + "px";
   }
   window.ggToggleMedia = button => {
     const same = current?.button === button;
@@ -73,7 +74,12 @@ function ggRadioTint(station) {
     control.classList.add("gg-open");
     button.setAttribute("aria-expanded","true");
     button.setAttribute("aria-controls",menu.id);
-    document.body.append(menu);
+    const frame=document.createElement("div");
+    frame.className="gg-media-frame";
+    const backdrop=document.createElement("div");
+    backdrop.className="gg-media-backdrop";
+    frame.append(backdrop,menu);
+    document.body.append(frame);
     position();
     observer.observe(document.querySelector("#schedule") || control.parentNode,{childList:true,subtree:true});
     if (button.matches(":focus-visible")) menu.querySelector(".gg-choice")?.focus({preventScroll:true});
