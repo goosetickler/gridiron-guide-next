@@ -259,8 +259,7 @@ function ggTodaySportCounts(all){
    }
    syncFilter();
    for(const [key,btn] of Object.entries(buttons)){
-     const count=String(lists[key].length);
-     if(btn.firstElementChild.textContent!==count)btn.firstElementChild.textContent=count;
+     ggPaintCount(btn.firstElementChild,lists[key].length,false);
    }
    const shared=filter==="all"||filter==="live";
    const list=lists[shared?"all":filter].sort((a,b)=>Date.parse(a.g.dateTime)-Date.parse(b.g.dateTime)||a.id.localeCompare(b.id));
@@ -391,6 +390,7 @@ function ggTodaySportCounts(all){
    const sameDay=day===d;
    if(!sameDay){mountedCounts=null;rows.clear();cards.clear();feed.replaceChildren();upcoming.replaceChildren()}
    day=d;busy=true;failures.clear();
+   if(!sameDay)for(const btn of Object.values(buttons))ggPaintCount(btn.firstElementChild,null,true);
    nav.setAttribute("aria-label","Games for "+stamp.textContent);
    for(const id of ids){
      if(id==="nfl"||rows.has(id))continue;

@@ -63,7 +63,7 @@
 #gg-media-menu {
   position:fixed;z-index:99999;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;
   background:#172230;border:0;border-radius:14px;
-  box-shadow:0 0 0 1px #ffffff21,0 5px 12px #0005,0 14px 30px #0007;
+  box-shadow:0 0 0 1px #ffffff21,0 5px 12px #0005,0 14px 30px 6px #0007;
 }
 #gg-media-menu .gg-choice {
   width:100%;padding-right:28px!important;min-height:46px;color:#deecfb;background:transparent;

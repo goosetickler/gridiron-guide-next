@@ -3450,7 +3450,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     function updatePreviewCounts(){
       const remainingLocalCount=remainingConfirmedLocalGames().length;
       const previewScoped=selectedScheduleWeek?allGames.filter(g=>scheduleWeekKey(g)===selectedScheduleWeek):allGames;
-      for(const [key,n] of Object.entries({all:previewScoped.filter(g=>!isFinalGame(g)).length,live:previewScoped.filter(isLiveGame).length,local:remainingLocalCount,results:previewScoped.filter(isFinalGame).length})){const el=document.querySelector(`[data-preview-count="${key}"]`);if(el)el.textContent=n;}
+      for(const [key,n] of Object.entries({all:previewScoped.filter(g=>!isFinalGame(g)).length,live:previewScoped.filter(isLiveGame).length,local:remainingLocalCount,results:previewScoped.filter(isFinalGame).length})){const el=document.querySelector(`[data-preview-count="${key}"]`);if(el)ggPaintCount(el,n,false);}
     }
 
     function updateFilterCounts(){
@@ -3645,6 +3645,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
 
       // First-ever launch has no usable cache, so one network load is necessary.
       // Subsequent launches use the fast path above.
+      ggFilterLoading(true);
       const refreshed=await refreshFullSeasonSchedule();
       if(!refreshed){
         // Keep the fallback in memory only. A bundled snapshot must never
