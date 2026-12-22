@@ -3,8 +3,8 @@ body #previewSportMenu button[data-combined],body.combined-mode #previewSport {f
 body #previewSportMenu button[data-combined]::after {background:#59958e!important;height:1px!important;opacity:.8}
 .combined-mode #previewWeek,.combined-mode .preview-filters:not(.combined-filters){display:none!important}
 #todayDays {max-height:min(55dvh,340px);overflow-y:auto;overscroll-behavior:contain}
-#todayDays button {white-space:nowrap;min-height:44px}
-#todayDays button[aria-current="date"]:not(.active)::before {content:"";position:absolute;left:5px;top:50%;transform:translateY(-50%);background:#64dfbc;width:5px;height:5px;border-radius:50%}
+#todayDays button {white-space:nowrap;min-height:40px}
+#todayDays button[aria-current="date"]:not(.active)::before {content:"";position:absolute;left:2px;top:50%;transform:translateY(-50%);background:var(--gg-accent);width:5px;height:5px;border-radius:50%}
 body.combined-mode .combined-filters{display:grid!important;grid-template-columns:.8fr .9fr 1.22fr 1.08fr!important;gap:2px!important}
 body.combined-mode .combined-filters button{display:flex;align-items:center;justify-content:center;gap:3px;font-size:clamp(10px,3.1vw,13px)!important;padding-inline:0!important}
 .combined-filters button span{background:#36465b;border-radius:12px;font-size:.85em;min-width:1.4em;line-height:1.45}
@@ -37,15 +37,24 @@ body #schedule .teams-row .center-score:has(> .vs:only-child){
  .gg-leader-full:has(+.gg-leader-short){display:none}
  .gg-leader-short{display:inline;font-size:.92em}
 }
-body #todayDays {position:absolute;inset:calc(100% + 7px) 0 auto;z-index:120;padding:6px;background:#172332;border:1px solid #47766f;border-radius:16px;box-shadow:0 12px 28px #0007}
-body #todayDays button {position:relative;width:100%;display:flex;align-items:center;justify-content:flex-start;background:transparent;border:1px solid transparent;border-radius:10px;color:#c5d4e7;padding:0 13px;font-weight:800;font-size:13px}
-body #todayDays button.active {background:linear-gradient(115deg,#14554f,#10394a);border-color:#64dfbc;color:white}
+body #todayDays {position:absolute;inset:calc(100% + 7px) 0 auto;z-index:120;padding:6px;background:#172232;border:1px solid rgba(165,188,219,.24);border-radius:15px;box-shadow:0 12px 30px rgba(0,0,0,.55);scrollbar-width:none}
+body #todayDays button {position:relative;width:100%;display:flex;align-items:center;justify-content:flex-start;background:transparent;border:1px solid transparent;border-radius:8px;color:#c2ccda;padding:6px 10px;font-weight:800;font-size:.8rem;height:40px;margin:0}
+body #todayDays button.active {background:var(--gg-selected-fill);border-color:var(--gg-selected-stroke);color:#f7fffc}
 body #todayDays button:active {background:#214958}
 body .preview-date-wrap:has(> #todayDays) {position:relative}
-body button[aria-controls="todayDays"][aria-expanded="true"] {border-color:#64dfbc}
-body button[aria-controls="todayDays"] .selector-grab-handle {position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);width:40px;height:9px;background:#829aad;border:3px solid #132336;border-radius:8px}
-body button[aria-controls="todayDays"] {position:relative}
-body button[aria-controls="todayDays"][aria-expanded="true"] .selector-grab-handle {background:#64dfbc}
+body #todayDays:not([hidden]) {display:grid;gap:3px}
+body #todayDays button:not(.active):not(:last-child):not(:has(+ button.active))::after {
+  content:"";position:absolute;left:10px;right:10px;bottom:-2px;height:1px;
+  background:rgba(145,169,195,.19);pointer-events:none;
+}
+.app-header .preview-selectors button[aria-controls="todayDays"] {position:relative;border-radius:15px}
+body button[aria-controls="todayDays"] .selector-grab-handle {
+  position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);width:38px;height:4px;
+  border-radius:4px;background:#8299ac;box-shadow:0 0 0 3px #142235;pointer-events:none;
+}
+body button[aria-controls="todayDays"][aria-expanded="true"] .selector-grab-handle {
+  background:var(--gg-accent);box-shadow:0 0 0 3px #142235,0 0 9px 2px rgba(98,228,182,.65);
+}
 
 #schedule .gg-season-title{display:grid;grid-template-columns:1fr 1fr;column-gap:.36em}
 #schedule .gg-season-title span:first-child{text-align:right}
