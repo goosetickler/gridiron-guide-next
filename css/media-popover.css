@@ -63,7 +63,12 @@
 #gg-media-menu {
   position:fixed;z-index:99999;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;
   background:#172230;border:0;border-radius:14px;
-  box-shadow:0 0 0 1px #ffffff30,0 0 0 5px #080f1b,0 0 12px 8px #000a,0 0 30px 12px #0007;
+  box-shadow:0 0 0 1px #ffffff30,0 0 0 8px #080f1b,0 0 12px 8px #000a,0 0 30px 12px #0007;
+  /* Keep the shadow off the button that opened the menu. */
+  clip-path:inset(0 -64px -64px);
+}
+#gg-media-menu[data-opens-up]{
+  clip-path:inset(-64px -64px 0);
 }
 #gg-media-menu .gg-choice {
   width:100%;padding-right:28px!important;min-height:46px;color:#deecfb;background:transparent;

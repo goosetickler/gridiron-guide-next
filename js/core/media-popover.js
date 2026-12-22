@@ -35,6 +35,7 @@ function ggRadioTint(station) {
     const above = rect.top - top - gap;
     menu.style.width = rect.width + "px";
     const up = below < menu.scrollHeight && above > below;
+    menu.toggleAttribute("data-opens-up",up);
     menu.style.maxHeight = Math.max(0,up ? above : below) + "px";
     menu.style.left = rect.left + "px";
     menu.style.top = (up ? rect.top - menu.getBoundingClientRect().height - gap : rect.bottom + gap) + "px";
