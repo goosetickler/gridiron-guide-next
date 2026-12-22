@@ -215,7 +215,7 @@
     .settings-switch input{position:absolute;opacity:0;pointer-events:none}
     .settings-switch-track{position:absolute;inset:0;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid var(--line);cursor:pointer;transition:.18s ease}
     .settings-switch-track:after{content:"";position:absolute;width:20px;height:20px;left:2px;top:2px;border-radius:50%;background:#fff;transition:.18s ease;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-    .settings-switch input:checked + .settings-switch-track{background:linear-gradient(135deg,var(--green),var(--accent));border-color:transparent}
+    .settings-switch input:checked + .settings-switch-track{background:var(--gg-accent);border-color:transparent}
     .settings-switch input:checked + .settings-switch-track:after{transform:translateX(20px);background:#07111d}
     .widget-help-card{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.055);padding:10px 12px}
     .widget-help-button{border:1px solid rgba(83,183,255,.35);border-radius:11px;background:rgba(83,183,255,.12);color:#bfe5ff;min-height:38px;padding:0 12px;font:inherit;font-size:.7rem;font-weight:950;white-space:nowrap;cursor:pointer}
@@ -1118,7 +1118,7 @@
     .live-filter-dot{display:none;width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(255,54,95,.12)}
     .sort-tab.has-live .live-filter-dot{display:inline-block}
     .sort-tab[data-sort="live"].active{background:var(--red);color:#fff;border-color:transparent}
-    .dtv-package-setting{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:10px 0}
+    .dtv-package-setting{margin:10px 0}
     /* Keep Settings title + close button visible while the settings body scrolls */
     .settings-header{
       position:sticky !important;
