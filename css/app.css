@@ -3040,3 +3040,11 @@ body.gg-soccer-mode .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);h
 #schedule .results-inline-switch [data-results-division]{flex:1}
 #schedule .results-inline-switch [data-results-division=divisions]{flex:1.32}
 .gg-bracket+.gg-bracket{margin-top:20px}
+
+/* NFL primary navigation and its secondary Results controls. */
+body:not(.combined-mode,.gg-soccer-mode,.gg-nba-mode,.gg-f1-mode) .app-header .preview-filters:has([data-dashboard=fantasy]:not([hidden])):has([data-dashboard=local]:not([hidden])){
+ grid-template-columns:1fr 1fr 1.1fr 1.36fr 1.17fr;
+}
+.app-header .preview-filters [data-dashboard]{font-size:clamp(10px,3.15vw,13px)}
+#schedule .results-section-header .results-inline-switch:has([data-results-division=playoffs]) button,
+#schedule .results-section-header [data-results-conference]{font-size:clamp(10px,2.9vw,12px);font-weight:800}
