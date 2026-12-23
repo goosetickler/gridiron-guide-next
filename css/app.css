@@ -3059,3 +3059,32 @@ body .gg-toolbar #previewSport>span:first-child{width:max-content;line-height:1.
 body .gg-toolbar #previewSport>span:first-child>.gg-league-icon{
  width:16px;height:16px;flex:0 0 16px
 }
+
+/* Center only matchups with teams. Leave compact final scores and event cards alone. */
+#schedule .game-card:not(.results-final-card):has(> .teams-row){
+ padding-block:7px!important;
+ & > .game-top{display:flex;justify-content:center;min-height:20px}
+ &.live-game > .game-top .time{display:none}
+ & > .game-top .game-clock-top{max-width:calc(100% - 116px);overflow:hidden;text-overflow:ellipsis}
+ & > .teams-row{margin:3px 0 6px;gap:4px}
+ & > .teams-row > .team-row{
+   display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;
+   align-self:stretch;min-width:0;gap:2px;padding:0;
+ }
+ & .team-row .team-stack{order:-1;flex:none;width:36px;height:32px}
+ & .team-stack :is(img,svg){max-height:32px;object-fit:contain}
+ & .team-row .team-identity{width:100%;align-items:center;gap:2px}
+ & .team-row .team-identity :is(.team-name,.gg-cfb-team-label){
+   text-align:center;align-items:center;justify-content:center;padding-inline:0;
+ }
+ & .team-row .team-name-fit{font-size:min(.84rem,calc(100cqi / var(--gg-name-width)))}
+ & .team-row .possession{top:16px;left:calc(50% + 22px);right:auto}
+ & > .media-actions,& > .gg-nba-media-pair{margin-top:0}
+}
+
+@media(max-width:359px){
+ #schedule .game-card.live-game:not(.results-final-card) > .teams-row{margin-block:1px 4px}
+ #schedule .game-card.live-game:not(.results-final-card) .team-row .team-name .team-name-fit{
+   font-size:min(.7rem,calc(100cqi / var(--gg-name-width)));
+ }
+}

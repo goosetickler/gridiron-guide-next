@@ -39,7 +39,21 @@ function ggRadioTint(station) {
     frame.toggleAttribute("data-opens-up",up);
     menu.style.maxHeight = Math.max(0,up ? above : below) + "px";
     frame.style.left = rect.left + "px";
-    frame.style.top = (up ? rect.top - menu.getBoundingClientRect().height - gap : rect.bottom + gap) + "px";
+    const height=menu.getBoundingClientRect().height;
+    const y=up ? rect.top-height-gap : rect.bottom+gap;
+    frame.style.top=y+"px";
+    // Align the panel with the card's padding box. Continue its edge into
+    // the panel without restarting the gradient at the menu's left edge.
+    const card=control.closest(".game-card");
+    if(card){
+      const bounds=card.getBoundingClientRect();
+      const edge=(up ? y+height-8 : y)-bounds.top-card.clientTop;
+      frame.style.setProperty("--card-fill",getComputedStyle(card).backgroundImage);
+      frame.style.setProperty("--card-size",card.clientWidth+"px "+card.clientHeight+"px");
+      frame.style.setProperty("--card-x",(bounds.left+card.clientLeft-rect.left+8)+"px");
+      frame.style.setProperty("--card-y",-Math.min(card.clientHeight-8,Math.max(0,edge))+"px");
+      frame.style.setProperty("--panel-scale",String((height-2)/8));
+    }
   }
   window.ggToggleMedia = button => {
     const same = current?.button === button;

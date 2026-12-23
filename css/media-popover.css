@@ -78,6 +78,15 @@
   border:1px solid #68798e;
   box-shadow:0 var(--shadow-offset) 12px 3px #000c,0 var(--shadow-offset) 28px 6px #0008;
 }
+/* Stretch a narrow strip at the join, fading to opaque navy. */
+.gg-media-backdrop::after{
+  content:"";position:absolute;left:57px;right:57px;top:1px;height:8px;
+  background:var(--card-fill,none) var(--card-x) var(--card-y) / var(--card-size) no-repeat;
+  transform-origin:top;transform:scaleY(var(--panel-scale));
+  mask-image:linear-gradient(to bottom,black,transparent);
+  clip-path:inset(0 0 0 0 round 18px / 1px);
+}
+.gg-media-frame[data-opens-up] .gg-media-backdrop::after{top:auto;bottom:1px;transform-origin:bottom;mask-image:linear-gradient(to top,black,transparent)}
 .gg-media-frame[data-opens-up]{
   --shadow-offset:-3px;
   --fade-direction:to top;
