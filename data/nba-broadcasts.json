@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T17:59:47.508Z",
+  "generatedAt": "2026-12-23T17:55:59.096Z",
   "games": [
     {
       "id": "401909452",
@@ -1717,7 +1717,8 @@
       "away": "MIA",
       "broadcasts": [
         "ABC",
-        "ESPN"
+        "ESPN",
+        "ERADM"
       ],
       "sources": [
         "ESPN scoreboard",
@@ -2521,11 +2522,140 @@
       "sources": [
         "ESPN scoreboard"
       ]
+    },
+    {
+      "id": "401910241",
+      "dateTime": "2027-01-02T18:00Z",
+      "home": "CHA",
+      "away": "CLE",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910242",
+      "dateTime": "2027-01-02T22:00Z",
+      "home": "DEN",
+      "away": "NY",
+      "broadcasts": [
+        "NBA TV"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910243",
+      "dateTime": "2027-01-03T00:00Z",
+      "home": "IND",
+      "away": "MIN",
+      "broadcasts": [
+        "DAZN IND",
+        "DAZN MIN"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910244",
+      "dateTime": "2027-01-03T00:00Z",
+      "home": "NO",
+      "away": "MIA",
+      "broadcasts": [
+        "GCSEN",
+        "Pelicans.com"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910245",
+      "dateTime": "2027-01-03T00:30Z",
+      "home": "ATL",
+      "away": "DAL",
+      "broadcasts": [
+        "NBA TV",
+        "KFAA-TV",
+        "MavsTV"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910246",
+      "dateTime": "2027-01-03T01:00Z",
+      "home": "CHI",
+      "away": "LAL",
+      "broadcasts": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910247",
+      "dateTime": "2027-01-03T01:00Z",
+      "home": "OKC",
+      "away": "UTAH",
+      "broadcasts": [
+        "KSBI",
+        "Thunder App",
+        "KJZZ-TV",
+        "Jazz+"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910248",
+      "dateTime": "2027-01-03T01:30Z",
+      "home": "GS",
+      "away": "BKN",
+      "broadcasts": [
+        "DAZN (YES)"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910249",
+      "dateTime": "2027-01-03T02:00Z",
+      "home": "PHX",
+      "away": "SAC",
+      "broadcasts": [
+        "Suns Live",
+        "Arizona's Family 3TV"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910250",
+      "dateTime": "2027-01-03T03:00Z",
+      "home": "POR",
+      "away": "BOS",
+      "broadcasts": [
+        "NBA TV",
+        "KUNP 16",
+        "BlazerVision"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
     }
   ],
   "coverage": {
     "total": 97,
-    "confirmed": 97,
-    "percent": 100
+    "confirmed": 96,
+    "percent": 99
   }
 }
