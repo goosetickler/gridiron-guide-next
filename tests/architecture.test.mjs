@@ -16,8 +16,8 @@ test('NFL schedule has season request and 28 distinct weekly fallbacks',()=>{con
 test('normalization preserves zero scores, clock, broadcast and possession',()=>{const c=setup();const g=c.normalizeEspn({events:[event('1')]},new Set())[0];assert.equal(g.awayScore,'0');assert.equal(g.homeScore,'7');assert.equal(g.clock,'4:32');assert.equal(g.network,'NBC');assert.equal(g.possessionAbbr,'SEA');assert.equal(g.homeTimeouts,2);assert.equal(g.weekNumber,1)});
 test('duplicates and invalid dates are excluded',()=>{const c=setup();assert.equal(c.normalizeEspn({events:[event('1'),event('1'),event('2','bad')]},new Set()).length,1);assert.equal(c.normalizeEspn(null,new Set()).length,0)});
 test('source links are deduplicated',()=>{const c=setup();assert.equal(c.normalizeEspnSourceLinks({links:[{href:'https://example.com'}]},{links:[{href:'https://example.com'}]}).length,1)});
-test('full season avoids weekly requests',async()=>{let calls=0;const c=setup(async()=>{calls++;return {events:Array.from({length:40},(_,i)=>event(String(i)))}});assert.equal((await c.fetchEspnSchedule()).length,40);assert.equal(calls,1)});
-test('sparse season tolerates failed weeks and deduplicates',async()=>{let calls=0;const c=setup(async()=>{calls++;if(calls===2)throw Error('offline');return {events:[event('1')]}});assert.equal((await c.fetchEspnSchedule()).length,1);assert.equal(calls,29)});
+test('full season avoids weekly requests',async()=>{let calls=0;const c=setup(async()=>{calls++;return {events:Array.from({length:40},(_,i)=>event(String(i)))}});assert.equal((await c.fetchEspnSchedule()).length,40);assert.equal(calls,2)});
+test('sparse season tolerates failed weeks and deduplicates',async()=>{let calls=0;const c=setup(async()=>{calls++;if(calls===2)throw Error('offline');return {events:[event('1')]}});assert.equal((await c.fetchEspnSchedule()).length,1);assert.equal(calls,30)});
 
 test('shared game identity preserves legacy ID and isolates leagues',()=>{const c=setup();const g=c.normalizeEspn({events:[event('1')]},new Set())[0];assert.equal(g.id,'1');assert.equal(g.gameKey,'nfl:1');assert.equal(g.sportId,'football');assert.equal(run(c,'ggGameIdentity("mls","1")'),'mls:1')});
 test('invalid first occurrence does not suppress valid game',()=>{const c=setup();assert.equal(c.normalizeEspn({events:[event('1','bad'),event('1')]},new Set()).length,1)});
@@ -68,4 +68,31 @@ test('NHL and NBA recover when ranges and the primary daily feed fail',async()=>
   assert.equal(games.length,1);
   assert.equal(games[0].leagueId,league);
  }
+});
+
+test('NFL joins January, repairs a missing week and accepts a flex without duplicates',async()=>{
+  const calls=[];
+  const regular=Array.from({length:40},(_,i)=>event(String(i)));
+  const game=(id,week,date)=>({...event(id,date),week:{number:week}});
+  const c=setup(async url=>{
+    calls.push(url);
+    if(url.endsWith('dates=2026'))return {events:[...regular,game('a',17,'2027-01-01T01:15Z')]};
+    if(url.endsWith('dates=2027'))return {events:[game('b',17,'2027-01-03T18:00Z'),{...event('other','2027-09-01'),season:{year:2027,type:2}}]};
+    assert.match(url,/seasontype=2&week=17$/);
+    return {events:[game('b',17,'2027-01-04T01:20Z'),game('c',17,'2027-01-05T01:15Z')]};
+  });
+  const games=await c.fetchEspnSchedule([],['a','b','c'].map(id=>[id,'',17]));
+  assert.equal(calls.length,3);
+  assert.equal(games.length,43);
+  assert.equal(games.find(g=>g.id==='b').dateTime,'2027-01-04T01:20Z');
+});
+
+test('NFL preserves TBD times and routes the 2026 postseason finale to the Super Bowl slot',()=>{
+  const c=setup();
+  const pending=event('week18','2027-01-10T05:00Z');
+  pending.status.type.shortDetail='TBD';
+  const sb={...event('sb','2027-02-14T23:30Z'),season:{year:2026,type:3},week:{number:4}};
+  const games=c.normalizeEspn({events:[pending,sb]},new Set());
+  assert.equal(games[0].kickoffTbd,true);
+  assert.equal(c.ggNflWeekKey(games[1]),'3:5');
 });

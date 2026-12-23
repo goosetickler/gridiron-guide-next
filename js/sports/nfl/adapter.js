@@ -55,7 +55,12 @@
           seasonType:Number(event.season?.type||raw?.season?.type||0),
           weekNumber:Number(event.week?.number||raw?.week?.number||0)
         },"nfl");
-        if(game)seen.add(id);
+        if(game){
+          game.kickoffTbd=/\b(TBD|TBA)\b/i.test(game.statusDetail);
+          // The bracket uses slot 5 even when ESPN omits the Pro Bowl.
+          if(game.seasonYear===2026 && game.seasonType===3 && game.weekNumber===4)game.weekNumber=5;
+          seen.add(id);
+        }
         return game;
       }).filter(Boolean);
     }
@@ -99,26 +104,41 @@
     }
 
 
-    async function fetchEspnSchedule(){
-      const urls = buildEspnUrls();
-      const seen = new Set();
-      let games = [];
-
-      const first = await fetchJson(urls[0]);
-      games = normalizeEspn(first, seen);
-
-      // Only fan out week-by-week when the season-level response itself is truly
-      // sparse. Using the active UI filter here can accidentally trigger ~28 requests
-      // (for example when the selected week is complete or RESULTS is active).
-      if(games.length < 40){
-        const weekResults = await Promise.allSettled(urls.slice(1).map(fetchJson));
-        for(const result of weekResults){
-          if(result.status === "fulfilled") games.push(...normalizeEspn(result.value, seen));
+    async function fetchEspnSchedule(previous=[], expected=[]){
+      const season=getSeasonYear(), urls=buildEspnUrls();
+      // ESPN dates=YYYY is a calendar year, not a season.
+      const [first,january]=await Promise.allSettled([
+        fetchJson(urls[0]),fetchJson(ESPN_BASE+"?limit=1000&dates="+(season+1))
+      ]);
+      if(first.status==="rejected")throw first.reason;
+      const games=new Map();
+      function add(raw){
+        for(const game of normalizeEspn(raw,new Set())){
+          if(game.seasonYear!==season || new Date(game.dateTime)<new Date(season+"-08-01T00:00:00Z"))continue;
+          if(game.seasonType===3 && [game.homeAbbr,game.awayAbbr].some(a=>/^(TBD|HOME|AWAY)$/i.test(a)))continue;
+          games.set(String(game.id),game);
         }
       }
-      const currentPreseasonStart = new Date(`${getSeasonYear()}-08-01T00:00:00`);
-      return games
-        .filter(game => new Date(game.dateTime) >= currentPreseasonStart)
-        .sort((a,b) => new Date(a.dateTime) - new Date(b.dateTime));
+      add(first.value);
+      if(january.status==="fulfilled")add(january.value);
+      const missing=new Set();
+      for(const [id,,week] of expected)if(!games.has(String(id)))missing.add(week);
+      const sparse=games.size<40;
+      const repairs=urls.slice(1).filter(url=>{
+        const [,type,week]=url.match(/seasontype=(\d+)&week=(\d+)/);
+        return sparse || (type==="2" && missing.has(+week)) ||
+          (type==="3" && january.status==="rejected");
+      });
+      for(const result of await Promise.allSettled(repairs.map(fetchJson))){
+        if(result.status==="fulfilled")add(result.value);
+      }
+      if(!games.size)return [];
+      // If a weekly retry also fails, use cached or bundled rows for the gaps.
+      if(expected.some(([id])=>!games.has(String(id))) && typeof buildEmbeddedScheduleFallback==="function"){
+        const fallback=buildEmbeddedScheduleFallback();
+        previous=[...previous,...fallback];
+      }
+      // A partial response must not erase games already confirmed on device.
+      for(const g of previous)if(g.seasonYear===season && !games.has(String(g.id)))games.set(String(g.id),g);
+      return [...games.values()].sort((a,b)=>new Date(a.dateTime)-new Date(b.dateTime));
     }
-
