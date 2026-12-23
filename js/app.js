@@ -3198,7 +3198,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     function weekClass(w){return postseasonInfo(w)?.cls||""}
     function weekMetaTag(w){const p=postseasonInfo(w);return p?p.tag:(w.type===2&&w.week===1?"KICKOFF":"")}
     function isKickoffWeek(w){return w.type===2&&w.week===1}
-    function weekDateRange(w){return w.min&&w.max?`${w.min.toLocaleDateString([],{month:"short",day:"numeric"})} - ${w.max.toLocaleDateString([],{month:"short",day:"numeric"})}`:""}
+    function weekDateRange(w){return w.min&&w.max?ggDateRange(w.min,w.max):""}
     const SPECIAL_WEEK_META={
       "wild-card":{tag:"PLAYOFFS",label:"WILD CARD",dates:"JAN 16 - 18"},
       "divisional":{tag:"PLAYOFFS",label:"DIV RD",dates:"JAN 23 - 24"},

@@ -37,7 +37,7 @@ function ggTodaySportCounts(all){
      return;
    }
    const url=new URL("./index.html",location.href);
-   url.search="?v=mobile21b&league=today&switch=1";
+   url.search="?v=mobile22h&league=today&switch=1";
    window.webkit?.messageHandlers?.sportHeader?.postMessage(document.querySelector(".preview-selectors").getBoundingClientRect().bottom);
    location.href=url.href;
  };
@@ -45,7 +45,7 @@ function ggTodaySportCounts(all){
  const query=new URLSearchParams(location.search);
  // Keep direct links intact. An internal switch selects this document only.
  if(query.get("switch")==="1"&&!query.has("ggOpen")){
-   try{history.replaceState(history.state,"","?v=mobile21b")}catch{}
+   try{history.replaceState(history.state,"","?v=mobile22h")}catch{}
  }
  if(!window.ggToday){
    if(query.get("league")==="nfl"&&query.has("ggOpen")){
@@ -86,7 +86,10 @@ function ggTodaySportCounts(all){
  picker.innerHTML='<span></span><span class="selector-grab-handle" aria-hidden="true"></span>';
  const stamp=picker.firstElementChild;
  days.id="todayDays";days.className="results-nav-menu";
- $("previewWeek").after(picker,days);
+ // The NFL shell still updates its week control in the background.
+ const weekTrigger=$("previewWeek");
+ weekTrigger.style.setProperty("display","none","important");
+ weekTrigger.after(picker,days);
  function setOpen(open){
    picker.setAttribute("aria-expanded",String(open));
    days.hidden=!open;
