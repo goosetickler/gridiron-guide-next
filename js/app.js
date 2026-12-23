@@ -2023,7 +2023,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
                 game.possessionAbbr === game.awayAbbr,
                 result.away
             )}
-            ${!isLive&&!isFinal?ggTeamCard.scoreboard("",""):ggTeamCard.scoreboard(ggTeamCard.score({side:"away",value:game.awayScore,result:result.away}),ggTeamCard.score({side:"home",value:game.homeScore,result:result.home}))}
+            ${!isLive&&!isFinal?ggTeamCard.scoreboard("",""):ggTeamCard.scoreboard(ggTeamCard.score({side:"away",value:game.awayScore,result:result.away}),ggTeamCard.score({side:"home",value:game.homeScore,result:result.home}),isLive)}
           ${renderTeam(
               game.homeAbbr,
               game.homeTeam,
