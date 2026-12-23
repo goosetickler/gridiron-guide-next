@@ -1,8 +1,3 @@
-function ggConferenceHeader(title,conf){
-  return `<header class="gg-conf-head"><span>${title}</span>
-    <div class="results-inline-switch" role="group" aria-label="Conference">${["AFC","NFC"].map(c=>`<button type="button" data-results-conference="${c}" class="${conf===c?"active":""}" aria-pressed="${conf===c}">${c}</button>`).join("")}</div></header>`;
-}
-
 // Match the published postseason schedule first. Reseed only after all
 // Wild Card winners are known. Never advance a live leader.
 function ggNflBracket(field,conf,post,members=field){
@@ -83,26 +78,28 @@ function renderNflPlayoffs(host){
     return {week:Number(g.weekNumber),away:g.awayAbbr,home:g.homeAbbr,a,h,live,label,
       winner:final&&show&&a!==h?(a>h?g.awayAbbr:g.homeAbbr):null};
   });
-  const conf=resultsConferenceView;
+  const conferences=resultsConferenceView==="ALL"?["AFC","NFC"]:[resultsConferenceView];
   const participant=id=>{
     const name=NFL_TEAMS.find(t=>t.id===id)?.name||id;
     const seed=Math.max(field.AFC.indexOf(id),field.NFC.indexOf(id))+1;
     return `<i>${seed||""}</i>${renderTeamHelmet(id,name,"away",isFavoriteTeam("NFL",id))}<span>${esc(name.split(" ").pop())}</span>${!post.length&&data.records?.[id]?`<b>${esc(data.records[id])}</b>`:""}`;
   };
+  const checked=new Date(data.checked).toLocaleDateString("en-US",{month:"short",day:"numeric"});
+  const offsets=[...host.querySelectorAll(".gg-draw")].map(el=>el.scrollLeft);
+  host.innerHTML=conferences.map(conf=>{
   const rounds=ggNflBracket(field,conf,post,Object.fromEntries(["AFC","NFC"].map(c=>[c,Object.values(NFL_DIVISIONS[c]).flat()])));
   const bye=rounds.shift();
   rounds[0].games.unshift(...bye.games);
   rounds[0].reseed=true;
-  rounds[0].title="Wild Card";
+  rounds[0].title=conf+" Wild Card";
   delete rounds[1].note;
   rounds[2].title=conf+" title";
-  const previous=host.querySelector(".gg-draw")?.scrollLeft||0;
-  const checked=new Date(data.checked).toLocaleDateString("en-US",{month:"short",day:"numeric"});
-  host.innerHTML=`<div class="gg-bracket">${ggConferenceHeader(year+" Playoffs",conf)}
+  return `<div class="gg-bracket">
     ${ggBracketMarkup(rounds,participant,esc)}
     ${!post.length&&field[conf].length>7?ggBracketMarkup([{title:"On the bubble",games:[{sides:field[conf].slice(7).map(id=>({id}))}]}],participant,esc):""}
-    <details class="data-credits"><summary>Data Credits</summary><small>Seeds via <a href="https://www.nfl.com/standings/playoff-picture" target="_blank" rel="noopener">NFL.com</a> · Checked ${checked}</small></details></div>`;
-  const draw=host.querySelector(".gg-draw");
-  draw.scrollLeft=previous;
+    </div>`;
+  }).join("")+`    <details class="data-credits"><summary>Data Credits</summary><small>Seeds via <a href="https://www.nfl.com/standings/playoff-picture" target="_blank" rel="noopener">NFL.com</a> · Checked ${checked}</small></details>`;
+  host.querySelectorAll(".gg-draw").forEach((el,i)=>el.scrollLeft=offsets[i]||0);
+
 }
 let ggBundledSeeds={"season":2026,"checked":"2026-12-20T13:26+00:00","source":"https://www.nfl.com/standings/playoff-picture","field":{"AFC":["BUF","DEN","JAX","CIN","KC","CLE","PIT","NE","HOU","LV"],"NFC":["SF","CHI","NYG","CAR","DET","MIN","SEA","LAR","GB","WSH"]},"records":{"DEN":"10-3","JAX":"9-4","CIN":"9-4","KC":"9-4","CLE":"8-5","PIT":"8-5","NE":"7-6","HOU":"5-8","LV":"5-8","BUF":"12-2","CHI":"11-3","NYG":"7-5-1","CAR":"7-6","DET":"10-3","MIN":"10-3","SEA":"9-5","LAR":"7-6","GB":"7-6","WSH":"6-6-1","SF":"13-1"}};

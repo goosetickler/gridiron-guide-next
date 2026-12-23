@@ -23,9 +23,19 @@ function ggTodaySportCounts(all){
  shortcut.type="button";shortcut.dataset.combined="today";
  shortcut.innerHTML='<svg class="gg-league-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15h2m4 0h2"/></svg><span>Today</span>';
  menu.prepend(shortcut);
+ $("ggHome").onclick=()=>{
+   window.scrollTo({top:0,behavior:"instant"});
+   shortcut.click();
+ };
  shortcut.onclick=()=>{
    menu.hidden=true;trigger.setAttribute("aria-expanded","false");
-   if(window.ggToday)return;
+   if(window.ggToday){
+     setOpen(false);
+     if(selected!==date(new Date())){
+       selected="";filter="all";load();
+     }else buttons.all.click();
+     return;
+   }
    const url=new URL("./index.html",location.href);
    url.search="?v=mobile21b&league=today&switch=1";
    window.webkit?.messageHandlers?.sportHeader?.postMessage(document.querySelector(".preview-selectors").getBoundingClientRect().bottom);

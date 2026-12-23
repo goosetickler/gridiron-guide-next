@@ -64,7 +64,7 @@
     const weeklyFantasyRequests=new Map();
     let resultsSubview=localStorage.getItem("gridironGuide.resultsSubview.v1")==="fantasy"?"fantasy":"games";
     let resultsDivisionView=localStorage.getItem("gridironGuide.resultsDivisionView.v1")==="divisions"?"divisions":"weekly";
-    let resultsConferenceView=localStorage.getItem("gridironGuide.resultsConferenceView.v1")==="NFC"?"NFC":"AFC";
+    let resultsConferenceView="ALL";
     let divisionStandingsCache=null;
     let divisionStandingsFetchedAt=0;
     let weeklyFantasyPosition="ALL";
@@ -1726,7 +1726,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const fmt=a=>a.join("–");
 
       host.dataset.display="divisions";
-      host.innerHTML=ggConferenceHeader(getSeasonYear()+" Standings",resultsConferenceView)+`${completed===0?'<p class="division-note">No completed regular-season games available.</p>':seasonGames<200?'<p class="division-note">Partial season data — standings may be incomplete.</p>':''}`+[resultsConferenceView].map(conf=>{
+      host.innerHTML=`${completed===0?'<p class="division-note">No completed regular-season games available.</p>':seasonGames<200?'<p class="division-note">Partial season data — standings may be incomplete.</p>':''}`+(resultsConferenceView==="ALL"?["AFC","NFC"]:[resultsConferenceView]).map(conf=>{
         const divisions=groups.filter(g=>g.conference===conf);
         return `<section class="division-conference"><div class="division-grid">${divisions.map((group,index)=>`<div class="division-card"><table class="division-table"><thead><tr><th scope="col" aria-label="${escapeHtml(group.name)} teams" class="division-card-title">${escapeHtml(group.name)}</th><th scope="col">W–L–T</th><th>DIV</th></tr></thead><tbody>${group.entries.map(e=>`<tr><td><span class="division-team-cell">${renderTeamHelmet(e.id,e.name,"away")}<span class="division-team-name">${escapeHtml(e.name)}</span></span></td><td>${fmt(e.overall)}</td><td class="division-record">${fmt(e.division)}</td></tr>`).join("")}</tbody></table></div>`).join("")}</div></section>`;
       }).join("");
@@ -1742,7 +1742,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       if(sortMode==="live"){sortMode="kickoff";gamesSubview="live";}
       const remainingLocalCount=remainingConfirmedLocalGames().length;
       updatePreviewCounts();
-      const games = getDisplayGames();
+      let games = getDisplayGames();
       updateWeekRange(games);
       updateFilterCounts();
       syncDashboardNavigation();
@@ -1771,7 +1771,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         // Keep the actual toggle DOM mounted while switching between Games and
         // Top 10. Rebuilding the control on every click prevented CSS motion.
         if(!existingHeader||!existingContent||existingHeader.dataset.weekKey!==weekKey||existingContent.dataset.owner!==resultsSubview){
-          const subnav=resultsSubview==="games"?`<div class="results-inline-switch" role="group" aria-label="Results view"><button type="button" data-results-division="weekly" class="${resultsDivisionView==="weekly"?"active":""}">Weekly Games</button><button type="button" data-results-division="divisions" class="${resultsDivisionView==="divisions"?"active":""}">Divisions</button><button type="button" data-results-division="playoffs">Playoffs</button></div>`:`<div class="fantasy-view-top results-inline-switch" role="group" aria-label="Fantasy view"><button type="button" data-fantasy-mode="leaders" class="${weeklyFantasyMode==="leaders"?"active":""}" aria-pressed="${weeklyFantasyMode==="leaders"}">Leaders</button><button type="button" data-fantasy-mode="waivers" class="${weeklyFantasyMode==="waivers"?"active":""}" aria-pressed="${weeklyFantasyMode==="waivers"}">Waivers</button></div>${nativeWaiverReminderHandler()?`<button type="button" class="waiver-reminder-quick" data-waiver-reminder-quick aria-label="Enable weekly waiver reminders" aria-pressed="false" title="Weekly waiver reminders · Tuesdays at 6 PM Pacific"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button>`:''}`;
+          const subnav=resultsSubview==="games"?`<div class="results-inline-switch" role="group" aria-label="Results view"><button type="button" data-results-division="weekly" class="${resultsDivisionView==="weekly"?"active":""}">Games</button><button type="button" data-results-division="divisions" class="${resultsDivisionView==="divisions"?"active":""}">Standings</button><button type="button" data-results-division="playoffs">Playoffs</button></div><button type="button" class="weekly-scoring-pill" data-results-conference></button>`:`<div class="fantasy-view-top results-inline-switch" role="group" aria-label="Fantasy view"><button type="button" data-fantasy-mode="leaders" class="${weeklyFantasyMode==="leaders"?"active":""}" aria-pressed="${weeklyFantasyMode==="leaders"}">Leaders</button><button type="button" data-fantasy-mode="waivers" class="${weeklyFantasyMode==="waivers"?"active":""}" aria-pressed="${weeklyFantasyMode==="waivers"}">Waivers</button></div>${nativeWaiverReminderHandler()?`<button type="button" class="waiver-reminder-quick" data-waiver-reminder-quick aria-label="Enable weekly waiver reminders" aria-pressed="false" title="Weekly waiver reminders · Tuesdays at 6 PM Pacific"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button>`:''}`;
           scheduleEl.innerHTML=`<div class="results-section-header" data-week-key="${escapeHtml(weekKey)}">${subnav}</div><div class="results-content" data-owner="${resultsSubview}"></div>`;
         }
         scheduleEl.querySelectorAll("[data-results-division]").forEach(button=>{
@@ -1795,7 +1795,13 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         }
         if(resultsSubview==="games"){
           resultsContentEl.dataset.display=resultsDivisionView;
-          // Conference filters live inside the first division card header.
+          const cycle=scheduleEl.querySelector("[data-results-conference]");
+          cycle.textContent=resultsConferenceView+" ↻";
+          cycle.setAttribute("aria-label","Conference: "+resultsConferenceView+". Change conference");
+          if(resultsDivisionView==="weekly"&&resultsConferenceView!=="ALL"){
+            const ids=Object.values(NFL_DIVISIONS[resultsConferenceView]).flat();
+            games=games.filter(g=>ids.includes(g.awayAbbr)||ids.includes(g.homeAbbr));
+          }
           scheduleEl.querySelector(":scope > .results-division-toggle")?.remove();
           syncResultsNavMenu();
           if(resultsDivisionView==="playoffs"){
@@ -2664,11 +2670,9 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const conferenceButton=event.target.closest("[data-results-conference]");
       if(conferenceButton){
         if(sortMode!=="final"||resultsSubview!=="games")return;
-        resultsConferenceView=conferenceButton.dataset.resultsConference==="NFC"?"NFC":"AFC";
-        localStorage.setItem("gridironGuide.resultsConferenceView.v1",resultsConferenceView);
-        if(resultsDivisionView==="playoffs")renderNflPlayoffs(conferenceButton.closest(".results-content"));
-        else renderDivisionStandings();
-        scheduleEl.querySelector('.gg-conf-head [data-results-conference="'+resultsConferenceView+'"]')?.focus({preventScroll:true});
+        resultsConferenceView={ALL:"AFC",AFC:"NFC",NFC:"ALL"}[resultsConferenceView];
+        renderSchedule();
+        resetPageScrollForNavigation();
         return;
       }
       const divisionButton=event.target.closest("[data-results-division]");
