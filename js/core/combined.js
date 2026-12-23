@@ -37,7 +37,7 @@ function ggTodaySportCounts(all){
      return;
    }
    const url=new URL("./index.html",location.href);
-   url.search="?v=mobile22h&league=today&switch=1";
+   url.search="?v=mobile22i&league=today&switch=1";
    window.webkit?.messageHandlers?.sportHeader?.postMessage(document.querySelector(".preview-selectors").getBoundingClientRect().bottom);
    location.href=url.href;
  };
@@ -45,7 +45,7 @@ function ggTodaySportCounts(all){
  const query=new URLSearchParams(location.search);
  // Keep direct links intact. An internal switch selects this document only.
  if(query.get("switch")==="1"&&!query.has("ggOpen")){
-   try{history.replaceState(history.state,"","?v=mobile22h")}catch{}
+   try{history.replaceState(history.state,"","?v=mobile22i")}catch{}
  }
  if(!window.ggToday){
    if(query.get("league")==="nfl"&&query.has("ggOpen")){
