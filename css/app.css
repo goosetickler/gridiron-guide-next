@@ -2240,13 +2240,13 @@
 }
 #schedule > .results-section-header .fantasy-view-top{flex:1;min-width:0}
 .results-section-header .waiver-reminder-quick{
-  display:inline-flex;flex:0 0 44px;width:44px;height:44px;align-items:center;justify-content:center;
+  display:inline-flex;flex:0 0 40px;width:40px;height:40px;align-items:center;justify-content:center;
   border:1px solid rgba(165,188,219,.3);border-radius:999px;
   color:#aab7cb;background:rgba(255,255,255,.055);padding:6px;
   cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
 
-.results-section-header .waiver-reminder-quick svg{display:block;width:20px;height:20px;}
+.results-section-header .waiver-reminder-quick svg{display:block;width:18px;height:18px;}
 .results-section-header .waiver-reminder-quick.is-on{
   color:var(--green);background:var(--gg-selected-fill);border-color:var(--gg-selected-stroke);
   box-shadow:0 0 7px rgba(98,228,182,.13);
@@ -2393,7 +2393,7 @@
 #weeklyFantasy > .fantasy-view-top.results-inline-switch button.squish-pop{animation:weekly-squish-pop 370ms cubic-bezier(.2,1,.35,1) both}
 @media(prefers-reduced-motion:reduce){#weeklyFantasy > .fantasy-view-top.results-inline-switch button:active{transform:none}#weeklyFantasy > .fantasy-view-top.results-inline-switch button.squish-pop{animation:none}}
 #schedule > .results-section-header .fantasy-view-top.results-inline-switch{width:100%;margin:0!important;box-sizing:border-box}
-#schedule > .results-section-header .fantasy-view-top.results-inline-switch button{padding:10px 8px;font-size:.76rem}
+#schedule > .results-section-header .fantasy-view-top.results-inline-switch button{padding:0 8px;height:30px;font-size:clamp(10px,2.9vw,12px);font-weight:800}
 
 
 /* Persistent compact week control shares the existing title row, without restoring the week rail. */
@@ -3021,17 +3021,17 @@ body.gg-soccer-mode .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);h
 .gg-toolbar{display:contents}
 #ggHome{display:none}
 @media(max-width:740px){
- .app-header .gg-toolbar{display:grid;grid-template-columns:58px minmax(0,1fr) 44px;gap:10px;align-items:center;padding-block:5px;margin-bottom:10px}
+ .app-header .gg-toolbar{display:grid;grid-template-columns:58px minmax(0,1fr) 34px;gap:8px;align-items:center;padding-block:5px;margin-bottom:10px}
  .gg-toolbar .title-row,.gg-toolbar .header-actions{display:contents!important}
  #ggHome svg{width:58px;height:auto}
  .gg-toolbar #settingsBtn .settings-icon{width:26px;height:26px;flex:none}
  .gg-toolbar .brand{display:none!important}
- .gg-toolbar #settingsBtn{grid-area:1/3;background:none;border:none;box-shadow:none;width:44px;height:44px}
+ .gg-toolbar #settingsBtn{grid-area:1/3;justify-self:start;margin-left:-10px;background:none;border:none;box-shadow:none;width:44px;height:44px}
  #ggHome{display:grid;place-items:center;padding:0;width:58px;height:44px;background:none;border:0;overflow:hidden}
  body .app-header .gg-toolbar #previewWeek #previewWeekLabel{white-space:nowrap;font-size:clamp(10px,3.3vw,14px)!important;max-width:none!important;width:auto!important}
  body:not(.combined-mode) .gg-toolbar #previewWeek,body .gg-toolbar [aria-controls="todayDays"]{display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
  body .gg-toolbar #previewSport>span:first-child{font-size:clamp(11px,3.6vw,15px)!important}
- .app-header .gg-toolbar .preview-selectors{grid-area:1/2;gap:10px;margin:0!important;min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ .app-header .gg-toolbar .preview-selectors{grid-area:1/2;gap:8px;margin:0!important;min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
  .gg-toolbar .preview-date-wrap{min-width:0}
  .app-header .gg-toolbar .preview-selectors .selector-trigger{height:44px!important;padding-inline:2px!important;font-size:clamp(11px,3.4vw,14px)!important;gap:3px!important}
  body .app-header .gg-toolbar :is(#previewSportMenu,#previewWeekMenu,#todayDays){min-width:min(190px,60vw)!important}
