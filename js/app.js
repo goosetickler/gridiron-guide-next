@@ -1796,8 +1796,9 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         if(resultsSubview==="games"){
           resultsContentEl.dataset.display=resultsDivisionView;
           const cycle=scheduleEl.querySelector("[data-results-conference]");
-          cycle.textContent=resultsConferenceView+" ↻";
-          cycle.setAttribute("aria-label","Conference: "+resultsConferenceView+". Change conference");
+          const conferenceLabel=resultsConferenceView==="ALL"?"All":resultsConferenceView;
+          cycle.textContent=conferenceLabel+" ↻";
+          cycle.setAttribute("aria-label","Conference: "+conferenceLabel+". Change conference");
           if(resultsDivisionView==="weekly"&&resultsConferenceView!=="ALL"){
             const ids=Object.values(NFL_DIVISIONS[resultsConferenceView]).flat();
             games=games.filter(g=>ids.includes(g.awayAbbr)||ids.includes(g.homeAbbr));

@@ -68,15 +68,15 @@
 }
 .gg-media-backdrop{
   position:absolute;inset:0 -64px -64px;z-index:-1;pointer-events:none;
-  -webkit-mask-image:linear-gradient(var(--fade-direction),transparent,#000 12px);
-  mask-image:linear-gradient(var(--fade-direction),transparent,#000 12px);
+  -webkit-mask-image:linear-gradient(var(--fade-direction),transparent,#000 5px);
+  mask-image:linear-gradient(var(--fade-direction),transparent,#000 5px);
 }
 .gg-media-backdrop::before{
   content:"";position:absolute;inset:0 56px 56px;
   border-radius:18px 18px 22px 22px;
-  background:linear-gradient(155deg,rgba(83,183,255,.035),transparent 65%),
-    linear-gradient(155deg,#151f33,#080c16);
-  box-shadow:0 var(--shadow-offset) 12px #000a,0 var(--shadow-offset) 30px 4px #0007;
+  background:#263343;
+  border:1px solid #98a8ba;
+  box-shadow:0 var(--shadow-offset) 12px 3px #000c,0 var(--shadow-offset) 28px 6px #0008;
 }
 .gg-media-frame[data-opens-up]{
   --shadow-offset:-3px;

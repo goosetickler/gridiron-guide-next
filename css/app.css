@@ -3048,6 +3048,8 @@ body:not(.combined-mode,.gg-soccer-mode,.gg-nba-mode,.gg-f1-mode) .app-header .p
  grid-template-columns:1fr 1fr 1.1fr 1.36fr 1.17fr;
 }
 .app-header .preview-filters [data-dashboard]{font-size:clamp(10px,3.15vw,13px)}
+#schedule .results-section-header .results-inline-switch:has([data-results-division=playoffs]){height:40px;box-sizing:border-box}
+#schedule .results-section-header .results-inline-switch:has([data-results-division=playoffs]) button{padding-block:0}
 #schedule .results-section-header .results-inline-switch:has([data-results-division=playoffs]) button,
 #schedule .results-section-header [data-results-conference]{font-size:clamp(10px,2.9vw,12px);font-weight:800}
 
