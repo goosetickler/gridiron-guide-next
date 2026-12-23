@@ -1323,7 +1323,7 @@
 
     /* Compact follow control: bell left of kickoff; right edge reserved for verified LOCAL. */
     .game-top .time{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-    .follow-icon-button{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 30px;padding:5px;border:1px solid rgba(145,164,197,.32);border-radius:50%;background:rgba(145,164,197,.08);color:#a9b8d1;cursor:pointer;touch-action:manipulation}
+    .follow-icon-button{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 30px;padding:5px;border:1px solid rgba(145,164,197,.21);border-radius:50%;background:rgba(145,164,197,.04);color:#91a3be;cursor:pointer;touch-action:manipulation}
     .follow-icon-button svg{width:17px;height:17px;display:block}
     .follow-icon-button.following{color:#b8ffdc;border-color:rgba(98,228,182,.48);background:rgba(98,228,182,.12)}
     .follow-icon-button:focus-visible{outline:3px solid rgba(83,183,255,.55);outline-offset:2px}
@@ -2705,7 +2705,7 @@ body{width:100%;max-width:100%;box-sizing:border-box;overflow-x:clip!important}
 .app-header .dashboard-panel,.app-header .dashboard-panel:has(.week-disclosure[aria-expanded="true"]){padding-bottom:6px!important;cursor:pointer}
 .dashboard-panel .week-disclosure,.game-card .fantasy-block > summary{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);pointer-events:none}
 .game-card:has(> .fantasy-block){padding-bottom:12px!important}
-#schedule{--gg-card-gap:12px}
+:root{--gg-card-gap:12px}
 #schedule :is(.games-content,.results-content){display:grid;gap:var(--gg-card-gap)!important}
 #schedule :is(.games-content,.results-content) > :is(.day-group,.completed-results-group){margin:0!important}
 #schedule :is(.games-content,.results-content) .games{gap:var(--gg-card-gap)!important}
@@ -3071,14 +3071,14 @@ body .gg-toolbar #previewSport>span:first-child>.gg-league-icon{
    display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;
    align-self:stretch;min-width:0;gap:2px;padding:0;
  }
- & .team-row .team-stack{order:-1;flex:none;width:36px;height:32px}
+ & .team-row .team-stack{order:-1;flex:none;width:36px;height:32px;justify-content:center;transform:scale(1.15);margin-block:2px}
  & .team-stack :is(img,svg){max-height:32px;object-fit:contain}
  & .team-row .team-identity{width:100%;align-items:center;gap:2px}
  & .team-row .team-identity :is(.team-name,.gg-cfb-team-label){
    text-align:center;align-items:center;justify-content:center;padding-inline:0;
  }
  & .team-row .team-name-fit{font-size:min(.84rem,calc(100cqi / var(--gg-name-width)))}
- & .team-row .possession{top:16px;left:calc(50% + 22px);right:auto}
+ & .team-row .possession{top:18px;left:calc(50% + 25px);right:auto}
  & > .media-actions,& > .gg-nba-media-pair{margin-top:0}
 }
 

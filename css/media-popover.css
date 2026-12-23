@@ -284,5 +284,3 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
 #gg-media-menu .gg-choice .media-icon{display:none!important}
 #gg-media-menu .gg-choice:is(:hover,:active){filter:brightness(.9)}
 #gg-media-menu .gg-choice:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:inset 0 0 0 5px #102238}
-
-#gg-media-menu.gg-watch .media-network-pill::before{filter:saturate(.72) brightness(.94)}

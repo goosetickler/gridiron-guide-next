@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./gg-192.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png" />
-  <link rel="stylesheet" href="./css/app.css?v=56" />
+  <link rel="stylesheet" href="./css/app.css?v=58" />
 
 
 
@@ -82,7 +82,7 @@ body #previewSportMenu button.active::after,body #previewWeekMenu button.active:
 <style>
 html:has(#schedule .game-card):not(:has(#schedule :is(.gg-leader-toggle[aria-expanded="true"],details[open]))){
   scroll-snap-type:y proximity;
-  scroll-padding-top:calc(var(--gg-snap-header, var(--header-height, 0px)) + 3px);
+  scroll-padding-top:calc(var(--gg-snap-header, var(--header-height, 0px)) + var(--gg-card-gap));
 }
 #schedule .game-card{scroll-snap-align:start}
 #schedule:has(.gg-leader-toggle[aria-expanded="true"],details[open])::after{content:"";display:block;height:calc(88px + env(safe-area-inset-bottom,0px));grid-column:1/-1}
@@ -135,7 +135,7 @@ body #previewWeekMenu button[aria-current="date"]:not(.active)::before {
   border-color:rgba(98,228,182,.48);
   box-shadow:none;
 }
-</style><link rel="stylesheet" href="./css/media-popover.css?v=24">
+</style><link rel="stylesheet" href="./css/media-popover.css?v=25">
 <link rel="stylesheet" href="./css/combined.css?v=17">
 <link rel="stylesheet" href="./css/bracket.css?v=7"></head>
 <body class="provider-chip-refresh">
