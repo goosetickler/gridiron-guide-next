@@ -3038,7 +3038,7 @@ body.gg-soccer-mode .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);h
  .gg-toolbar :is(#previewWeekMenu,#todayDays){right:0!important;left:auto!important}
 }
 #schedule>.results-section-header:has([data-results-conference]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
-#schedule [data-results-conference]{width:68px;height:40px;padding:0;font-size:12px}
+#schedule [data-results-conference]{background:var(--gg-nav-surface);width:68px;height:40px;padding:0;font-size:12px}
 #schedule .results-inline-switch [data-results-division]{flex:1}
 #schedule .results-inline-switch [data-results-division=divisions]{flex:1.32}
 .gg-bracket+.gg-bracket{margin-top:20px}
