@@ -72,10 +72,10 @@
   mask-image:linear-gradient(var(--fade-direction),transparent,#000 5px);
 }
 .gg-media-backdrop::before{
-  content:"";position:absolute;inset:0 56px 56px;
+  content:"";position:absolute;inset:0 56px 64px;
   border-radius:18px 18px 22px 22px;
-  background:#263343;
-  border:1px solid #98a8ba;
+  background:#101827;
+  border:1px solid #68798e;
   box-shadow:0 var(--shadow-offset) 12px 3px #000c,0 var(--shadow-offset) 28px 6px #0008;
 }
 .gg-media-frame[data-opens-up]{
@@ -83,9 +83,9 @@
   --fade-direction:to top;
 }
 .gg-media-frame[data-opens-up] .gg-media-backdrop{inset:-64px -64px 0}
-.gg-media-frame[data-opens-up] .gg-media-backdrop::before{inset:56px 56px 0;border-radius:22px 22px 18px 18px}
+.gg-media-frame[data-opens-up] .gg-media-backdrop::before{inset:64px 56px 0;border-radius:22px 22px 18px 18px}
 #gg-media-menu{
-  box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;border:0;border-radius:14px;
+  box-sizing:border-box;padding-block:8px;overflow-y:auto;overscroll-behavior:contain;border:0;border-radius:14px;
 }
 #gg-media-menu .gg-choice {
   width:100%;padding-right:28px!important;min-height:46px;color:#deecfb;background:transparent;
