@@ -137,7 +137,13 @@ body #previewWeekMenu button[aria-current="date"]:not(.active)::before {
 }
 </style><link rel="stylesheet" href="./css/media-popover.css?v=25">
 <link rel="stylesheet" href="./css/combined.css?v=18">
-<link rel="stylesheet" href="./css/bracket.css?v=7"></head>
+<link rel="stylesheet" href="./css/bracket.css?v=7"><style>
+#previewWeekMenu .nfl-round{display:block;line-height:1.12;white-space:normal;text-align:left}
+#previewWeekMenu .nfl-round small{display:block;font-size:.68rem;font-weight:650;color:inherit;opacity:.8}
+body #previewWeekMenu button.special-round{height:auto!important;max-height:none!important;min-height:44px!important;padding-block:6px!important}
+body #previewWeekMenu button.special-round[data-nav-week="3:3"]{min-height:54px!important}
+</style>
+</head>
 <body class="provider-chip-refresh">
   <script src="./js/core/sports-cache.js?v=1"></script>
   <script src="./js/core/score-motion.js?v=1"></script>
@@ -439,7 +445,7 @@ function ggDateRange(start,end){
   const suffix=n>=11&&n<=13?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th");
   return first+"–"+n+suffix;
 }
-window.ggToday=(new URLSearchParams(location.search).get("league")||"today")==="today";window.ggSelectedLeague=["mls","epl","nba","f1","nhl","cfb","mma","tennis"].includes(new URLSearchParams(location.search).get("league"))?new URLSearchParams(location.search).get("league"):"nfl";if(window.ggSelectedLeague==="nfl"){document.write("  <script src=\"./js/core/schedule.js\"><\/script>\n  <script src=\"./js/sports/nfl/media.js?v=2\"><\/script>\n  <script src=\"./js/sports/nfl/standings.js\"><\/script>\n  <script src=\"./js/sports/nfl/fantasy.js\"><\/script>\n  <script src=\"./js/sports/nfl/waivers.js\"><\/script>\n  <script src=\"./js/sports/nfl/adapter.js?v=24\"><\/script>\n  <script src=\"./js/sports/nfl/bracket.js?v=6\"><\/script>\n  <script src=\"./js/app.js?v=60\"><\/script>\n")}</script><script src="./js/sports/soccer/adapter.js?v=36"></script>
+window.ggToday=(new URLSearchParams(location.search).get("league")||"today")==="today";window.ggSelectedLeague=["mls","epl","nba","f1","nhl","cfb","mma","tennis"].includes(new URLSearchParams(location.search).get("league"))?new URLSearchParams(location.search).get("league"):"nfl";if(window.ggSelectedLeague==="nfl"){document.write("  <script src=\"./js/core/schedule.js?v=2\"><\/script>\n  <script src=\"./js/sports/nfl/media.js?v=2\"><\/script>\n  <script src=\"./js/sports/nfl/standings.js\"><\/script>\n  <script src=\"./js/sports/nfl/fantasy.js\"><\/script>\n  <script src=\"./js/sports/nfl/waivers.js\"><\/script>\n  <script src=\"./js/sports/nfl/adapter.js?v=24\"><\/script>\n  <script src=\"./js/sports/nfl/bracket.js?v=6\"><\/script>\n  <script src=\"./js/app.js?v=61\"><\/script>\n")}</script><script src="./js/sports/soccer/adapter.js?v=36"></script>
 <script src="./js/sports/nba/media.js?v=28"></script><script src="./js/sports/nba/radio.js?v=3"></script><script src="./js/sports/f1/results.js?v=3"></script><script src="./js/core/team-media.js?v=8"></script><script src="./js/core/game-leaders.js?v=6"></script>
 <script src="./js/core/event-sports.js?v=9"></script><script src="./js/core/global-favorites.js?v=4"></script><script>// Use identical controls and expansions for individual leagues and Today.
 function ggCardContext(league,state){

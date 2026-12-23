@@ -3194,33 +3194,28 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       if(!selectedScheduleWeek||!scheduleWeeks.some(w=>w.key===selectedScheduleWeek))selectedScheduleWeek=((window.ggWeekSelection?.explicit()?scheduleWeeks.find(w=>w.min&&ggDiscovery.monday(ggDiscovery.key(w.min))===ggWeekSelection.get()):null)||findCurrentScheduleWeek()||scheduleWeeks[0])?.key;
     }
     function findCurrentScheduleWeek(now=Date.now()){return ggNflCurrentWeek(scheduleWeeks,allGames,now);}
-    function postseasonInfo(w){if(w.type!==3)return null;return({1:{label:"WILD CARD",tag:"PLAYOFFS",cls:"postseason"},2:{label:"DIV RD",tag:"PLAYOFFS",cls:"postseason"},3:{label:"CONF CHAMP",tag:"FINAL FOUR",cls:"championship"},4:{label:"PRO BOWL",tag:"ALL-STAR",cls:"postseason"},5:{label:"SUPER BOWL",tag:"CHAMPIONSHIP",cls:"superbowl"}})[w.week]||null}
-    function weekLabel(w){const p=postseasonInfo(w);return p?p.label:w.type===1?`PRE ${w.week}`:`WEEK ${w.week}`}
-    function weekClass(w){return postseasonInfo(w)?.cls||""}
-    function weekMetaTag(w){const p=postseasonInfo(w);return p?p.tag:(w.type===2&&w.week===1?"KICKOFF":"")}
-    function isKickoffWeek(w){return w.type===2&&w.week===1}
-    function weekDateRange(w){return w.min&&w.max?ggDateRange(w.min,w.max):""}
-    const SPECIAL_WEEK_META={
-      "wild-card":{tag:"PLAYOFFS",label:"WILD CARD",dates:"JAN 16 - 18"},
-      "divisional":{tag:"PLAYOFFS",label:"DIV RD",dates:"JAN 23 - 24"},
-      "conference":{tag:"FINAL FOUR",label:"CONF CHAMP",dates:"JAN 31"},
-      "pro-bowl":{tag:"ALL-STAR",label:"PRO BOWL",dates:"FEB 7"},
-      "super-bowl":{tag:"CHAMPIONSHIP",label:"SUPER BOWL",dates:"FEB 14"}
+    const NFL_ROUNDS_2026 = {
+      1:{key:"wild-card",label:"Wild Card",dates:"Jan 16–18th",tag:"PLAYOFFS",cls:"postseason"},
+      2:{key:"divisional",label:"Divisional",dates:"Jan 23–24th",tag:"PLAYOFFS",cls:"postseason"},
+      3:{key:"conference",label:"Conference Championships",dates:"Jan 31",tag:"FINAL FOUR",cls:"championship"},
+      5:{key:"super-bowl",label:"Super Bowl",dates:"Feb 14",tag:"CHAMPIONSHIP",cls:"superbowl"}
     };
-    function specialWeekMetaFor(w){
-      if(!w || w.type!==3)return null;
-      const map={
-        1:{key:"wild-card",...SPECIAL_WEEK_META["wild-card"]},
-        2:{key:"divisional",...SPECIAL_WEEK_META.divisional},
-        3:{key:"conference",...SPECIAL_WEEK_META.conference},
-        4:{key:"pro-bowl",...SPECIAL_WEEK_META["pro-bowl"]},
-        5:{key:"super-bowl",...SPECIAL_WEEK_META["super-bowl"]}
-      };
-      return map[w.week]||null;
+    function specialWeekMetaFor(w){return w?.type===3 ? NFL_ROUNDS_2026[w.week] : null}
+    function weekLabel(w){return specialWeekMetaFor(w)?.label || (w.type===1?`Pre ${w.week}`:`Week ${w.week}`)}
+    function weekClass(w){return specialWeekMetaFor(w)?.cls||""}
+    function weekMetaTag(w){return specialWeekMetaFor(w)?.tag||(isKickoffWeek(w)?"KICKOFF":"")}
+    function isKickoffWeek(w){return w.type===2&&w.week===1}
+    function weekDateRange(w){
+      // Late-season feeds can contain only the first kickoff or none at all.
+      if(w.key==="2:17")return "Dec 31 – Jan 4";
+      if(w.key==="2:18")return "Jan 9–10th";
+      return specialWeekMetaFor(w)?.dates || (w.min&&w.max?ggDateRange(w.min,w.max):"");
     }
-
-    function nflWeekSelectorLabel(w){
-      return w ? weekDateRange(w)||specialWeekMetaFor(w)?.dates||weekLabel(w) : "Dates";
+    function nflWeekSelectorLabel(w){return w ? weekDateRange(w)||weekLabel(w) : "Dates"}
+    function nflWeekMenuLabel(w){
+      const round=specialWeekMetaFor(w);
+      if(!round)return escapeHtml(nflWeekSelectorLabel(w));
+      return `<span class="nfl-round">${escapeHtml(round.label)}<small>${round.dates}</small></span>`;
     }
 
     let weekMarkupSignature="";
@@ -3338,9 +3333,9 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       if(!label)return;
       const selected=scheduleWeeks.find(w=>w.key===selectedScheduleWeek);
       label.textContent=selected?weekLabel(selected):"WEEK --";
-      document.getElementById("headerWeekBtn")?.setAttribute("aria-label",selected?`Choose schedule week, ${weekLabel(selected)}, ${weekDateRange(selected)||specialWeekMetaFor(selected)?.dates||""}`:"Choose schedule week");
+      document.getElementById("headerWeekBtn")?.setAttribute("aria-label",selected?`Choose schedule week, ${weekLabel(selected)}, ${weekDateRange(selected)}`:"Choose schedule week");
       const dates=document.getElementById("headerWeekDates");
-      if(dates)dates.textContent=selected?(weekDateRange(selected)||specialWeekMetaFor(selected)?.dates||""):"";
+      if(dates)dates.textContent=selected?(weekDateRange(selected)):"";
     }
     function openDashboardPicker(kind){
       const menu=document.querySelector(`[data-${kind}-nav-menu]`);
@@ -3351,7 +3346,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         buildScheduleWeeks();
         const orderedWeeks=[...scheduleWeeks];
         const currentWeekKey = findCurrentScheduleWeek()?.key;
-        menu.innerHTML=orderedWeeks.map(w=>`<button type="button" data-nav-week="${escapeHtml(w.key)}"${w.min?` data-count-week="${ggDiscovery.monday(ggDiscovery.key(w.min))}"`:""}${w.key===currentWeekKey?' aria-current="date"':''} class="${w.key===selectedScheduleWeek?"active":""}">${escapeHtml(nflWeekSelectorLabel(w))}</button>`).join("");
+        menu.innerHTML=orderedWeeks.map(w=>`<button type="button" data-nav-week="${escapeHtml(w.key)}"${w.min?` data-count-week="${ggDiscovery.monday(ggDiscovery.key(w.min))}"`:""}${w.key===currentWeekKey?' aria-current="date"':''} class="${specialWeekMetaFor(w)?"special-round ":""}${w.key===selectedScheduleWeek?"active":""}">${nflWeekMenuLabel(w)}</button>`).join("");
         const selected=menu.querySelector(".active");
         if(selected)requestAnimationFrame(()=>{menu.scrollTop=Math.max(0,selected.offsetTop-8);});
       }

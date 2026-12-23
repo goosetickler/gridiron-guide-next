@@ -15,7 +15,8 @@
       games.forEach(g=>{const k=ggNflWeekKey(g);if(k){if(!groups.has(k))groups.set(k,[]);groups.get(k).push(g)}});
       [1,2,3].forEach(w=>groups.has(`1:${w}`)||groups.set(`1:${w}`,[]));
       for(let w=1;w<=18;w++)groups.has(`2:${w}`)||groups.set(`2:${w}`,[]);
-      [1,2,3,4,5].forEach(w=>groups.has(`3:${w}`)||groups.set(`3:${w}`,[]));
+      // The 2026 calendar has no Pro Bowl game. Keep the Super Bowl at ESPN week 5.
+      [1,2,3,5].forEach(w=>groups.has(`3:${w}`)||groups.set(`3:${w}`,[]));
       return [...groups].sort((a,b)=>{const A=a[0].split(":").map(Number),B=b[0].split(":").map(Number);return A[0]*100+A[1]-B[0]*100-B[1]}).map(([key,games])=>{const [type,week]=key.split(":").map(Number),ds=games.map(g=>new Date(g.dateTime));return{key,type,week,hasGames:!!games.length,min:ds.length?new Date(Math.min(...ds)):null,max:ds.length?new Date(Math.max(...ds)):null}});
     }
     function ggNflCurrentWeek(scheduleWeeks,allGames,now=Date.now()){
