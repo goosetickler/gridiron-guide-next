@@ -13,6 +13,14 @@ function ggTeamNameWidth(name){
   return best+.32;
 }
 window.ggTeamCard=Object.freeze({
+  // Stable per matchup so score refreshes don't reshuffle the pulse timing.
+  liveTiming(game){
+    const key = [game.id, game.awayAbbr, game.homeAbbr].join(":");
+    let seed = 2166136261;
+    for (const ch of key) seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619);
+    const period = 1400 + (seed >>> 16) % 201;
+    return `--live-period:${period}ms;--live-offset:-${(seed & 65535) % period}ms`;
+  },
   kickoff(label){
     // Only emphasize a scheduled clock time. Leave TBD and date ranges intact.
     return label.replace(/^([A-Z]{3}) (\d{1,2}:\d{2}[^<]*)$/, '<span class="kickoff-time"><span>$1</span> $2</span>');

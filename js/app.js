@@ -2001,7 +2001,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         : "";
       const statusBadge=isResultsFinal
         ? (isOvertimeFinal ? `<span class="badge final" aria-label="Final after overtime">OT</span>` : "")
-        : ((isLive||isFinal) ? `<span class="badge ${statusClass}" data-game-field="status">${displayStatus(game.status)}</span>` : "");
+        : ((isLive||isFinal) ? `<span class="badge ${statusClass}" data-game-field="status" style="${isLive ? ggTeamCard.liveTiming(game) : ''}">${displayStatus(game.status)}</span>` : "");
       // A completed Results card does not need a blank header above the score.
       const showCardHeader=!isResultsFinal || Boolean(localBadge || statusBadge);
       const actionRow = isFinal ? "" : renderMediaActions(game,providerKeys,providerKey);

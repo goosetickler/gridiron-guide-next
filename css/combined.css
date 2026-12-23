@@ -118,7 +118,6 @@ html:has(body.combined-mode),body.combined-mode{
 }
 
 /* Keep scroll surfaces static, including the first frame of each swipe. */
-.combined-mode .badge.live{animation:none}
 body.combined-mode::before{display:none}
 .combined-mode #schedule .game-card{
   box-shadow:inset 0 1px 0 rgba(180,213,248,.085);

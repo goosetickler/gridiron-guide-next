@@ -532,7 +532,8 @@
     .badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
     .badge{border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.07);padding:5px 8px;font-size:.66rem;line-height:1;letter-spacing:.05em;font-weight:1000;color:var(--muted);text-transform:uppercase}
     .badge.network{background:var(--gold);border-color:transparent;color:#111827}
-    .badge.live{scale:.8;transform-origin:right center;background:var(--red);border-color:transparent;color:white;animation:pulse 1.15s ease-in-out infinite}
+    .badge.live{scale:.8;transform-origin:right center;background:var(--red);border-color:transparent;color:white;animation:pulse var(--live-period,1.5s) ease-in-out var(--live-offset,0s) infinite}
+    @media (prefers-reduced-motion:reduce){.badge.live{animation:none}}
     
     .badge.national-confirmed{background:rgba(105,165,255,.13);border-color:rgba(105,165,255,.42);color:#b9d5ff;white-space:nowrap}
     .badge.local-confirmed{background:rgba(98,228,182,.13);border-color:rgba(98,228,182,.42);color:#b8ffdc;white-space:nowrap}
