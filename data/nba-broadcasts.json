@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T17:55:59.096Z",
+  "generatedAt": "2026-12-24T17:48:18.882Z",
   "games": [
     {
       "id": "401909452",
@@ -1736,6 +1736,7 @@
       ],
       "sources": [
         "ESPN scoreboard",
+        "ESPN summary",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1750,6 +1751,7 @@
       ],
       "sources": [
         "ESPN scoreboard",
+        "ESPN summary",
         "ESPN scoreboard/summary"
       ]
     },
@@ -1764,7 +1766,8 @@
       ],
       "sources": [
         "https://www.nba.com/gamenotes/warriors.pdf",
-        "ESPN scoreboard"
+        "ESPN scoreboard",
+        "ESPN summary"
       ]
     },
     {
@@ -2651,11 +2654,112 @@
       "sources": [
         "ESPN scoreboard"
       ]
+    },
+    {
+      "id": "401910251",
+      "dateTime": "2027-01-03T22:00Z",
+      "home": "DEN",
+      "away": "DET",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910252",
+      "dateTime": "2027-01-03T22:30Z",
+      "home": "MIL",
+      "away": "CHA",
+      "broadcasts": [
+        "MyMi",
+        "Bucks App"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910253",
+      "dateTime": "2027-01-03T23:00Z",
+      "home": "ORL",
+      "away": "MEM",
+      "broadcasts": [
+        "DAZN MEM"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910254",
+      "dateTime": "2027-01-04T00:00Z",
+      "home": "TOR",
+      "away": "LAL",
+      "broadcasts": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ],
+      "scheduleSource": "https://www.scotiabankarena.com/events/team/toronto-raptors"
+    },
+    {
+      "id": "401910255",
+      "dateTime": "2027-01-04T00:00Z",
+      "home": "WSH",
+      "away": "LAC",
+      "broadcasts": [
+        "ClipperVision",
+        "MNMT"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910256",
+      "dateTime": "2027-01-04T00:00Z",
+      "home": "HOU",
+      "away": "CLE",
+      "broadcasts": [
+        "DAZN CLE"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910257",
+      "dateTime": "2027-01-04T00:00Z",
+      "home": "MIN",
+      "away": "SA",
+      "broadcasts": [
+        "NBA TV",
+        "DAZN MIN",
+        "DAZN SAS"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910258",
+      "dateTime": "2027-01-04T01:00Z",
+      "home": "OKC",
+      "away": "SAC",
+      "broadcasts": [
+        "KSBI",
+        "Thunder App"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
     }
   ],
   "coverage": {
-    "total": 97,
-    "confirmed": 96,
-    "percent": 99
+    "total": 95,
+    "confirmed": 93,
+    "percent": 98
   }
 }
