@@ -1,7 +1,7 @@
 {
   "version": 1,
   "season": 2026,
-  "updatedAt": "2026-12-24T00:27:25.304Z",
+  "updatedAt": "2026-12-24T20:39:42.457Z",
   "source": "https://thesportsmaps.com/nfl/",
   "weeks": {
     "8": {
@@ -13157,7 +13157,7 @@
             "source": "https://thesportsmaps.com/nfl/"
           },
           "FOX:EARLY": {
-            "game": "CAR@PIT",
+            "game": "LAC@MIA",
             "station": "",
             "source": "https://thesportsmaps.com/nfl/"
           }
@@ -13904,8 +13904,8 @@
             "station": "",
             "source": "https://thesportsmaps.com/nfl/"
           },
-          "FOX:LATE": {
-            "game": "TEN@LV",
+          "FOX:EARLY": {
+            "game": "CAR@PIT",
             "station": "",
             "source": "https://thesportsmaps.com/nfl/"
           }
@@ -16106,6 +16106,6 @@
       }
     }
   },
-  "checkedAt": "2026-12-24T00:27:25.304Z",
+  "checkedAt": "2026-12-24T20:39:42.457Z",
   "automation": "imported 630 structured assignments"
 }
