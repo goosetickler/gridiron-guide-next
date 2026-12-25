@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "checked": "2026-12-24T17:48+00:00",
+  "checked": "2026-12-25T17:49+00:00",
   "source": "https://www.nfl.com/standings/playoff-picture",
   "field": {
     "AFC": [
@@ -29,7 +29,7 @@
     ]
   },
   "records": {
-    "HOU": "5-9",
+    "HOU": "6-9",
     "LV": "5-9",
     "DEN": "11-3",
     "CIN": "9-5",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-24T17:48:18.882Z",
+  "generatedAt": "2026-12-25T17:49:33.823Z",
   "games": [
     {
       "id": "401909452",
@@ -2755,11 +2755,88 @@
       "sources": [
         "ESPN scoreboard"
       ]
+    },
+    {
+      "id": "401910259",
+      "dateTime": "2027-01-05T00:00Z",
+      "home": "IND",
+      "away": "CHI",
+      "broadcasts": [
+        "NBCSN"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910260",
+      "dateTime": "2027-01-05T00:00Z",
+      "home": "PHI",
+      "away": "ATL",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910261",
+      "dateTime": "2027-01-05T01:00Z",
+      "home": "NO",
+      "away": "DAL",
+      "broadcasts": [
+        "GCSEN",
+        "Pelicans.com",
+        "KFAA-TV",
+        "MavsTV"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910262",
+      "dateTime": "2027-01-05T02:00Z",
+      "home": "PHX",
+      "away": "BOS",
+      "broadcasts": [
+        "Suns Live",
+        "Arizona's Family 3TV"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910263",
+      "dateTime": "2027-01-05T02:00Z",
+      "home": "UTAH",
+      "away": "BKN",
+      "broadcasts": [
+        "DAZN (YES)",
+        "KJZZ-TV",
+        "Jazz+"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910264",
+      "dateTime": "2027-01-05T03:00Z",
+      "home": "POR",
+      "away": "NY",
+      "broadcasts": [
+        "KUNP 16",
+        "BlazerVision"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
     }
   ],
   "coverage": {
-    "total": 95,
-    "confirmed": 93,
-    "percent": 98
+    "total": 98,
+    "confirmed": 95,
+    "percent": 97
   }
 }
