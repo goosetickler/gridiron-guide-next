@@ -255,7 +255,7 @@ function ggTodaySportCounts(all){
          lists.all.push(item);
          if(["in","live"].includes(g.status))lists.live.push(item);
        }else continue;
-       if(favorites.some(t=>t.league===id.toUpperCase()&&(id==="f1"||t.id==="EVENTS"||[g.homeAbbr,g.awayAbbr].includes(t.id))))lists.favorites.push(item);
+       if(ggFavoriteEvent(id,g,favorites))lists.favorites.push(item);
      }
    }
    const counts=ggTodaySportCounts(lists.all);

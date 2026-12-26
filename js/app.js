@@ -68,7 +68,12 @@
     let divisionStandingsCache=null;
     let divisionStandingsFetchedAt=0;
     let weeklyFantasyPosition="ALL";
-    let weeklyFantasyMode="leaders";
+    const fantasyModeKey="gridironGuide.weeklyFantasyMode.v1";
+    let weeklyFantasyMode=localStorage.getItem(fantasyModeKey)==="waivers"?"waivers":"leaders";
+    function selectFantasyMode(mode){
+      weeklyFantasyMode=mode==="waivers"?"waivers":"leaders";
+      localStorage.setItem(fantasyModeKey,weeklyFantasyMode);
+    }
     const WAIVER_JSON_URL="https://goosetickler.github.io/streamline-/waivers.json";
     const WAIVER_FALLBACK=JSON.parse(document.getElementById("waiverFallbackData")?.textContent||"{}");
     let waiverData=WAIVER_FALLBACK;
@@ -1058,6 +1063,14 @@
     let allGames = [];
     let sortMode = localStorage.getItem("gridironGuide.sortMode") || "kickoff";
     const SAVED_GAMES_SUBVIEW=localStorage.getItem("gridironGuide.gamesSubview.v1");
+    const scopeKey="gridironGuide.nflScope.v1";
+    let nflScope=(localStorage.getItem(scopeKey)||SAVED_GAMES_SUBVIEW)==="local"?"local":"all";
+    function saveScope(scope){
+      if(scope!=="all"&&scope!=="local")return;
+      nflScope=scope;
+      localStorage.setItem(scopeKey,scope);
+    }
+    if(SAVED_GAMES_SUBVIEW==="local"&&!localStorage.getItem(scopeKey))saveScope("local");
     let gamesSubview=["all","live","local","favorites"].includes(SAVED_GAMES_SUBVIEW)?SAVED_GAMES_SUBVIEW:"all";
     if(sortMode==="live")sortMode="kickoff";
     if(window.ggSelectedLeague==="nfl"&&!window.ggToday&&ggInitialFilter){
@@ -1065,6 +1078,7 @@
       gamesSubview=ggInitialFilter==="results"?"all":ggInitialFilter;
       if(sortMode==="final")resultsSubview="games";
     }
+    if(gamesSubview==="all"||gamesSubview==="local")gamesSubview=nflScope;
     let selectedScheduleWeek = null;
     let scheduleWeeks = [];
     migrateAppData();
@@ -1514,6 +1528,9 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const l=String(league||"").toUpperCase(), team=String(id||"").toUpperCase();
       return favoriteTeams.some(item=>item.league===l&&item.id===team);
     }
+    function isActiveFavoriteGame(game){
+      return (isScheduledGame(game)||isLiveGame(game))&&isFavoriteGame(game);
+    }
     function isFavoriteGame(game){
       return isFavoriteTeam("NFL",game?.awayAbbr)||isFavoriteTeam("NFL",game?.homeAbbr);
     }
@@ -1641,7 +1658,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         : baseAll;
       let selected;
       if(sortMode==="kickoff"&&gamesSubview==="favorites"){
-        selected=base.filter(isFavoriteGame).sort(sortByDate);
+        selected=base.filter(isActiveFavoriteGame).sort(sortByDate);
       } else if(sortMode === "kickoff" && gamesSubview === "live"){
         selected = base.filter(isLiveGame).sort(sortByDate);
       } else if(sortMode === "kickoff" && gamesSubview === "local"){
@@ -1806,7 +1823,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         // Keep the actual toggle DOM mounted while switching between Games and
         // Top 10. Rebuilding the control on every click prevented CSS motion.
         if(!existingHeader||!existingContent||existingHeader.dataset.weekKey!==weekKey||existingContent.dataset.owner!==resultsSubview){
-          const subnav=`<div class="results-inline-switch" role="group" aria-label="Results view"><button type="button" data-results-division="weekly" class="${resultsDivisionView==="weekly"?"active":""}">Games</button><button type="button" data-results-division="divisions" class="${resultsDivisionView==="divisions"?"active":""}">Standings</button><button type="button" data-results-division="playoffs">Playoffs</button><button type="button" data-results-view="fantasy">Fantasy</button></div>`+(resultsSubview==="games"?"":`<div class="fantasy-view-top results-inline-switch" role="group" aria-label="Fantasy view"><button type="button" data-fantasy-mode="leaders" class="${weeklyFantasyMode==="leaders"?"active":""}" aria-pressed="${weeklyFantasyMode==="leaders"}">Leaders</button><button type="button" data-fantasy-mode="waivers" class="${weeklyFantasyMode==="waivers"?"active":""}" aria-pressed="${weeklyFantasyMode==="waivers"}">Waivers</button></div>${nativeWaiverReminderHandler()?`<button type="button" class="waiver-reminder-quick" data-waiver-reminder-quick aria-label="Enable weekly waiver reminders" aria-pressed="false" title="Weekly waiver reminders · Tuesdays at 6 PM Pacific"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button>`:''}`);
+          const subnav=`<div class="results-inline-switch" role="group" aria-label="Results view"><button type="button" data-results-division="weekly" class="${resultsDivisionView==="weekly"?"active":""}">Games</button><button type="button" data-results-division="divisions" class="${resultsDivisionView==="divisions"?"active":""}">Standings</button><button type="button" data-results-division="playoffs">Playoffs</button><button type="button" data-results-view="fantasy" class="gg-picker" aria-haspopup="dialog">Fantasy</button></div>`;
           scheduleEl.innerHTML=`<div class="results-section-header" data-week-key="${escapeHtml(weekKey)}">${subnav}</div><div class="results-content" data-owner="${resultsSubview}"></div>`;
         }
         scheduleEl.querySelectorAll("[data-results-division]").forEach(button=>{
@@ -1815,6 +1832,11 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
           button.setAttribute("aria-pressed",String(active));
         });
         const fantasyTab=scheduleEl.querySelector('[data-results-view="fantasy"]');
+        const modeLabel=weeklyFantasyMode==="waivers"?"Waivers":"Fantasy";
+        fantasyTab.textContent=modeLabel;
+        fantasyTab.setAttribute("aria-label",resultsSubview==="fantasy"?modeLabel+", choose Fantasy or Waivers":"Fantasy, open "+modeLabel);
+        fantasyTab.setAttribute("aria-haspopup",resultsSubview==="fantasy"?"dialog":"false");
+        fantasyTab.classList.add("gg-picker");
         fantasyTab.classList.toggle("active",resultsSubview==="fantasy");
         fantasyTab.setAttribute("aria-pressed",String(resultsSubview==="fantasy"));
         const viewSwitch=scheduleEl.querySelector(".results-view-switch");
@@ -1850,7 +1872,6 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         }
         if(resultsSubview==="fantasy"){
           resultsContentEl.innerHTML=`<section class="weekly-leaders" id="weeklyFantasy" data-fantasy-mode="${weeklyFantasyMode}"><div class="weekly-controls"><div class="weekly-position" role="group" aria-label="Fantasy position filters">${["ALL","QB","RB","WR","TE","K"].map(pos=>`<button type="button" data-weekly-position="${pos}" class="${weeklyFantasyPosition===pos?"active":""}" aria-pressed="${weeklyFantasyPosition===pos}">${pos}</button>`).join("")}</div><div class="weekly-subcontrols"><button type="button" class="weekly-scoring-pill gg-picker" aria-haspopup="dialog" data-cycle-scoring="true" aria-label="Change fantasy scoring format">${WEEKLY_SCORING_MODES.find(m=>m.key===weeklyScoringMode).label}</button></div></div><div id="weeklyFantasyContent" aria-live="polite">Loading weekly player stats…</div></section>`;
-          syncWaiverReminderQuickControl();
           if(weeklyFantasyMode==="waivers"){
             renderWaivers();
             loadWaivers();
@@ -2682,6 +2703,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       if(gamesView){
         const next=gamesView.dataset.gamesView;
         gamesSubview=next;
+        saveScope(next);
         localStorage.setItem("gridironGuide.gamesSubview.v1",gamesSubview);
         renderSchedule();const pressed=scheduleEl.querySelector(`[data-games-view="${next}"]`);if(pressed){pressed.classList.remove("squish-pop");void pressed.offsetWidth;pressed.classList.add("squish-pop");}resetPageScrollForNavigation();return;
       }
@@ -2710,25 +2732,19 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       }
       const divisionButton=event.target.closest("[data-results-division]");
       if(divisionButton){resultsSubview="games";localStorage.setItem("gridironGuide.resultsSubview.v1","games");resultsDivisionView=divisionButton.dataset.resultsDivision;localStorage.setItem("gridironGuide.resultsDivisionView.v1",resultsDivisionView);const content=scheduleEl.querySelector(":scope > .results-content");if(content){content.replaceChildren();content.dataset.display="";}renderSchedule();const pressed=scheduleEl.querySelector(`[data-results-division="${resultsDivisionView}"]`);if(pressed){pressed.classList.remove("squish-pop");void pressed.offsetWidth;pressed.classList.add("squish-pop");}resetPageScrollForNavigation();return;}
-      const view=event.target.closest("[data-results-view]");
-      if(view){resultsSubview=view.dataset.resultsView;localStorage.setItem("gridironGuide.resultsSubview.v1",resultsSubview);renderSchedule();resetPageScrollForNavigation();return;}
-      const modeBtn=event.target.closest(".results-section-header .fantasy-view-top button[data-fantasy-mode]");
-      if(modeBtn){
-        weeklyFantasyMode=modeBtn.dataset.fantasyMode==="waivers"?"waivers":"leaders";
-        const panel=document.getElementById("weeklyFantasy");
-        if(panel)panel.dataset.fantasyMode=weeklyFantasyMode;
-        document.querySelectorAll("[data-fantasy-mode]").forEach(button=>{
-          const active=button.dataset.fantasyMode===weeklyFantasyMode;
-          button.classList.toggle("active",active);
-          button.setAttribute("aria-pressed",String(active));
-        });
-        if(weeklyFantasyMode==="waivers"){
-          renderWaivers();
-          loadWaivers();
-        }else{
-          renderWeeklyFantasyPlayers();
-          if(!weeklyFantasyExpected&&!weeklyFantasyPlayers.length)loadWeeklyFantasy();
+      const fantasy=event.target.closest('[data-results-view="fantasy"]');
+      if(fantasy){
+        if(resultsSubview!=="fantasy"){
+          navigateDashboard("fantasy");
+          scheduleEl.querySelector('[data-results-view="fantasy"]')?.focus({preventScroll:true});
+          return;
         }
+        const current=weeklyFantasyMode==="waivers"?"Waivers":"Fantasy";
+        ggChoose(fantasy,"Fantasy",["Fantasy","Waivers"],current,choice=>{
+          selectFantasyMode(choice==="Waivers"?"waivers":"leaders");
+          navigateDashboard("fantasy");
+          scheduleEl.querySelector('[data-results-view="fantasy"]')?.focus({preventScroll:true});
+        });
         return;
       }
       const pos=event.target.closest("[data-weekly-position]");
@@ -3403,9 +3419,9 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const selectedWeek=scheduleWeeks.find(w=>w.key===selectedScheduleWeek);if(selectedWeek?.min)ggWeekSelection.set(ggDiscovery.monday(ggDiscovery.key(selectedWeek.min)));window.dispatchEvent(new Event("gg-discovery-update"));
       const selected=sortMode==="final"?"results":gamesSubview==="local"?"all":gamesSubview;
       const scope=document.querySelector('[data-dashboard="all"]');
-      scope.firstChild.textContent=gamesSubview==="local"?"Local ":"All ";
+      scope.firstChild.textContent=nflScope==="local"?"Local ":"All ";
       scope.classList.add("gg-picker");
-      scope.setAttribute("aria-haspopup","dialog");
+      scope.setAttribute("aria-haspopup",selected==="all"?"dialog":"false");
       scope.setAttribute("aria-label",scope.firstChild.textContent+"games, choose All or Local");
       syncResultsNavMenu();
       const weekButton=document.getElementById("headerWeekBtn");
@@ -3428,6 +3444,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       }else{
         sortMode="kickoff";
         gamesSubview=["local","live","favorites"].includes(destination)?destination:"all";
+        saveScope(gamesSubview);
         localStorage.setItem("gridironGuide.gamesSubview.v1",gamesSubview);
       }
       localStorage.setItem("gridironGuide.sortMode",sortMode);
@@ -3445,11 +3462,11 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       document.querySelectorAll("[data-dashboard]").forEach(btn=>{
         btn.addEventListener("click",()=>{
           const kind=btn.dataset.dashboard;
-          if(kind==="all"&&(btn.classList.contains("active")||gamesSubview==="local")){
+          if(kind==="all"&&btn.classList.contains("active")){
             ggChoose(btn,"Games",["All","Local"],gamesSubview==="local"?"Local":"All",choice=>navigateDashboard(choice.toLowerCase()));
             return;
           }
-          navigateDashboard(kind);
+          navigateDashboard(kind==="all"?nflScope:kind);
         });
       });
       document.querySelectorAll("[data-results-nav-view]").forEach(btn=>btn.addEventListener("click",event=>{
@@ -3502,7 +3519,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     function updatePreviewCounts(){
       const remainingLocalCount=remainingConfirmedLocalGames().length;
       const previewScoped=selectedScheduleWeek?allGames.filter(g=>scheduleWeekKey(g)===selectedScheduleWeek):allGames;
-      for(const [key,n] of Object.entries({all:previewScoped.filter(g=>!isFinalGame(g)).length,live:previewScoped.filter(isLiveGame).length,favorites:previewScoped.filter(isFavoriteGame).length,local:remainingLocalCount,results:previewScoped.filter(isFinalGame).length})){const el=document.querySelector(`[data-preview-count="${key}"]`);if(el)ggPaintCount(el,key==="all"&&gamesSubview==="local"?remainingLocalCount:n,false);}
+      for(const [key,n] of Object.entries({all:previewScoped.filter(g=>!isFinalGame(g)).length,live:previewScoped.filter(isLiveGame).length,favorites:previewScoped.filter(isActiveFavoriteGame).length,local:remainingLocalCount,results:previewScoped.filter(isFinalGame).length})){const el=document.querySelector(`[data-preview-count="${key}"]`);if(el)ggPaintCount(el,key==="all"&&nflScope==="local"?remainingLocalCount:n,false);}
     }
 
     function updateFilterCounts(){
