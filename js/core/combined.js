@@ -398,7 +398,15 @@ function ggTodaySportCounts(all){
  // Cache successful feeds independently so a slow or failed sport
  // doesn't force another fetch for every other league on a return trip.
  const dayFeeds=new Map();
- async function load(fresh=false){
+ function activeFeed(id,games,now){
+   return games.some(g=>{
+     if(["in","live"].includes(g.status))return true;
+     if(!ggDiscovery.remaining(g,id,now))return false;
+     const untilStart=Date.parse(g.dateTime)-now;
+     return untilStart<=60000&&untilStart>=-6*3600000;
+   });
+ }
+ async function load(fresh=false,tick=false){
    // A suspended request may still be pending when iOS resumes. Give the
    // new batch its own deduplication map and ignore older generations.
    const request=fresh?createScheduleRequest():ggScheduleRequest;
@@ -411,13 +419,18 @@ function ggTodaySportCounts(all){
      mountedCounts=null;pendingNfl=null;rows.clear();cards.clear();
      feed.replaceChildren();upcoming.replaceChildren();
      for(const [id,entry] of cached)rows.set(id,entry.games);
-     if(!fresh){
-       const now=Date.now();
-       for(let i=ids.length-1;i>=0;i--){
-         const entry=cached.get(ids[i]);
-         if(entry&&now-entry.saved<60000)ids.splice(i,1);
-       }
+   }
+   if(!fresh){
+     const now=Date.now();
+     for(let i=ids.length-1;i>=0;i--){
+       const entry=cached.get(ids[i]);
+       if(!entry)continue;
+       const active=activeFeed(ids[i],entry.games,now);
+       // Poll active feeds on each tick, even if the last fetch took a few seconds.
+       if(active&&tick)continue;
+       if(now-entry.saved<(active?60000:15*60000))ids.splice(i,1);
      }
+     if(sameDay&&!ids.length)return;
    }
    day=d;busy=ids.length>0;failures.clear();
    if(!sameDay&&!cached.size)for(const btn of Object.values(buttons))ggPaintCount(btn.firstElementChild,null,true);
@@ -491,7 +504,7 @@ function ggTodaySportCounts(all){
    load(true);
  }
  window.addEventListener("pageshow",event=>{if(event.persisted)resume()});
- const refresh=()=>{if(!document.hidden&&(calendarStart!==date(new Date())||(!busy&&navigator.onLine!==false)))load()};
+ const refresh=()=>{if(!document.hidden&&(calendarStart!==date(new Date())||(!busy&&navigator.onLine!==false)))load(false,true)};
  $("refreshBtn").setAttribute("aria-label","Refresh games");
  $("refreshBtn").addEventListener("click",e=>{e.stopImmediatePropagation();
    const button=e.currentTarget;
