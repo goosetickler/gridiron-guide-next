@@ -291,7 +291,15 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
   --provider-fill:#14283c!important;
   color:#fff!important;
 }
-#schedule .game-card .media-actions .media-control.watch .media-launch .media-name.media-provider-hulu,
-#gg-media-menu.gg-watch .gg-choice .media-network-pill.media-provider-hulu {
-  color:#1ce783!important;
+/* Keep provider accents on Watch labels only. */
+#schedule .game-card .media-actions .media-control.watch .media-launch .media-name,
+#gg-media-menu.gg-watch .gg-choice .media-network-pill {
+  color:var(--watch-label,#fff)!important;
 }
+.media-provider-youtubetv { --watch-label:#ff5555; }
+.media-provider-directv { --watch-label:#63b6ff; }
+.media-provider-nflplus { --watch-label:#8fdcff; }
+.media-provider-nflnetwork { --watch-label:#8fdcff; }
+.media-provider-sling { --watch-label:#45c5ed; }
+.media-provider-fubo { --watch-label:#ff7846; }
+.media-provider-hulu { --watch-label:#1ce783; }
