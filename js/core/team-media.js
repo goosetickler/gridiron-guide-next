@@ -1,7 +1,7 @@
 // Shared broadcast classification and provider selection for team sports.
 function ggBroadcastType(p){return p.network==="League Pass"?"pass":p.regional?"regional":"national"}
 function ggTeamSportProviders(league,g){return league==="nba"?ggNbaProviders(g):league==="nhl"?ggNhlProviders(g):ggSoccerProviders(g)}
-function ggTeamSportRadio(league,g){return league==="cfb"?ggCfbRadio(g):league==="nba"?ggNbaRadioOptions(g):league==="nhl"?[{label:"SiriusXM",detail:"NHL schedule / subscription",url:"https://www.siriusxm.com/sports/nhl"},{label:"NHL Gamecenter",detail:"Game audio availability varies",url:"https://www.nhl.com/scores"}]:league==="mls"||league==="epl"?ggSoccerRadio(league,g):league==="f1"?[{label:"XM F1",detail:"Channel 835 / subscription; session coverage varies",url:"https://www.siriusxm.com/channels/f1-on-siriusxm"}]:[]}
+function ggTeamSportRadio(league,g){return league==="cfb"?ggCfbRadio(g):league==="nba"?ggNbaRadioOptions(g):league==="nhl"?ggNhlRadioOptions(g):league==="mls"||league==="epl"?ggSoccerRadio(league,g):league==="f1"?[{label:"XM F1",detail:"Channel 835 / subscription; session coverage varies",url:"https://www.siriusxm.com/channels/f1-on-siriusxm"}]:[]}
 function ggNhlProviders(g){const out=new Map();for(const feed of (g.nhlFeeds|| (g.broadcasts||[]).map(network=>({network})))){const n=feed.network.trim();let label=n,url="",regional=false;
 const extra=/^(Mammoth\+|Utah16|SCRIPPS|BN\+|STLNHL|The Spot|DSN|CBJHN|CBJNHL|Wild\+|MINNHL|ABTV|FOXLA\+|SN-PIT|HHN|CARNHL|MNMT2|WWHO|KTVD)$/i;
 const direct=globalThis.ggBundles?.channel?.(n);
@@ -66,5 +66,20 @@ function ggCfbRadio(g){
  const out=[{label:"SiriusXM",detail:"Subscription · college football schedule",url:"https://www.siriusxm.com/sports/college-football"}];
  for(const side of ["away","home"]){const abbr=g[side+"Abbr"],name=g[side+"Team"];if(sites[abbr])out.push({league:"cfb",abbr,colors:[g[side+"Color"],g[side+"AltColor"]],label:ggCfbShort(name||abbr,abbr)+" Radio",detail:"Official school audio / availability varies",url:sites[abbr]});}
  out.push({label:"Radio.net",detail:"Free station directory · game rights vary",url:"https://www.radio.net/sport/college-football"});
+ return out;
+}
+
+function ggNhlRadioOptions(g){
+ const out=[{label:"SiriusXM",detail:"NHL schedule / subscription",url:"https://www.siriusxm.com/sports/nhl"},{label:"NHL Gamecenter",detail:"Game audio availability varies",url:"https://www.nhl.com/scores"}];
+ const stations={
+  BUF:["Sabres WGR 550","https://www.audacy.com/wgr550/how-to-listen-to-buffalo-sabres-games"],
+  DET:["Red Wings 97.1 The Ticket","https://www.audacy.com/971theticket/how-to-listen-to-redwings-games"],
+  MIN:["Wild KFAN","https://www.nhl.com/wild/info/radio-network"],
+  WSH:["Capitals 106.7 The Fan","https://www.audacy.com/thefandc/how-to-listen-to-washington-capitals-games"]
+ };
+ for(const abbr of [g.awayAbbr,g.homeAbbr]){
+  const station=stations[abbr==="WAS"?"WSH":abbr];
+  if(station)out.push({league:"nhl",abbr,label:station[0],url:station[1],detail:"Station info · game availability varies"});
+ }
  return out;
 }
