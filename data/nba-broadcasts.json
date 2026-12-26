@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T17:49:33.823Z",
+  "generatedAt": "2026-12-26T16:52:44.708Z",
   "games": [
     {
       "id": "401909452",
@@ -2832,11 +2832,119 @@
       "sources": [
         "ESPN scoreboard"
       ]
+    },
+    {
+      "id": "401910265",
+      "dateTime": "2027-01-06T00:00Z",
+      "home": "CHA",
+      "away": "ATL",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910266",
+      "dateTime": "2027-01-06T00:00Z",
+      "home": "CLE",
+      "away": "TOR",
+      "broadcasts": [
+        "DAZN CLE"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910267",
+      "dateTime": "2027-01-06T00:00Z",
+      "home": "ORL",
+      "away": "LAC",
+      "broadcasts": [
+        "ClipperVision"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910268",
+      "dateTime": "2027-01-06T00:00Z",
+      "home": "WSH",
+      "away": "LAL",
+      "broadcasts": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "MNMT"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910269",
+      "dateTime": "2027-01-06T00:30Z",
+      "home": "MIA",
+      "away": "MEM",
+      "broadcasts": [
+        "DAZN MEM"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910270",
+      "dateTime": "2027-01-06T01:00Z",
+      "home": "CHI",
+      "away": "MIL",
+      "broadcasts": [
+        "MyMi",
+        "Bucks App"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910271",
+      "dateTime": "2027-01-06T01:00Z",
+      "home": "HOU",
+      "away": "MIN",
+      "broadcasts": [
+        "NBC",
+        "DAZN MIN"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910272",
+      "dateTime": "2027-01-06T03:00Z",
+      "home": "DEN",
+      "away": "PHX",
+      "broadcasts": [
+        "NBC"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910273",
+      "dateTime": "2027-01-06T03:00Z",
+      "home": "SAC",
+      "away": "DET",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard"
+      ]
     }
   ],
   "coverage": {
-    "total": 98,
-    "confirmed": 95,
-    "percent": 97
+    "total": 92,
+    "confirmed": 87,
+    "percent": 95
   }
 }

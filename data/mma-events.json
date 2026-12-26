@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T17:49:35.714Z",
+  "generatedAt": "2026-12-26T16:52:46.374Z",
   "games": [
     {
       "id": "mma:2026-12-05T15:00:00.000Z:ufc-fight-night-adesanya-vs-magomedov",
@@ -166,7 +166,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261121-20270226&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261122-20270227&limit=200"
     },
     {
       "id": "mma:2026-12-12T22:00:00.000Z:ufc-335-oliveira-vs-lopes",
@@ -244,7 +244,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261121-20270226&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261122-20270227&limit=200"
     },
     {
       "id": "mma:2026-12-19T16:00:00.000Z:pfl-lyon-lapilus-vs-mckee",
@@ -327,7 +327,7 @@
       "networks": [
         "ESPN+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/pfl/scoreboard?dates=20261121-20270226&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/pfl/scoreboard?dates=20261122-20270227&limit=200"
     },
     {
       "id": "mma:2027-01-16T23:00:00.000Z:ufc-fight-night-rodriguez-vs-garcia",
@@ -337,37 +337,12 @@
       "venue": "American Airlines Center",
       "fights": [
         {
-          "name": "Karolina Kowalkiewicz vs Sam Hughes",
-          "result": "",
-          "detail": "Sat, January 16th at 5:00 PM EST"
-        },
-        {
-          "name": "Gokhan Saricam vs Steven Asplund",
-          "result": "",
-          "detail": "Sat, January 16th at 5:00 PM EST"
-        },
-        {
           "name": "Toshiomi Kazama vs John Garza",
           "result": "",
           "detail": "Sat, January 16th at 5:00 PM EST"
         },
         {
-          "name": "Magomed Zaynukov vs Piero Guaylupo",
-          "result": "",
-          "detail": "Sat, January 16th at 5:00 PM EST"
-        },
-        {
-          "name": "Diego Ferreira vs MarQuel Mederos",
-          "result": "",
-          "detail": "Sat, January 16th at 5:00 PM EST"
-        },
-        {
-          "name": "Alden Coria vs Michael Aljarouj",
-          "result": "",
-          "detail": "Sat, January 16th at 5:00 PM EST"
-        },
-        {
-          "name": "Gilbert Urbina vs Robert Valentin",
+          "name": "Karolina Kowalkiewicz vs Sam Hughes",
           "result": "",
           "detail": "Sat, January 16th at 5:00 PM EST"
         },
@@ -377,17 +352,42 @@
           "detail": "Sat, January 16th at 5:00 PM EST"
         },
         {
+          "name": "Alden Coria vs Michael Aljarouj",
+          "result": "",
+          "detail": "Sat, January 16th at 5:00 PM EST"
+        },
+        {
           "name": "Ryan Spann vs Louie Sutherland",
+          "result": "",
+          "detail": "Sat, January 16th at 5:00 PM EST"
+        },
+        {
+          "name": "Gilbert Urbina vs Robert Valentin",
+          "result": "",
+          "detail": "Sat, January 16th at 5:00 PM EST"
+        },
+        {
+          "name": "Gokhan Saricam vs Steven Asplund",
+          "result": "",
+          "detail": "Sat, January 16th at 5:00 PM EST"
+        },
+        {
+          "name": "Magomed Zaynukov vs Piero Guaylupo",
           "result": "",
           "detail": "Sat, January 16th at 8:00 PM EST"
         },
         {
-          "name": "Chidi Njokuani vs Ignacio Bahamondes",
+          "name": "Diego Ferreira vs MarQuel Mederos",
           "result": "",
           "detail": "Sat, January 16th at 8:00 PM EST"
         },
         {
           "name": "Chris Curtis vs Geoff Neal",
+          "result": "",
+          "detail": "Sat, January 16th at 8:00 PM EST"
+        },
+        {
+          "name": "Chidi Njokuani vs Ignacio Bahamondes",
           "result": "",
           "detail": "Sat, January 16th at 8:00 PM EST"
         },
@@ -405,7 +405,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261121-20270226&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261122-20270227&limit=200"
     },
     {
       "id": "mma:2027-01-23T23:00:00.000Z:ufc-fight-night-bonfim-vs-brady",
@@ -546,7 +546,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261121-20270226&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261122-20270227&limit=200"
     },
     {
       "id": "mma:2027-01-30T23:00:00.000Z:ufc-336-van-vs-kape",
@@ -604,7 +604,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261121-20270226&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261122-20270227&limit=200"
     },
     {
       "id": "mma:2027-02-06T19:00:00.000Z:ufc-fight-night-salkilld-vs-saint-denis",
@@ -682,7 +682,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261121-20270226&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261122-20270227&limit=200"
     },
     {
       "id": "mma/ufc:600062901",
@@ -740,7 +740,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261121-20270226&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261122-20270227&limit=200"
     },
     {
       "id": "mma/ufc:600062902",
@@ -808,7 +808,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261121-20270226&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261122-20270227&limit=200"
     }
   ],
   "coverage": {
