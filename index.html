@@ -132,7 +132,7 @@ body #previewWeekMenu button[aria-current="date"]:not(.active)::before {
   border-color:rgba(98,228,182,.48);
   box-shadow:none;
 }
-</style><link rel="stylesheet" href="./css/media-popover.css?v=27">
+</style><link rel="stylesheet" href="./css/media-popover.css?v=28">
 <link rel="stylesheet" href="./css/combined.css?v=19">
 <link rel="stylesheet" href="./css/bracket.css?v=7"><style>
 #previewWeekMenu .nfl-round{display:block;line-height:1.12;white-space:normal;text-align:left}
@@ -478,7 +478,7 @@ function ggDateRange(start,end){
   return first+"–"+n+suffix;
 }
 window.ggToday=(new URLSearchParams(location.search).get("league")||"today")==="today";window.ggSelectedLeague=["mls","epl","nba","f1","nhl","cfb","mma","tennis"].includes(new URLSearchParams(location.search).get("league"))?new URLSearchParams(location.search).get("league"):"nfl";if(window.ggSelectedLeague==="nfl"){document.write("  <script src=\"./js/core/schedule.js?v=2\"><\/script>\n  <script src=\"./js/sports/nfl/media.js?v=2\"><\/script>\n  <script src=\"./js/sports/nfl/standings.js\"><\/script>\n  <script src=\"./js/sports/nfl/fantasy.js\"><\/script>\n  <script src=\"./js/sports/nfl/waivers.js\"><\/script>\n  <script src=\"./js/sports/nfl/adapter.js?v=25\"><\/script>\n  <script src=\"./js/sports/nfl/bracket.js?v=7\"><\/script>\n  <script src=\"./js/app.js?v=68\"><\/script>\n")}</script><script src="./js/sports/soccer/adapter.js?v=36"></script>
-<script src="./js/sports/nba/media.js?v=28"></script><script src="./js/sports/nba/radio.js?v=3"></script><script src="./js/sports/f1/results.js?v=3"></script><script src="./js/core/team-media.js?v=8"></script><script src="./js/core/game-leaders.js?v=6"></script>
+<script src="./js/sports/nba/media.js?v=28"></script><script src="./js/sports/nba/radio.js?v=4"></script><script src="./js/sports/f1/results.js?v=3"></script><script src="./js/core/team-media.js?v=9"></script><script src="./js/core/game-leaders.js?v=6"></script>
 <script src="./js/core/event-sports.js?v=9"></script><script src="./js/core/global-favorites.js?v=7"></script><script>// Use identical controls and expansions for individual leagues and Today.
 function ggCardContext(league,state){
  const regionalSport=league==="nba"||league==="nhl";
@@ -518,7 +518,7 @@ function pill(provider, cls="media-network-pill") {
   const label = provider.label.trim().replace(/^P\+$/i,"Paramount+").replace(/^YT TV$/i,"YouTube TV");
   const brand = watchBrands.find(([pattern])=>pattern.test(label))?.[1];
   const theme = networkThemes.find(([pattern]) => pattern.test(label));
-  const [,fill,ink,accent] = theme || [null,"#304459","#f2f6fa","#d3e1ef"];
+  const [,fill,ink,accent] = theme || [null,"#304459","#f2f6fa","#ffffff"];
   const colors = "--network-fill:"+fill+";--network-ink:"+ink+";--network-accent:"+accent;
   return '<span class="'+cls+' gg-network'+(brand?' media-provider-'+brand:'')+'" style="'+colors+'">'+esc(label.toUpperCase())+'</span>';
 }
