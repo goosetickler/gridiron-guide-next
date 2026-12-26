@@ -2997,7 +2997,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const detail = String(game.statusDetail || "").trim();
 
       if (/half(?:time)?/i.test(detail)) {
-        return "HALFTIME";
+        return "Halftime";
       }
 
       if (game.period && game.clock) {
