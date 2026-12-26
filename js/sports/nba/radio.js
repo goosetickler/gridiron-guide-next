@@ -152,9 +152,24 @@ const ggNbaRadioRegistry={
     "wizards"
   ]
 };
+// Station guides and players may be subject to local streaming restrictions.
+const ggNbaStationLinks={
+ ATL:["Hawks 92.9 The Fan","https://www.audacy.com/929thegame/wzgc/how-to-listen-to-hawks-games"],
+ BKN:["Nets WFAN","https://www.audacy.com/wfan/sports/nets/how-to-listen-to-brooklyn-nets-games-on-wfan"],
+ DET:["Pistons 97.1 The Ticket","https://www.audacy.com/971theticket/wxyt/how-to-listen-to-pistons-games"],
+ IND:["Pacers 107.5 The Fan","https://www.iheart.com/live/1075-the-fan-6056/"],
+ WAS:["Wizards 106.7 The Fan","https://www.iheart.com/live/1067-the-fan-11153/"]
+};
 function ggNbaRadioOptions(g){
  const aliases={GS:"GSW",NY:"NYK",NO:"NOP",SA:"SAS",UTAH:"UTA",WSH:"WAS",BKN:"BKN",BRK:"BKN",PHO:"PHX"};
  const out=[{label:"SiriusXM",detail:"NBA schedule / subscription",url:"https://www.siriusxm.com/sports/nba"},{label:"League Pass Audio",detail:"Subscription",url:"https://www.nba.com/league-pass-purchase"}];
- for(const side of ["away","home"]){const key=String(g[side+"Abbr"]||"").toUpperCase();const r=ggNbaRadioRegistry[aliases[key]||key];if(r)out.push({league:"nba",abbr:({GSW:"GS",SAS:"SA",NYK:"NY",NOP:"NO",BRK:"BKN",PHO:"PHX"})[key]||key,colors:[g[side+"Color"],g[side+"AltColor"]],label:(r[0].toLowerCase().startsWith(r[2])?"":r[2].toUpperCase()+" ")+r[0]+(r[1]?" · "+r[1]:""),detail:(side==="home"?"Home":"Away")+" radio · team site",url:"https://www.nba.com/"+r[2]})}
+ for(const side of ["away","home"]){const key=String(g[side+"Abbr"]||"").toUpperCase();
+  const id=aliases[key]||key;
+  const station=ggNbaStationLinks[id];
+  if(station){
+   out.push({league:"nba",abbr:key,label:station[0],url:station[1],detail:"Station info · game availability varies"});
+   continue;
+  }
+  const r=ggNbaRadioRegistry[id];if(r)out.push({league:"nba",abbr:({GSW:"GS",SAS:"SA",NYK:"NY",NOP:"NO",BRK:"BKN",PHO:"PHX"})[key]||key,colors:[g[side+"Color"],g[side+"AltColor"]],label:(r[0].toLowerCase().startsWith(r[2])?"":r[2].toUpperCase()+" ")+r[0]+(r[1]?" · "+r[1]:""),detail:(side==="home"?"Home":"Away")+" radio · team site",url:"https://www.nba.com/"+r[2]})}
  return out;
 }
