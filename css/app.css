@@ -2479,7 +2479,7 @@
 #refreshBtn[hidden]{display:none!important}
 .preview-filters [data-count-loading]{display:inline-flex;align-items:center;justify-content:center;min-height:1.4em}
 /* Keep empty filters selectable in their existing grid columns. */
-.preview-filters :is([data-preview-count],[data-today-filter] span):empty,
+.preview-filters :is([data-preview-count],[data-today-filter] span):empty{visibility:hidden}
 .games-view-switch .games-count.is-zero{display:none!important}
 .preview-filters button:not(.active):has(span:empty){color:#909db3}
 [data-count-loading] i{display:inline-block;width:3px;height:3px;margin:0 1px;border-radius:50%;background:currentColor;vertical-align:middle}
@@ -3057,7 +3057,7 @@ body:not(.combined-mode,.gg-soccer-mode,.gg-nba-mode,.gg-f1-mode) .app-header .p
 .app-header .preview-filters > button > span{
  display:inline-flex;align-items:center;justify-content:center;
  font-size:clamp(9px,2.4vw,10px);line-height:1;min-width:1.5em;height:1.5em;
- box-sizing:border-box;padding:0 3px;flex:none;
+ box-sizing:border-box;padding:0;width:2em;flex:none;font-variant-numeric:tabular-nums;
 }
 #schedule .results-section-header .results-inline-switch:has([data-results-division=playoffs]){height:40px;box-sizing:border-box}
 #schedule .results-section-header .results-inline-switch:has([data-results-division=playoffs]) button{padding-block:0}

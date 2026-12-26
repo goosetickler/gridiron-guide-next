@@ -395,15 +395,32 @@ function ggTodaySportCounts(all){
    }catch{}
    return [];
  }
+ // Cache successful feeds independently so a slow or failed sport
+ // doesn't force another fetch for every other league on a return trip.
+ const dayFeeds=new Map();
  async function load(fresh=false){
    // A suspended request may still be pending when iOS resumes. Give the
    // new batch its own deduplication map and ignore older generations.
    const request=fresh?createScheduleRequest():ggScheduleRequest;
    const token=++generation,d=syncDays(),ids=leagues.map(b=>b.dataset.ggLeague);
    const sameDay=day===d;
-   if(!sameDay){mountedCounts=null;rows.clear();cards.clear();feed.replaceChildren();upcoming.replaceChildren()}
-   day=d;busy=true;failures.clear();
-   if(!sameDay)for(const btn of Object.values(buttons))ggPaintCount(btn.firstElementChild,null,true);
+   for(const key of dayFeeds.keys())if(key<calendarStart)dayFeeds.delete(key);
+   if(!dayFeeds.has(d))dayFeeds.set(d,new Map());
+   const cached=dayFeeds.get(d);
+   if(!sameDay){
+     mountedCounts=null;pendingNfl=null;rows.clear();cards.clear();
+     feed.replaceChildren();upcoming.replaceChildren();
+     for(const [id,entry] of cached)rows.set(id,entry.games);
+     if(!fresh){
+       const now=Date.now();
+       for(let i=ids.length-1;i>=0;i--){
+         const entry=cached.get(ids[i]);
+         if(entry&&now-entry.saved<60000)ids.splice(i,1);
+       }
+     }
+   }
+   day=d;busy=ids.length>0;failures.clear();
+   if(!sameDay&&!cached.size)for(const btn of Object.values(buttons))ggPaintCount(btn.firstElementChild,null,true);
    nav.setAttribute("aria-label","Games for "+stamp.textContent);
    for(const id of ids){
      if(id==="nfl"||rows.has(id))continue;
@@ -416,6 +433,7 @@ function ggTodaySportCounts(all){
      if(!rows.has(id)&&cache?.length)rows.set(id,cache.filter(g=>date(g.dateTime)===day));
    }
    if(!sameDay||!rows.has("nfl"))nflRows();
+   if(!busy)return;
    // Show the first available sports without waiting for a slow feed.
    let paint=0;
    async function worker(){
@@ -436,6 +454,7 @@ function ggTodaySportCounts(all){
          }
          if(id==="mma"||id==="tennis")eventSnapshot(id,d,games);
          rows.set(id,games);
+         cached.set(id,{games,saved:Date.now()});
          if(!paint)paint=setTimeout(()=>{
            paint=0;
            if(token===generation&&busy)backgroundRender();
