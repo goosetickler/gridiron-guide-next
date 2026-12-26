@@ -2234,28 +2234,6 @@
   .dashboard-nav .filter-count{min-width:13px;height:14px;line-height:14px;padding:0 2px;font-size:.49rem;}
 }
 
-/* Small native reminder shortcut beside Waivers; the Settings switch remains
-   the authoritative control and both reflect the same iOS reminder request. */
-#schedule > .results-section-header:has(.waiver-reminder-quick){
-  display:flex!important;align-items:center;gap:8px
-}
-#schedule > .results-section-header .fantasy-view-top{flex:1;min-width:0}
-.results-section-header .waiver-reminder-quick{
-  display:inline-flex;flex:0 0 40px;width:40px;height:40px;align-items:center;justify-content:center;
-  border:1px solid rgba(165,188,219,.3);border-radius:999px;
-  color:#aab7cb;background:rgba(255,255,255,.055);padding:6px;
-  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
-}
-
-.results-section-header .waiver-reminder-quick svg{display:block;width:18px;height:18px;}
-.results-section-header .waiver-reminder-quick.is-on{
-  color:var(--green);background:var(--gg-selected-fill);border-color:var(--gg-selected-stroke);
-  box-shadow:0 0 7px rgba(98,228,182,.13);
-}
-.results-section-header .waiver-reminder-quick:active{transform:scale(.95);}
-.results-section-header .waiver-reminder-quick:disabled{opacity:.5;cursor:default;}
-.results-section-header .waiver-reminder-quick:focus-visible{outline:2px solid var(--gg-selected-stroke);outline-offset:2px;}
-
 /* Center the provider pill on the full Watch button, not the old 138px inset.
    Icon and bottom-right menu hotspot stay exactly where they were. */
 /* UNUSED OVERRIDE: superseded by the later optical-center +8px rule.
@@ -2387,14 +2365,6 @@
 
 
 /* Fantasy view selector matches the Results segmented control. */
-#weeklyFantasy > .fantasy-view-top.results-inline-switch{display:flex!important;width:100%;box-sizing:border-box;margin:0 0 10px!important;gap:4px;padding:4px;border:1px solid var(--gg-nav-edge);border-radius:999px;background:var(--gg-nav-surface)}
-#weeklyFantasy > .fantasy-view-top.results-inline-switch button{flex:1;min-width:0;padding:10px 8px;font-size:.76rem;font-weight:900;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--muted);-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;transition:transform 250ms cubic-bezier(.2,1.7,.3,1),background 170ms ease}
-#weeklyFantasy > .fantasy-view-top.results-inline-switch button.active{background:var(--gg-selected-fill)!important;border-color:var(--gg-selected-stroke)!important;color:#f7fffc!important;box-shadow:0 0 9px rgba(98,228,182,.12)}
-#weeklyFantasy > .fantasy-view-top.results-inline-switch button:active{transform:scaleX(1.10) scaleY(.86);transition:transform 75ms ease-out}
-#weeklyFantasy > .fantasy-view-top.results-inline-switch button.squish-pop{animation:weekly-squish-pop 370ms cubic-bezier(.2,1,.35,1) both}
-@media(prefers-reduced-motion:reduce){#weeklyFantasy > .fantasy-view-top.results-inline-switch button:active{transform:none}#weeklyFantasy > .fantasy-view-top.results-inline-switch button.squish-pop{animation:none}}
-#schedule > .results-section-header .fantasy-view-top.results-inline-switch{width:100%;margin:0!important;box-sizing:border-box}
-#schedule > .results-section-header .fantasy-view-top.results-inline-switch button{padding:0 8px;height:30px;font-size:clamp(10px,2.9vw,12px);font-weight:800}
 
 
 /* Persistent compact week control shares the existing title row, without restoring the week rail. */
@@ -2896,18 +2866,22 @@ body.gg-soccer-mode .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);h
 .data-credits > small{display:block;padding-bottom:8px;overflow-wrap:anywhere}
 .data-credits a:any-link{color:inherit;text-decoration:underline}
 
-/* Sport changes navigate between same-origin documents. Keep the header solid. */
-@media (prefers-reduced-motion:no-preference){
-  @view-transition{navigation:auto}
-  .app-header{view-transition-name:gg-header}
-  ::view-transition-group(gg-header){animation:none;z-index:1}
-  ::view-transition-old(gg-header){animation:none;opacity:0}
-  ::view-transition-new(gg-header){animation:none;opacity:1;mix-blend-mode:normal}
-  ::view-transition-group(root){animation-duration:150ms}
-}
-
 .game-top .time .kickoff-time {color:#e1ebf8;font-size:1.06em;font-weight:850}
 .game-top .time .kickoff-time > span {color:#b7c4d7;font-weight:650}
+
+.division-status{
+  display:block;width:fit-content;margin-top:4px;padding:3px 7px;border-radius:999px;
+  font-size:.57rem;line-height:1.15;font-weight:850;letter-spacing:.045em;text-transform:uppercase;
+  color:var(--green);background:rgba(85,224,184,.14)
+}
+.division-status.wildcard{color:#addbff;background:#4db7ff26}
+.division-status.topseed{color:#ffda83;background:#ffc14b24}
+.division-status.eliminated{color:#b1bdd0;background:#91a3be20}
+
+.data-credits{color:var(--muted,#a6b1c2);font-size:.85rem;line-height:1.45;text-align:left}
+.data-credits > summary{width:fit-content;cursor:pointer;font-weight:800;padding-block:10px}
+.data-credits > small{display:block;padding-bottom:8px;overflow-wrap:anywhere}
+.data-credits a:any-link{color:inherit;text-decoration:underline}
 
 /* Shared final results. The marker occupies the existing separator slot. */
 #schedule .game-card .team-row.winner,
@@ -3140,9 +3114,11 @@ body .gg-toolbar #previewSport>span:first-child>.gg-league-icon{
  grid-template-columns:23fr 20fr 31fr 26fr!important
 }
 .gg-picker::after{
- content:"";display:inline-block;width:9px;height:14px;flex:none;vertical-align:middle;margin-left:2px;
- background:currentColor;clip-path:polygon(0 32%,50% 0,100% 32%,87% 42%,50% 19%,13% 42%,0 32%,0 68%,13% 58%,50% 81%,87% 58%,100% 68%,50% 100%,0 68%)
+ content:"";display:inline-block;width:8px;height:5px;flex:none;vertical-align:middle;
+ margin-inline-start:4px;opacity:.72;background:currentColor;
+ clip-path:polygon(0 23%,15% 0,50% 56%,85% 0,100% 23%,50% 100%);
 }
+.app-header .gg-picker::after{margin-inline-start:0}
 .gg-choices{position:fixed;inset:auto;margin:0;padding:4px;border:1px solid #415268;border-radius:14px;background:#142235;color:white;box-shadow:0 8px 24px #0009}
 .gg-choices::backdrop{background:transparent}
 .gg-choices button,.gg-pick button{display:block;min-width:144px;min-height:44px;padding:0 14px;border:0;border-radius:10px;font:700 14px system-ui;color:inherit;background:transparent;text-align:left}
@@ -3150,7 +3126,6 @@ body .gg-toolbar #previewSport>span:first-child>.gg-league-icon{
 .gg-choices button[aria-pressed=true]::after{content:"✓";float:right}
 .gg-pick{text-align:center;padding:20px 0;color:#dae5f2}
 .gg-pick button{margin:12px auto;text-align:center}
-#schedule .results-section-header:has(.fantasy-view-top){flex-wrap:wrap;row-gap:8px}
 #schedule .results-section-header .results-inline-switch:has([data-results-division]){flex:0 0 100%;display:grid;grid-template-columns:1fr 1.27fr 1fr 1fr;gap:1px}
 #schedule .results-section-header .results-inline-switch [data-results-division],#schedule .results-section-header .results-inline-switch [data-results-view]{padding:0;min-width:0;font-size:clamp(10px,2.95vw,12px)}
 #schedule [data-results-conference]{border:0;color:var(--gg-accent);font:inherit;text-transform:inherit;letter-spacing:inherit;padding:0;background:transparent;height:auto;width:auto;cursor:pointer;position:relative}
@@ -3161,3 +3136,8 @@ body .gg-toolbar #previewSport>span:first-child>.gg-league-icon{
  .app-header .preview-filters > button:not([hidden]){gap:1px;letter-spacing:-.02em}
  .app-header .preview-filters > button > span{width:1.8em}
 }
+
+.gg-add-favorites{display:none;margin:8px auto 12px;padding:0 16px;min-height:44px;
+ border:0;background:transparent;color:var(--gg-accent);font:700 14px system-ui;cursor:pointer}
+body.combined-mode:has([data-today-filter="favorites"].active):not(:has(.combined-note .gg-pick)) .gg-add-favorites,
+body:not(.combined-mode):has([data-dashboard="favorites"].active):not(:has(#schedule .gg-pick)) .gg-add-favorites{display:block}

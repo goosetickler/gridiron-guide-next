@@ -50,7 +50,7 @@ let ggNhlOfficialCache=null,ggNhlOfficialAt=0,ggNhlOfficialPending=null;
 async function ggNhlOfficialGames(request){
  if(ggNhlOfficialCache&&Date.now()-ggNhlOfficialAt<3600000)return ggNhlOfficialCache;
  if(ggNhlOfficialPending)return ggNhlOfficialPending;
- ggNhlOfficialPending=(async()=>{try{const j=await request("./data/nhl-broadcasts.json");if(j.version!==1||!Array.isArray(j.games)||!Number.isFinite(Date.parse(j.generatedAt))||Date.now()-Date.parse(j.generatedAt)>7*86400000)return [];ggNhlOfficialCache=j.games;ggNhlOfficialAt=Date.now();return j.games}catch{return []}finally{ggNhlOfficialPending=null}})();return ggNhlOfficialPending;
+ ggNhlOfficialPending=(async()=>{try{const j=await ggHostedFeed("nhl-broadcasts");if(j.version!==1||!Array.isArray(j.games)||!Number.isFinite(Date.parse(j.generatedAt))||Date.now()-Date.parse(j.generatedAt)>7*86400000)return [];ggNhlOfficialCache=j.games;ggNhlOfficialAt=Date.now();return j.games}catch{return []}finally{ggNhlOfficialPending=null}})();return ggNhlOfficialPending;
 }
 function ggNhlMergeOfficial(games,rows){
  const norm=x=>{const a=String(x||"").toUpperCase();return ({NJ:"NJD",LA:"LAK",SJ:"SJS",TB:"TBL",WSH:"WSH",WAS:"WSH",UTAH:"UTA",MON:"MTL",VEG:"VGK"})[a]||a};

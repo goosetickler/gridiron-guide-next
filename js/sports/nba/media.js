@@ -63,7 +63,7 @@ async function ggNbaOfficialGames(request){
  if(ggNbaOfficialCache&&Date.now()-ggNbaOfficialCache.time<3600000)return ggNbaOfficialCache.rows;
  if(ggNbaOfficialPending)return ggNbaOfficialPending;
  ggNbaOfficialPending=(async()=>{try{
- const raw=await request("./data/nba-broadcasts.json");
+ const raw=await ggHostedFeed("nba-broadcasts");
  if(raw?.version!==1||!Array.isArray(raw.games)||!Number.isFinite(Date.parse(raw.generatedAt))||Date.now()-Date.parse(raw.generatedAt)>72*3600000)throw Error("Missing or stale NBA broadcast data");
  const rows=raw.games;ggNbaOfficialCache={time:Date.now(),rows};return rows;
  }catch(e){console.warn("NBA official schedule unavailable",e);ggNbaOfficialCache={time:Date.now()-3300000,rows:[]};return []}finally{ggNbaOfficialPending=null}})();

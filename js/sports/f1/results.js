@@ -7,7 +7,7 @@ async function ggF1Snapshot() {
   ggF1Checked = Date.now();
   ggF1Request = (async () => {
     try {
-      const response = await fetch("./data/f1-standings.json", {cache:"no-cache",signal:AbortSignal.timeout(15000)});
+      const response = await fetch("https://raw.githubusercontent.com/goosetickler/gridiron-guide-next/main/data/f1-standings.json", {cache:"no-cache",signal:AbortSignal.timeout(15000)});
       if (!response.ok) throw Error("F1DB feed unavailable");
       const data = await response.json();
       if (![data.sessions,data.constructors,data.drivers,data.results].every(rows => Array.isArray(rows) && rows.length)) throw Error("Incomplete F1DB feed");
@@ -18,7 +18,7 @@ async function ggF1Snapshot() {
       try { cached = JSON.parse(localStorage.getItem(key)); } catch {}
       if (cached?.sessions?.length) return cached;
       ggF1Request = null;
-      throw error;
+      return ggBundledFeeds["f1-standings"];
     }
   })();
   return ggF1Request;

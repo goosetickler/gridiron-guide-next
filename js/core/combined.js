@@ -104,6 +104,17 @@ function ggTodaySportCounts(all){
  document.addEventListener("keydown",e=>{
    if(e.key==="Escape"&&!days.hidden){setOpen(false);picker.focus()}
  });
+ // The NFL shell may have stored the prior Thursday's week on Monday.
+ function rememberTodayWeek(event){
+   const league=event.target.closest("[data-gg-league]")?.dataset.ggLeague;
+   if(!league)return;
+   const chosen=syncDays();
+   // NFL weeks end Monday. Other leagues start a fresh week on Monday.
+   const anchor=new Date(chosen+"T12:00:00");
+   if(league==="nfl"&&anchor.getDay()===1)anchor.setDate(anchor.getDate()-1);
+   ggWeekSelection.set(ggDiscovery.monday(date(anchor)));
+ }
+ menu.addEventListener("click",rememberTodayWeek,true);
  let calendarStart="",selected="";
  function syncDays(){
    const now=new Date(),today=date(now);

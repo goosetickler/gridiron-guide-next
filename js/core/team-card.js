@@ -31,3 +31,9 @@ window.ggMediaCard=Object.freeze({setExpanded(control,open){control.classList.to
 
 /* Shared card refresh primitives. Adapters own structural-change decisions and sport-specific fields. */
 window.ggCardRefresh=Object.freeze({text(node,value){if(!node)return;const next=String(value??"");if(node.textContent!==next)node.textContent=next},replace(previous,next){ggMediaCard.restore(previous,next);previous.replaceWith(next);return next},patchScores(previous,next){const scores=new Map([...previous.querySelectorAll("[data-gg-score-key]")].map(node=>[node.dataset.ggScoreKey,node]));for(const node of next.querySelectorAll("[data-gg-score-key]"))this.text(scores.get(node.dataset.ggScoreKey),node.textContent);const clock=next.querySelector(".game-clock-top");if(clock)this.text(previous.querySelector(".game-clock-top"),clock.textContent)}});
+
+function ggFootballTeamRow(shortName, logoHtml, recordHtml, side, result, possessionHtml = "") {
+      const labelHtml = ggTeamCard.label(shortName);
+      const stackHtml = ggTeamCard.stack(logoHtml,recordHtml);
+      return ggTeamCard.row({side,result,label:labelHtml,stack:stackHtml,possession:possessionHtml,teamSide:true});
+}

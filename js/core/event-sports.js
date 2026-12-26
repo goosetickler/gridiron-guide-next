@@ -14,13 +14,32 @@ const ggEventCache=new Map();
 const ggEventWatchLinks={"Tennis TV":"https://www.tennistv.com/","Tennis Channel":"https://www.tennischannel.com/","Tennis Channel Plus":"https://www.tennischannel.com/","ESPN2":"https://www.espn.com/watch/","TNT":"https://www.tntdrama.com/","TBS":"https://www.tbs.com/","truTV":"https://www.trutv.com/","HBO Max":"https://www.hbomax.com/","ABC":"https://abc.com/","AKC TV":"https://www.akc.org/sports/akc-national-championship/","Paramount+":"https://www.paramountplus.com/","ESPN+":"https://www.espn.com/watch/","DAZN":"https://www.dazn.com/en-US/","Peacock":"https://www.peacocktv.com/","Prime Video":"https://www.primevideo.com/","Netflix":"https://www.netflix.com/","NBC":"https://www.nbc.com/","FOX":"https://www.foxsports.com/","ESPN":"https://www.espn.com/watch/"};
 async function ggEventSchedule(league,request){
  let cached=ggEventCache.get(league);
- if(!cached||Date.now()-cached.at>300000){cached={at:Date.now(),promise:Promise.resolve().then(()=>request("./data/"+league+"-events.json"+(league==="tennis"?"?v=2":""))).then(d=>{if(d.version!==1||!Array.isArray(d.games))throw Error("Invalid event feed");return d.games}).catch(e=>{ggEventCache.delete(league);throw e})};ggEventCache.set(league,cached);}
+ if(!cached||Date.now()-cached.at>300000){cached={at:Date.now(),promise:Promise.resolve().then(()=>(["mma","tennis"].includes(league)?ggHostedFeed(league+"-events"):request("./data/"+league+"-events.json"))).then(d=>{if(d.version!==1||!Array.isArray(d.games))throw Error("Invalid event feed");return d.games}).catch(e=>{ggEventCache.delete(league);throw e})};ggEventCache.set(league,cached);}
  return cached.promise;
 }
-async function ggEventFetch(league,k,request){
+async function ggEventFetch(league,k,request,cachedGames=[]){
  const rows=(await ggEventSchedule(league,request)).filter(g=>g.dateTime&&(league==="tennis"?k>=(g.startDate||g.dateTime.slice(0,10))&&k<=(g.endDate||g.startDate||g.dateTime.slice(0,10)):ggLocalDateKey(g.dateTime)===k)&&Array.isArray(g.networks)&&(g.networks.length||league==="tennis")).map(g=>({...g,...(league==="tennis"?{dateTime:(g.startDate||g.dateTime.slice(0,10))+"T12:00:00",tour:g.tour||(g.id.startsWith("tennis/wta")?"WTA":"ATP")}:{}),fights:g.fights||[],venue:g.venue||""}));
  if(rows.length||league!=="mma")return rows;
- return ggEventLiveFetch(league,k,request);
+ // ESPN only supplements a successfully loaded MMA schedule. Keep any
+ // cached fights for this date if the supplemental lookup fails.
+ try{return await ggEventLiveFetch(league,k,request)}
+ catch{return cachedGames.filter(game=>ggLocalDateKey(game.dateTime)===k)}
+}
+
+// ESPN's event start includes prelims. Keep alerts on that start and show
+// separately published main-card times in the viewer's local time zone.
+function ggMmaInfo(game){
+ const name=game.eventName||"";
+ const number=/^UFC\s+(\d+)\b/i.exec(name)?.[1];
+ if(number==="335")return {ufc:true,url:"https://www.ufc.com/event/ufc-335",opening:"Early prelims",main:"2026-12-13T02:00:00Z"};
+ if(/^PFL Lyon\b/i.test(name)&&game.dateTime.startsWith("2026-12-19")){
+   return {url:"https://pflmma.com/news/pfl-lyon-full-card-confirmed-for-december-19-at-ldlc-arena",espnApp:true,opening:"Prelims",main:"2026-12-19T20:00:00Z"};
+ }
+ if(/^PFL\b/i.test(name)||/mma\/pfl\b/.test(game.source||game.id))return {url:"https://pflmma.com/"};
+ if(/^UFC\b/i.test(name)||/mma\/ufc\b/.test(game.source||game.id)){
+   return {ufc:true,url:number?"https://www.ufc.com/event/ufc-"+number:"https://www.ufc.com/events"};
+ }
+ return {url:"https://www.espn.com/mma/schedule"};
 }
 
 // The published schedule supplies viewing options. Only the selected day's
