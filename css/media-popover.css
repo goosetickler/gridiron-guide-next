@@ -294,7 +294,7 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
 /* Keep provider accents on Watch labels only. */
 #schedule .game-card .media-actions .media-control.watch .media-launch .media-name,
 #gg-media-menu.gg-watch .gg-choice .media-network-pill {
-  color:var(--watch-label,#fff)!important;
+  color:var(--watch-label,var(--network-accent,#fff))!important;
 }
 .media-provider-youtubetv { --watch-label:#ff5555; }
 .media-provider-directv { --watch-label:#63b6ff; }
@@ -303,3 +303,12 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
 .media-provider-sling { --watch-label:#45c5ed; }
 .media-provider-fubo { --watch-label:#ff7846; }
 .media-provider-hulu { --watch-label:#1ce783; }
+.media-provider-espn { --watch-label:#ff6069; }
+.media-provider-netflix { --watch-label:#ff535f; }
+.media-provider-prime { --watch-label:#51c9e9; }
+.media-provider-peacock { --watch-label:#cb9aff; }
+.media-provider-paramount { --watch-label:#83acff; }
+.media-provider-fox { --watch-label:#9ccaff; }
+.media-provider-sundayticket { --watch-label:#f4d479; }
+.media-provider-tbs { --watch-label:#80c5ff; }
+.media-provider-trutv { --watch-label:#99d939; }
