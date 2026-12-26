@@ -6,8 +6,6 @@ body #previewSportMenu button[data-combined]::after {background:#59958e!importan
 #todayDays button {white-space:nowrap;min-height:40px}
 #todayDays button[aria-current="date"]:not(.active)::before {content:"";position:absolute;left:2px;top:50%;transform:translateY(-50%);background:var(--gg-accent);width:5px;height:5px;border-radius:50%}
 body.combined-mode .combined-filters{display:grid!important;grid-template-columns:.8fr .9fr 1.22fr 1.08fr!important;gap:2px!important}
-body.combined-mode .combined-filters button{display:flex;align-items:center;justify-content:center;gap:3px;font-size:clamp(10px,3.1vw,13px)!important;padding-inline:0!important}
-.combined-filters button span{background:#36465b;border-radius:12px;font-size:.85em;min-width:1.4em;line-height:1.45}
 .combined-filters button.active span{background:#64dfbc;color:#102b28}
 .combined-mode #schedule {display:grid;gap:var(--gg-card-gap,12px)}
 .combined-mode #schedule [data-sport]{min-width:0}

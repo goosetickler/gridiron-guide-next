@@ -122,7 +122,7 @@ function ggTodaySportCounts(all){
          setOpen(false);picker.focus();
          if(date(new Date())!==calendarStart){load();return}
          if(day===key)return;
-         selected=key;filter="all";load();resetPageScrollForNavigation();
+         selected=key;load();resetPageScrollForNavigation();
        };
        days.append(option);
      }

@@ -2845,7 +2845,7 @@ html.gg-card-moving #schedule .game-card .card-grab-handle{transition:none}
 .app-header .preview-filters button.active [data-preview-count="live"]{background:#ff626d;color:#301018}
 
 
-.preview-filters [data-preview-count]{position:relative;top:-1px}
+
 
 /* Sport menu mirrors date menu; scoped to sport selector. */
 /* UNUSED OVERRIDE: legacy dropdown chevron rotation also rotated sport icons.
@@ -3048,7 +3048,17 @@ body.gg-soccer-mode .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);h
 body:not(.combined-mode,.gg-soccer-mode,.gg-nba-mode,.gg-f1-mode) .app-header .preview-filters:has([data-dashboard=fantasy]:not([hidden])):has([data-dashboard=local]:not([hidden])){
  grid-template-columns:1fr 1fr 1.1fr 1.36fr 1.17fr;
 }
-.app-header .preview-filters [data-dashboard]{font-size:clamp(10px,3.15vw,13px)}
+/* One label and badge layout for every top-level game filter. */
+.app-header .preview-filters > button:not([hidden]){
+ display:flex;align-items:center;justify-content:center;gap:3px;
+ font-size:clamp(11px,3.35vw,14px);line-height:1.1;
+ height:36px;padding:0 1px;
+}
+.app-header .preview-filters > button > span{
+ display:inline-flex;align-items:center;justify-content:center;
+ font-size:clamp(9px,2.4vw,10px);line-height:1;min-width:1.5em;height:1.5em;
+ box-sizing:border-box;padding:0 3px;flex:none;
+}
 #schedule .results-section-header .results-inline-switch:has([data-results-division=playoffs]){height:40px;box-sizing:border-box}
 #schedule .results-section-header .results-inline-switch:has([data-results-division=playoffs]) button{padding-block:0}
 #schedule .results-section-header .results-inline-switch:has([data-results-division=playoffs]) button,
@@ -3092,14 +3102,6 @@ body .gg-toolbar #previewSport>span:first-child>.gg-league-icon{
 
 /* Mobile reading sizes. Preserve existing line boxes and compact final scores. */
 @media(max-width:740px){
- .app-header .preview-filters button[data-dashboard]{
-   font-size:clamp(11px,3.5vw,14px);
-   line-height:clamp(12px,3.75vw,16px);
- }
- .app-header .preview-filters.gg-nba-broadcast-filters button{
-   font-size:clamp(11px,3.13vw,14px);
-   line-height:clamp(12px,round(nearest,3.33vw,1px),16px);
- }
  #schedule .game-card:not(.results-final-card):has(> .teams-row){
    & .team-row .team-name .team-name-fit{
      font-size:min(.92rem,calc(100cqi / var(--gg-name-width)));
