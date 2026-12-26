@@ -2479,7 +2479,7 @@
 #refreshBtn[hidden]{display:none!important}
 .preview-filters [data-count-loading]{display:inline-flex;align-items:center;justify-content:center;min-height:1.4em}
 /* Keep empty filters selectable in their existing grid columns. */
-.preview-filters :is([data-preview-count],[data-today-filter] span):empty{visibility:hidden}
+.preview-filters :is([data-preview-count],[data-today-filter] span):empty{display:none!important}
 .games-view-switch .games-count.is-zero{display:none!important}
 .preview-filters button:not(.active):has(span:empty){color:#909db3}
 [data-count-loading] i{display:inline-block;width:3px;height:3px;margin:0 1px;border-radius:50%;background:currentColor;vertical-align:middle}
@@ -3044,10 +3044,6 @@ body.gg-soccer-mode .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);h
 #schedule .results-inline-switch [data-results-division=divisions]{flex:1.32}
 .gg-bracket+.gg-bracket{margin-top:20px}
 
-/* NFL primary navigation and its secondary Results controls. */
-body:not(.combined-mode,.gg-soccer-mode,.gg-nba-mode,.gg-f1-mode) .app-header .preview-filters:has([data-dashboard=fantasy]:not([hidden])):has([data-dashboard=local]:not([hidden])){
- grid-template-columns:1fr 1fr 1.1fr 1.36fr 1.17fr;
-}
 /* One label and badge layout for every top-level game filter. */
 .app-header .preview-filters > button:not([hidden]){
  display:flex;align-items:center;justify-content:center;gap:3px;
@@ -3058,6 +3054,15 @@ body:not(.combined-mode,.gg-soccer-mode,.gg-nba-mode,.gg-f1-mode) .app-header .p
  display:inline-flex;align-items:center;justify-content:center;
  font-size:clamp(9px,2.4vw,10px);line-height:1;min-width:1.5em;height:1.5em;
  box-sizing:border-box;padding:0;width:2em;flex:none;font-variant-numeric:tabular-nums;
+}
+/* Let the Live badge use available space on the right, keeping a 4px inset. */
+.app-header .preview-filters :is([data-today-filter="live"],[data-dashboard="live"]){
+ container-type:inline-size;
+}
+@container (min-width:1px){
+ .app-header .preview-filters :is([data-today-filter="live"],[data-dashboard="live"]) > span{
+   margin-inline-end:clamp(calc(-2em - 3px),calc(5.1em + 11px - 100cqi),0px);
+ }
 }
 #schedule .results-section-header .results-inline-switch:has([data-results-division=playoffs]){height:40px;box-sizing:border-box}
 #schedule .results-section-header .results-inline-switch:has([data-results-division=playoffs]) button{padding-block:0}
@@ -3129,4 +3134,30 @@ body .gg-toolbar #previewSport>span:first-child>.gg-league-icon{
 }
 @media(max-width:359px){
  #schedule .game-card.live-game:not(.results-final-card) .team-row .team-name .team-name-fit{font-size:min(.765rem,calc(100cqi / var(--gg-name-width)))}
+}
+/* Shared navigation tracks for Today and the league dashboards. */
+.app-header .preview-filters:not(.gg-f1-filters),body.combined-mode .app-header .combined-filters{
+ grid-template-columns:23fr 20fr 31fr 26fr!important
+}
+.gg-picker::after{
+ content:"";display:inline-block;width:9px;height:14px;flex:none;vertical-align:middle;margin-left:2px;
+ background:currentColor;clip-path:polygon(0 32%,50% 0,100% 32%,87% 42%,50% 19%,13% 42%,0 32%,0 68%,13% 58%,50% 81%,87% 58%,100% 68%,50% 100%,0 68%)
+}
+.gg-choices{position:fixed;inset:auto;margin:0;padding:4px;border:1px solid #415268;border-radius:14px;background:#142235;color:white;box-shadow:0 8px 24px #0009}
+.gg-choices::backdrop{background:transparent}
+.gg-choices button,.gg-pick button{display:block;min-width:144px;min-height:44px;padding:0 14px;border:0;border-radius:10px;font:700 14px system-ui;color:inherit;background:transparent;text-align:left}
+.gg-choices button[aria-pressed=true],.gg-pick button{color:#69e5c3;background:#154447}
+.gg-choices button[aria-pressed=true]::after{content:"✓";float:right}
+.gg-pick{text-align:center;padding:20px 0;color:#dae5f2}
+.gg-pick button{margin:12px auto;text-align:center}
+#schedule .results-section-header:has(.fantasy-view-top){flex-wrap:wrap;row-gap:8px}
+#schedule .results-section-header .results-inline-switch:has([data-results-division]){flex:0 0 100%;display:grid;grid-template-columns:1fr 1.27fr 1fr 1fr;gap:1px}
+#schedule .results-section-header .results-inline-switch [data-results-division],#schedule .results-section-header .results-inline-switch [data-results-view]{padding:0;min-width:0;font-size:clamp(10px,2.95vw,12px)}
+#schedule [data-results-conference]{border:0;color:var(--gg-accent);font:inherit;text-transform:inherit;letter-spacing:inherit;padding:0;background:transparent;height:auto;width:auto;cursor:pointer;position:relative}
+#schedule [data-results-conference]::before{content:"";position:absolute;inset:-12px -4px}
+#schedule .results-content[data-display=playoffs]{margin-top:-10px}
+#schedule [data-display=playoffs] .gg-draw h3{margin:3px 0 0}
+@media(max-width:365px){
+ .app-header .preview-filters > button:not([hidden]){gap:1px;letter-spacing:-.02em}
+ .app-header .preview-filters > button > span{width:1.8em}
 }

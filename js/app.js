@@ -1058,8 +1058,13 @@
     let allGames = [];
     let sortMode = localStorage.getItem("gridironGuide.sortMode") || "kickoff";
     const SAVED_GAMES_SUBVIEW=localStorage.getItem("gridironGuide.gamesSubview.v1");
-    let gamesSubview=["all","live","local"].includes(SAVED_GAMES_SUBVIEW)?SAVED_GAMES_SUBVIEW:"all";
+    let gamesSubview=["all","live","local","favorites"].includes(SAVED_GAMES_SUBVIEW)?SAVED_GAMES_SUBVIEW:"all";
     if(sortMode==="live")sortMode="kickoff";
+    if(window.ggSelectedLeague==="nfl"&&!window.ggToday&&ggInitialFilter){
+      sortMode=ggInitialFilter==="results"?"final":"kickoff";
+      gamesSubview=ggInitialFilter==="results"?"all":ggInitialFilter;
+      if(sortMode==="final")resultsSubview="games";
+    }
     let selectedScheduleWeek = null;
     let scheduleWeeks = [];
     migrateAppData();
@@ -1516,6 +1521,10 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     document.addEventListener("DOMContentLoaded",()=>{
       window.ggFavoriteChanged?.(()=>{
         favoriteTeams=readFavoriteTeams();
+        if(!window.ggToday){
+          if(gamesSubview==="favorites"&&sortMode==="kickoff")renderSchedule();
+          else updatePreviewCounts();
+        }
         const byId=new Map(allGames.map(game=>[String(game.id),game]));
         for(const card of scheduleEl.querySelectorAll(".game-card[data-game-id]")){
           const game=byId.get(card.dataset.gameId);
@@ -1631,7 +1640,9 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         ? baseAll.filter(g => scheduleWeekKey(g) === selectedScheduleWeek)
         : baseAll;
       let selected;
-      if(sortMode === "kickoff" && gamesSubview === "live"){
+      if(sortMode==="kickoff"&&gamesSubview==="favorites"){
+        selected=base.filter(isFavoriteGame).sort(sortByDate);
+      } else if(sortMode === "kickoff" && gamesSubview === "live"){
         selected = base.filter(isLiveGame).sort(sortByDate);
       } else if(sortMode === "kickoff" && gamesSubview === "local"){
         // Only an explicit, confirmed CBS/FOX market assignment can opt into
@@ -1719,6 +1730,30 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       NFC:{East:["DAL","NYG","PHI","WSH"],North:["CHI","DET","GB","MIN"],South:["ATL","CAR","NO","TB"],West:["ARI","LAR","SF","SEA"]}
     };
     function calculateDivisionStandings(){return ggNflDivisionStandings(allGames,NFL_TEAMS,NFL_DIVISIONS,getSeasonYear(),isFinalGame,hasScore);}
+    function ggConferenceTitle(title){
+      return '<button type="button" class="gg-picker" data-results-conference aria-haspopup="dialog">'+title+'</button>';
+    }
+    function ggChoose(anchor,label,choices,current,select){
+      const menu=document.createElement("dialog");
+      menu.className="gg-choices";
+      menu.setAttribute("aria-label",label);
+      for(const choice of choices){
+        const item=document.createElement("button");
+        item.type="button";
+        item.textContent=choice;
+        item.setAttribute("aria-pressed",String(current===choice));
+        item.onclick=()=>{menu.close();select(choice)};
+        menu.append(item);
+      }
+      menu.onclose=()=>menu.remove();
+      menu.onclick=e=>{if(e.target===menu)menu.close()};
+      const rect=anchor.getBoundingClientRect();
+      document.body.append(menu);
+      menu.showModal();
+      menu.style.left=Math.max(8,Math.min(rect.left,innerWidth-menu.offsetWidth-8))+"px";
+      menu.style.top=Math.max(8,Math.min(rect.bottom+4,innerHeight-menu.offsetHeight-8))+"px";
+      menu.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+    }
     function renderDivisionStandings(){
       const host=scheduleEl.querySelector(":scope > .results-content");
       if(!host||sortMode!=="final"||resultsSubview!=="games"||resultsDivisionView!=="divisions")return;
@@ -1728,7 +1763,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       host.dataset.display="divisions";
       host.innerHTML=`${completed===0?'<p class="division-note">No completed regular-season games available.</p>':seasonGames<200?'<p class="division-note">Partial season data — standings may be incomplete.</p>':''}`+(resultsConferenceView==="ALL"?["AFC","NFC"]:[resultsConferenceView]).map(conf=>{
         const divisions=groups.filter(g=>g.conference===conf);
-        return `<section class="division-conference"><div class="division-grid">${divisions.map((group,index)=>`<div class="division-card"><table class="division-table"><thead><tr><th scope="col" aria-label="${escapeHtml(group.name)} teams" class="division-card-title">${escapeHtml(group.name)}</th><th scope="col">W–L–T</th><th>DIV</th></tr></thead><tbody>${group.entries.map(e=>`<tr><td><span class="division-team-cell">${renderTeamHelmet(e.id,e.name,"away")}<span class="division-team-name">${escapeHtml(e.name)}</span></span></td><td>${fmt(e.overall)}</td><td class="division-record">${fmt(e.division)}</td></tr>`).join("")}</tbody></table></div>`).join("")}</div></section>`;
+        return `<section class="division-conference"><div class="division-grid">${divisions.map((group,index)=>`<div class="division-card"><table class="division-table"><thead><tr><th scope="col" aria-label="${escapeHtml(group.name)} teams" class="division-card-title">${index===0?ggConferenceTitle(escapeHtml(group.name)):escapeHtml(group.name)}</th><th scope="col">W–L–T</th><th>DIV</th></tr></thead><tbody>${group.entries.map(e=>`<tr><td><span class="division-team-cell">${renderTeamHelmet(e.id,e.name,"away")}<span class="division-team-name">${escapeHtml(e.name)}</span></span></td><td>${fmt(e.overall)}</td><td class="division-record">${fmt(e.division)}</td></tr>`).join("")}</tbody></table></div>`).join("")}</div></section>`;
       }).join("");
     }
 
@@ -1771,14 +1806,17 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         // Keep the actual toggle DOM mounted while switching between Games and
         // Top 10. Rebuilding the control on every click prevented CSS motion.
         if(!existingHeader||!existingContent||existingHeader.dataset.weekKey!==weekKey||existingContent.dataset.owner!==resultsSubview){
-          const subnav=resultsSubview==="games"?`<div class="results-inline-switch" role="group" aria-label="Results view"><button type="button" data-results-division="weekly" class="${resultsDivisionView==="weekly"?"active":""}">Games</button><button type="button" data-results-division="divisions" class="${resultsDivisionView==="divisions"?"active":""}">Standings</button><button type="button" data-results-division="playoffs">Playoffs</button></div><button type="button" class="weekly-scoring-pill" data-results-conference></button>`:`<div class="fantasy-view-top results-inline-switch" role="group" aria-label="Fantasy view"><button type="button" data-fantasy-mode="leaders" class="${weeklyFantasyMode==="leaders"?"active":""}" aria-pressed="${weeklyFantasyMode==="leaders"}">Leaders</button><button type="button" data-fantasy-mode="waivers" class="${weeklyFantasyMode==="waivers"?"active":""}" aria-pressed="${weeklyFantasyMode==="waivers"}">Waivers</button></div>${nativeWaiverReminderHandler()?`<button type="button" class="waiver-reminder-quick" data-waiver-reminder-quick aria-label="Enable weekly waiver reminders" aria-pressed="false" title="Weekly waiver reminders · Tuesdays at 6 PM Pacific"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button>`:''}`;
+          const subnav=`<div class="results-inline-switch" role="group" aria-label="Results view"><button type="button" data-results-division="weekly" class="${resultsDivisionView==="weekly"?"active":""}">Games</button><button type="button" data-results-division="divisions" class="${resultsDivisionView==="divisions"?"active":""}">Standings</button><button type="button" data-results-division="playoffs">Playoffs</button><button type="button" data-results-view="fantasy">Fantasy</button></div>`+(resultsSubview==="games"?"":`<div class="fantasy-view-top results-inline-switch" role="group" aria-label="Fantasy view"><button type="button" data-fantasy-mode="leaders" class="${weeklyFantasyMode==="leaders"?"active":""}" aria-pressed="${weeklyFantasyMode==="leaders"}">Leaders</button><button type="button" data-fantasy-mode="waivers" class="${weeklyFantasyMode==="waivers"?"active":""}" aria-pressed="${weeklyFantasyMode==="waivers"}">Waivers</button></div>${nativeWaiverReminderHandler()?`<button type="button" class="waiver-reminder-quick" data-waiver-reminder-quick aria-label="Enable weekly waiver reminders" aria-pressed="false" title="Weekly waiver reminders · Tuesdays at 6 PM Pacific"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button>`:''}`);
           scheduleEl.innerHTML=`<div class="results-section-header" data-week-key="${escapeHtml(weekKey)}">${subnav}</div><div class="results-content" data-owner="${resultsSubview}"></div>`;
         }
         scheduleEl.querySelectorAll("[data-results-division]").forEach(button=>{
-          const active=button.dataset.resultsDivision===resultsDivisionView;
+          const active=resultsSubview==="games"&&button.dataset.resultsDivision===resultsDivisionView;
           button.classList.toggle("active",active);
           button.setAttribute("aria-pressed",String(active));
         });
+        const fantasyTab=scheduleEl.querySelector('[data-results-view="fantasy"]');
+        fantasyTab.classList.toggle("active",resultsSubview==="fantasy");
+        fantasyTab.setAttribute("aria-pressed",String(resultsSubview==="fantasy"));
         const viewSwitch=scheduleEl.querySelector(".results-view-switch");
         if(viewSwitch)viewSwitch.dataset.selected=resultsSubview;
         const resultsHeaderTitle=scheduleEl.querySelector(".results-view-title");
@@ -1795,14 +1833,6 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         }
         if(resultsSubview==="games"){
           resultsContentEl.dataset.display=resultsDivisionView;
-          const cycle=scheduleEl.querySelector("[data-results-conference]");
-          const conferenceLabel=resultsConferenceView==="ALL"?"All":resultsConferenceView;
-          cycle.textContent=conferenceLabel+" ↻";
-          cycle.setAttribute("aria-label","Conference: "+conferenceLabel+". Change conference");
-          if(resultsDivisionView==="weekly"&&resultsConferenceView!=="ALL"){
-            const ids=Object.values(NFL_DIVISIONS[resultsConferenceView]).flat();
-            games=games.filter(g=>ids.includes(g.awayAbbr)||ids.includes(g.homeAbbr));
-          }
           scheduleEl.querySelector(":scope > .results-division-toggle")?.remove();
           syncResultsNavMenu();
           if(resultsDivisionView==="playoffs"){
@@ -1819,7 +1849,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
           }
         }
         if(resultsSubview==="fantasy"){
-          resultsContentEl.innerHTML=`<section class="weekly-leaders" id="weeklyFantasy" data-fantasy-mode="${weeklyFantasyMode}"><div class="weekly-controls"><div class="weekly-position" role="group" aria-label="Fantasy position filters">${["ALL","QB","RB","WR","TE","K"].map(pos=>`<button type="button" data-weekly-position="${pos}" class="${weeklyFantasyPosition===pos?"active":""}" aria-pressed="${weeklyFantasyPosition===pos}">${pos}</button>`).join("")}</div><div class="weekly-subcontrols"><button type="button" class="weekly-scoring-pill" data-cycle-scoring="true" aria-label="Change fantasy scoring format">${WEEKLY_SCORING_MODES.find(m=>m.key===weeklyScoringMode).label} ↻</button></div></div><div id="weeklyFantasyContent" aria-live="polite">Loading weekly player stats…</div></section>`;
+          resultsContentEl.innerHTML=`<section class="weekly-leaders" id="weeklyFantasy" data-fantasy-mode="${weeklyFantasyMode}"><div class="weekly-controls"><div class="weekly-position" role="group" aria-label="Fantasy position filters">${["ALL","QB","RB","WR","TE","K"].map(pos=>`<button type="button" data-weekly-position="${pos}" class="${weeklyFantasyPosition===pos?"active":""}" aria-pressed="${weeklyFantasyPosition===pos}">${pos}</button>`).join("")}</div><div class="weekly-subcontrols"><button type="button" class="weekly-scoring-pill gg-picker" aria-haspopup="dialog" data-cycle-scoring="true" aria-label="Change fantasy scoring format">${WEEKLY_SCORING_MODES.find(m=>m.key===weeklyScoringMode).label}</button></div></div><div id="weeklyFantasyContent" aria-live="polite">Loading weekly player stats…</div></section>`;
           syncWaiverReminderQuickControl();
           if(weeklyFantasyMode==="waivers"){
             renderWaivers();
@@ -1833,7 +1863,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       if(!games.length){
         const scoped = selectedScheduleWeek ? allGames.filter(g=>scheduleWeekKey(g)===selectedScheduleWeek) : allGames;
         const allFinal = scoped.length > 0 && scoped.every(isFinalGame);
-        const emptyContent=sortMode==="kickoff"&&gamesSubview==="live"
+        const emptyContent=sortMode==="kickoff"&&gamesSubview==="favorites"?ggFavoritePrompt("nfl"):sortMode==="kickoff"&&gamesSubview==="live"
           ? `<section class="empty"><h2>No games live right now</h2><p>Check Games for upcoming matchups.</p></section>`
           : sortMode==="kickoff"&&gamesSubview==="local"
           ? `<section class="empty"><h2>No local games remaining</h2><p>No upcoming or live local games are confirmed for this week. Check Results for completed matchups.</p></section>`
@@ -2671,13 +2701,15 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const conferenceButton=event.target.closest("[data-results-conference]");
       if(conferenceButton){
         if(sortMode!=="final"||resultsSubview!=="games")return;
-        resultsConferenceView={ALL:"AFC",AFC:"NFC",NFC:"ALL"}[resultsConferenceView];
-        renderSchedule();
-        resetPageScrollForNavigation();
+        ggChoose(conferenceButton,"Conference",["All","AFC","NFC"],resultsConferenceView==="ALL"?"All":resultsConferenceView,choice=>{
+          resultsConferenceView=choice.toUpperCase();
+          renderSchedule();
+          resetPageScrollForNavigation();
+        });
         return;
       }
       const divisionButton=event.target.closest("[data-results-division]");
-      if(divisionButton){resultsDivisionView=divisionButton.dataset.resultsDivision;localStorage.setItem("gridironGuide.resultsDivisionView.v1",resultsDivisionView);const content=scheduleEl.querySelector(":scope > .results-content");if(content){content.replaceChildren();content.dataset.display="";}renderSchedule();const pressed=scheduleEl.querySelector(`[data-results-division="${resultsDivisionView}"]`);if(pressed){pressed.classList.remove("squish-pop");void pressed.offsetWidth;pressed.classList.add("squish-pop");}resetPageScrollForNavigation();return;}
+      if(divisionButton){resultsSubview="games";localStorage.setItem("gridironGuide.resultsSubview.v1","games");resultsDivisionView=divisionButton.dataset.resultsDivision;localStorage.setItem("gridironGuide.resultsDivisionView.v1",resultsDivisionView);const content=scheduleEl.querySelector(":scope > .results-content");if(content){content.replaceChildren();content.dataset.display="";}renderSchedule();const pressed=scheduleEl.querySelector(`[data-results-division="${resultsDivisionView}"]`);if(pressed){pressed.classList.remove("squish-pop");void pressed.offsetWidth;pressed.classList.add("squish-pop");}resetPageScrollForNavigation();return;}
       const view=event.target.closest("[data-results-view]");
       if(view){resultsSubview=view.dataset.resultsView;localStorage.setItem("gridironGuide.resultsSubview.v1",resultsSubview);renderSchedule();resetPageScrollForNavigation();return;}
       const modeBtn=event.target.closest(".results-section-header .fantasy-view-top button[data-fantasy-mode]");
@@ -2702,7 +2734,15 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const pos=event.target.closest("[data-weekly-position]");
       if(pos){pos.classList.remove("squish-pop");void pos.offsetWidth;pos.classList.add("squish-pop");weeklyFantasyPosition=pos.dataset.weeklyPosition;document.querySelectorAll("[data-weekly-position]").forEach(btn=>{const active=btn.dataset.weeklyPosition===weeklyFantasyPosition;btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(active));});renderWeeklyFantasyPlayers();return;}
       const score=event.target.closest("[data-cycle-scoring]");
-      if(score){const i=WEEKLY_SCORING_MODES.findIndex(m=>m.key===weeklyScoringMode);weeklyScoringMode=WEEKLY_SCORING_MODES[(i+1)%WEEKLY_SCORING_MODES.length].key;localStorage.setItem("gridironGuide.weeklyScoring.v1",weeklyScoringMode);score.textContent=WEEKLY_SCORING_MODES.find(m=>m.key===weeklyScoringMode).label+" ↻";renderWeeklyFantasyPlayers();}
+      if(score){
+        const modes=WEEKLY_SCORING_MODES;
+        ggChoose(score,"Scoring",modes.map(m=>m.label),modes.find(m=>m.key===weeklyScoringMode).label,label=>{
+          weeklyScoringMode=modes.find(m=>m.label===label).key;
+          localStorage.setItem("gridironGuide.weeklyScoring.v1",weeklyScoringMode);
+          score.textContent=label;
+          renderWeeklyFantasyPlayers();
+        });
+      }
     });
 
     // Keep user-selected expansion state across card re-renders and score refreshes.
@@ -3361,7 +3401,12 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     };
     function syncDashboardNavigation(){
       const selectedWeek=scheduleWeeks.find(w=>w.key===selectedScheduleWeek);if(selectedWeek?.min)ggWeekSelection.set(ggDiscovery.monday(ggDiscovery.key(selectedWeek.min)));window.dispatchEvent(new Event("gg-discovery-update"));
-      const selected=dashboardDestination()==="games"?gamesSubview:dashboardDestination();
+      const selected=sortMode==="final"?"results":gamesSubview==="local"?"all":gamesSubview;
+      const scope=document.querySelector('[data-dashboard="all"]');
+      scope.firstChild.textContent=gamesSubview==="local"?"Local ":"All ";
+      scope.classList.add("gg-picker");
+      scope.setAttribute("aria-haspopup","dialog");
+      scope.setAttribute("aria-label",scope.firstChild.textContent+"games, choose All or Local");
       syncResultsNavMenu();
       const weekButton=document.getElementById("headerWeekBtn");
       weekButton?.classList.remove("active");
@@ -3382,7 +3427,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         localStorage.setItem("gridironGuide.resultsSubview.v1",resultsSubview);
       }else{
         sortMode="kickoff";
-        gamesSubview=destination==="live"?"live":destination==="local"?"local":"all";
+        gamesSubview=["local","live","favorites"].includes(destination)?destination:"all";
         localStorage.setItem("gridironGuide.gamesSubview.v1",gamesSubview);
       }
       localStorage.setItem("gridironGuide.sortMode",sortMode);
@@ -3400,6 +3445,10 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       document.querySelectorAll("[data-dashboard]").forEach(btn=>{
         btn.addEventListener("click",()=>{
           const kind=btn.dataset.dashboard;
+          if(kind==="all"&&(btn.classList.contains("active")||gamesSubview==="local")){
+            ggChoose(btn,"Games",["All","Local"],gamesSubview==="local"?"Local":"All",choice=>navigateDashboard(choice.toLowerCase()));
+            return;
+          }
           navigateDashboard(kind);
         });
       });
@@ -3453,7 +3502,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     function updatePreviewCounts(){
       const remainingLocalCount=remainingConfirmedLocalGames().length;
       const previewScoped=selectedScheduleWeek?allGames.filter(g=>scheduleWeekKey(g)===selectedScheduleWeek):allGames;
-      for(const [key,n] of Object.entries({all:previewScoped.filter(g=>!isFinalGame(g)).length,live:previewScoped.filter(isLiveGame).length,local:remainingLocalCount,results:previewScoped.filter(isFinalGame).length})){const el=document.querySelector(`[data-preview-count="${key}"]`);if(el)ggPaintCount(el,n,false);}
+      for(const [key,n] of Object.entries({all:previewScoped.filter(g=>!isFinalGame(g)).length,live:previewScoped.filter(isLiveGame).length,favorites:previewScoped.filter(isFavoriteGame).length,local:remainingLocalCount,results:previewScoped.filter(isFinalGame).length})){const el=document.querySelector(`[data-preview-count="${key}"]`);if(el)ggPaintCount(el,key==="all"&&gamesSubview==="local"?remainingLocalCount:n,false);}
     }
 
     function updateFilterCounts(){

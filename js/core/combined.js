@@ -25,9 +25,10 @@ function ggTodaySportCounts(all){
  menu.prepend(shortcut);
  $("ggHome").onclick=()=>{
    window.scrollTo({top:0,behavior:"instant"});
-   shortcut.click();
+   openToday(true);
  };
- shortcut.onclick=()=>{
+ shortcut.onclick=()=>openToday(false);
+ function openToday(home){
    menu.hidden=true;trigger.setAttribute("aria-expanded","false");
    if(window.ggToday){
      setOpen(false);
@@ -38,6 +39,7 @@ function ggTodaySportCounts(all){
    }
    const url=new URL("./index.html",location.href);
    url.search="?v=mobile22j&league=today&switch=1";
+   if(!home)ggCarryFilter(url);
    window.webkit?.messageHandlers?.sportHeader?.postMessage(document.querySelector(".preview-selectors").getBoundingClientRect().bottom);
    location.href=url.href;
  };
@@ -140,7 +142,7 @@ function ggTodaySportCounts(all){
  nav.className="preview-filters combined-filters";
  nav.setAttribute("aria-label","Today's games");
  document.querySelector(".preview-filters").after(nav);
- let filter="all",day="",generation=0,busy=false;
+ let filter=ggInitialFilter||"all",day="",generation=0,busy=false;
  const rows=new Map(),contexts=new Map(),failures=new Set();
  const date=ggDiscovery.key;
  const note=document.createElement("p");
@@ -253,7 +255,7 @@ function ggTodaySportCounts(all){
          lists.all.push(item);
          if(["in","live"].includes(g.status))lists.live.push(item);
        }else continue;
-       if(favorites.some(t=>t.league===id.toUpperCase()&&(id==="f1"||[g.homeAbbr,g.awayAbbr].includes(t.id))))lists.favorites.push(item);
+       if(favorites.some(t=>t.league===id.toUpperCase()&&(id==="f1"||t.id==="EVENTS"||[g.homeAbbr,g.awayAbbr].includes(t.id))))lists.favorites.push(item);
      }
    }
    const counts=ggTodaySportCounts(lists.all);
@@ -333,6 +335,9 @@ function ggTodaySportCounts(all){
  function showNote(index){
    const empty={all:"No upcoming or live events for this day.",live:"No live events right now.",favorites:"No favorite teams playing on this day. Choose teams in Settings.",results:"No completed events yet."};
    note.textContent=busy?(index?"":"Loading games…"):failures.size?"Couldn’t refresh "+[...failures].map(id=>({cfb:"NCAA",epl:"Premier League"}[id]||id.toUpperCase())).join(", ")+".":index?"":empty[filter];
+   if(filter==="favorites"&&!index&&!busy){
+     note.innerHTML=ggFavoritePrompt("");
+   }
    note.hidden=!note.textContent;
  }
  feed.addEventListener("click",e=>{
