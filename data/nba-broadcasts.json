@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T16:52:44.708Z",
+  "generatedAt": "2026-12-27T17:24:55.823Z",
   "games": [
     {
       "id": "401909452",
@@ -2091,6 +2091,7 @@
       ],
       "sources": [
         "ESPN scoreboard",
+        "ESPN summary",
         "ESPN scoreboard/summary"
       ]
     },
@@ -2481,6 +2482,7 @@
       "home": "TOR",
       "away": "LAC",
       "broadcasts": [
+        "NBA League Pass",
         "ClipperVision"
       ],
       "sources": [
@@ -2493,6 +2495,7 @@
       "home": "MIL",
       "away": "PHI",
       "broadcasts": [
+        "NBA League Pass",
         "MyMi",
         "Bucks App"
       ],
@@ -2506,6 +2509,7 @@
       "home": "HOU",
       "away": "DAL",
       "broadcasts": [
+        "NBA League Pass",
         "KFAA-TV",
         "MavsTV"
       ],
@@ -2519,6 +2523,7 @@
       "home": "UTAH",
       "away": "BOS",
       "broadcasts": [
+        "NBA League Pass",
         "KJZZ-TV",
         "Jazz+"
       ],
@@ -2531,7 +2536,9 @@
       "dateTime": "2027-01-02T18:00Z",
       "home": "CHA",
       "away": "CLE",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
         "ESPN scoreboard"
       ]
@@ -2554,8 +2561,9 @@
       "home": "IND",
       "away": "MIN",
       "broadcasts": [
-        "DAZN IND",
-        "DAZN MIN"
+        "NBA League Pass",
+        "DAZN MIN",
+        "DAZN IND"
       ],
       "sources": [
         "ESPN scoreboard"
@@ -2567,6 +2575,7 @@
       "home": "NO",
       "away": "MIA",
       "broadcasts": [
+        "NBA League Pass",
         "GCSEN",
         "Pelicans.com"
       ],
@@ -2594,6 +2603,7 @@
       "home": "CHI",
       "away": "LAL",
       "broadcasts": [
+        "NBA League Pass",
         "Spectrum Sports Net",
         "Spectrum Sports Net +"
       ],
@@ -2607,10 +2617,11 @@
       "home": "OKC",
       "away": "UTAH",
       "broadcasts": [
-        "KSBI",
-        "Thunder App",
+        "NBA League Pass",
         "KJZZ-TV",
-        "Jazz+"
+        "Jazz+",
+        "KSBI",
+        "Thunder App"
       ],
       "sources": [
         "ESPN scoreboard"
@@ -2622,6 +2633,7 @@
       "home": "GS",
       "away": "BKN",
       "broadcasts": [
+        "NBA League Pass",
         "DAZN (YES)"
       ],
       "sources": [
@@ -2634,6 +2646,7 @@
       "home": "PHX",
       "away": "SAC",
       "broadcasts": [
+        "NBA League Pass",
         "Suns Live",
         "Arizona's Family 3TV"
       ],
@@ -2660,7 +2673,9 @@
       "dateTime": "2027-01-03T22:00Z",
       "home": "DEN",
       "away": "DET",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
         "ESPN scoreboard"
       ]
@@ -2671,6 +2686,7 @@
       "home": "MIL",
       "away": "CHA",
       "broadcasts": [
+        "NBA League Pass",
         "MyMi",
         "Bucks App"
       ],
@@ -2684,6 +2700,7 @@
       "home": "ORL",
       "away": "MEM",
       "broadcasts": [
+        "NBA League Pass",
         "DAZN MEM"
       ],
       "sources": [
@@ -2696,6 +2713,7 @@
       "home": "TOR",
       "away": "LAL",
       "broadcasts": [
+        "NBA League Pass",
         "Spectrum Sports Net",
         "Spectrum Sports Net +"
       ],
@@ -2710,6 +2728,7 @@
       "home": "WSH",
       "away": "LAC",
       "broadcasts": [
+        "NBA League Pass",
         "ClipperVision",
         "MNMT"
       ],
@@ -2723,6 +2742,7 @@
       "home": "HOU",
       "away": "CLE",
       "broadcasts": [
+        "NBA League Pass",
         "DAZN CLE"
       ],
       "sources": [
@@ -2749,6 +2769,7 @@
       "home": "OKC",
       "away": "SAC",
       "broadcasts": [
+        "NBA League Pass",
         "KSBI",
         "Thunder App"
       ],
@@ -2773,7 +2794,9 @@
       "dateTime": "2027-01-05T00:00Z",
       "home": "PHI",
       "away": "ATL",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
         "ESPN scoreboard"
       ]
@@ -2784,10 +2807,11 @@
       "home": "NO",
       "away": "DAL",
       "broadcasts": [
-        "GCSEN",
-        "Pelicans.com",
+        "NBA League Pass",
         "KFAA-TV",
-        "MavsTV"
+        "MavsTV",
+        "GCSEN",
+        "Pelicans.com"
       ],
       "sources": [
         "ESPN scoreboard"
@@ -2799,6 +2823,7 @@
       "home": "PHX",
       "away": "BOS",
       "broadcasts": [
+        "NBA League Pass",
         "Suns Live",
         "Arizona's Family 3TV"
       ],
@@ -2812,6 +2837,7 @@
       "home": "UTAH",
       "away": "BKN",
       "broadcasts": [
+        "NBA League Pass",
         "DAZN (YES)",
         "KJZZ-TV",
         "Jazz+"
@@ -2826,6 +2852,7 @@
       "home": "POR",
       "away": "NY",
       "broadcasts": [
+        "NBA League Pass",
         "KUNP 16",
         "BlazerVision"
       ],
@@ -2838,7 +2865,9 @@
       "dateTime": "2027-01-06T00:00Z",
       "home": "CHA",
       "away": "ATL",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
       "sources": [
         "ESPN scoreboard"
       ]
@@ -2849,6 +2878,7 @@
       "home": "CLE",
       "away": "TOR",
       "broadcasts": [
+        "NBA League Pass",
         "DAZN CLE"
       ],
       "sources": [
@@ -2861,6 +2891,7 @@
       "home": "ORL",
       "away": "LAC",
       "broadcasts": [
+        "NBA League Pass",
         "ClipperVision"
       ],
       "sources": [
@@ -2873,6 +2904,7 @@
       "home": "WSH",
       "away": "LAL",
       "broadcasts": [
+        "NBA League Pass",
         "Spectrum Sports Net",
         "Spectrum Sports Net +",
         "MNMT"
@@ -2887,6 +2919,7 @@
       "home": "MIA",
       "away": "MEM",
       "broadcasts": [
+        "NBA League Pass",
         "DAZN MEM"
       ],
       "sources": [
@@ -2899,6 +2932,7 @@
       "home": "CHI",
       "away": "MIL",
       "broadcasts": [
+        "NBA League Pass",
         "MyMi",
         "Bucks App"
       ],
@@ -2936,15 +2970,83 @@
       "dateTime": "2027-01-06T03:00Z",
       "home": "SAC",
       "away": "DET",
-      "broadcasts": [],
+      "broadcasts": [
+        "NBA League Pass"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910274",
+      "dateTime": "2027-01-07T00:30Z",
+      "home": "BKN",
+      "away": "UTAH",
+      "broadcasts": [
+        "DAZN (YES)",
+        "KJZZ-TV",
+        "Jazz+"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910275",
+      "dateTime": "2027-01-07T00:30Z",
+      "home": "PHI",
+      "away": "OKC",
+      "broadcasts": [
+        "ESPN",
+        "KSBI",
+        "Thunder App"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910276",
+      "dateTime": "2027-01-07T01:00Z",
+      "home": "NO",
+      "away": "POR",
+      "broadcasts": [
+        "BlazerVision",
+        "GCSEN",
+        "Pelicans.com"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910277",
+      "dateTime": "2027-01-07T01:00Z",
+      "home": "SA",
+      "away": "IND",
+      "broadcasts": [
+        "DAZN IND"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910278",
+      "dateTime": "2027-01-07T03:00Z",
+      "home": "GS",
+      "away": "NY",
+      "broadcasts": [
+        "ESPN"
+      ],
       "sources": [
         "ESPN scoreboard"
       ]
     }
   ],
   "coverage": {
-    "total": 92,
-    "confirmed": 87,
-    "percent": 95
+    "total": 97,
+    "confirmed": 97,
+    "percent": 100
   }
 }
