@@ -2843,7 +2843,30 @@ html.gg-card-moving #schedule .game-card .card-grab-handle{transition:none}
 #previewSport .selector-grab-handle{transition:none}
 #previewSport{position:relative}
 
-.team-score.gg-score-rolling{color:var(--green)!important;text-shadow:0 0 10px rgba(98,228,182,.45);font-variant-numeric:tabular-nums}
+@keyframes gg-count {
+  from { --gg-points:var(--gg-from) }
+  to { --gg-points:var(--gg-to) }
+}
+@keyframes gg-score-glow {
+  0%,55% {color:#62e4b6;filter:drop-shadow(0 0 5px #62e4b68c)}
+  100% {color:#fff;filter:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #schedule .live-game .center-score > .team-score.gg-score-rolling {
+    animation:gg-score-glow 1.15s ease-out;
+  }
+  .gg-css-counter #schedule .live-game .center-score > .team-score.gg-score-rolling {
+    position:relative!important;
+    -webkit-text-fill-color:transparent;
+  }
+  .gg-css-counter #schedule .live-game .center-score > .team-score.gg-score-rolling::after {
+    content:counter(gg-points);
+    counter-reset:gg-points var(--gg-points);
+    position:absolute;inset:0;
+    -webkit-text-fill-color:currentColor;
+    animation:gg-count .88s cubic-bezier(.12,.55,.32,1) both;
+  }
+}
 
 /* Sport glyphs are static, never dropdown chevrons. */
 #previewSport .gg-league-icon,#previewSportMenu .gg-league-icon{transform:none!important;transition:none!important}
