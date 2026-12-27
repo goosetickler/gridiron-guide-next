@@ -31,10 +31,14 @@ function ggRadioTint(station) {
     const bottom = top + (viewport?.height || innerHeight) - 20;
     const gap = 4;
     const left = (viewport?.offsetLeft || 0) + 10;
-    const width = Math.min(Math.max(268,rect.width),(viewport?.width || innerWidth)-20);
-    const anchor = control.matches(".watch") ? rect.left : rect.right-width;
     const frame = menu.parentElement;
-    frame.style.width = width+"px";
+    const available = (viewport?.width || innerWidth)-20;
+    const base = Math.max(220,rect.width);
+    frame.style.minWidth = Math.min(base,available)+"px";
+    frame.style.maxWidth = Math.min(control.matches(".listen") ? Math.max(base,256) : base,available)+"px";
+    frame.style.width = "max-content";
+    const width = frame.getBoundingClientRect().width;
+    const anchor = control.matches(".watch") ? rect.left : rect.right-width;
     frame.style.left = Math.max(left,Math.min(anchor,left+(viewport?.width || innerWidth)-20-width))+"px";
     const below = bottom-rect.bottom-gap;
     const above = rect.top-top-gap;
@@ -73,6 +77,7 @@ function ggRadioTint(station) {
     const label = document.createElement("span");
     label.textContent = item.querySelector("[data-station-name]")?.dataset.stationName || (item.querySelector(".media-name,.media-network-pill,.gg-network") || item)
       .textContent.replace(/↗|\s*\bdefault\b/gi,"").trim();
+    if (label.textContent === "NFL+ · Home & Away Audio") label.textContent = "NFL+ Audio";
     const src = logoFor(item,label.textContent);
     if (src) {
       const mark = new Image();
