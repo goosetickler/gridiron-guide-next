@@ -3141,3 +3141,27 @@ body .gg-toolbar #previewSport>span:first-child>.gg-league-icon{
  border:0;background:transparent;color:var(--gg-accent);font:700 14px system-ui;cursor:pointer}
 body.combined-mode:has([data-today-filter="favorites"].active):not(:has(.combined-note .gg-pick)) .gg-add-favorites,
 body:not(.combined-mode):has([data-dashboard="favorites"].active):not(:has(#schedule .gg-pick)) .gg-add-favorites{display:block}
+
+/* Match the two media tracks regardless of score digit count. */
+#schedule .game-card:not(.results-final-card) > .teams-row:has(> .team-row){
+  display:flex!important;
+  position:relative;
+  gap:8px;
+}
+#schedule .game-card:not(.results-final-card) > .teams-row > .team-row{
+  flex:1 1 0;
+}
+#schedule .game-card:not(.results-final-card) > .teams-row > .center-score{
+  position:absolute!important;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+}
+/* Keep the widest live score above the team name baseline. */
+#schedule .game-card.live-game:not(.results-final-card) > .teams-row > .center-score{
+  top:24px;
+}
+#schedule .game-card.live-game:not(.results-final-card) > .teams-row > .team-row:not(.home) .possession{
+  left:auto;
+  right:calc(50% + 25px);
+}
