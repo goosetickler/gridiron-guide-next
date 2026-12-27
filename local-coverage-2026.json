@@ -1,7 +1,7 @@
 {
   "version": 1,
   "season": 2026,
-  "updatedAt": "2026-12-24T20:39:42.457Z",
+  "updatedAt": "2026-12-27T18:31:31.260Z",
   "source": "https://thesportsmaps.com/nfl/",
   "weeks": {
     "8": {
@@ -13157,7 +13157,7 @@
             "source": "https://thesportsmaps.com/nfl/"
           },
           "FOX:EARLY": {
-            "game": "LAC@MIA",
+            "game": "CAR@PIT",
             "station": "",
             "source": "https://thesportsmaps.com/nfl/"
           }
@@ -14320,7 +14320,7 @@
         },
         "Honolulu": {
           "CBS:EARLY": {
-            "game": "CLE@BAL",
+            "game": "NE@NYJ",
             "station": "",
             "source": "https://thesportsmaps.com/nfl/"
           },
@@ -14354,7 +14354,7 @@
         },
         "Idaho Falls-Pocatello": {
           "CBS:EARLY": {
-            "game": "CLE@BAL",
+            "game": "NE@NYJ",
             "station": "",
             "source": "https://thesportsmaps.com/nfl/"
           },
@@ -16106,6 +16106,6 @@
       }
     }
   },
-  "checkedAt": "2026-12-24T20:39:42.457Z",
+  "checkedAt": "2026-12-27T18:31:31.260Z",
   "automation": "imported 630 structured assignments"
 }
