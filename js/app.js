@@ -2142,7 +2142,6 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     // WKWebView has appeared and the changed game card is actually visible.
     // This avoids spending the pulse behind the native launch screen.
     const SCORE_PULSE_STARTUP_GRACE_MS = 1450;
-    const SCORE_PULSE_MIN_DELAY_MS = 360;
     const SCORE_PULSE_MAX_AGE_MS = 10000;
     const scorePulseReadyAt = performance.now() + SCORE_PULSE_STARTUP_GRACE_MS;
     const pendingScorePulses = new Map();
@@ -2177,6 +2176,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         pendingScorePulses.delete(id);
         playScorePulse(card,pulse.change);
       }
+      if(pendingScorePulses.size && now<scorePulseReadyAt)scheduleScorePulseCheck(scorePulseReadyAt-now);
       if(!pendingScorePulses.size){
         scorePulseVisibilityObserver?.disconnect();
         scorePulseVisibilityObserver=null;
@@ -2192,19 +2192,24 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       if(!card || !change.scoreChanged)return;
       const now=performance.now();
       const id=String(change.id);
+      if(now>=scorePulseReadyAt && scoreCardIsVisible(card)){
+        pendingScorePulses.delete(id);
+        playScorePulse(card,change);
+        return;
+      }
       // Coalesce repeated changes to the same game during startup.
       const earlier=pendingScorePulses.get(id);
       pendingScorePulses.set(id,{
         change:{...change,awayScored:change.awayScored||!!earlier?.change.awayScored,
           homeScored:change.homeScored||!!earlier?.change.homeScored},
-        earliestAt:Math.max(scorePulseReadyAt,now+SCORE_PULSE_MIN_DELAY_MS),
+        earliestAt:Math.max(scorePulseReadyAt,now),
         expiresAt:now+SCORE_PULSE_MAX_AGE_MS
       });
       if(!scorePulseVisibilityObserver && "IntersectionObserver" in window){
         scorePulseVisibilityObserver=new IntersectionObserver(()=>scheduleScorePulseCheck(0),{threshold:[0,.35]});
       }
       if(scorePulseVisibilityObserver)scorePulseVisibilityObserver.observe(card);
-      scheduleScorePulseCheck(Math.max(0,Math.max(scorePulseReadyAt,now+SCORE_PULSE_MIN_DELAY_MS)-now));
+      scheduleScorePulseCheck(Math.max(0,scorePulseReadyAt-now));
       // Offscreen entries expire rather than animating old scores minutes later.
       window.setTimeout(()=>{if(pendingScorePulses.has(id))flushPendingScorePulses();},SCORE_PULSE_MAX_AGE_MS+30);
     }
