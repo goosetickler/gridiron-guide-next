@@ -71,15 +71,31 @@ function ggCfbRadio(g){
 
 function ggNhlRadioOptions(g){
  const out=[{label:"SiriusXM",detail:"NHL schedule / subscription",url:"https://www.siriusxm.com/sports/nhl"},{label:"NHL Gamecenter",detail:"Game audio availability varies",url:"https://www.nhl.com/scores"}];
- const stations={
-  BUF:["Sabres WGR 550","https://www.audacy.com/wgr550/how-to-listen-to-buffalo-sabres-games"],
-  DET:["Red Wings 97.1 The Ticket","https://www.audacy.com/971theticket/how-to-listen-to-redwings-games"],
-  MIN:["Wild KFAN","https://www.nhl.com/wild/info/radio-network"],
-  WSH:["Capitals 106.7 The Fan","https://www.audacy.com/thefandc/how-to-listen-to-washington-capitals-games"]
- };
  for(const abbr of [g.awayAbbr,g.homeAbbr]){
-  const station=stations[abbr==="WAS"?"WSH":abbr];
-  if(station)out.push({league:"nhl",abbr,label:station[0],url:station[1],detail:"Station info · game availability varies"});
+  const id=({WAS:"WSH",NJD:"NJ",TBL:"TB",MON:"MTL"})[abbr]||abbr;
+  const station=ggNhlStations[id];
+  if(station)out.push({league:"nhl",abbr,label:station[0],url:station[1],detail:"Station player · game availability varies"});
  }
  return out;
 }
+const ggNhlStations={
+  BOS:["Bruins 98.5 Sports Hub", "https://www.iheart.com/live/985-the-sports-hub-8808/"],
+  BUF:["Sabres WGR 550", "https://www.iheart.com/live/sportsradio-550-wgr-10809/"],
+  CGY:["Flames QR 770", "https://globalnews.ca/radio/qrcalgary/player/770chqr/"],
+  CHI:["Blackhawks WGN 720", "https://www.nhl.com/blackhawks/news/chicago-blackhawks-live-radio-audio-stream-300199292"],
+  DAL:["Stars The Ticket 1310", "https://www.iheart.com/live/1310-the-ticket-5524/"],
+  DET:["Red Wings 97.1 The Ticket", "https://www.iheart.com/live/971-the-ticket-10827/"],
+  EDM:["Oilers 880 CHED", "https://www.iheart.com/live/880-ched-10316/"],
+  FLA:["Panthers WQAM 104.3", "https://www.iheart.com/live/1043-560-wqam-10922/"],
+  MIN:["Wild KFAN 100.3", "https://www.iheart.com/live/kfan-fm-1003-1209/"],
+  MTL:["Canadiens TSN 690", "https://www.iheart.com/live/tsn-690-7450/"],
+  NJ:["Devils Devils Hockey Network", "https://www.nhl.com/devils/team/devils-hockey-network"],
+  NYI:["Islanders WRHU 88.7", "https://www.hofstra.edu/academics/colleges-and-schools/communication/wrhu-radio/listen-live/"],
+  NYR:["Rangers ESPN 880", "https://www.iheart.com/live/espn-880-7905/"],
+  OTT:["Senators TSN 1200", "https://www.iheart.com/live/tsn-1200-7503/"],
+  PHI:["Flyers 97.5 The Fanatic", "https://www.iheart.com/live/975-the-fanatic-5295/"],
+  SEA:["Kraken 93.3 KJR", "https://www.iheart.com/live/sportsradio-933-kjr-2577/"],
+  TB:["Lightning 102.5 The Bone", "https://www.theboneonline.com/help/listen-live-listen-1025-bone-now/IBK3QX2QBNHHBHQLFPLKJDOK5M/"],
+  TOR:["Maple Leafs Sportsnet 590", "https://www.sportsnet.ca/590/"],
+  WSH:["Capitals 106.7 The Fan", "https://www.iheart.com/live/1067-the-fan-11153/"]
+};
