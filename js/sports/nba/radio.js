@@ -154,11 +154,30 @@ const ggNbaRadioRegistry={
 };
 // Station guides and players may be subject to local streaming restrictions.
 const ggNbaStationLinks={
- ATL:["Hawks 92.9 The Fan","https://www.audacy.com/929thegame/wzgc/how-to-listen-to-hawks-games"],
- BKN:["Nets WFAN","https://www.audacy.com/wfan/sports/nets/how-to-listen-to-brooklyn-nets-games-on-wfan"],
- DET:["Pistons 97.1 The Ticket","https://www.audacy.com/971theticket/wxyt/how-to-listen-to-pistons-games"],
- IND:["Pacers 107.5 The Fan","https://www.iheart.com/live/1075-the-fan-6056/"],
- WAS:["Wizards 106.7 The Fan","https://www.iheart.com/live/1067-the-fan-11153/"]
+  ATL:["Hawks 92.9 The Fan", "https://www.iheart.com/live/92-9-the-game-10795/"],
+  BOS:["CELTICS WBZ-FM", "https://www.iheart.com/live/985-the-sports-hub-8808/"],
+  BKN:["Nets WFAN", "https://www.iheart.com/live/sportsradio-1019-66-wfan-10930/"],
+  CHA:["HORNETS WFNZ", "https://www.iheart.com/live/927-wfnz-6742/"],
+  CHI:["BULLS WSCR", "https://www.iheart.com/live/1043-the-score-10835/"],
+  CLE:["CAVALIERS WTAM", "https://www.iheart.com/live/newsradio-wtam-1100-1749/"],
+  DAL:["MAVERICKS KRLD-FM", "https://www.iheart.com/live/1053-the-fan-10840/"],
+  DET:["Pistons 97.1 The Ticket", "https://www.iheart.com/live/971-the-ticket-10827/"],
+  GSW:["WARRIORS KGMZ-FM", "https://www.iheart.com/live/957-the-game-11116/"],
+  HOU:["ROCKETS KBME", "https://www.iheart.com/live/sportstalk-790-2257/"],
+  LAC:["CLIPPERS KLAC", "https://www.iheart.com/live/570-klac-189/"],
+  LAL:["LAKERS KSPN", "https://www.iheart.com/live/710-espn-la-7906/"],
+  MEM:["GRIZZLIES WMFS", "https://www.iheart.com/live/espn-929-10914/"],
+  MIA:["HEAT WQAM", "https://www.iheart.com/live/1043-560-wqam-10922/"],
+  MIL:["BUCKS WTMJ", "https://wtmj.com/listen-live/"],
+  NOP:["PELICANS WWL", "https://www.iheart.com/live/870-1053-wwl-10981/"],
+  NYK:["KNICKS WHSQ", "https://www.iheart.com/live/espn-880-7905/"],
+  OKC:["THUNDER WWLS", "https://www.iheart.com/live/981-the-sports-animal-5511/"],
+  ORL:["MAGIC WYGM", "https://www.iheart.com/live/969-the-game-601/"],
+  PHI:["SIXERS WPEN", "https://www.iheart.com/live/975-the-fanatic-5295/"],
+  SAS:["SPURS WOAI", "https://www.iheart.com/live/newsradio-1200-woai-2361/"],
+  TOR:["RAPTORS CJCL", "https://www.sportsnet.ca/590/"],
+  IND:["Pacers 107.5 The Fan", "https://www.iheart.com/live/1075-the-fan-6056/"],
+  WAS:["Wizards 106.7 The Fan", "https://www.iheart.com/live/1067-the-fan-11153/"]
 };
 function ggNbaRadioOptions(g){
  const aliases={GS:"GSW",NY:"NYK",NO:"NOP",SA:"SAS",UTAH:"UTA",WSH:"WAS",BKN:"BKN",BRK:"BKN",PHO:"PHX"};
@@ -167,7 +186,7 @@ function ggNbaRadioOptions(g){
   const id=aliases[key]||key;
   const station=ggNbaStationLinks[id];
   if(station){
-   out.push({league:"nba",abbr:key,label:station[0],url:station[1],detail:"Station info · game availability varies"});
+   out.push({league:"nba",abbr:key,label:station[0],url:station[1],detail:"Station player · game availability varies"});
    continue;
   }
   const r=ggNbaRadioRegistry[id];if(r)out.push({league:"nba",abbr:({GSW:"GS",SAS:"SA",NYK:"NY",NOP:"NO",BRK:"BKN",PHO:"PHX"})[key]||key,colors:[g[side+"Color"],g[side+"AltColor"]],label:(r[0].toLowerCase().startsWith(r[2])?"":r[2].toUpperCase()+" ")+r[0]+(r[1]?" · "+r[1]:""),detail:(side==="home"?"Home":"Away")+" radio · team site",url:"https://www.nba.com/"+r[2]})}
