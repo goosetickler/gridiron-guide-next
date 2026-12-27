@@ -4,8 +4,7 @@
   position:relative!important;display:flex!important;align-items:center!important;
   height:44px!important;min-height:44px!important;padding:0!important;gap:0!important;
 }
-#schedule .game-card .media-actions .media-control .media-launch,
-#gg-media-menu .gg-choice {
+#schedule .game-card .media-actions .media-control .media-launch {
   display:grid!important;grid-template-columns:28px minmax(0,1fr)!important;
   align-items:center!important;justify-items:center!important;gap:0!important;
   padding:0!important;margin:0!important;min-width:0!important;box-sizing:border-box!important;
@@ -31,27 +30,21 @@
 #schedule .game-card .media-actions .media-control.gg-open .media-chevron {
   transform:rotate(180deg)!important;color:#60eac0!important;
 }
-#schedule .game-card .media-actions .media-control .media-icon,
-#gg-media-menu .media-icon {
+#schedule .game-card .media-actions .media-control .media-icon {
   display:grid!important;place-items:center!important;width:28px!important;height:22px!important;
   box-sizing:border-box!important;border-right:1px solid #39566d!important;
   color:#deecfb!important;padding:0!important;margin:0!important;
 }
-#schedule .game-card .media-actions .media-control .media-icon svg,
-#gg-media-menu .media-icon svg {width:18px!important;height:18px!important}
-#schedule .game-card .media-actions .media-control .media-name,
-#gg-media-menu .gg-choice-label {
+#schedule .game-card .media-actions .media-control .media-icon svg {width:18px!important;height:18px!important}
+#schedule .game-card .media-actions .media-control .media-name {
   position:static!important;transform:none!important;flex:none!important;margin:0!important;
   min-width:0!important;text-align:center!important;width:calc(100% - 6px)!important;
 }
-#schedule .game-card .media-actions .media-control:has(.media-expand) .media-name,
-#gg-media-menu .gg-choice-label {
+#schedule .game-card .media-actions .media-control:has(.media-expand) .media-name {
   pointer-events:none;position:relative!important;inset:auto auto auto 7px!important;width:calc(100% - 6px)!important;
 }
-#schedule .game-card .media-actions .media-control .media-name,
-#gg-media-menu .gg-choice-label {max-width:112px!important}
-#schedule .game-card .media-actions .media-control .media-name,
-#gg-media-menu .media-network-pill {
+#schedule .game-card .media-actions .media-control .media-name {max-width:112px!important}
+#schedule .game-card .media-actions .media-control .media-name {
   box-sizing:border-box!important;display:grid!important;place-content:center!important;
   background:var(--provider-fill,var(--network-fill,#25364c))!important;
   color:var(--provider-ink,var(--network-ink,#e0edff))!important;
@@ -60,87 +53,63 @@
   padding:2px!important;white-space:normal!important;overflow-wrap:anywhere;
   font:900 10px/1.12 system-ui!important;text-align:center!important;letter-spacing:.15px!important;
 }
-/* Fade only the backdrop at the trigger, leaving every choice opaque. */
-.gg-media-frame{
-  position:fixed;z-index:99999;isolation:isolate;
-  --shadow-offset:3px;
-  --fade-direction:to bottom;
-}
-.gg-media-backdrop{
-  position:absolute;inset:0 -64px -64px;z-index:-1;pointer-events:none;
-  -webkit-mask-image:linear-gradient(var(--fade-direction),transparent,#000 5px);
-  mask-image:linear-gradient(var(--fade-direction),transparent,#000 5px);
-}
-.gg-media-backdrop::before{
-  content:"";position:absolute;inset:0 56px 64px;
-  border-radius:18px 18px 22px 22px;
-  background:#101827;
-  border:1px solid #68798e;
-  box-shadow:0 var(--shadow-offset) 12px 3px #000c,0 var(--shadow-offset) 28px 6px #0008;
-}
-/* Stretch a narrow strip at the join, fading to opaque navy. */
-.gg-media-backdrop::after{
-  content:"";position:absolute;left:57px;right:57px;top:1px;height:8px;
-  background:var(--card-fill,none) var(--card-x) var(--card-y) / var(--card-size) no-repeat;
-  transform-origin:top;transform:scaleY(var(--panel-scale));
-  mask-image:linear-gradient(to bottom,black,transparent);
-  clip-path:inset(0 0 0 0 round 18px / 1px);
-}
-.gg-media-frame[data-opens-up] .gg-media-backdrop::after{top:auto;bottom:1px;transform-origin:bottom;mask-image:linear-gradient(to top,black,transparent)}
-.gg-media-frame[data-opens-up]{
-  --shadow-offset:-3px;
-  --fade-direction:to top;
-}
-.gg-media-frame[data-opens-up] .gg-media-backdrop{inset:-64px -64px 0}
-.gg-media-frame[data-opens-up] .gg-media-backdrop::before{inset:64px 56px 0;border-radius:22px 22px 18px 18px}
+/* Floating menu is mounted outside the scrolling cards. */
+
+.gg-media-frame{position:fixed;z-index:99999}
 #gg-media-menu{
-  box-sizing:border-box;padding-block:8px;overflow-y:auto;overscroll-behavior:contain;border:0;border-radius:14px;
+  box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;
+  background:#112135;border:1px solid #364c63;border-radius:17px;
+  box-shadow:0 8px 24px #0006,0 2px 6px #0003;
 }
-#gg-media-menu .gg-choice {
-  width:100%;padding-right:28px!important;min-height:46px;color:#deecfb;background:transparent;
-  border:0;border-radius:0;text-decoration:none;font:800 12px/1.15 system-ui;cursor:pointer;
+#gg-media-menu .gg-menu-item{
+  display:grid;grid-template-columns:24px minmax(0,1fr) 18px;align-items:center;gap:12px;
+  box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;
+  position:relative;text-align:left;text-decoration:none;cursor:pointer;
+  color:#edf4ff;background:transparent;border:0;border-radius:0;
+  font:inherit;font-size:14px;font-weight:650;line-height:1.25;
+  text-transform:none;letter-spacing:normal;overflow-wrap:anywhere;
 }
-#gg-media-menu.gg-listen .media-radio-notice {display:block;font:500 10px/1.25 system-ui;color:#afc5da}
-#gg-media-menu .media-radio-notice {padding:8px;text-align:center;background:#142a3e;border-radius:13px;margin-top:1.5px}
+.gg-menu-item + .gg-menu-item::before{
+  content:"";position:absolute;inset:0 0 auto 50px;height:1px;background:#aac6e52b;
+}
+.gg-menu-item img{width:24px;height:24px;object-fit:contain;border-radius:5px}
+.gg-menu-item > span{grid-column:2}
+.gg-menu-item > svg{width:18px;color:#62e4bd}
+#gg-media-menu .gg-menu-item:is(:active,:focus-visible){background:#20384f;outline-offset:-3px}
+@media(hover:hover){#gg-media-menu .gg-menu-item:hover{background:#20384f}}
 @media(prefers-reduced-motion:no-preference){
   .gg-media-frame {animation:ggMenuFade 130ms ease-out}
   @keyframes ggMenuFade {from{opacity:0}to{opacity:1}}
 }
 
-#gg-media-menu .media-provider-nflnetwork, #schedule .media-control.watch .media-provider-nflnetwork{--provider-fill:#132740;--provider-ink:#99ddff;--provider-edge:#426786}
-#gg-media-menu .media-provider-sundayticket, #schedule .media-control.watch .media-provider-sundayticket{--provider-fill:#342d1d;--provider-ink:#f4d479;--provider-edge:#88743e}
-#gg-media-menu .media-network-pill {width:100%!important;max-width:none!important;margin:0!important}
+#schedule .media-control.watch .media-provider-nflnetwork{--provider-fill:#132740;--provider-ink:#99ddff;--provider-edge:#426786}
+#schedule .media-control.watch .media-provider-sundayticket{--provider-fill:#342d1d;--provider-ink:#f4d479;--provider-edge:#88743e}
+
 #gg-media-menu {display:block;overflow-x:hidden}
 @media(max-width:355px){
-  #schedule .game-card .media-actions .media-control .media-name,
-  #gg-media-menu .media-network-pill {font-size:9px!important}
+  #schedule .game-card .media-actions .media-control .media-name {font-size:9px!important}
 }
-#schedule .game-card .media-actions .media-control.listen .media-name,
-#gg-media-menu.gg-listen .media-network-pill {
+#schedule .game-card .media-actions .media-control.listen .media-name {
   text-transform:uppercase;--provider-fill:#203950;--provider-ink:#deecfb;--provider-edge:#52718d;
 }
 /* Keep the full Paramount+ label together on compact phones. */
 @media(max-width:380px) {
-  #schedule .game-card .media-actions .media-control.watch .media-name,
-  #gg-media-menu.gg-watch .media-network-pill {
+  #schedule .game-card .media-actions .media-control.watch .media-name {
     font-size:clamp(7px,calc(4vw - 6px),9px)!important;
     letter-spacing:-.2px!important;padding-inline:0!important;
   }
 }
 
-#schedule .game-card .media-actions .media-control.listen .media-name,
-#gg-media-menu.gg-listen .gg-choice-label {
+#schedule .game-card .media-actions .media-control.listen .media-name {
   max-width:138px!important;
 }
-#schedule .game-card .media-actions .media-control.listen .media-name,
-#gg-media-menu.gg-listen .media-network-pill {
+#schedule .game-card .media-actions .media-control.listen .media-name {
   text-wrap:balance;
   font-size:clamp(8px,2.35vw,10px)!important;
 }
 
 @supports (color:color-mix(in srgb,red,blue)) {
-  #schedule .game-card .media-actions .media-control.listen .media-name[style*="--radio-primary"],
-  #gg-media-menu.gg-listen .media-network-pill[style*="--radio-primary"] {
+  #schedule .game-card .media-actions .media-control.listen .media-name[style*="--radio-primary"] {
     --provider-fill:color-mix(in srgb,var(--radio-primary) 28%,#081929);
   }
   /* Reserve the team accent border and text for the expanded station list. */
@@ -148,61 +117,58 @@
     --provider-edge:#52718d;
     --provider-ink:#fff;
   }
-  #gg-media-menu.gg-listen .media-network-pill[style*="--radio-primary"] {
-    --provider-edge:color-mix(in srgb,var(--radio-accent) 68%,#adc7df);
-    --provider-ink:color-mix(in srgb,var(--radio-accent) 18%,white);
-  }
+
 }
 body.provider-chip-refresh .settings-provider[data-provider="prime"].active,
-#gg-media-menu .media-provider-prime, #schedule .media-control.watch .media-provider-prime {
+#schedule .media-control.watch .media-provider-prime {
   --provider-fill:#00a8e1;--provider-ink:#06151c;--provider-edge:#39c4ef;
 }
 body.provider-chip-refresh .settings-provider[data-provider="peacock"].active,
-#gg-media-menu .media-provider-peacock, #schedule .media-control.watch .media-provider-peacock {
+#schedule .media-control.watch .media-provider-peacock {
   --provider-fill:#5b2b82;--provider-ink:#fff;--provider-edge:#76509a;
 }
 body.provider-chip-refresh .settings-provider[data-provider="espn"].active,
-#gg-media-menu .media-provider-espn, #schedule .media-control.watch .media-provider-espn {
+#schedule .media-control.watch .media-provider-espn {
   --provider-fill:#b51f2e;--provider-ink:#fff;--provider-edge:#d04a56;
 }
 body.provider-chip-refresh .settings-provider[data-provider="paramount"].active,
-#gg-media-menu .media-provider-paramount, #schedule .media-control.watch .media-provider-paramount {
+#schedule .media-control.watch .media-provider-paramount {
   --provider-fill:#1557d6;--provider-ink:#fff;--provider-edge:#4c83e6;
 }
 body.provider-chip-refresh .settings-provider[data-provider="directv"].active,
-#gg-media-menu .media-provider-directv, #schedule .media-control.watch .media-provider-directv {
+#schedule .media-control.watch .media-provider-directv {
   --provider-fill:#12395b;--provider-ink:#9edcff;--provider-edge:#285a80;
 }
 body.provider-chip-refresh .settings-provider[data-provider="netflix"].active,
-#gg-media-menu .media-provider-netflix, #schedule .media-control.watch .media-provider-netflix {
+#schedule .media-control.watch .media-provider-netflix {
   --provider-fill:#1b1b1b;--provider-ink:#ff4a55;--provider-edge:rgba(255,74,85,.42);
 }
 body.provider-chip-refresh .settings-provider[data-provider="fox"].active,
-#gg-media-menu .media-provider-fox, #schedule .media-control.watch .media-provider-fox {
+#schedule .media-control.watch .media-provider-fox {
   --provider-fill:#f4f7fb;--provider-ink:#123f78;--provider-edge:#c7d6e7;
 }
 body.provider-chip-refresh .settings-provider[data-provider="fubo"].active,
-#gg-media-menu .media-provider-fubo, #schedule .media-control.watch .media-provider-fubo {
+#schedule .media-control.watch .media-provider-fubo {
   --provider-fill:#ff7846;--provider-ink:#231008;--provider-edge:#ff9a70;
 }
 body.provider-chip-refresh .settings-provider[data-provider="sling"].active,
-#gg-media-menu .media-provider-sling, #schedule .media-control.watch .media-provider-sling {
+#schedule .media-control.watch .media-provider-sling {
   --provider-fill:#45c5ed;--provider-ink:#062334;--provider-edge:#80ddff;
 }
 body.provider-chip-refresh .settings-provider[data-provider="hulu"].active,
-#gg-media-menu .media-provider-hulu, #schedule .media-control.watch .media-provider-hulu {
+#schedule .media-control.watch .media-provider-hulu {
   --provider-fill:#1ce783;--provider-ink:#07140d;--provider-edge:#50ef9e;
 }
 body.provider-chip-refresh .settings-provider[data-provider="nflplus"].active,
-#gg-media-menu .media-provider-nflplus, #schedule .media-control.watch .media-provider-nflplus {
+#schedule .media-control.watch .media-provider-nflplus {
   --provider-fill:#10233d;--provider-ink:#8fdcff;--provider-edge:#315779;
 }
 body.provider-chip-refresh .settings-provider[data-provider="youtubetv"].active,
-#gg-media-menu .media-provider-youtubetv, #schedule .media-control.watch .media-provider-youtubetv {
+#schedule .media-control.watch .media-provider-youtubetv {
   --provider-fill:#ff0033;--provider-ink:#fff;--provider-edge:#ff405f;
 }
 body.provider-chip-refresh .settings-provider[data-provider="apple"].active,
-#gg-media-menu .media-provider-apple, #schedule .media-control.watch .media-provider-apple {
+#schedule .media-control.watch .media-provider-apple {
   --provider-fill:#111114;--provider-ink:#fff;--provider-edge:#666b74;
 }
 
@@ -211,12 +177,12 @@ body.provider-chip-refresh .settings-provider[data-provider].active {
 }
 body #previewWeekMenu,body #previewSportMenu {scrollbar-width:none;overflow-x:hidden}
 body #previewWeekMenu::-webkit-scrollbar,body #previewSportMenu::-webkit-scrollbar {display:none;width:0}
-#gg-media-menu .media-provider-abc, #schedule .media-control.watch .media-provider-abc {--provider-fill:#121417;--provider-ink:#fff;--provider-edge:#ccc}
-#gg-media-menu .media-provider-tnt, #schedule .media-control.watch .media-provider-tnt {--provider-fill:#eee;--provider-ink:#111;--provider-edge:#fff}
-#gg-media-menu .media-provider-tbs, #schedule .media-control.watch .media-provider-tbs {--provider-fill:#1260b8;--provider-ink:#fff;--provider-edge:#519df1}
-#gg-media-menu .media-provider-trutv, #schedule .media-control.watch .media-provider-trutv {--provider-fill:#99d939;--provider-ink:#10210c;--provider-edge:#bcf276}
+#schedule .media-control.watch .media-provider-abc {--provider-fill:#121417;--provider-ink:#fff;--provider-edge:#ccc}
+#schedule .media-control.watch .media-provider-tnt {--provider-fill:#eee;--provider-ink:#111;--provider-edge:#fff}
+#schedule .media-control.watch .media-provider-tbs {--provider-fill:#1260b8;--provider-ink:#fff;--provider-edge:#519df1}
+#schedule .media-control.watch .media-provider-trutv {--provider-fill:#99d939;--provider-ink:#10210c;--provider-edge:#bcf276}
 body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
-#gg-media-menu .media-provider-hbomax, #schedule .media-control.watch .media-provider-hbomax {--provider-fill:#09090b;--provider-ink:#fff;--provider-edge:#75757f}
+#schedule .media-control.watch .media-provider-hbomax {--provider-fill:#09090b;--provider-ink:#fff;--provider-edge:#75757f}
 
 /* Watch menus use a neutral edge. Retain a separate keyboard focus cue. */
 #schedule .game-card .media-actions .media-control.watch.gg-open {
@@ -261,39 +227,13 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
 #schedule .game-card .media-actions .media-control.listen.gg-open .media-chevron{color:#cadced!important}
 #schedule .game-card .media-actions .media-control:has(:focus-visible){outline:2px solid #c4def6;outline-offset:2px}
 
-/* Keep a 44px tap target with a 3px visual gap between provider fills. */
-#gg-media-menu .gg-choice{
-  position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr)!important;min-height:44px;border:0;
-  padding:0!important;overflow:hidden;
-}
-#gg-media-menu .gg-choice .gg-choice-label{
-  position:static!important;width:100%!important;max-width:none!important;
-}
-#gg-media-menu .gg-choice .media-network-pill{
-  position:static!important;transform:none!important;background:transparent!important;
-  border:0!important;box-shadow:none!important;font-size:clamp(9px,2.65vw,12px)!important;
-}
-#gg-media-menu .gg-choice .media-network-pill::before{
-  content:"";position:absolute;inset:1.5px 0;border-radius:13px;z-index:-1;pointer-events:none;
-  background:var(--provider-fill,var(--network-fill,#25364c));
-}
-#gg-media-menu .gg-choice::after{
-  content:"";position:absolute;inset:1.5px 0;pointer-events:none;
-  border:1px solid rgba(255,255,255,.18);border-radius:13px;
-}
-#gg-media-menu .gg-choice .media-icon{display:none!important}
-#gg-media-menu .gg-choice:is(:hover,:active){filter:brightness(.9)}
-#gg-media-menu .gg-choice:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:inset 0 0 0 5px #102238}
-
 /* GG Next preview: neutral broadcast controls, independent of station palettes. */
-#schedule .game-card .media-actions .media-control .media-launch .media-name,
-#gg-media-menu .gg-choice .media-network-pill {
+#schedule .game-card .media-actions .media-control .media-launch .media-name {
   --provider-fill:#14283c!important;
   color:#fff!important;
 }
 /* Keep provider accents on Watch labels only. */
-#schedule .game-card .media-actions .media-control.watch .media-launch .media-name,
-#gg-media-menu.gg-watch .gg-choice .media-network-pill {
+#schedule .game-card .media-actions .media-control.watch .media-launch .media-name {
   color:var(--watch-label,var(--network-accent,#fff))!important;
 }
 .media-provider-youtubetv { --watch-label:#ff5555; }

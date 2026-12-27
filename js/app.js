@@ -1959,9 +1959,10 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     // Home call first, away call second; NFL+ always offers the two audio calls
     // when a station's own stream doesn't carry the game in the listener's market.
     function nflRadioTint(station,game){
-      if(!station.side || station.type==='subscription')return '';
+      const source = ' data-station-name="'+escapeHtml(station.name || station.label)+'" data-station-url="'+escapeHtml(station.url || '')+'"';
+      if(!station.side || station.type==='subscription')return source;
       const abbr=game[station.side.toLowerCase()+'Abbr'];
-      return ggRadioTint({palette:TEAM_HELMET_COLORS[normalizeTeamAbbr(RADIO_ABBR_ALIASES[abbr]||abbr)]});
+      return source+ggRadioTint({palette:TEAM_HELMET_COLORS[normalizeTeamAbbr(RADIO_ABBR_ALIASES[abbr]||abbr)]});
     }
     function radioBadgeLabel(station){
       const name=compactRadioLabel(station.label);

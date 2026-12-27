@@ -3188,3 +3188,11 @@ body:not(.combined-mode):has([data-dashboard="favorites"].active):not(:has(#sche
   left:auto;
   right:calc(50% + 25px);
 }
+
+/* Grow only the painted equipment. Keep the slot and line boxes unchanged. */
+#schedule .game-card .team-stack > :is(img.team-helmet,svg.gg-equipment-icon){
+ scale:1.2;
+}
+#schedule .game-card:not(.results-final-card) .team-stack > :is(img.team-helmet,svg.gg-equipment-icon){
+ translate:0 -2px;
+}
