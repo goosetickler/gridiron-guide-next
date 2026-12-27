@@ -227,6 +227,7 @@ function ggTodaySportCounts(all){
    if(group.signature===signature)return;
    const html=id==="nfl"?renderGameCard(g):context(id).card(g);
    if(group.original!==html){
+     const before=group.original && group.isConnected && ggScoreMotion.snapshot(group);
      if(!patchLiveFields(group,html)){
        const next=document.createElement("template");
        next.innerHTML=html;
@@ -236,6 +237,7 @@ function ggTodaySportCounts(all){
        if(expanded)context(id).fillLeaders(expanded.closest(".gg-leaders"));
      }
      group.original=html;
+     if(before)ggScoreMotion.replay(group,before);
    }
    group.signature=signature;
  }
