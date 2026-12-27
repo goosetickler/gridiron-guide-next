@@ -66,9 +66,13 @@ function ggRadioTint(station) {
     const host = station && /^https?:\/\//.test(station) ? new URL(station).hostname : item?.hostname;
     return host && logos[domains.find(d=>host===d || host.endsWith("."+d))];
   }
+  // The bundled FOX Sports mark is black on transparent.
+  function logoClass(src) {
+    return src === window.ggMediaLogos?.["foxsports.com"] ? "gg-fox-mark" : "";
+  }
   window.ggWatchLogo = name => {
     const src = logoFor(null,name);
-    return src ? '<img class="gg-watch-logo" alt="" src="'+src+'">' : "";
+    return src ? '<img class="gg-watch-logo '+logoClass(src)+'" alt="" src="'+src+'">' : "";
   };
   function menuItem(item,selected) {
     // Preserve native anchors, provider callbacks and the original station index.
@@ -83,6 +87,7 @@ function ggRadioTint(station) {
     if (src) {
       const mark = new Image();
       mark.alt = "";
+      mark.className = logoClass(src);
       mark.src = src;
       row.append(mark);
     }

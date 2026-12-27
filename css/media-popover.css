@@ -246,3 +246,4 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
   }
 }
 .gg-menu-item:not([aria-current]) > span{grid-column:2/-1}
+.gg-fox-mark{filter:brightness(0) invert(1)}
