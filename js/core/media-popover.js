@@ -33,11 +33,8 @@ function ggRadioTint(station) {
     const left = (viewport?.offsetLeft || 0) + 10;
     const frame = menu.parentElement;
     const available = (viewport?.width || innerWidth)-20;
-    const base = Math.max(220,rect.width);
-    frame.style.minWidth = Math.min(base,available)+"px";
-    frame.style.maxWidth = Math.min(control.matches(".listen") ? Math.max(base,256) : base,available)+"px";
-    frame.style.width = "max-content";
-    const width = frame.getBoundingClientRect().width;
+    const width = Math.min(rect.width,available);
+    frame.style.width = width+"px";
     const anchor = control.matches(".watch") ? rect.left : rect.right-width;
     frame.style.left = Math.max(left,Math.min(anchor,left+(viewport?.width || innerWidth)-20-width))+"px";
     const below = bottom-rect.bottom-gap;
@@ -65,10 +62,14 @@ function ggRadioTint(station) {
     const domains = Object.keys(logos);
     const domain = domains.find(d=>key.startsWith(d.split(".")[0]) && !d.startsWith("tv."));
     if (domain) return logos[domain];
-    const station = item.querySelector("[data-station-url]")?.dataset.stationUrl;
-    const host = station && /^https?:\/\//.test(station) ? new URL(station).hostname : item.hostname;
+    const station = item?.querySelector("[data-station-url]")?.dataset.stationUrl;
+    const host = station && /^https?:\/\//.test(station) ? new URL(station).hostname : item?.hostname;
     return host && logos[domains.find(d=>host===d || host.endsWith("."+d))];
   }
+  window.ggWatchLogo = name => {
+    const src = logoFor(null,name);
+    return src ? '<img class="gg-watch-logo" alt="" src="'+src+'">' : "";
+  };
   function menuItem(item,selected) {
     // Preserve native anchors, provider callbacks and the original station index.
     const row = item.cloneNode(false);

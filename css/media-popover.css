@@ -62,15 +62,15 @@
   box-shadow:0 8px 24px #0006,0 2px 6px #0003;
 }
 #gg-media-menu .gg-menu-item{
-  display:grid;grid-template-columns:20px minmax(0,1fr) 18px;align-items:center;gap:9px;
-  box-sizing:border-box;width:100%;min-height:44px;padding:8px 12px;
+  display:grid;grid-template-columns:20px minmax(0,1fr) 16px;align-items:center;gap:6px;
+  box-sizing:border-box;width:100%;min-height:44px;padding:6px 8px;
   position:relative;text-align:left;text-decoration:none;cursor:pointer;
   color:#edf4ff;background:transparent;border:0;border-radius:0;
   font:inherit;font-size:13px;font-weight:650;line-height:1.25;
   text-transform:none;letter-spacing:normal;overflow-wrap:anywhere;
 }
 .gg-menu-item + .gg-menu-item::before{
-  content:"";position:absolute;inset:0 0 auto 41px;height:1px;background:#aac6e52b;
+  content:"";position:absolute;inset:0 0 auto 34px;height:1px;background:#aac6e52b;
 }
 .gg-menu-item img{width:20px;height:20px;object-fit:contain;border-radius:5px}
 .gg-menu-item > span{grid-column:2}
@@ -232,3 +232,17 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
   --provider-fill:#14283c!important;
   color:#fff!important;
 }
+
+/* A lone Watch action spans the available broadcast row. */
+.gg-watch-logo{display:none!important}
+#schedule .game-card:not(:has(.media-control.listen)) .media-actions .media-control.watch{
+  grid-column:1/-1!important;
+  width:100%!important;
+  & .media-launch .media-name{
+    display:flex!important;align-items:center;justify-content:center;gap:7px;
+  }
+  & .gg-watch-logo{
+    display:block!important;width:20px;height:20px;object-fit:contain;flex:none;border-radius:4px;
+  }
+}
+.gg-menu-item:not([aria-current]) > span{grid-column:2/-1}

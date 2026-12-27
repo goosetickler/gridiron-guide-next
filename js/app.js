@@ -2016,7 +2016,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const dropdown=hasAlternatives
         ? (window.ggMediaCard?.expand({label:`Show ${type} options`,icon:MEDIA_CHEVRON,handler:"toggleMediaOptions(this)"}) ?? `<button class="media-expand" type="button" aria-label="Show ${type} options" aria-expanded="false" onclick="toggleMediaOptions(this)">${MEDIA_CHEVRON}</button>`)
         : '';
-      return `<div class="media-control ${type}" data-media-type="${type}"><button class="media-launch" type="button" onclick='${launch}' aria-label="${type==='watch'?'Watch on':'Listen on'} ${escapeHtml(label)}"><span class="media-icon">${icon}</span><span class="media-name ${cssClass}"${badgeTint}>${escapeHtml(label)}</span></button>${dropdown}</div>`;
+      return `<div class="media-control ${type}" data-media-type="${type}"><button class="media-launch" type="button" onclick='${launch}' aria-label="${type==='watch'?'Watch on':'Listen on'} ${escapeHtml(label)}"><span class="media-icon">${icon}</span><span class="media-name ${cssClass}"${badgeTint}>${type==="watch"?window.ggWatchLogo(label):""}${escapeHtml(label)}</span></button>${dropdown}</div>`;
     }
     function renderMediaActions(game,providerKeys,providerKey){
       const unlinked=!providerKeys.length&&classifyBroadcastNetwork(game)==="UNKNOWN"
