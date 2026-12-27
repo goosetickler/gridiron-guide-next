@@ -1,1 +1,44 @@
-(()=>{const active=new WeakMap();function roll(el,from,to){if(!el||from==null||to==null||!String(from).trim()||!String(to).trim()||!Number.isFinite(+from)||!Number.isFinite(+to)||+to<=+from)return;const r=el.getBoundingClientRect();if(document.hidden||r.bottom<=0||r.top>=innerHeight||!r.width||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const old=active.get(el);if(old)cancelAnimationFrame(old);from=+from;to=+to;el.textContent=from;el.classList.add("gg-score-rolling");const start=performance.now();function tick(now){if(!el.isConnected)return;const p=Math.min(1,(now-start)/1250);el.textContent=String(Math.floor(from+(to-from)*p));if(p<1)active.set(el,requestAnimationFrame(tick));else{active.delete(el);el.classList.remove("gg-score-rolling")}}active.set(el,requestAnimationFrame(tick))}function snapshot(root){return new Map([...root.querySelectorAll("[data-gg-score-key]")].map(el=>[el.dataset.ggScoreKey,el.textContent]))}function replay(root,previous){for(const el of root.querySelectorAll("[data-gg-score-key]"))if(previous.has(el.dataset.ggScoreKey))roll(el,previous.get(el.dataset.ggScoreKey),el.textContent)}window.ggScoreMotion={roll,snapshot,replay};})();
+// Keep the actual score available to refreshes and screen readers during the roll.
+(() => {
+  if (window.CSS?.registerProperty) {
+    CSS.registerProperty({name:"--gg-points",syntax:"<integer>",inherits:false,initialValue:"0"});
+    document.documentElement.classList.add("gg-css-counter");
+  }
+  const active = new WeakMap();
+  function roll(el, from, to) {
+    if (!el) return;
+    const previous = active.get(el);
+    if (previous) {
+      if (previous.target === String(to)) return;
+      previous.finish();
+    }
+    if (!/^\d+$/.test(from) || !/^\d+$/.test(to) || +to <= +from ||
+        document.hidden || !el.closest(".live-game") || el.textContent !== String(to) ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || rect.bottom <= 0 || rect.top >= innerHeight) return;
+    const finish = () => {
+      clearTimeout(timer);
+      el.classList.remove("gg-score-rolling");
+      el.style.removeProperty("--gg-from");
+      el.style.removeProperty("--gg-to");
+      active.delete(el);
+    };
+    const timer = setTimeout(finish, 1250);
+    active.set(el, {target:String(to), finish});
+    el.style.setProperty("--gg-from", from);
+    el.style.setProperty("--gg-to", to);
+    el.classList.add("gg-score-rolling");
+  }
+  // NFL cards in Today are scoped to a single game and only carry side IDs.
+  const key = el => el.dataset.ggScoreKey || el.dataset.scoreSide;
+  function snapshot(root) {
+    return new Map([...root.querySelectorAll(".live-game [data-score-side]")].map(el => [key(el), el.textContent]));
+  }
+  function replay(root, previous) {
+    for (const el of root.querySelectorAll(".live-game [data-score-side]")) {
+      if (previous.has(key(el))) roll(el, previous.get(key(el)), el.textContent);
+    }
+  }
+  window.ggScoreMotion = {roll, snapshot, replay};
+})();
