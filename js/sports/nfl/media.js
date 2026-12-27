@@ -42,16 +42,47 @@
       return keys.filter(key=>PROVIDER_LINKS[key]&&!seen.has(key)&&seen.add(key));
     }
 
+    const nflStationPlayers={
+  BAL:"https://www.wbal.com/audio",
+  CAR:"https://www.iheart.com/live/997-the-fox-1613/",
+  GB:"https://www.iheart.com/live/957-big-fm-2689/",
+  KC:"https://www.iheart.com/live/610-965-the-fan-10867/",
+  LAC:"https://www.iheart.com/live/kfi-am-640-177/"
+};
+    // National windows: westwoodone.com/programs/sports/nfl/the-nfl-on-westwood-one/
+    // Use actual Eastern kickoff after flexes, never the viewer's local date.
+    function hasWestwoodOne(game){
+      if(game.kickoffTbd)return false;
+      const start=new Date(game.dateTime);
+      if(!game.dateTime||!Number.isFinite(+start))return false;
+      const {weekday,hour,month,day,year}=Object.fromEntries(new Intl.DateTimeFormat("en-US",{
+        timeZone:"America/New_York",weekday:"short",hour:"2-digit",hourCycle:"h23",
+        year:"numeric",month:"2-digit",day:"2-digit"
+      }).formatToParts(start).map(p=>[p.type,p.value]));
+      if(Number(game.seasonType)===3)return [1,2,3,5].includes(Number(game.weekNumber));
+      if(game.seasonType && Number(game.seasonType)!==2)return false;
+      if(["Sun","Mon","Thu"].includes(weekday)&&Number(hour)>=19)return true;
+      if(weekday==="Sat"&&month==="12")return true;
+      if(weekday==="Thu"&&month==="11"&&Number(day)>=22&&Number(day)<=28)return true;
+      // Special windows listed at westwoodonesports.com/nfl/
+      const matchup=game.awayAbbr+"-"+game.homeAbbr;
+      return ({"2026-12-25":["GB-CHI","BUF-DEN","LAR-SEA"],
+               "2027-01-02":["WSH-JAX","WAS-JAX","KC-LAC"]}[year+"-"+month+"-"+day]||[]).includes(matchup);
+    }
     function radioOptionsForGame(game){
       const teams=[
         {abbr:game.homeAbbr,team:teamShortName(game.homeTeam,game.homeAbbr),side:'Home'},
         {abbr:game.awayAbbr,team:teamShortName(game.awayTeam,game.awayAbbr),side:'Away'}
       ];
       const options=teams.map(t=>{
-        const s=radioStationForAbbr(t.abbr);
+        const base=radioStationForAbbr(t.abbr);
+        const url=nflStationPlayers[t.abbr];
+        const s=url&&base?{...base,url,type:"station",...(t.abbr==="BAL"?{short:"WBAL 1090",name:"WBAL 1090"}:{})}:base;
         return s?{label:s.short,name:s.name,url:s.url,team:t.team,side:t.side,
           type:s.type,caption:s.type==='radio-info'?'AM/FM info ↗':'Station ↗',note:s.note||''}:null;
       }).filter(Boolean);
+      if(hasWestwoodOne(game))options.push({label:"Westwood One",name:"Westwood One NFL",team:"",
+        type:"national",url:"https://www.westwoodonesports.com/player/?playerID=3573",caption:"National radio ↗"});
       const nflAudio={label:'NFL+ Audio',name:'NFL+ · Home & Away Audio',url:'https://www.nfl.com/plus',
         team:'NFL+',side:'Any market',type:'subscription',caption:'Subscription ↗'};
       // Don't send a Jaguars listener to a station player that explicitly mutes games.
