@@ -3196,3 +3196,9 @@ body:not(.combined-mode):has([data-dashboard="favorites"].active):not(:has(#sche
 #schedule .game-card:not(.results-final-card) .team-stack > :is(img.team-helmet,svg.gg-equipment-icon){
  translate:0 -2px;
 }
+
+body.combined-mode .gg-toolbar #previewSport>span:first-child{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  white-space:nowrap!important;gap:4px!important;
+  font-size:clamp(11px,3.6vw,15px)!important;
+}

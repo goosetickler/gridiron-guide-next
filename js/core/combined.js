@@ -21,7 +21,7 @@ function ggTodaySportCounts(all){
  const menu=$("previewSportMenu"),trigger=$("previewSport");
  const shortcut=document.createElement("button");
  shortcut.type="button";shortcut.dataset.combined="today";
- shortcut.innerHTML='<svg class="gg-league-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15h2m4 0h2"/></svg><span>Today</span>';
+ shortcut.innerHTML='<svg class="gg-league-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2v2a5 5 0 0 0 5 5m11-7h4v2a5 5 0 0 1-5 5M12 14v4m-4 3h8l-1-3H9z"/></svg><span>All Sports</span>';
  menu.prepend(shortcut);
  $("ggHome").onclick=()=>{
    window.scrollTo({top:0,behavior:"instant"});
@@ -38,7 +38,7 @@ function ggTodaySportCounts(all){
      return;
    }
    const url=new URL("./index.html",location.href);
-   url.search="?v=mobile22n&league=today&switch=1";
+   url.search="?v=mobile22p&league=today&switch=1";
    if(!home)ggCarryFilter(url);
    window.webkit?.messageHandlers?.sportHeader?.postMessage(document.querySelector(".preview-selectors").getBoundingClientRect().bottom);
    location.href=url.href;
@@ -47,7 +47,7 @@ function ggTodaySportCounts(all){
  const query=new URLSearchParams(location.search);
  // Keep direct links intact. An internal switch selects this document only.
  if(query.get("switch")==="1"&&!query.has("ggOpen")){
-   try{history.replaceState(history.state,"","?v=mobile22n")}catch{}
+   try{history.replaceState(history.state,"","?v=mobile22p")}catch{}
  }
  if(!window.ggToday){
    if(query.get("league")==="nfl"&&query.has("ggOpen")){
@@ -81,7 +81,7 @@ function ggTodaySportCounts(all){
  for(const item of leagues)item.classList.remove("active");
  shortcut.classList.add("active");
  trigger.firstElementChild.innerHTML=shortcut.innerHTML;
- trigger.setAttribute("aria-label","Today");
+ trigger.setAttribute("aria-label","All Sports");
  const picker=document.createElement("button"),days=document.createElement("div");
  picker.type="button";picker.className="selector-trigger";
  picker.setAttribute("aria-controls","todayDays");
@@ -151,7 +151,7 @@ function ggTodaySportCounts(all){
  }
  const feed=$("schedule"),nav=document.createElement("nav");
  nav.className="preview-filters combined-filters";
- nav.setAttribute("aria-label","Today's games");
+ nav.setAttribute("aria-label","All Sports games");
  document.querySelector(".preview-filters").after(nav);
  let filter=ggInitialFilter||"all",day="",generation=0,busy=false;
  const rows=new Map(),contexts=new Map(),failures=new Set();
