@@ -2767,8 +2767,6 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
           ggAnimateDisplacedCards(positions,card,innerHeight,timing,animations);
           if(opening&&delta>1){
             animations.push(card.animate([{clipPath:'inset(0 -12px '+delta+'px -12px round 12px)'},{clipPath:'inset(0 -12px -12px -12px round 12px)'}],timing));
-            const handle=block.querySelector('summary');
-            if(handle)animations.push(handle.animate([{translate:'0 -'+delta+'px'},{translate:'0 0'}],timing));
             if(body)animations.push(body.animate([{opacity:0},{opacity:1}],{duration:160,delay:80,fill:'both'}));
           }else if(!opening&&delta>1){
             // Keep the real collapsed card visible; animate only displaced siblings.
@@ -2798,7 +2796,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       if(!block)return;
       const summary=event.target.closest('details.fantasy-block > summary');
       if(summary){event.preventDefault();animateFantasyDisclosure(block,!block.open);return;}
-      if(event.target.closest('a,button,input,select,textarea,.media-control,.media-panel,[role="button"]'))return;
+      if(window.getSelection()?.toString() || event.target.closest('a,button,input,select,textarea,label,summary,.media-actions,.media-control,.media-panel,[role="button"],[contenteditable=true]'))return;
       animateFantasyDisclosure(block,event.target.closest('.fantasy-body')?false:!block.open);
     });
     document.addEventListener("toggle", event => {

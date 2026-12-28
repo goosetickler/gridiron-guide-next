@@ -3202,3 +3202,19 @@ body.combined-mode .gg-toolbar #previewSport>span:first-child{
   white-space:nowrap!important;gap:4px!important;
   font-size:clamp(11px,3.6vw,15px)!important;
 }
+
+/* Retain native disclosure controls for keyboards and assistive technology. */
+#schedule .game-card :is(.gg-leader-toggle,details.fantasy-block > summary){
+  pointer-events:none!important;opacity:0!important;
+}
+#schedule .game-card:has(.gg-leader-toggle,details.fantasy-block){
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  &:has(.gg-leader-toggle[aria-expanded="true"],details.fantasy-block[open]),
+  &:active:not(:has(:is(a,button,input,label,.media-actions):active)){
+    outline:1px solid #69879f;outline-offset:-1px;
+  }
+  &:has(:is(.gg-leader-toggle,details.fantasy-block > summary):focus-visible){
+    outline:2px solid var(--gg-accent);outline-offset:1px;
+  }
+}
