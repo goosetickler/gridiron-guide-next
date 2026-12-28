@@ -3032,7 +3032,7 @@ body.gg-soccer-mode .game-card .gg-equipment-icon{width:clamp(30px,8.5vw,38px);h
  .app-header .gg-toolbar .preview-selectors{grid-area:1/2;gap:8px;margin:0!important;min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
  .gg-toolbar .preview-date-wrap{min-width:0}
  .app-header .gg-toolbar .preview-selectors .selector-trigger{height:44px!important;padding-inline:2px!important;font-size:clamp(11px,3.4vw,14px)!important;gap:3px!important}
- body .app-header .gg-toolbar :is(#previewSportMenu,#previewWeekMenu,#todayDays){min-width:min(190px,60vw)!important}
+ body .app-header .gg-toolbar :is(#previewSportMenu,#previewWeekMenu,#todayDays){width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box}
  .gg-toolbar :is(#previewWeekMenu,#todayDays){right:0!important;left:auto!important}
 }
 #schedule>.results-section-header:has([data-results-conference]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
@@ -3267,7 +3267,6 @@ body .app-header .preview-filters > button{border-radius:11px!important}
   body .app-header .gg-toolbar :is(#previewWeek,[aria-controls="todayDays"]){
     gap:2px!important;
     &::before{width:14px;height:14px}
-    & > span:first-child{font-size:clamp(10px,calc(5vw - 6px),12px)!important;letter-spacing:-.025em!important}
   }
 }
 #schedule :is(.results-section-header .results-inline-switch,.gg-cfp-switch){border-radius:13px}
@@ -3299,8 +3298,6 @@ body .app-header .preview-filters > button{border-radius:11px!important}
  body .app-header .gg-toolbar .preview-selectors{grid-area:2/1/3/-1;gap:0;grid-template-columns:1fr 1fr;border-radius:15px;background:var(--gg-control-surface);box-shadow:inset 0 0 0 1px var(--gg-nav-edge);position:relative}
  .gg-toolbar .preview-selectors::after{content:"";position:absolute;left:50%;top:20%;height:60%;width:1px;background:#486078;pointer-events:none}
  body .app-header .gg-toolbar .preview-selectors .selector-trigger{background:transparent!important;border-color:transparent!important;box-shadow:none!important;gap:5px!important}
- body .app-header .gg-toolbar .preview-selectors .selector-trigger::after{content:"";display:block;width:7px;height:7px;flex:none;border:solid #afbed2;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-left:3px}
- body .app-header .gg-toolbar .preview-selectors .selector-trigger[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg);border-color:var(--gg-accent)}
 }
 body .app-header .preview-filters{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-block:0!important}
 body .app-header .preview-filters > button{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;position:relative;min-height:44px}
@@ -3321,4 +3318,22 @@ body .app-header .preview-filters > button.active{box-shadow:inset 0 -3px var(--
     .app-header{transition:top 180ms ease-out}
     .gg-toolbar :is(#ggHome,#ggInbox,#settingsBtn){transition:opacity 140ms ease-out,visibility 140ms}
   }
+}
+
+@media(max-width:740px){
+ body .app-header .gg-toolbar .preview-selectors{
+  &:has(.selector-trigger[aria-expanded=true])::after{display:none}
+  & #previewSport>span:first-child{font-size:clamp(13px,4.15vw,16px)!important}
+  & #previewSport>span:first-child>.gg-league-icon{width:18px!important;height:18px!important;flex:0 0 18px!important}
+  & :is(#previewWeek,[aria-controls=todayDays])>:is(#previewWeekLabel,span:first-child){
+    font-size:clamp(11px,calc(4vw - 1.6px),15px)!important;letter-spacing:-.02em!important
+  }
+  & .selector-trigger{position:relative}
+  /* The button's 1px border completes the 12px inset. */
+  & .selector-trigger::after{
+    content:"";position:absolute;right:11px;top:50%;width:12px;height:8px;transform:translateY(-50%);
+    background:#afbed2;clip-path:polygon(0 25%,15% 0,50% 54%,85% 0,100% 25%,50% 100%)
+  }
+  & .selector-trigger[aria-expanded=true]::after{transform:translateY(-50%) rotate(180deg);background:var(--gg-accent)}
+ }
 }
