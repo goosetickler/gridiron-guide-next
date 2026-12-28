@@ -3281,3 +3281,31 @@ body .app-header .preview-filters > button{border-radius:11px!important}
   width:auto!important;max-width:100%!important;min-width:0!important;
   position:static!important;transform:none!important;padding:0!important;text-align:center;
 }
+
+/* Schedule masthead and filter hierarchy */
+#ggInbox{display:none}
+#ggNews{background:#122237;color:var(--text);border:1px solid var(--gg-nav-edge);border-radius:18px;padding:20px;width:min(350px,90vw);line-height:1.5}
+#ggNews::backdrop{background:#030912aa}
+#ggNews h2{font-size:19px;margin:0}
+#ggNews button{width:100%;height:44px;border-radius:22px;background:var(--gg-accent);color:#102b28;font-weight:800;border:none}
+@media(max-width:740px){
+ body{padding-inline:8px}
+ body .app-header{padding-inline:8px!important;padding-bottom:12px!important}
+ body .app-header .gg-toolbar{grid-template-columns:1fr 44px 44px;gap:4px 0;padding:0;margin:0 0 4px}
+ .gg-toolbar #ggHome{grid-area:1/1}
+ .gg-toolbar #ggInbox{grid-area:1/2;display:grid;position:relative;place-items:center;width:44px;height:44px;border:none;background:none;color:var(--text)}
+ #ggInbox.unread::after{content:"";position:absolute;top:8px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--gg-accent);border:2px solid #112032}
+ body .gg-toolbar #settingsBtn{margin:0}
+ body .app-header .gg-toolbar .preview-selectors{grid-area:2/1/3/-1;gap:0;grid-template-columns:1fr 1fr;border-radius:15px;background:var(--gg-control-surface);box-shadow:inset 0 0 0 1px var(--gg-nav-edge);position:relative}
+ .gg-toolbar .preview-selectors::after{content:"";position:absolute;left:50%;top:20%;height:60%;width:1px;background:#486078;pointer-events:none}
+ body .app-header .gg-toolbar .preview-selectors .selector-trigger{background:transparent!important;border-color:transparent!important;box-shadow:none!important;gap:5px!important}
+ body .app-header .gg-toolbar .preview-selectors .selector-trigger::after{content:"";display:block;width:7px;height:7px;flex:none;border:solid #afbed2;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-left:3px}
+ body .app-header .gg-toolbar .preview-selectors .selector-trigger[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg);border-color:var(--gg-accent)}
+}
+body .app-header .preview-filters{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-block:0!important}
+body .app-header .preview-filters > button{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;position:relative;min-height:44px}
+body .app-header .preview-filters > button.active{box-shadow:inset 0 -3px var(--gg-accent)!important;color:white!important}
+#schedule .games{row-gap:12px!important}
+#schedule :is(.results-section-header .results-inline-switch,.gg-cfp-switch){height:44px!important;gap:5px!important;background:none;border:0;padding:0;box-shadow:none}
+#schedule :is(.results-section-header .results-inline-switch,.gg-cfp-switch) button{height:44px;border-radius:99px;background:transparent;border:1px solid #344960;box-shadow:none;padding-inline:1px}
+#schedule :is(.results-section-header .results-inline-switch,.gg-cfp-switch) button.active{background:var(--gg-accent);border-color:transparent;color:#07182a}
