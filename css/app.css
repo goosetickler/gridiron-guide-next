@@ -3270,3 +3270,6 @@ body .app-header .preview-filters > button{border-radius:11px!important}
     & > span:first-child{font-size:clamp(10px,calc(5vw - 6px),12px)!important;letter-spacing:-.025em!important}
   }
 }
+.results-section-header .results-inline-switch{border-radius:13px}
+.results-section-header .results-inline-switch button{border-radius:9px}
+#weeklyFantasy > .weekly-controls{margin-block:0 8px!important}
