@@ -189,6 +189,6 @@ function ggNbaRadioOptions(g){
    out.push({league:"nba",abbr:key,label:station[0],url:station[1],detail:"Station player · game availability varies"});
    continue;
   }
-  const r=ggNbaRadioRegistry[id];if(r)out.push({league:"nba",abbr:({GSW:"GS",SAS:"SA",NYK:"NY",NOP:"NO",BRK:"BKN",PHO:"PHX"})[key]||key,colors:[g[side+"Color"],g[side+"AltColor"]],label:(r[0].toLowerCase().startsWith(r[2])?"":r[2].toUpperCase()+" ")+r[0]+(r[1]?" · "+r[1]:""),detail:(side==="home"?"Home":"Away")+" radio · team site",url:"https://www.nba.com/"+r[2]})}
+  const r=ggNbaRadioRegistry[id];if(r)out.push({league:"nba",abbr:({GSW:"GS",SAS:"SA",NYK:"NY",NOP:"NO",BRK:"BKN",PHO:"PHX"})[key]||key,colors:[g[side+"Color"],g[side+"AltColor"]],label:r[0]+(r[1]?" · "+r[1]:""),detail:(side==="home"?"Home":"Away")+" radio · team site",url:"https://www.nba.com/"+r[2]})}
  return out;
 }

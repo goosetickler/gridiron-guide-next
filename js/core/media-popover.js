@@ -70,8 +70,10 @@ function ggRadioTint(station) {
   function logoClass(src) {
     return src === window.ggMediaLogos?.["foxsports.com"] ? "gg-fox-mark" : "";
   }
-  window.ggWatchLogo = name => {
-    const src = logoFor(null,name);
+  window.ggWatchLogo = (name,url) => {
+    const link = document.createElement("a");
+    if (url) link.href = url;
+    const src = logoFor(link,name);
     return src ? '<img class="gg-watch-logo '+logoClass(src)+'" alt="" src="'+src+'">' : "";
   };
   window.ggStationLogo = (name,url) => {
