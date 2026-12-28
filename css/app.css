@@ -2789,7 +2789,7 @@ body{width:100%;max-width:100%;box-sizing:border-box;overflow-x:clip!important}
 
 .game-card:has(>details.fantasy-block):not(.score-change):active::after{background:transparent}
 html.gg-card-moving{overflow-anchor:none!important}
-html.gg-card-moving #schedule .game-card *{animation-play-state:paused!important}
+html.gg-card-moving #schedule .game-card *:not(:where(.gg-stats-loading,.gg-stats-loading *)){animation-play-state:paused!important}
 
 
 /* Anchor the disclosure to the outer card border in both states. */
@@ -3229,7 +3229,7 @@ body.combined-mode .gg-toolbar #previewSport>span:first-child{
 .gg-stats-loading i{
   display:block;height:10px;width:68%;margin:3px 0;border-radius:4px;
   background:linear-gradient(105deg,#24354a 30%,#354960 50%,#24354a 70%);
-  background-size:300% 100%;animation:ggStatsSweep 1.6s 150ms linear infinite;
+  background-size:300% 100%;animation:ggStatsSweep 1.1s -180ms linear infinite;
 }
 .gg-stats-loading .fantasy-player-meta i{height:7px;width:90%}
 .gg-stats-loading .gg-season-title i{width:90px;margin-inline:auto}
