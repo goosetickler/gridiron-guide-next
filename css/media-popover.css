@@ -247,3 +247,35 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
 }
 .gg-menu-item:not([aria-current]) > span{grid-column:2/-1}
 .gg-fox-mark{filter:brightness(0) invert(1)}
+
+/* Reserve room for the header and three games on shorter screens. */
+@media (min-height: 840px) {
+  #schedule .game-card:has(.media-control.watch):has(.media-control.listen) {
+    padding-block:5px!important;
+    & > :is(.media-actions,.gg-nba-media-pair) {
+      display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:4px!important;
+    }
+    & .media-actions .media-control {
+      grid-column:1/-1!important;grid-row:auto!important;width:100%!important;
+    }
+    & .media-actions .media-control .media-launch {
+      grid-template-columns:44px minmax(0,1fr)!important;
+    }
+    & .media-actions .media-control:not(:has(.media-expand)) .media-launch {
+      grid-template-columns:44px minmax(0,1fr) 44px!important;
+    }
+    & .media-actions .media-control .media-expand {
+      flex-basis:44px!important;width:44px!important;
+    }
+    & .media-actions .media-control .media-icon svg {width:20px!important;height:20px!important}
+    & .media-control::before,& .media-control:has(.media-expand)::after {
+      content:"";position:absolute;top:10px;bottom:10px;width:1px;background:#40576c;pointer-events:none;
+    }
+    & .media-control::before{left:43px}
+    & .media-control::after{right:43px}
+    & .media-actions .media-control.watch .media-launch .media-name {
+      display:flex!important;align-items:center;justify-content:center;gap:7px;
+    }
+    & .gg-watch-logo {display:block!important;width:20px;height:20px;object-fit:contain;border-radius:4px}
+  }
+}
