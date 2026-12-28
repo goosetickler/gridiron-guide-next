@@ -1965,58 +1965,16 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       return source+ggRadioTint({palette:TEAM_HELMET_COLORS[normalizeTeamAbbr(RADIO_ABBR_ALIASES[abbr]||abbr)]});
     }
     function radioBadgeLabel(station){
-      const name=compactRadioLabel(station.label);
-      if(station.type==='subscription'||!station.team)return name;
-      return station.team+' '+name+(station.type==='radio-info'?' INFO':'');
+      return station.type==='subscription' && station.team==='NFL+' ? 'NFL+ Audio' : station.name || station.label;
     }
-    function compactRadioLabel(label){
-      const labels={
-        'Arizona 98.7':'98.7',
-        '92.9 The Game':'92.9',
-        '98 Rock':'98 ROCK',
-        '97 Rock':'97 ROCK',
-        '99.7 The Fox':'99.7 FOX',
-        'ESPN 1000':'ESPN 1000',
-        '700 WLW':'700 WLW',
-        '92.3 The Fan':'92.3 FAN',
-        '105.3 The Fan':'105.3 FAN',
-        'KOA 850':'KOA 850',
-        '97.1 The Ticket':'97.1',
-        '95.7 BIG FM':'95.7 BIG',
-        '95.7 The Fan':'95.7 FAN',
-        '107.5 The Fan':'107.5 FAN',
-        '1010XL':'1010XL',
-        '96.5 The Fan':'96.5 FAN',
-        'Raider 920':'920 AM',
-        'KFI 640':'KFI 640',
-        'ESPN LA 710':'ESPN 710',
-        'Fox Sports 940':'940 AM',
-        'KFAN 100.3':'KFAN',
-        '98.5 Sports Hub':'98.5 HUB',
-        'WWL 870':'WWL 870',
-        'WFAN 101.9':'WFAN',
-        'Q104.3':'Q104.3',
-        '94 WIP':'94 WIP',
-        '102.5 DVE':'WDVE',
-        'KNBR 680':'KNBR',
-        '710 Seattle':'710 AM',
-        '98ROCK':'98ROCK',
-        '104.5 The Zone':'104.5',
-        'BIG 100':'BIG 100',
-        'NFL+ Audio':'NFL+',
-        'SiriusXM':'SIRIUS',
-        'SiriusXM NFL Radio':'SIRIUS'
-      };
-      return labels[label]||label;
-    }
-    function mediaControl(type,label,cssClass,icon,game,providerKey,hasAlternatives=true,badgeTint=""){
+    function mediaControl(type,label,cssClass,icon,game,providerKey,hasAlternatives=true,badgeTint="",stationUrl=""){
       const launch=type==='watch'
         ? `openProvider(${JSON.stringify(providerKey)}, ${JSON.stringify(game).replace(/'/g,"&#39;")})`
         : `openRadioForGame(${JSON.stringify(game).replace(/'/g,"&#39;")},0)`;
       const dropdown=hasAlternatives
         ? (window.ggMediaCard?.expand({label:`Show ${type} options`,icon:MEDIA_CHEVRON,handler:"toggleMediaOptions(this)"}) ?? `<button class="media-expand" type="button" aria-label="Show ${type} options" aria-expanded="false" onclick="toggleMediaOptions(this)">${MEDIA_CHEVRON}</button>`)
         : '';
-      return `<div class="media-control ${type}" data-media-type="${type}"><button class="media-launch" type="button" onclick='${launch}' aria-label="${type==='watch'?'Watch on':'Listen on'} ${escapeHtml(label)}"><span class="media-icon">${icon}</span><span class="media-name ${cssClass}"${badgeTint}>${type==="watch"?window.ggWatchLogo(label):""}${escapeHtml(label)}</span></button>${dropdown}</div>`;
+      return `<div class="media-control ${type}" data-media-type="${type}"><button class="media-launch" type="button" onclick='${launch}' aria-label="${type==='watch'?'Watch on':'Listen on'} ${escapeHtml(label)}"><span class="media-icon">${icon}</span><span class="media-name ${cssClass}"${badgeTint}>${type==="watch"?window.ggWatchLogo(label):window.ggStationLogo(label,stationUrl)}${escapeHtml(label)}</span></button>${dropdown}</div>`;
     }
     function renderMediaActions(game,providerKeys,providerKey){
       const unlinked=!providerKeys.length&&classifyBroadcastNetwork(game)==="UNKNOWN"
@@ -2032,7 +1990,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       // destination; the separate lower-right chevron expands the same options.
       // Keep existing openRadioForGame() and Watch's openProvider() untouched.
       const listen=showRadioBroadcasts&&radio.length
-        ? mediaControl('listen',radioBadgeLabel(radio[0]),'media-station-label',MEDIA_HEADPHONES_ICON,game,null,radio.length>1,nflRadioTint(radio[0],game))
+        ? mediaControl('listen',radioBadgeLabel(radio[0]),'media-station-label',MEDIA_HEADPHONES_ICON,game,null,radio.length>1,nflRadioTint(radio[0],game),radio[0].url)
         : '';
       const gameArg=JSON.stringify(game).replace(/'/g,"&#39;");
       const watchOptions=watchAlternatives.length?ggMediaCard.panel({type:"watch",content:watchAlternatives.map(key=>`<button type="button" class="media-option" onclick='openProvider(${JSON.stringify(key)}, ${gameArg})'><span class="media-network-pill media-provider-${key}">${escapeHtml(key==='youtubetv'?'YOUTUBE TV':providerIconLabel(key))}</span><small>↗</small></button>`).join('')}):'';

@@ -74,6 +74,12 @@ function ggRadioTint(station) {
     const src = logoFor(null,name);
     return src ? '<img class="gg-watch-logo '+logoClass(src)+'" alt="" src="'+src+'">' : "";
   };
+  window.ggStationLogo = (name,url) => {
+    const link = document.createElement("a");
+    if (url) link.href = url;
+    const src = logoFor(link,name);
+    return src ? '<img class="gg-station-logo" alt="" src="'+src+'">' : "";
+  };
   function menuItem(item,selected) {
     // Preserve native anchors, provider callbacks and the original station index.
     const row = item.cloneNode(false);
