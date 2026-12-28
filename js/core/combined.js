@@ -38,7 +38,7 @@ function ggTodaySportCounts(all){
      return;
    }
    const url=new URL("./index.html",location.href);
-   url.search="?v=mobile22w&league=today&switch=1";
+   url.search="?v=mobile22x&league=today&switch=1";
    if(!home)ggCarryFilter(url);
    window.webkit?.messageHandlers?.sportHeader?.postMessage(document.querySelector(".preview-selectors").getBoundingClientRect().bottom);
    location.href=url.href;
@@ -47,7 +47,7 @@ function ggTodaySportCounts(all){
  const query=new URLSearchParams(location.search);
  // Keep direct links intact. An internal switch selects this document only.
  if(query.get("switch")==="1"&&!query.has("ggOpen")){
-   try{history.replaceState(history.state,"","?v=mobile22w")}catch{}
+   try{history.replaceState(history.state,"","?v=mobile22x")}catch{}
  }
  if(!window.ggToday){
    if(query.get("league")==="nfl"&&query.has("ggOpen")){
@@ -95,6 +95,7 @@ function ggTodaySportCounts(all){
  function setOpen(open){
    picker.setAttribute("aria-expanded",String(open));
    days.hidden=!open;
+   if(open)fitDayLabels();
  }
  setOpen(false);
  picker.onclick=()=>setOpen(days.hidden);
@@ -116,6 +117,26 @@ function ggTodaySportCounts(all){
  }
  menu.addEventListener("click",rememberTodayWeek,true);
  let calendarStart="",selected="";
+ function fitDayLabels(){
+   const active=days.querySelector(".active");
+   if(!active || !picker.clientWidth)return;
+   // Use a consistent weekday style even when switching to a longer day.
+   const sample="Wednesday, Sep 30";
+   stamp.textContent=sample;
+   const clearance=picker.getBoundingClientRect().right-stamp.getBoundingClientRect().right;
+   const full=clearance>=30; // 12px inset, 12px chevron and 6px breathing room
+   stamp.textContent=full?active.dataset.full:active.dataset.short;
+   picker.setAttribute("aria-label",active.dataset.full);
+   if(days.hidden)return;
+   const first=days.firstElementChild;
+   first.textContent=sample;
+   const range=document.createRange();
+   range.selectNodeContents(first);
+   const fits=range.getBoundingClientRect().width<=first.clientWidth-20;
+   for(const option of days.children)option.textContent=fits?option.dataset.full:option.dataset.short;
+ }
+ new ResizeObserver(fitDayLabels).observe(picker);
+ document.fonts?.ready.then(fitDayLabels);
  function syncDays(){
    const now=new Date(),today=date(now);
    if(calendarStart!==today){
@@ -129,7 +150,11 @@ function ggTodaySportCounts(all){
      for(let n=0;n<=daysUntilMonday;n++,now.setDate(now.getDate()+1)){
        const option=document.createElement("button"),key=date(now);
        option.type="button";option.dataset.day=key;
-       option.textContent=now.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+       for(const weekday of ["short","long"]){
+         option.dataset[weekday==="long"?"full":"short"]=now.toLocaleDateString("en-US",{weekday,month:"short",day:"numeric"});
+       }
+       option.textContent=option.dataset.short;
+       option.setAttribute("aria-label",option.dataset.full);
        if(key===today)option.setAttribute("aria-current","date");
        option.onclick=()=>{
          setOpen(false);picker.focus();
@@ -146,7 +171,7 @@ function ggTodaySportCounts(all){
      b.classList.toggle("active",b===active);
      b.setAttribute("aria-pressed",String(b===active));
    }
-   stamp.textContent=active.textContent;
+   fitDayLabels();
    return selected;
  }
  const feed=$("schedule"),nav=document.createElement("nav");

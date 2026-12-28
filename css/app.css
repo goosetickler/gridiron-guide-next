@@ -3323,12 +3323,14 @@ body .app-header .preview-filters > button.active{box-shadow:inset 0 -3px var(--
 @media(max-width:740px){
  body .app-header .gg-toolbar .preview-selectors{
   &:has(.selector-trigger[aria-expanded=true])::after{display:none}
-  & #previewSport>span:first-child{font-size:clamp(13px,4.15vw,16px)!important}
+  & #previewSport>span:first-child{gap:12px!important;font-size:clamp(13px,4.15vw,16px)!important}
   & #previewSport>span:first-child>.gg-league-icon{width:18px!important;height:18px!important;flex:0 0 18px!important}
   & :is(#previewWeek,[aria-controls=todayDays])>:is(#previewWeekLabel,span:first-child){
     font-size:clamp(11px,calc(4vw - 1.6px),15px)!important;letter-spacing:-.02em!important
   }
   & .selector-trigger{position:relative}
+  & :is(#previewWeek,[aria-controls=todayDays]){gap:12px!important}
+  & #previewWeek{gap:clamp(2px,calc(18vw - 56px),12px)!important}
   /* The button's 1px border completes the 12px inset. */
   & .selector-trigger::after{
     content:"";position:absolute;right:11px;top:50%;width:12px;height:8px;transform:translateY(-50%);
@@ -3336,4 +3338,9 @@ body .app-header .preview-filters > button.active{box-shadow:inset 0 -3px var(--
   }
   & .selector-trigger[aria-expanded=true]::after{transform:translateY(-50%) rotate(180deg);background:var(--gg-accent)}
  }
+}
+
+#schedule .game-card.live-game:not(.results-final-card){
+  background-image:radial-gradient(ellipse 68% 132px at 95% 6px,rgba(255,52,91,.135),rgba(255,52,91,.055) 48%,transparent 85%),
+    linear-gradient(155deg,rgba(21,31,51,.96),rgba(8,12,22,.98));
 }
