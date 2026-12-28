@@ -1985,7 +1985,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       // reserve its dropdown for alternative destinations only.
       const watchAlternatives=providerKeys.filter(key=>key!==providerKey);
       const watch=providerKeys.length?mediaControl('watch',(providerKey==='youtubetv'?'YOUTUBE TV':providerIconLabel(providerKey)),`media-provider-${providerKey}`,MEDIA_PLAY_ICON,game,providerKey,watchAlternatives.length>0)
-        : unlinked?`<div class="media-control watch gg-unconfirmed"><span class="media-name">${escapeHtml(unlinked)}</span></div>`:'';
+        : unlinked?`<div class="media-control watch gg-unconfirmed"><span class="media-name">${window.ggWatchLogo?.(unlinked)||''}${escapeHtml(unlinked)}</span></div>`:'';
       // Match Watch: the station name/headphones launch the recommended radio
       // destination; the separate lower-right chevron expands the same options.
       // Keep existing openRadioForGame() and Watch's openProvider() untouched.

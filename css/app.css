@@ -3301,7 +3301,7 @@ body .app-header .preview-filters > button{border-radius:11px!important}
 }
 body .app-header .preview-filters{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-block:0!important}
 body .app-header .preview-filters > button{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;position:relative;min-height:44px}
-body .app-header .preview-filters > button.active{box-shadow:inset 0 -3px var(--gg-accent)!important;color:white!important}
+body .app-header .preview-filters > button.active{color:white!important}
 #schedule .games{row-gap:12px!important}
 #schedule :is(.results-section-header .results-inline-switch,.gg-cfp-switch){height:44px!important;gap:5px!important;background:none;border:0;padding:0;box-shadow:none}
 #schedule :is(.results-section-header .results-inline-switch,.gg-cfp-switch) button{height:44px;border-radius:99px;background:transparent;border:1px solid #344960;box-shadow:none;padding-inline:1px}
@@ -3343,4 +3343,14 @@ body .app-header .preview-filters > button.active{box-shadow:inset 0 -3px var(--
 #schedule .game-card.live-game:not(.results-final-card){
   background-image:radial-gradient(ellipse 68% 132px at 95% 6px,rgba(255,52,91,.135),rgba(255,52,91,.055) 48%,transparent 85%),
     linear-gradient(155deg,rgba(21,31,51,.96),rgba(8,12,22,.98));
+}
+
+body .app-header .preview-filters > button.active::before{
+ content:"";position:absolute;inset:auto 14% 0;height:3px;border-radius:3px;
+ background:var(--gg-accent);pointer-events:none
+}
+#schedule .game-card .team-row .team-identity .gg-cfb-team-label{
+ display:block;font-size:0;line-height:0;text-wrap:balance;container-type:inline-size;
+ & .gg-cfb-rank{margin-right:4px;vertical-align:1px}
+ & .team-name,& .team-name .team-name-fit{display:inline;container-type:normal;white-space:normal;vertical-align:baseline;line-height:1.08}
 }

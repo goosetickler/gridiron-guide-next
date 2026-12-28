@@ -50,6 +50,7 @@ function ggRadioTint(station) {
   function logoFor(item,name) {
     const logos = window.ggMediaLogos || {};
     const key = name.toLowerCase().replace(/[^a-z0-9]/g,"");
+    if (/^(the)?cw(tv|sports)?$/.test(key)) return logos["cwtv.com"];
     const aliases = {
       youtubetv:"tv.youtube",yttv:"tv.youtube",appletv:"tv.apple",mlsseasonpass:"tv.apple",
       westwood:"westwoodonesports",leaguepass:"nba",gamecenter:"nhl",

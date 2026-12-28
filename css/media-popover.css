@@ -196,7 +196,7 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
 /* The provider's color belongs to the entire split control. */
 #schedule .game-card .media-actions .media-control:has(.media-launch){
   isolation:isolate;overflow:hidden!important;background:#14283c!important;
-  border:1px solid #344d65!important;box-shadow:none!important;
+  border:1px solid rgba(116,159,197,.22)!important;box-shadow:none!important;
 }
 #schedule .game-card .media-actions .media-control .media-launch{
   position:static!important;transform:none!important;z-index:auto!important;
@@ -296,3 +296,8 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
   }
   .game-card:has(.media-control.listen) .gg-watch-logo{display:block!important;width:16px;height:16px;object-fit:contain;border-radius:3px;flex:none}
 }
+#schedule .game-card .media-actions .media-control .media-launch .media-name{font-weight:800!important}
+#schedule .game-card .media-control.gg-unconfirmed .media-name:has(.gg-watch-logo){
+ display:flex!important;flex-flow:row nowrap!important;align-items:center;justify-content:center;gap:7px;font-size:.85rem!important;font-weight:800!important
+}
+#schedule .game-card .media-control.gg-unconfirmed .gg-watch-logo{display:block!important;width:20px;height:20px;border-radius:4px;object-fit:contain}
