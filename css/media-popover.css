@@ -248,8 +248,8 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
 .gg-menu-item:not([aria-current]) > span{grid-column:2/-1}
 .gg-fox-mark{filter:brightness(0) invert(1)}
 
-/* Reserve room for the header and three games on shorter screens. */
-@media (min-height: 840px) {
+/* Keep portrait phones stacked even with browser controls visible. */
+@media (orientation:portrait), (min-height:840px) {
   #schedule .game-card:has(.media-control.watch):has(.media-control.listen) {
     padding-block:5px!important;
     & > :is(.media-actions,.gg-nba-media-pair) {
@@ -283,14 +283,14 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
   text-transform:none!important;overflow-wrap:anywhere;line-height:1.1!important;
 }
 .gg-station-logo{width:16px;height:16px;flex:none;object-fit:contain;border-radius:4px}
-@media (min-height:840px){
+@media (orientation:portrait), (min-height:840px){
   .gg-station-logo{width:20px;height:20px}
   #schedule .game-card .media-actions .media-control.listen .media-launch .media-name {
     font-size:clamp(9px,2.65vw,12px)!important;gap:7px;
   }
 }
 
-@media(max-height:839px){
+@media (orientation:landscape) and (max-height:839px){
   #schedule .game-card:has(.media-control.listen) .media-actions .media-control.watch .media-launch .media-name{
     display:flex!important;align-items:center;justify-content:center;gap:4px;overflow-wrap:anywhere;
   }
