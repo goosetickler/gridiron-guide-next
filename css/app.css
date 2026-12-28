@@ -3239,3 +3239,34 @@ body.combined-mode .gg-toolbar #previewSport>span:first-child{
   .gg-stats-loading{animation-duration:0s}
   .gg-stats-loading i{animation:none;background:#2a3b51}
 }
+
+/* Shared schedule header and card geometry. */
+body .app-header .gg-toolbar .selector-grab-handle{display:none!important}
+body .app-header .gg-toolbar :is(#previewSport,#previewWeek,[aria-controls="todayDays"]){
+  border-radius:15px!important;
+  &[aria-expanded="true"]{border-color:var(--gg-accent)!important}
+}
+body .app-header .gg-toolbar :is(#previewWeek,[aria-controls="todayDays"]){
+  gap:4px!important;padding-inline:3px!important;
+  &::before{
+    content:"";flex:none;width:16px;height:16px;background:var(--gg-accent);
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15h2m4 0h2'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+  & > span:first-child{white-space:nowrap;width:auto!important;flex:0 0 auto!important}
+}
+body .app-header .preview-filters{border-radius:15px!important}
+body .app-header .preview-filters > button{border-radius:11px!important}
+#schedule .game-card{border-radius:18px!important}
+#schedule .game-card .media-actions .media-control{border-radius:13px!important}
+@media (orientation:portrait), (min-height:840px){
+  #schedule .game-card:has(.media-control.watch):has(.media-control.listen) .media-actions .media-control .media-launch .media-icon svg{
+    width:22px!important;height:22px!important;
+  }
+}
+@media (max-width:374px){
+  body .app-header .gg-toolbar :is(#previewWeek,[aria-controls="todayDays"]){
+    gap:2px!important;
+    &::before{width:14px;height:14px}
+    & > span:first-child{font-size:clamp(10px,calc(5vw - 6px),12px)!important;letter-spacing:-.025em!important}
+  }
+}
