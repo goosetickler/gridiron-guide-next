@@ -81,7 +81,7 @@
 
     padding-top:calc(env(safe-area-inset-top, 0px) + 5px);
 
-    background:linear-gradient(180deg,#101a2a 0%,rgba(16,26,42,.98) 76%,rgba(16,26,42,0) 100%);
+    background:linear-gradient(#101a2a calc(100% - 12px),rgba(16,26,42,0));
 
     border-bottom:0;
 
@@ -3309,3 +3309,16 @@ body .app-header .preview-filters > button.active{box-shadow:inset 0 -3px var(--
 #schedule :is(.results-section-header .results-inline-switch,.gg-cfp-switch){height:44px!important;gap:5px!important;background:none;border:0;padding:0;box-shadow:none}
 #schedule :is(.results-section-header .results-inline-switch,.gg-cfp-switch) button{height:44px;border-radius:99px;background:transparent;border:1px solid #344960;box-shadow:none;padding-inline:1px}
 #schedule :is(.results-section-header .results-inline-switch,.gg-cfp-switch) button.active{background:var(--gg-accent);border-color:transparent;color:#07182a}
+
+/* Slide only the 44px masthead and its 4px gap out of view. */
+@media(max-width:740px){
+  html.gg-masthead-hidden{--gg-header-shift:48px}
+  .app-header{top:calc(0px - var(--gg-header-shift,0px))}
+  html.gg-masthead-hidden .gg-toolbar :is(#ggHome,#ggInbox,#settingsBtn){
+    opacity:0;visibility:hidden;pointer-events:none;
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .app-header{transition:top 180ms ease-out}
+    .gg-toolbar :is(#ggHome,#ggInbox,#settingsBtn){transition:opacity 140ms ease-out,visibility 140ms}
+  }
+}

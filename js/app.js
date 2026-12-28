@@ -3116,10 +3116,9 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     function updateHeaderOffset(){
       const header=document.querySelector(".app-header");
       if(!header)return;
-      // Use the fixed header's actual viewport bottom (including iOS safe area)
-      // instead of a pre-navigation height estimate.
-      const bottom=Math.ceil(header.getBoundingClientRect().bottom);
-      document.documentElement.style.setProperty("--header-height",`${Math.max(0,bottom)}px`);
+      // Reserve the full header height even while the masthead slides away
+      const height=Math.ceil(header.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--header-height",`${Math.max(0,height)}px`);
     }
 
     function resetPageScrollForNavigation(){
