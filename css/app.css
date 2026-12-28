@@ -3270,6 +3270,14 @@ body .app-header .preview-filters > button{border-radius:11px!important}
     & > span:first-child{font-size:clamp(10px,calc(5vw - 6px),12px)!important;letter-spacing:-.025em!important}
   }
 }
-.results-section-header .results-inline-switch{border-radius:13px}
-.results-section-header .results-inline-switch button{border-radius:9px}
+#schedule :is(.results-section-header .results-inline-switch,.gg-cfp-switch){border-radius:13px}
+#schedule :is(.results-section-header .results-inline-switch,.gg-cfp-switch) button{border-radius:9px}
 #weeklyFantasy > .weekly-controls{margin-block:0 8px!important}
+#schedule .gg-cfp-switch{height:40px}
+#schedule .gg-cfp-switch button{padding-block:0;font-size:clamp(10px,2.95vw,12px)}
+#schedule .game-card .media-actions .media-control.gg-unconfirmed::before{content:none!important}
+#schedule .game-card .media-actions .media-control.gg-unconfirmed > .media-name{
+  background:none!important;border:0!important;box-shadow:none!important;
+  width:auto!important;max-width:100%!important;min-width:0!important;
+  position:static!important;transform:none!important;padding:0!important;text-align:center;
+}
