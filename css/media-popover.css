@@ -268,11 +268,10 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
       flex-basis:44px!important;width:44px!important;
     }
     & .media-actions .media-control .media-icon svg {width:20px!important;height:20px!important}
-    & .media-control::before,& .media-control:has(.media-expand)::after {
+    & .media-control::before {
       content:"";position:absolute;top:10px;bottom:10px;width:1px;background:#40576c;pointer-events:none;
     }
     & .media-control::before{left:43px}
-    & .media-control::after{right:43px}
     & .media-actions .media-control.watch .media-launch .media-name {
       display:flex!important;align-items:center;justify-content:center;gap:7px;
     }
