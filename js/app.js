@@ -2756,7 +2756,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         const cards=[...document.querySelectorAll('#schedule .game-card')];
         const first=new Map(cards.map(el=>[el,el.getBoundingClientRect()]));
         const before=first.get(card);
-        if(opening&&body){const html=initialFantasyBody(block.dataset.fantasyGame);if(body.innerHTML!==html)body.innerHTML=html;}
+        if(opening&&body&&!body.querySelector(".gg-team-leader-grid")){const html=initialFantasyBody(block.dataset.fantasyGame);if(body.innerHTML!==html)body.innerHTML=html;}
         block.open=opening;
         const after=card.getBoundingClientRect();
         if(!reduced&&card.animate){
@@ -2811,9 +2811,9 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     function initialFantasyBody(id){
       const title="FANTASY LEADERS";
       const game=allGames.find(g=>String(g.id)===String(id));
-      if(game&&!isLiveGame(game)&&!isFinalGame(game))return `<div class="fantasy-list">Loading season leaders…</div>`;
+      if(game&&!isLiveGame(game)&&!isFinalGame(game))return ggStatsSkeleton(true);
       const cached=readCachedFantasy(FANTASY_CACHE_PREFIX + id);
-      return cached.length ? renderFantasyLeadersContent(title,cached,allGames.find(g=>String(g.id)===String(id))) : `<div class="fantasy-list"><div class="fantasy-player"><span class="fantasy-player-name">Loading player stats<span class="fantasy-player-meta"><span class="fantasy-line">Fetching ESPN box score</span></span></span></div></div>`;
+      return cached.length ? renderFantasyLeadersContent(title,cached,allGames.find(g=>String(g.id)===String(id))) : ggStatsSkeleton(false);
     }
     function renderFantasyBlock(game){
       

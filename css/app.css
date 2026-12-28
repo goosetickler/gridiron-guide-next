@@ -3218,3 +3218,24 @@ body.combined-mode .gg-toolbar #previewSport>span:first-child{
     outline:2px solid var(--gg-accent);outline-offset:1px;
   }
 }
+
+#gg-stats-tip:not([hidden]):has(+ #schedule :is(.gg-leader-toggle,details.fantasy-block)){
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  color:var(--muted);font-size:12px;font-weight:600;padding:4px 0 8px;
+}
+#gg-stats-tip{display:none}
+#gg-stats-tip svg{width:16px;height:16px;color:var(--gg-accent)}
+.gg-stats-loading{animation:ggStatsAppear 100ms 150ms backwards;pointer-events:none}
+.gg-stats-loading i{
+  display:block;height:10px;width:68%;margin:3px 0;border-radius:4px;
+  background:linear-gradient(105deg,#24354a 30%,#354960 50%,#24354a 70%);
+  background-size:300% 100%;animation:ggStatsSweep 1.6s 150ms linear infinite;
+}
+.gg-stats-loading .fantasy-player-meta i{height:7px;width:90%}
+.gg-stats-loading .gg-season-title i{width:90px;margin-inline:auto}
+@keyframes ggStatsAppear{from{opacity:0}to{opacity:1}}
+@keyframes ggStatsSweep{from{background-position:100% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){
+  .gg-stats-loading{animation-duration:0s}
+  .gg-stats-loading i{animation:none;background:#2a3b51}
+}
