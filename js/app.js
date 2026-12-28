@@ -2859,7 +2859,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       for(const result of pending){
         if(result.status!=="fulfilled"||!result.value)continue;
         const {el,html}=result.value;
-        if(el.isConnected&&el.closest("details")?.open&&el.innerHTML!==html)el.innerHTML=html;
+        if(el.isConnected&&el.closest("details")?.open&&el.innerHTML!==html)ggShowStats(el,html);
       }
     }
 
