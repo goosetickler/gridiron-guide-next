@@ -1,8 +1,8 @@
 #mobileDock {display:contents}
 @media(max-width:740px){
- html{--dock-controls:65px;--dock-height:calc(var(--dock-controls) + 45px + env(safe-area-inset-top))}
+ html{scroll-padding-bottom:calc(52px + env(safe-area-inset-bottom));--dock-controls:57px;--dock-height:calc(var(--dock-controls) + 45px + env(safe-area-inset-top))}
  html.dock-compact{--gg-header-shift:var(--dock-controls)}
- body .wrap{padding-top:calc(var(--dock-height) + 12px)!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}
+ body .wrap{padding-top:calc(var(--dock-height) + 12px)!important;padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}
  body .wrap header.app-header{contain:none!important;overflow:visible!important;position:fixed!important;inset:0 0 auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:#101e30!important;box-shadow:0 6px 18px #050b152b!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
  .app-header::after,.app-header::before{display:none!important}
  #mobileDock{display:flex;flex-direction:column;padding:env(safe-area-inset-top) 8px 0;border-bottom:1px solid #304359}
@@ -11,33 +11,42 @@
  @media(prefers-reduced-motion:no-preference){
   #mobileDock .gg-toolbar{transition:margin-top .18s ease,opacity .14s ease,visibility .18s}
  }
- body #mobileDock .gg-toolbar{display:grid!important;grid-template-columns:.93fr 1.25fr .87fr 1.09fr 1.09fr!important;grid-template-rows:64px!important;align-items:center;gap:0;margin:0!important;border-bottom:1px solid #2a4055}
- #mobileDock .preview-selectors,#mobileDock .header-actions{display:contents!important}
- #mobileDock .preview-selectors::after,#mobileDock .selector-trigger::after{display:none!important}
+ body #mobileDock .gg-toolbar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:56px!important;align-items:center;gap:0;margin:0!important;border-bottom:1px solid #2a4055}
+ #mobileDock .preview-selectors{display:contents!important}
+ #mobileDock .header-actions,#mobileDock .preview-selectors::after{display:none!important}
  #mobileDock .preview-date-wrap{grid-row:1;min-width:0}
- #mobileDock .preview-date-wrap:has(#previewSport){grid-column:1}
  #mobileDock .preview-date-wrap:has(#previewWeek){grid-column:2}
- #mobileDock #ggHome{grid-area:1/3;width:100%}
- #mobileDock #ggHome svg{width:min(48px,90%)}
- #mobileDock #ggInbox{grid-area:1/4}
- #mobileDock #settingsBtn{grid-area:1/5}
- #mobileDock :is(#ggInbox,#settingsBtn),body .app-header #mobileDock .gg-toolbar .preview-selectors .selector-trigger{
-  flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:100%!important;height:60px!important;padding:0!important;line-height:14px!important;font-size:clamp(10px,2.85vw,12px)!important;font-weight:700!important;letter-spacing:-.02em!important;color:#edf4ff!important
+ body .app-header #mobileDock .gg-toolbar .preview-selectors .selector-trigger{
+  width:100%!important;height:52px!important;border:none!important;gap:8px!important;padding:0 20px!important;font-size:clamp(12px,3.7vw,16px)!important;color:#edf4ff!important
  }
- #mobileDock :is(#ggInbox,#settingsBtn){display:flex!important}
- #mobileDock #ggInbox.unread:after{right:calc(50% - 14px);top:7px}
- #mobileDock :is(#ggInbox,#settingsBtn) svg{height:22px;width:22px}
- body .app-header #mobileDock .gg-toolbar #previewSport>span:first-child{display:flex!important;flex-direction:column;gap:5px!important;font:inherit!important;line-height:14px!important}
- body .app-header #mobileDock .gg-toolbar #previewSport .gg-league-icon,body #mobileDock .gg-toolbar :is(#previewWeek,[aria-controls=todayDays])::before{height:22px!important;width:22px!important;flex:0 0 22px!important;color:var(--gg-accent)}
- body .app-header #mobileDock .gg-toolbar .preview-selectors :is(#previewWeek,[aria-controls=todayDays])>span:first-child{font:inherit!important;letter-spacing:-.035em!important;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ body .app-header #mobileDock .gg-toolbar .preview-selectors .selector-trigger>span:first-child{
+  font-size:inherit!important;gap:8px!important;letter-spacing:-.025em!important
+ }
+ body #mobileDock .gg-toolbar #previewSport .gg-league-icon,body #mobileDock .gg-toolbar :is(#previewWeek,[aria-controls=todayDays])::before{
+  height:20px!important;width:20px!important;flex:0 0 20px!important;color:var(--gg-accent)
+ }
+ #mobileDock .selector-trigger::after{right:6px!important}
+ #mobileDock .preview-date-wrap:has(#previewSport)::after{content:"";position:absolute;right:0;top:25%;height:50%;width:1px;background:#384e65}
+ #ggUtilities{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,1fr);background:#101e30;border-top:1px solid #304359;padding:0 8px env(safe-area-inset-bottom)}
+ #ggUtilities :is(#ggInbox,#ggHome,#settingsBtn){position:relative;display:grid!important;place-items:center;width:100%;height:47px;margin:0;padding:0;border:none;background:none;box-shadow:none;color:#edf4ff}
+ #ggUtilities #ggHome svg{width:50px;height:auto}
+ #ggUtilities #ggInbox.unread::after{right:calc(50% - 15px);top:7px}
+ .dock-compact #ggUtilities{transform:translateY(100%);visibility:hidden;pointer-events:none}
  body .app-header #mobileDock .gg-toolbar :is(#previewSportMenu,#previewWeekMenu,#todayDays){
-  position:fixed!important;inset:auto 0 0!important;translate:none!important;transform:none!important;width:100%!important;max-width:none!important;max-height:75dvh!important;overflow-y:auto!important;overscroll-behavior:contain;border-radius:22px 22px 0 0!important;padding:14px 16px calc(14px + env(safe-area-inset-bottom))!important;z-index:10!important;box-shadow:0 0 0 120vmax #030915a8!important
+  position:fixed!important;inset:calc(var(--dock-controls) + env(safe-area-inset-top) + 3px) 8px auto!important;
+  translate:none!important;transform:none!important;width:auto!important;min-width:0!important;max-width:none!important;
+  max-height:calc(100dvh - var(--dock-controls) - 60px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  overflow-y:auto!important;overscroll-behavior:contain;border-radius:16px!important;padding:8px!important;z-index:10!important;box-shadow:0 12px 28px #0008!important
  }
- #mobileDock :is(#previewSportMenu,#previewWeekMenu,#todayDays) button{min-height:44px!important}
+ #mobileDock .gg-toolbar .results-nav-menu button{min-height:44px!important}
  #mobileDock .preview-date-wrap:has(.selector-trigger[aria-expanded=true]){z-index:20!important}
- #mobileDock:has(.selector-trigger[aria-expanded=true])::before{content:"";position:fixed;inset:0;z-index:5}
  @media(prefers-reduced-motion:no-preference){
-  #mobileDock .results-nav-menu:not([hidden]){animation:dock-rise .2s ease-out}
+  #ggUtilities{transition:transform .18s ease,visibility .18s}
+  #mobileDock .results-nav-menu:not([hidden]){animation:dock-drop .17s ease-out}
  }
- @keyframes dock-rise{from{margin-bottom:-60px;opacity:.3}to{margin-bottom:0;opacity:1}}
+ @keyframes dock-drop{from{margin-top:-10px;opacity:0}to{margin-top:0;opacity:1}}
+}
+@media(max-width:360px){
+ body .app-header #mobileDock .gg-toolbar .preview-selectors .selector-trigger{gap:4px!important}
+ body #mobileDock .gg-toolbar :is(#previewWeek,[aria-controls=todayDays])::before{width:16px!important;height:16px!important;flex-basis:16px!important}
 }
