@@ -62,7 +62,7 @@
   box-shadow:0 8px 24px #0006,0 2px 6px #0003;
 }
 #gg-media-menu .gg-menu-item{
-  display:grid;grid-template-columns:var(--menu-logo) minmax(0,1fr) 16px;align-items:center;gap:6px;
+  display:grid;grid-template-columns:var(--menu-logo) minmax(0,1fr) var(--menu-logo);align-items:center;gap:6px;
   box-sizing:border-box;width:100%;min-height:44px;padding:6px 8px;
   position:relative;text-align:left;text-decoration:none;cursor:pointer;
   color:#edf4ff;background:transparent;border:0;border-radius:0;
@@ -73,7 +73,7 @@
   content:"";position:absolute;inset:0 0 auto var(--menu-inset);height:1px;background:#aac6e52b;
 }
 .gg-menu-item img{width:var(--menu-logo);height:var(--menu-logo);object-fit:contain;border-radius:5px}
-.gg-menu-item > span{grid-column:2}
+.gg-menu-item > span{grid-column:2;text-align:center}
 .gg-menu-item > svg{width:18px;color:#62e4bd}
 #gg-media-menu .gg-menu-item:is(:active,:focus-visible){background:#20384f;outline-offset:-3px}
 @media(hover:hover){#gg-media-menu .gg-menu-item:hover{background:#20384f}}
@@ -241,7 +241,7 @@ body.provider-chip-refresh .settings-provider[data-provider="hbomax"].active,
     display:block!important;width:20px;height:20px;object-fit:contain;flex:none;border-radius:4px;
   }
 }
-.gg-menu-item:not([aria-current]) > span{grid-column:2/-1}
+.gg-menu-item > svg{grid-column:3;justify-self:end}
 .gg-fox-mark{filter:brightness(0) invert(1)}
 
 /* Keep portrait phones stacked even with browser controls visible. */
@@ -386,16 +386,16 @@ body #gg-media-menu.gg-popup .gg-menu-item[aria-current="true"]{
 }
 @container (max-width:190px){
   #gg-media-menu .gg-menu-item{
-    grid-template-columns:var(--menu-logo) minmax(0,1fr) 14px;gap:4px;padding:6px;
+    gap:3px;padding:6px 4px;
     font-size:12px;line-height:1.2;
   }
-  #gg-media-menu{--menu-logo:20px;--menu-inset:30px}
+  #gg-media-menu{--menu-logo:20px;--menu-inset:27px}
   #gg-media-menu .gg-menu-item > svg{width:14px}
 }
 @container (max-width:150px){
   #gg-media-menu .gg-menu-item{
-    grid-template-columns:var(--menu-logo) minmax(0,1fr) 12px;gap:2px;padding-inline:4px;font-size:11px;
+    gap:2px;padding-inline:3px;font-size:11px;
   }
-  #gg-media-menu{--menu-logo:16px;--menu-inset:22px}
+  #gg-media-menu{--menu-logo:16px;--menu-inset:21px}
   #gg-media-menu .gg-menu-item > svg{width:12px}
 }
