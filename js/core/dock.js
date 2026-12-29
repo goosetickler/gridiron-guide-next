@@ -21,3 +21,24 @@
  mobile.addEventListener("change",sync);
  sync();
 })();
+
+for(const row of document.querySelectorAll("#mobileDock .preview-filters")){
+ // Match the original 14% inset even when count badges change tab widths.
+ function align(){
+   const active=row.querySelector(":scope > button.active");
+   if(!active || !active.offsetWidth){
+     row.removeAttribute("data-indicator");
+     return;
+   }
+   const rect=active.getBoundingClientRect();
+   const x=rect.left-row.getBoundingClientRect().left+rect.width*.14;
+   row.style.setProperty("--indicator-x",x+"px");
+   row.style.setProperty("--indicator-width",rect.width*.72+"px");
+   row.setAttribute("data-indicator","");
+ }
+ const resize=new ResizeObserver(align);
+ resize.observe(row);
+ for(const button of row.querySelectorAll(":scope > button"))resize.observe(button);
+ new MutationObserver(align).observe(row,{subtree:true,childList:true,attributes:true,attributeFilter:["class","hidden"]});
+ align();
+}
