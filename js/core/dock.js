@@ -27,7 +27,7 @@ for(const row of document.querySelectorAll("#mobileDock .preview-filters")){
  function align(){
    const active=row.querySelector(":scope > button.active");
    if(!active || !active.offsetWidth){
-     row.removeAttribute("data-indicator");
+     if(!row.offsetWidth)row.removeAttribute("data-indicator");
      return;
    }
    const rect=active.getBoundingClientRect();

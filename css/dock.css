@@ -64,3 +64,8 @@
  #mobileDock #previewSport .gg-league-icon,
  #mobileDock :is(#previewWeek,[aria-controls=todayDays])::before{scale:1.2}
 }
+
+/* Reserve the header's geometry until the split controls and current tabs are ready. */
+.gg-nav-pending #mobileDock{visibility:hidden}
+#mobileDock .preview-filters > button:active{transform:none}
+#mobileDock .preview-filters > button{-webkit-tap-highlight-color:transparent}
