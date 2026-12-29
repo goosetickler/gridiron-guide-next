@@ -1786,7 +1786,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       document.body.append(menu);
       menu.showModal();
       menu.style.left=Math.max(8,Math.min(rect.left,innerWidth-menu.offsetWidth-8))+"px";
-      menu.style.top=Math.max(8,Math.min(rect.bottom+4,innerHeight-menu.offsetHeight-8))+"px";
+      menu.style.top=Math.max(8,Math.min(rect.bottom+4,(window.ggDockTop?.()??innerHeight)-menu.offsetHeight-8))+"px";
       menu.querySelector('[aria-pressed=true]').focus({preventScroll:true});
     }
     function renderDivisionStandings(){
@@ -2621,7 +2621,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const viewportBottom=Math.min(window.innerHeight,
         (window.visualViewport?.offsetTop||0)+(window.visualViewport?.height||window.innerHeight));
       const visibleTop=headerBottom+12;
-      const visibleBottom=viewportBottom-28;
+      const visibleBottom=Math.min(viewportBottom,window.ggDockTop?.()??innerHeight)-28;
       const available=Math.max(100,visibleBottom-visibleTop);
       let offset=0;
       if(rect.height>available){
@@ -2729,7 +2729,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const card=block.closest('.game-card');
       if(!card)return;
       const top=Math.max(0,document.querySelector('.app-header')?.getBoundingClientRect().bottom||0)+12;
-      const bottom=innerHeight-18, rect=card.getBoundingClientRect();
+      const bottom=(window.ggDockTop?.()??innerHeight)-18, rect=card.getBoundingClientRect();
       const delta=rect.top<top||rect.height>bottom-top?rect.top-top:Math.max(0,rect.bottom-bottom);
       if(Math.abs(delta)<=3)return;
       const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;

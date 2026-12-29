@@ -28,7 +28,7 @@ function ggRadioTint(station) {
     if (!rect.width) return close();
     const viewport = window.visualViewport;
     const top = (viewport?.offsetTop || 0) + 10;
-    const bottom = top + (viewport?.height || innerHeight) - 20;
+    const bottom = Math.min(top + (viewport?.height || innerHeight) - 20,(window.ggDockTop?.()??innerHeight)-6);
     const gap = 4;
     const left = (viewport?.offsetLeft || 0) + 10;
     const frame = menu.parentElement;
