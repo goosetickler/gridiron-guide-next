@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T00:18:22.597Z",
+  "generatedAt": "2026-12-29T18:54:47.679Z",
   "games": [
     {
       "id": "tennis/atp:865-2026",
@@ -11,7 +11,7 @@
       "tour": "ATP",
       "category": "",
       "venue": "Reggio Calabria, Italy",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261212-20270131&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261213-20270201&limit=200",
       "networks": [
         "Tennis TV"
       ],
@@ -775,7 +775,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Limoges, France",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261212-20270131&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261213-20270201&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
@@ -2162,8 +2162,8 @@
       "endDate": "2027-01-10",
       "tour": "ATP/WTA",
       "category": "",
-      "venue": "Brisbane, Australia",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261212-20270131&limit=200",
+      "venue": "Brisbane, New Zealand",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261213-20270201&limit=200",
       "networks": [
         "Tennis TV",
         "Tennis Channel App"
@@ -2186,7 +2186,7 @@
       "tour": "ATP/WTA",
       "category": "",
       "venue": "Auckland, New Zealand",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261212-20270131&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261213-20270201&limit=200",
       "networks": [
         "Tennis TV",
         "Tennis Channel App"
@@ -2209,7 +2209,7 @@
       "tour": "ATP",
       "category": "",
       "venue": "Hong Kong, Hong Kong, China",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261212-20270131&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261213-20270201&limit=200",
       "networks": [
         "Tennis TV"
       ],
@@ -2230,7 +2230,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Canberra, Australia",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261212-20270131&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261213-20270201&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
@@ -2251,7 +2251,7 @@
       "tour": "ATP/WTA",
       "category": "",
       "venue": "Adelaide, Australia",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261212-20270131&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261213-20270201&limit=200",
       "networks": [
         "Tennis TV",
         "Tennis Channel App"
@@ -2274,7 +2274,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Hobart, Australia",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261212-20270131&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261213-20270201&limit=200",
       "networks": [
         "Tennis Channel App"
       ],
@@ -2296,7 +2296,7 @@
       "tour": "ATP/WTA",
       "category": "",
       "venue": "Melbourne, Australia",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261212-20270131&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261213-20270201&limit=200",
       "networks": [],
       "reportedNetworks": [],
       "matches": [],
@@ -2312,7 +2312,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Manila, Philippines",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261212-20270131&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261213-20270201&limit=200",
       "networks": [
         "WTA Unlocked"
       ],
@@ -2333,7 +2333,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Cluj-Napoca, Romania",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261212-20270131&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261213-20270201&limit=200",
       "networks": [
         "Tennis Channel App"
       ],
@@ -2355,7 +2355,7 @@
       "tour": "WTA",
       "category": "",
       "venue": "Abu Dhabi, United Arab Emirates",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261212-20270131&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261213-20270201&limit=200",
       "networks": [
         "Tennis Channel App"
       ],
@@ -2377,19 +2377,77 @@
       "tour": "WTA",
       "category": "",
       "venue": "Ostrava, Czechia",
-      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261212-20270131&limit=200",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261213-20270201&limit=200",
       "networks": [],
       "reportedNetworks": [],
       "matches": [],
       "fights": [],
       "status": "pre"
+    },
+    {
+      "id": "tennis/atp:29-2027",
+      "eventName": "Open Occitanie",
+      "dateTime": "2027-02-01T05:00Z",
+      "startDate": "2027-02-01",
+      "endDate": "2027-02-07",
+      "tour": "ATP",
+      "category": "",
+      "venue": "Montpellier, France",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard?dates=20261213-20270201&limit=200",
+      "networks": [
+        "Tennis TV"
+      ],
+      "reportedNetworks": [],
+      "matches": [],
+      "fights": [],
+      "rightsSource": "https://support.tennistv.com/hc/en-us/articles/21142679835420-What-can-I-watch-on-Tennis-TV",
+      "broadcastConfidence": "rights",
+      "broadcastSource": "https://support.tennistv.com/hc/en-us/articles/21142679835420-What-can-I-watch-on-Tennis-TV",
+      "status": "pre"
+    },
+    {
+      "id": "tennis/wta:503-2027",
+      "eventName": "L&T Maha Open",
+      "dateTime": "2027-02-01T05:00Z",
+      "startDate": "2027-02-01",
+      "endDate": "2027-02-07",
+      "tour": "WTA",
+      "category": "",
+      "venue": "Mumbai, India",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261213-20270201&limit=200",
+      "networks": [],
+      "reportedNetworks": [],
+      "matches": [],
+      "fights": [],
+      "status": "pre"
+    },
+    {
+      "id": "tennis/wta:1087-2027",
+      "eventName": "Perth Tennis International 1",
+      "dateTime": "2027-02-01T05:00Z",
+      "startDate": "2027-02-01",
+      "endDate": "2027-02-07",
+      "tour": "WTA",
+      "category": "",
+      "venue": "Perth, Australia",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard?dates=20261213-20270201&limit=200",
+      "networks": [
+        "WTA Unlocked"
+      ],
+      "reportedNetworks": [],
+      "matches": [],
+      "fights": [],
+      "rightsSource": "https://www.wtatennis.com/streaming/125",
+      "broadcastConfidence": "rights",
+      "broadcastSource": "https://www.wtatennis.com/streaming/125",
+      "status": "pre"
     }
   ],
   "coverage": {
-    "total": 13,
+    "total": 16,
     "confirmed": 0,
     "percent": 0,
-    "withViewingOption": 11,
+    "withViewingOption": 13,
     "completedMatches": 50
   }
 }

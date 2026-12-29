@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "checked": "2026-12-29T00:18+00:00",
+  "checked": "2026-12-29T18:54+00:00",
   "source": "https://www.nfl.com/standings/playoff-picture",
   "field": {
     "AFC": [
@@ -18,8 +18,8 @@
     "NFC": [
       "SF",
       "CHI",
-      "NYG",
       "CAR",
+      "NYG",
       "DET",
       "MIN",
       "SEA",
@@ -39,7 +39,7 @@
     "BUF": "13-2",
     "DEN": "11-4",
     "JAX": "11-4",
-    "NYG": "8-5-1",
+    "NYG": "8-6-1",
     "MIN": "10-5",
     "SEA": "10-5",
     "LAR": "8-7",
@@ -48,6 +48,6 @@
     "SF": "13-2",
     "CHI": "12-3",
     "CAR": "9-6",
-    "DET": "11-3"
+    "DET": "12-3"
   }
 }
