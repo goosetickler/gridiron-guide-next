@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-28T21:33:22.050Z",
+  "generatedAt": "2026-12-29T00:18:22.159Z",
   "games": [
     {
       "id": "2026020518",
@@ -4384,11 +4384,421 @@
       "sources": [
         "NHL schedule API"
       ]
+    },
+    {
+      "id": "2026020656",
+      "dateTime": "2027-01-02T18:00:00Z",
+      "home": "FLA",
+      "away": "MTL",
+      "broadcasts": [
+        "TSN2",
+        "TVAS",
+        "SCRIPPS"
+      ],
+      "feeds": [
+        {
+          "network": "TSN2",
+          "country": "CA",
+          "market": "A"
+        },
+        {
+          "network": "TVAS",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "SCRIPPS",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020655",
+      "dateTime": "2027-01-02T20:30:00Z",
+      "home": "DET",
+      "away": "EDM",
+      "broadcasts": [
+        "SN",
+        "DSN"
+      ],
+      "feeds": [
+        {
+          "network": "SN",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "DSN",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020657",
+      "dateTime": "2027-01-03T00:00:00Z",
+      "home": "TBL",
+      "away": "BUF",
+      "broadcasts": [
+        "The Spot",
+        "MSG-B"
+      ],
+      "feeds": [
+        {
+          "network": "The Spot",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "MSG-B",
+          "country": "US",
+          "market": "A"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020658",
+      "dateTime": "2027-01-03T00:00:00Z",
+      "home": "WSH",
+      "away": "OTT",
+      "broadcasts": [
+        "SN1",
+        "TVAS",
+        "MNMT"
+      ],
+      "feeds": [
+        {
+          "network": "SN1",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "TVAS",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "MNMT",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020659",
+      "dateTime": "2027-01-03T00:00:00Z",
+      "home": "CAR",
+      "away": "NSH",
+      "broadcasts": [
+        "HHN",
+        "WRAL",
+        "CARNHL",
+        "SCRIPPS"
+      ],
+      "feeds": [
+        {
+          "network": "HHN",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "WRAL",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "CARNHL",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "SCRIPPS",
+          "country": "US",
+          "market": "A"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020660",
+      "dateTime": "2027-01-03T00:00:00Z",
+      "home": "CBJ",
+      "away": "BOS",
+      "broadcasts": [
+        "CBJHN",
+        "NESN",
+        "CBJNHL"
+      ],
+      "feeds": [
+        {
+          "network": "CBJHN",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "NESN",
+          "country": "US",
+          "market": "A"
+        },
+        {
+          "network": "CBJNHL",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020661",
+      "dateTime": "2027-01-03T00:00:00Z",
+      "home": "MIN",
+      "away": "STL",
+      "broadcasts": [
+        "BN+",
+        "Wild+",
+        "MINNHL",
+        "STLNHL"
+      ],
+      "feeds": [
+        {
+          "network": "BN+",
+          "country": "US",
+          "market": "A"
+        },
+        {
+          "network": "Wild+",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "MINNHL",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "STLNHL",
+          "country": "US",
+          "market": "A"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020662",
+      "dateTime": "2027-01-03T00:00:00Z",
+      "home": "WPG",
+      "away": "CGY",
+      "broadcasts": [
+        "SNW"
+      ],
+      "feeds": [
+        {
+          "network": "SNW",
+          "country": "CA",
+          "market": "N"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020663",
+      "dateTime": "2027-01-03T00:00:00Z",
+      "home": "SJS",
+      "away": "TOR",
+      "broadcasts": [
+        "SN",
+        "NBCSCA"
+      ],
+      "feeds": [
+        {
+          "network": "SN",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "NBCSCA",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020664",
+      "dateTime": "2027-01-03T01:00:00Z",
+      "home": "DAL",
+      "away": "CHI",
+      "broadcasts": [
+        "CHSN",
+        "Prime Video"
+      ],
+      "feeds": [
+        {
+          "network": "CHSN",
+          "country": "US",
+          "market": "A"
+        },
+        {
+          "network": "Prime Video",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020665",
+      "dateTime": "2027-01-03T02:00:00Z",
+      "home": "LAK",
+      "away": "NJD",
+      "broadcasts": [
+        "ABTV",
+        "MSG"
+      ],
+      "feeds": [
+        {
+          "network": "ABTV ",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "MSG",
+          "country": "US",
+          "market": "A"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020666",
+      "dateTime": "2027-01-03T03:00:00Z",
+      "home": "UTA",
+      "away": "VAN",
+      "broadcasts": [
+        "SN",
+        "Mammoth+",
+        "Utah16"
+      ],
+      "feeds": [
+        {
+          "network": "SN",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "Mammoth+",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "Utah16",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020667",
+      "dateTime": "2027-01-03T03:00:00Z",
+      "home": "VGK",
+      "away": "COL",
+      "broadcasts": [
+        "TVAS",
+        "ALT",
+        "SCRIPPS"
+      ],
+      "feeds": [
+        {
+          "network": "TVAS",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "ALT",
+          "country": "US",
+          "market": "A"
+        },
+        {
+          "network": "SCRIPPS",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020668",
+      "dateTime": "2027-01-03T03:00:00Z",
+      "home": "SEA",
+      "away": "NYI",
+      "broadcasts": [
+        "Prime Video",
+        "MSGSN",
+        "KING",
+        "KONG"
+      ],
+      "feeds": [
+        {
+          "network": "Prime Video",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "MSGSN",
+          "country": "US",
+          "market": "A"
+        },
+        {
+          "network": "KING",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "KONG",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
     }
   ],
   "coverage": {
-    "total": 54,
-    "confirmed": 51,
-    "percent": 94
+    "total": 57,
+    "confirmed": 55,
+    "percent": 96
   }
 }

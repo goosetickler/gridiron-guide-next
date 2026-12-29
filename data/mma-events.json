@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-28T21:33:22.280Z",
+  "generatedAt": "2026-12-29T00:18:22.276Z",
   "games": [
     {
       "id": "mma:2026-12-05T15:00:00.000Z:ufc-fight-night-adesanya-vs-magomedov",
@@ -166,7 +166,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261125-20270302&limit=200"
     },
     {
       "id": "mma:2026-12-12T22:00:00.000Z:ufc-335-oliveira-vs-lopes",
@@ -244,7 +244,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261125-20270302&limit=200"
     },
     {
       "id": "mma:2026-12-19T16:00:00.000Z:pfl-lyon-lapilus-vs-mckee",
@@ -327,7 +327,7 @@
       "networks": [
         "ESPN+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/pfl/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/pfl/scoreboard?dates=20261125-20270302&limit=200"
     },
     {
       "id": "mma:2027-01-16T23:00:00.000Z:ufc-fight-night-rodriguez-vs-garcia",
@@ -410,7 +410,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261125-20270302&limit=200"
     },
     {
       "id": "mma:2027-01-23T23:00:00.000Z:ufc-fight-night-bonfim-vs-brady",
@@ -556,7 +556,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261125-20270302&limit=200"
     },
     {
       "id": "mma:2027-01-30T23:00:00.000Z:ufc-336-van-vs-kape",
@@ -566,55 +566,55 @@
       "venue": "Scotiabank Arena",
       "fights": [
         {
-          "name": "Julien LeBlanc vs Vlasto Čepo",
-          "result": "",
-          "detail": "Sat, January 30th at 7:00 PM EST"
-        },
-        {
           "name": "Tanner Boser vs José Montanha",
           "result": "",
-          "detail": "Sat, January 30th at 7:00 PM EST"
+          "detail": "Sat, January 30th at 4:00 PM EST"
+        },
+        {
+          "name": "Julien LeBlanc vs Vlasto Čepo",
+          "result": "",
+          "detail": "Sat, January 30th at 6:00 PM EST"
         },
         {
           "name": "Sean Clancy Jr. vs Cam Nelson",
           "result": "",
-          "detail": "Sat, January 30th at 7:00 PM EST"
+          "detail": "Sat, January 30th at 6:00 PM EST"
         },
         {
           "name": "Serhiy Sidey vs Louis Lee Scott",
           "result": "",
-          "detail": "Sat, January 30th at 7:00 PM EST"
+          "detail": "Sat, January 30th at 6:00 PM EST"
         },
         {
           "name": "Marc-Andre Barriault vs Tresean Gore",
           "result": "",
-          "detail": "Sat, January 30th at 9:00 PM EST"
+          "detail": "Sat, January 30th at 8:00 PM EST"
         },
         {
           "name": "Michael Johnson vs Lance Gibson Jr.",
           "result": "",
-          "detail": "Sat, January 30th at 9:00 PM EST"
+          "detail": "Sat, January 30th at 8:00 PM EST"
         },
         {
           "name": "Gable Steveson vs Terrance Chatman",
           "result": "",
-          "detail": "Sat, January 30th at 9:00 PM EST"
+          "detail": "Sat, January 30th at 8:00 PM EST"
         },
         {
           "name": "Carlos Prates vs Michael Morales",
           "result": "",
-          "detail": "Sat, January 30th at 9:00 PM EST"
+          "detail": "Sat, January 30th at 8:00 PM EST"
         },
         {
           "name": "Manel Kape vs Joshua Van",
           "result": "",
-          "detail": "Sat, January 30th at 9:00 PM EST"
+          "detail": "Sat, January 30th at 8:00 PM EST"
         }
       ],
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261125-20270302&limit=200"
     },
     {
       "id": "mma:2027-02-06T19:00:00.000Z:ufc-fight-night-salkilld-vs-saint-denis",
@@ -692,7 +692,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261125-20270302&limit=200"
     },
     {
       "id": "mma/ufc:600062901",
@@ -750,11 +750,11 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261125-20270302&limit=200"
     },
     {
       "id": "mma/ufc:600062902",
-      "dateTime": "2027-02-20T22:00Z",
+      "dateTime": "2027-02-20T21:00Z",
       "eventName": "UFC 337: Strickland vs. Imavov 2",
       "status": "pre",
       "venue": "Kia Center",
@@ -762,63 +762,63 @@
         {
           "name": "Mike Davis vs Richie Miranda",
           "result": "",
-          "detail": "Sat, February 20th at 5:00 PM EST"
-        },
-        {
-          "name": "Mickey Gall vs Luis Hernandez",
-          "result": "",
-          "detail": "Sat, February 20th at 7:00 PM EST"
-        },
-        {
-          "name": "Jessica Andrade vs Tina Black",
-          "result": "",
-          "detail": "Sat, February 20th at 7:00 PM EST"
-        },
-        {
-          "name": "Brunno Ferreira vs Ryan Gandra",
-          "result": "",
-          "detail": "Sat, February 20th at 7:00 PM EST"
+          "detail": "Sat, February 20th at 4:00 PM EST"
         },
         {
           "name": "Billy Quarantillo vs Adam Livingston",
           "result": "",
-          "detail": "Sat, February 20th at 5:00 PM EST"
+          "detail": "Sat, February 20th at 4:00 PM EST"
         },
         {
-          "name": "Anthony Wint vs Allen Frye Jr.",
+          "name": "Mickey Gall vs Luis Hernandez",
           "result": "",
-          "detail": "Sat, February 20th at 9:00 PM EST"
+          "detail": "Sat, February 20th at 6:00 PM EST"
+        },
+        {
+          "name": "Jessica Andrade vs Tina Black",
+          "result": "",
+          "detail": "Sat, February 20th at 6:00 PM EST"
+        },
+        {
+          "name": "Brunno Ferreira vs Ryan Gandra",
+          "result": "",
+          "detail": "Sat, February 20th at 6:00 PM EST"
         },
         {
           "name": "Maycee Barber vs Carli Judice",
           "result": "",
-          "detail": "Sat, February 20th at 7:00 PM EST"
+          "detail": "Sat, February 20th at 6:00 PM EST"
+        },
+        {
+          "name": "Anthony Wint vs Allen Frye Jr.",
+          "result": "",
+          "detail": "Sat, February 20th at 8:00 PM EST"
         },
         {
           "name": "Gregory Rodrigues vs Caio Borralho",
           "result": "",
-          "detail": "Sat, February 20th at 9:00 PM EST"
+          "detail": "Sat, February 20th at 8:00 PM EST"
         },
         {
           "name": "Rob Font vs Charles Jourdain",
           "result": "",
-          "detail": "Sat, February 20th at 9:00 PM EST"
+          "detail": "Sat, February 20th at 8:00 PM EST"
         },
         {
           "name": "Jorge Masvidal vs Mike Perry",
           "result": "",
-          "detail": "Sat, February 20th at 9:00 PM EST"
+          "detail": "Sat, February 20th at 8:00 PM EST"
         },
         {
           "name": "Sean Strickland vs Nassourdine Imavov",
           "result": "",
-          "detail": "Sat, February 20th at 9:00 PM EST"
+          "detail": "Sat, February 20th at 8:00 PM EST"
         }
       ],
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261125-20270302&limit=200"
     },
     {
       "id": "mma/ufc:600063620",
@@ -841,7 +841,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261124-20270301&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261125-20270302&limit=200"
     }
   ],
   "coverage": {

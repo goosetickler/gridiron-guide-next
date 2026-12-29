@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-28T21:33:19.889Z",
+  "generatedAt": "2026-12-29T00:18:18.980Z",
   "games": [
     {
       "id": "401910091",
@@ -2809,11 +2809,115 @@
       "sources": [
         "ESPN scoreboard"
       ]
+    },
+    {
+      "id": "401910291",
+      "dateTime": "2027-01-09T00:00Z",
+      "home": "PHI",
+      "away": "MIA",
+      "broadcasts": [
+        "ESPN"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910292",
+      "dateTime": "2027-01-09T00:00Z",
+      "home": "WSH",
+      "away": "MIN",
+      "broadcasts": [
+        "DAZN MIN",
+        "MNMT"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910293",
+      "dateTime": "2027-01-09T00:30Z",
+      "home": "TOR",
+      "away": "UTAH",
+      "broadcasts": [
+        "KJZZ-TV",
+        "Jazz+"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ],
+      "scheduleSource": "https://www.scotiabankarena.com/events/team/toronto-raptors"
+    },
+    {
+      "id": "401910294",
+      "dateTime": "2027-01-09T01:00Z",
+      "home": "NO",
+      "away": "ORL",
+      "broadcasts": [
+        "GCSEN",
+        "Pelicans.com"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910295",
+      "dateTime": "2027-01-09T01:00Z",
+      "home": "SA",
+      "away": "MEM",
+      "broadcasts": [
+        "DAZN SAS",
+        "DAZN MEM"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910296",
+      "dateTime": "2027-01-09T02:30Z",
+      "home": "DAL",
+      "away": "PHX",
+      "broadcasts": [
+        "ESPN",
+        "Suns Live",
+        "Arizona's Family 3TV",
+        "KFAA-TV",
+        "MavsTV"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910297",
+      "dateTime": "2027-01-09T03:00Z",
+      "home": "LAL",
+      "away": "DET",
+      "broadcasts": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910298",
+      "dateTime": "2027-01-09T03:00Z",
+      "home": "SAC",
+      "away": "NY",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard"
+      ]
     }
   ],
   "coverage": {
     "total": 104,
-    "confirmed": 100,
-    "percent": 96
+    "confirmed": 99,
+    "percent": 95
   }
 }
