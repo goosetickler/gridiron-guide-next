@@ -65,3 +65,19 @@ test('CFP simulcasts require matching teams and time, and HBO Max can be disable
   }
   assert.equal(fallback(['TBD','Local 12']),'Local 12');
 });
+
+test('Fubo routes eligible Premier League broadcasts to its US league schedule',()=>{
+  const window={};
+  let enabled=true;
+  const document={getElementById:id=>id==='slingPlan'?{addEventListener(){}}:{value:'fubo'},
+    querySelector:()=>({classList:{contains:()=>enabled}})};
+  vm.runInNewContext(readFileSync(new URL('../js/core/tv-bundles.js',import.meta.url),'utf8'),
+    {window,document,localStorage:{getItem:()=>null,setItem(){}}});
+  const url=(label,league='epl')=>window.ggBundles.extend([{label}],league).find(p=>p.key==='fubo')?.url;
+  for(const name of ['NBC','NBCSN','Telemundo','Universo','NBC Universo'])
+    assert.equal(url(name),'https://www.fubo.tv/welcome/leagues/3605402');
+  for(const name of ['Peacock','USA Net','USA Network'])assert.equal(url(name),undefined);
+  assert.equal(url('FS1','mls'),'https://www.fubo.tv/welcome/gamefinder');
+  enabled=false;
+  assert.equal(url('NBCSN'),undefined);
+});

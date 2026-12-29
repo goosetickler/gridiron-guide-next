@@ -80,7 +80,7 @@ window.ggBundles = (() => {
     return names.filter(n=>typeof n==="string" && n.trim() && !/^(?:tv )?(?:tbd|tba|unknown|none|n\/a|mymi)$/i.test(n.trim()))
       .map(n=>n.trim()).join(" · ");
   }
-  function extend(list) {
+  function extend(list, league) {
     list=list.map(p=>{const match=channel(p.label);return match?{...p,...match}:p});
     const max=document.querySelector('[data-provider="hbomax"]');
     if(max&&!max.classList.contains("active"))list=list.filter(p=>p.key!=="hbomax");
@@ -94,9 +94,13 @@ window.ggBundles = (() => {
     // A regional feed is an alternative in its footprint only, never the default.
     const bayArea = !matches.includes("fubo") && list.some(p=>p.regional && p.network==="NBC Sports Bay Area");
     if (bayArea) matches.push("fubo");
+    // ESPN event IDs are not Fubo program IDs. Use the US league schedule.
+    const premierLeague = league === "epl";
+    if (premierLeague && !matches.includes("fubo") &&
+        list.some(p=>/^(NBC|NBC Universo|Telemundo)$/i.test(p.label.trim()))) matches.push("fubo");
     if (!matches.length) return list;
     const extra = matches.filter(key=>document.querySelector('[data-provider="'+key+'"]')?.classList.contains("active"))
-      .map(key=>({key,label:key==="fubo" && bayArea ? "Fubo · Bay Area" : services[key].label,url:services[key].web}));
+      .map(key=>({key,label:key==="fubo" && bayArea ? "Fubo · Bay Area" : services[key].label,url:premierLeague && key==="fubo" ? "https://www.fubo.tv/welcome/leagues/3605402" : services[key].web}));
     const choice = document.getElementById("preferredProvider").value;
     const preferred = bayArea && choice==="fubo" ? "" : choice;
     return [...extra.filter(p=>p.key===preferred),...list,...extra.filter(p=>p.key!==preferred)];

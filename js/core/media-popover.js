@@ -39,6 +39,12 @@ function ggRadioTint(station) {
     frame.style.width = width+"px";
     const anchor = control.matches(".watch") ? rect.left : rect.right-width;
     frame.style.left = Math.max(left,Math.min(anchor,left+(viewport?.width || innerWidth)-20-width))+"px";
+    // Align to the actual glyph centers for both paired and standalone controls.
+    const menuLeft = frame.getBoundingClientRect().left + menu.clientLeft;
+    for (const [name, selector] of [["logo", ".media-icon svg"], ["check", ".media-chevron"]]) {
+      const icon = control.querySelector(selector)?.getBoundingClientRect();
+      if (icon?.width) menu.style.setProperty("--"+name+"-center", (icon.left + icon.width/2 - menuLeft)+"px");
+    }
     const below = bottom-rect.bottom-gap;
     const above = rect.top-top-gap;
     const up = below < menu.scrollHeight+2 && above > below;

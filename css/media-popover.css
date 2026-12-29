@@ -379,7 +379,11 @@ body #gg-media-menu.gg-popup .gg-menu-item[aria-current="true"]{
   background:#203646!important;
 }
 #gg-media-menu .gg-menu-item{-webkit-tap-highlight-color:transparent}
-#gg-media-menu .gg-menu-item img{background:transparent;box-shadow:none}
+#gg-media-menu .gg-menu-item > :is(img,svg){
+  position:absolute;top:50%;transform:translate(-50%,-50%);grid-column:auto;
+}
+#gg-media-menu .gg-menu-item > img{left:var(--logo-center, 14px);background:transparent;box-shadow:none}
+#gg-media-menu .gg-menu-item > svg{left:var(--check-center, calc(100% - 14px))}
 #gg-media-menu .gg-menu-item > span{min-width:0;white-space:normal}
 #gg-media-menu.gg-listen .gg-menu-item > span{
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
