@@ -1,6 +1,5 @@
 (()=>{
- const dock=document.getElementById("mobileDock"), mobile=matchMedia("(max-width:740px)");
- window.ggDockTop=()=>mobile.matches?dock.getBoundingClientRect().top:innerHeight;
+ const mobile=matchMedia("(max-width:740px)");
  for(const [id,label] of [["ggInbox","Inbox"],["settingsBtn","Settings"]]){
    const span=document.createElement("span");
    span.textContent=label;
