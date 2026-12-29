@@ -11,8 +11,8 @@
   <title>Gridiron Guide</title>
   <!-- On a sport change keep the outgoing document until the incoming controls exist. -->
   <link rel="expect" href="#gg-layout-ready" blocking="render">
-  <link rel="preload" href="./js/core/dock.js?v=6" as="script">
-  <link rel="stylesheet" href="./css/app.css?v=83" />
+  <link rel="preload" href="./js/core/dock.js?v=7" as="script">
+  <link rel="stylesheet" href="./css/app.css?v=84" />
 
 
 
@@ -135,9 +135,9 @@ body #previewWeekMenu button[aria-current="date"]:not(.active)::before {
   border-color:rgba(98,228,182,.48);
   box-shadow:none;
 }
-</style><link rel="stylesheet" href="./css/media-popover.css?v=38">
+</style><link rel="stylesheet" href="./css/media-popover.css?v=53">
 <link rel="stylesheet" href="./css/combined.css?v=19">
-<link rel="stylesheet" href="./css/bracket.css?v=7"><style>
+<link rel="stylesheet" href="./css/bracket.css?v=8"><style>
 #previewWeekMenu .nfl-round{display:block;line-height:1.12;white-space:normal;text-align:left}
 #previewWeekMenu .nfl-round small{display:block;font-size:.65rem;font-weight:700;color:var(--gg-accent);margin-top:2px}
 body #previewWeekMenu button.special-round{height:auto!important;max-height:none!important;min-height:44px!important;padding-block:6px!important}
@@ -145,11 +145,12 @@ body .app-header .gg-toolbar :is(#previewSportMenu,#previewWeekMenu,#todayDays){
   left:50%!important;right:auto!important;translate:-50% 0;
 }
 </style>
-<link rel="stylesheet" href="./css/dock.css?v=7">
+<link rel="stylesheet" href="./css/dock.css?v=10">
 <script>
  // Keep the NFL template out of the first paint while the chosen sport initializes.
  document.documentElement.classList.add("gg-nav-pending");
 </script>
+<link rel="stylesheet" href="./css/settings.css?v=2">
 </head>
 <body class="provider-chip-refresh">
   <script src="./js/core/sports-cache.js?v=1"></script>
@@ -205,102 +206,109 @@ body .app-header .gg-toolbar :is(#previewSportMenu,#previewWeekMenu,#todayDays){
           <h2 id="settingsTitle" class="settings-title">Settings</h2>
           
         </div>
-        <button id="settingsCloseBtn" class="settings-close" aria-label="Close settings">×</button>
+        <button id="settingsCloseBtn" class="settings-close" aria-label="Close settings">Done</button>
       </div>
       <div class="settings-scroll-body">
-        <button type="button" id="settingsRefresh" class="settings-refresh">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8M21 3v5h-5"/></svg>
-          <span>Refresh schedule</span>
-        </button>
-        <div id="scheduleUpdated" role="status" style="text-align:center;color:var(--muted,#afc5da);font-size:.78rem;margin:-4px 0 12px"></div>
-      <div class="settings-section">
-        <h3 class="settings-section-title">Streaming Services</h3>
-        <div class="settings-provider-grid" aria-label="Streaming service filters">
-          <button class="settings-provider active" data-provider="youtubetv">YT TV</button>
-          <button class="settings-provider active" data-provider="hulu">Hulu</button>
-          <button class="settings-provider active" data-provider="fubo">Fubo</button>
-          <button class="settings-provider active" data-provider="sling">Sling</button>
-          <button class="settings-provider active" data-provider="paramount">Paramount+</button>
-<button class="settings-provider active" data-provider="directv">DIRECTV</button>
-<button class="settings-provider active" data-provider="peacock">Peacock</button>
-<button class="settings-provider active" data-provider="netflix">Netflix</button>
-          
-          <button class="settings-provider active" data-provider="fox">FOX</button>
-          <button class="settings-provider active" data-provider="espn">ESPN</button>
-          <button class="settings-provider active" data-provider="prime">Prime</button>
-          <button class="settings-provider active" data-provider="nflplus">NFL+</button>
-          <button class="settings-provider active" data-provider="apple">Apple TV</button>
-          <button class="settings-provider active" data-provider="hbomax">HBO Max</button>
+      <section class="settings-section" id="coverageSettings">
+        <h3 class="settings-section-title">Local coverage</h3>
+        <p id="directvMarketStatus" role="status">Market: not detected</p>
+        <div class="location-controls">
+          <input id="directvZip" class="location-field" maxlength="5" inputmode="numeric" placeholder="ZIP code" aria-label="ZIP code" aria-describedby="directvZipHint">
+          <button id="directvZipSave" class="location-button" type="button">Save ZIP</button>
+          <button id="directvLocate" class="location-button" type="button">Use location</button>
         </div>
-        <p class="settings-hint">Choose the services you use. Fubo and Sling show US channel options. Check your plan and local blackouts.</p>
-        <div class="preferred-provider-row">
-          <label for="slingPlan" class="preferred-provider-label">Sling Plan</label>
+        <p id="directvZipHint" class="settings-hint" role="status">Use a ZIP code or your location to find local CBS and FOX coverage. Your TV market is saved on this device.</p>
+      </section>
+      <section class="settings-section" id="broadcastSettings">
+        <h3 class="settings-section-title">Watch &amp; listen</h3>
+        <details class="settings-disclosure" id="serviceSettings">
+          <summary>Streaming services <span id="serviceCount"></span></summary>
+          <p class="settings-hint">Select the services you use. Channels depend on your plan and local restrictions.</p>
+          <div class="settings-provider-grid" aria-label="Streaming service filters">
+          <button class="settings-provider active" data-provider="apple">Apple TV</button>
+          <button class="settings-provider active" data-provider="directv">DIRECTV</button>
+          <button class="settings-provider active" data-provider="espn">ESPN</button>
+          <button class="settings-provider active" data-provider="fox">FOX</button>
+          <button class="settings-provider active" data-provider="fubo">Fubo</button>
+          <button class="settings-provider active" data-provider="hbomax">HBO Max</button>
+          <button class="settings-provider active" data-provider="hulu">Hulu</button>
+          <button class="settings-provider active" data-provider="netflix">Netflix</button>
+          <button class="settings-provider active" data-provider="nflplus">NFL+</button>
+          <button class="settings-provider active" data-provider="paramount">Paramount+</button>
+          <button class="settings-provider active" data-provider="peacock">Peacock</button>
+          <button class="settings-provider active" data-provider="prime">Prime Video</button>
+          <button class="settings-provider active" data-provider="sling">Sling</button>
+          <button class="settings-provider active" data-provider="youtubetv">YouTube TV</button>
+        </div>
+          <div class="preferred-provider-row">
+          <label for="slingPlan" class="preferred-provider-label">Sling plan</label>
           <select id="slingPlan" class="preferred-provider-select">
             <option value="both">Orange + Blue</option>
             <option value="orange">Orange</option>
             <option value="blue">Blue</option>
           </select>
         </div>
+        </details>
         <div class="preferred-provider-row">
-          <label for="preferredProvider" class="preferred-provider-label">Preferred Service</label>
-          <select id="preferredProvider" class="preferred-provider-select" aria-label="Preferred streaming service">
+          <label for="preferredProvider" class="preferred-provider-label">Preferred service</label>
+          <select id="preferredProvider" class="preferred-provider-select">
             <option value="auto">Auto (Recommended)</option>
+            <option value="apple">Apple TV</option>
             <option value="directv">DIRECTV</option>
-            <option value="youtubetv">YouTube TV</option>
-            <option value="hulu">Hulu</option>
+            <option value="espn">ESPN</option>
+            <option value="fox">FOX</option>
             <option value="fubo">Fubo</option>
-            <option value="sling">Sling</option>
+            <option value="hbomax">HBO Max</option>
+            <option value="hulu">Hulu</option>
+            <option value="netflix">Netflix</option>
+            <option value="nflplus">NFL+</option>
             <option value="paramount">Paramount+</option>
             <option value="peacock">Peacock</option>
             <option value="prime">Prime Video</option>
-            <option value="apple">Apple TV</option>
-            <option value="hbomax">HBO Max</option>
-            <option value="netflix">Netflix</option>
-            <option value="nflplus">NFL+</option>
-            <option value="espn">ESPN</option>
-            <option value="fox">FOX</option>
+            <option value="sling">Sling</option>
+            <option value="youtubetv">YouTube TV</option>
           </select>
         </div>
-      </div>
-      <div class="settings-section">
-        <h3 class="settings-section-title">Favorite Teams</h3>
-        <div class="favorite-team-controls">
-          <select id="favoriteTeamSelect" class="favorite-team-select" aria-label="Choose a favorite team">
-            <option value="">Choose an NFL team…</option>
-          </select>
-          <button id="favoriteTeamAdd" class="favorite-team-add" type="button">Add</button>
-        </div>
-        <div id="favoriteTeamList" class="favorite-team-list" aria-live="polite"></div>
-        <div id="ggGlobalFavorites"></div><p class="settings-hint">Favorite games get a subtle highlight. Favorites are saved on this device.</p>
-      </div>
-      <div class="settings-section" id="broadcastSettings">
-        <h3 class="settings-section-title">Broadcast Options</h3>
         <div class="settings-toggle radio-broadcast-setting">
           <div class="radio-setting-left">
             <span class="radio-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="2" y="13" width="5" height="8" rx="2"/><rect x="17" y="13" width="5" height="8" rx="2"/></svg></span>
-            <div class="settings-toggle-copy"><div class="settings-toggle-label">Show Radio Broadcasts</div><div class="settings-toggle-detail">Display Listen on game cards.</div></div>
+            <div class="settings-toggle-copy"><div class="settings-toggle-label">Radio broadcasts</div><div class="settings-toggle-detail">Show Listen on game cards.</div></div>
           </div>
           <label class="settings-switch" aria-label="Show radio broadcasts"><input id="showRadioBroadcasts" type="checkbox"><span class="settings-switch-track"></span></label>
         </div>
         <div class="settings-toggle">
           <div class="settings-toggle-copy">
             <div class="settings-toggle-label">NFL Sunday Ticket</div>
-            <div class="settings-toggle-detail">Show Sunday Ticket for confirmed out-of-market Sunday afternoon games.</div>
+            <div class="settings-toggle-detail">Show eligible out-of-market games on Sunday afternoons.</div>
           </div>
           <label class="settings-switch" aria-label="Enable NFL Sunday Ticket">
             <input id="sundayTicketEnabled" type="checkbox">
             <span class="settings-switch-track"></span>
           </label>
         </div>
-      </div>
-      <div class="settings-section">
-        <h3 class="settings-section-title">Location & DIRECTV</h3><div class="location-controls"><input id="directvZip" class="location-field" maxlength="5" inputmode="numeric" placeholder="ZIP Code"><button id="directvZipSave" class="location-button">Save ZIP</button></div><div class="location-controls" style="margin-top:8px"><div id="directvMarketStatus" class="location-field" style="display:flex;align-items:center;cursor:default">Market: not detected</div><button id="directvLocate" class="location-button" type="button">Use location</button></div><div class="settings-toggle dtv-package-setting"><div class="settings-toggle-copy"><div class="settings-toggle-label">NFL Network on DIRECTV</div><div class="settings-toggle-detail">Enable if your DIRECTV plan includes NFL Network.</div></div><label class="settings-switch"><input id="directvNflPackage" type="checkbox"><span class="settings-switch-track"></span></label></div><p id="directvZipHint" class="settings-hint">Your ZIP or location identifies local CBS/FOX availability. Results are cached on this device.</p></div>
+        <div class="settings-toggle dtv-package-setting"><div class="settings-toggle-copy"><div class="settings-toggle-label">NFL Network on DIRECTV</div><div class="settings-toggle-detail">Enable if your DIRECTV plan includes NFL Network.</div></div><label class="settings-switch"><input id="directvNflPackage" aria-label="NFL Network on DIRECTV" type="checkbox"><span class="settings-switch-track"></span></label></div>
+      </section>
+      <section class="settings-section">
+        <h3 class="settings-section-title">Favorites</h3>
+        <details class="settings-disclosure">
+          <summary>Teams and athletes</summary>
+          <p class="settings-hint">Choose a sport to manage favorites on this device.</p>
+          <div class="favorite-team-controls">
+          <select id="favoriteTeamSelect" class="favorite-team-select" aria-label="Choose a favorite team">
+            <option value="">Choose an NFL team…</option>
+          </select>
+          <button id="favoriteTeamAdd" class="favorite-team-add" type="button">Add</button>
+        </div>
+        <div id="favoriteTeamList" class="favorite-team-list" aria-live="polite"></div>
+        <div id="ggGlobalFavorites"></div>
+        </details>
+      </section>
       <div class="settings-section" id="waiverAlertSettings">
-        <h3 class="settings-section-title">Fantasy Notifications</h3>
+        <h3 class="settings-section-title">Notifications</h3>
         <div class="settings-toggle">
           <div class="settings-toggle-copy">
-            <div class="settings-toggle-label">Weekly Waiver Wire Alerts</div>
-            <div class="settings-toggle-detail">Every Tuesday at 6:00 PM Pacific · Tap to open Waivers</div>
+            <div class="settings-toggle-label">Weekly waiver alerts</div>
+            <div class="settings-toggle-detail">Tuesdays at 6 PM Pacific. Tap an alert to open Waivers.</div>
           </div>
           <label class="settings-switch" aria-label="Enable weekly waiver wire alerts">
             <input id="weeklyWaiverAlerts" type="checkbox" disabled>
@@ -313,15 +321,47 @@ body .app-header .gg-toolbar :is(#previewSportMenu,#previewWeekMenu,#todayDays){
         <h3 class="settings-section-title">Lock Screen</h3>
         <div class="widget-help-card">
           <div class="settings-toggle-copy">
-            <div class="settings-toggle-label">Next Game Widget</div>
+            <div class="settings-toggle-label">Next game widget</div>
             <div class="settings-toggle-detail">See your next followed or favorite-team game without opening Gridiron Guide.</div>
           </div>
-          <button id="widgetHelpButton" class="widget-help-button" type="button">How to Add</button>
+          <button id="widgetHelpButton" class="widget-help-button" type="button">How to add</button>
         </div>
       </div>
-      <div class="settings-version-wrap">
-        <div id="appVersionLabel" class="settings-version" aria-label="Gridiron Guide version 1.0.6">Gridiron Guide · Version 1.0.6</div>
+      <section class="settings-section">
+        <h3 class="settings-section-title">Schedule</h3>
+        <button type="button" id="settingsRefresh" class="settings-refresh">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8M21 3v5h-5"/></svg>
+          <span>Refresh schedule</span>
+        </button>
+        <div id="scheduleUpdated" role="status" style="text-align:center;color:var(--muted,#afc5da);font-size:.78rem;margin:-4px 0 12px"></div>
+      </section>
+      <section class="settings-section" id="guideSupport" hidden>
+        <h3 class="settings-section-title">Support Gridiron Guide</h3>
+        <button type="button" data-support="review">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 15 8.6 22 9.6 17 14.6 18.2 22 12 18.5 5.8 22 7 14.6 2 9.6 9 8.6Z"/></svg>
+          Rate Gridiron Guide
+        </button>
+        <button type="button" data-support="feedback">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2Z M3 6l9 7 9-7"/></svg>
+          Send feedback
+        </button>
+        <button type="button" data-support="share">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V2 M7 7l5-5 5 5 M7 10H4v11h16V10h-3"/></svg>
+          Share with friends
+        </button>
+      </section>
+      <section class="settings-section">
+        <h3 class="settings-section-title">About</h3>
+        <details class="settings-disclosure" id="legalDisclaimer">
+        <summary>Legal disclaimer</summary>
+        <p>Gridiron Guide is an independent sports guide. We use network, streaming service and radio station names and logos to show where you can watch or listen. Their inclusion does not imply affiliation, sponsorship or endorsement.</p>
+        <p>All third-party names, logos and trademarks belong to their respective owners.</p>
+        <p>Gridiron Guide does not host or distribute broadcasts. Availability depends on your location, subscription and provider restrictions.</p>
+      </details>
+        <div class="settings-version-wrap">
+        <div id="appVersionLabel" class="settings-version" aria-label="Gridiron Guide version 1.0.9">Gridiron Guide · Version 1.0.9</div>
       </div>
+      </section>
       </div></section>
   </div>
 
@@ -443,7 +483,7 @@ window.ggWeekSelection={label(start){const a=new Date(start+"T12:00:00"),b=new D
   <script src="./js/core/games.js"></script>
   <script src="./js/core/card-motion.js"></script>
 <script src="./js/core/media-logos.js?v=3"></script>
-<script src="./js/core/media-popover.js?v=18"></script>
+<script src="./js/core/media-popover.js?v=19"></script>
 <script src="./js/core/tv-bundles.js?v=5"></script>
 <script src="./js/core/hosted-feeds.js"></script><script src="./data/f1-standings.fallback.js"></script>
 <script>
@@ -501,10 +541,10 @@ window.ggToday=(new URLSearchParams(location.search).get("league")||"today")==="
   <script src="./js/sports/nfl/waivers.js"></script>
   <script src="./js/sports/nfl/adapter.js?v=25"></script>
   <script src="./js/sports/nfl/bracket.js?v=7"></script>
-  <script src="./js/app.js?v=80"></script>
+  <script src="./js/app.js?v=82"></script>
 <script src="./js/sports/soccer/adapter.js?v=36"></script>
 <script src="./js/sports/nba/media.js?v=28"></script><script src="./js/sports/nba/radio.js?v=6"></script><script src="./js/sports/f1/results.js?v=3"></script><script src="./js/core/team-media.js?v=10"></script><script src="./js/core/game-leaders.js?v=6"></script>
-<script src="./js/core/event-sports.js?v=9"></script><script src="./js/core/global-favorites.js?v=7"></script><script>// Use identical controls and expansions for individual leagues and Today.
+<script src="./js/core/event-sports.js?v=9"></script><script src="./js/core/global-favorites.js?v=8"></script><script>// Use identical controls and expansions for individual leagues and Today.
 function ggCardContext(league,state){
  const regionalSport=league==="nba"||league==="nhl";
  const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -884,7 +924,7 @@ function ggStatsSkeleton(season){
    try{localStorage.setItem(key,issue)}catch{}
  });
 })();
-</script><script src="./js/core/dock.js?v=6"></script>
+</script><script src="./js/core/dock.js?v=7"></script>
 <script>document.documentElement.classList.remove("gg-nav-pending");</script>
 <span id="gg-layout-ready" hidden></span></body>
 </html>

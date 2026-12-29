@@ -1,0 +1,117 @@
+/* Use the schedule's navigation and floating-menu palette. */
+#settingsOverlay {
+  --surface:#192335;
+  --edge:#334155;
+  --rule:1px solid rgba(255,255,255,.08);
+  --secondary:#b0bcd0;
+  color-scheme:dark;
+  z-index:100001;
+  align-items:center!important;
+  & .settings-sheet {
+    background:#101827;color:#f2f6ff;border-color:var(--edge);
+    width:min(600px,100%);padding:0;box-sizing:border-box;
+  }
+  & .settings-sheet > .settings-top {
+    background:#101827;border-bottom:var(--rule);padding:0 18px!important;
+    height:56px;flex-basis:56px!important;
+  }
+  & .settings-title{font-size:22px!important;letter-spacing:-.6px}
+  & #settingsCloseBtn {
+    width:auto;height:44px;background:none;border:none;color:var(--gg-accent);
+    font:inherit;font-size:16px;font-weight:750;padding:0 4px;
+  }
+  & .settings-scroll-body{padding:0 18px calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+  & .settings-section{padding:18px 0;margin:0;border:0;border-bottom:var(--rule)}
+  & .settings-section:last-child{border:0;padding-bottom:0}
+  & .settings-section-title{font-size:12px;color:var(--gg-accent);letter-spacing:.1em;margin:0 0 6px;font-weight:750}
+  & :is(.settings-hint,.settings-toggle-detail,.waiver-alert-status,#scheduleUpdated,.settings-version){
+    color:var(--secondary)!important;font-size:13px!important;font-weight:500;line-height:1.38;
+    margin:5px 0 0!important;text-align:left!important;
+  }
+  & :is(.settings-toggle,.widget-help-card,.preferred-provider-row){
+    display:flex;align-items:center;justify-content:space-between;
+    background:none;border:none;border-radius:0;gap:10px;padding:12px 0 0;margin:0!important;
+  }
+  & :is(.settings-toggle,.preferred-provider-row) + .settings-toggle{margin-top:12px!important;border-top:var(--rule)}
+  & .radio-setting-icon{display:none}
+  & :is(.settings-toggle-label,.preferred-provider-label,summary,#directvMarketStatus){
+    color:#edf4ff;font-size:15px;font-weight:700;line-height:1.3;text-transform:none;letter-spacing:normal;
+  }
+  & .settings-switch{height:44px;width:46px}
+  & .settings-switch-track{inset:9px 0}
+  & .settings-switch:focus-within .settings-switch-track{outline:2px solid white;outline-offset:2px}
+  & #directvMarketStatus{margin:10px 0 12px;overflow-wrap:anywhere}
+  & .location-controls{grid-template-columns:minmax(0,1fr) auto auto;gap:6px;margin-bottom:10px}
+  & :is(select,input:not([type=checkbox]),.location-button,.widget-help-button,.settings-refresh){
+    box-sizing:border-box;min-width:0;height:44px;min-height:44px;max-width:100%;
+    border-radius:11px;border:1px solid var(--edge);background:var(--surface);
+    padding:0 10px;font:inherit;font-size:14px;font-weight:650;color:#edf4ff;
+  }
+  & input:not([type=checkbox]){font-size:16px;width:100%}
+  & input::placeholder{color:var(--secondary)}
+  & :is(.location-button,.widget-help-button){color:var(--gg-accent);white-space:nowrap;font-size:13px}
+  & :is(select,input:not([type=checkbox])):focus{outline:2px solid var(--gg-accent);outline-offset:1px}
+  & select{width:57%;appearance:auto}
+  & option{color:#edf4ff;background:var(--surface)}
+  & .settings-refresh{width:100%;margin:12px 0 0}
+  & details{background:none;border:0;margin:0;padding:0}
+  & summary{display:flex;align-items:center;min-height:44px;gap:8px;cursor:pointer;list-style:none;margin:0}
+  & summary::-webkit-details-marker{display:none}
+  & summary::after{
+    content:"";height:8px;width:8px;border:solid var(--secondary);border-width:0 2px 2px 0;
+    transform:rotate(45deg);margin:-4px 6px 0 auto;
+  }
+  & details[open]>summary::after{transform:rotate(225deg);border-color:var(--gg-accent);margin-top:4px}
+  & #serviceCount{margin-left:auto;font-size:13px;font-weight:600;color:var(--secondary)}
+  & #serviceSettings>summary::after{margin-left:4px}
+  & .settings-provider-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}
+  & .settings-provider-grid button.settings-provider[data-provider]{
+    display:flex;align-items:center;justify-content:space-between;min-height:44px;
+    background:var(--surface)!important;border:1px solid var(--edge)!important;
+    color:var(--secondary)!important;font:inherit;font-size:13px;font-weight:700;text-transform:none;
+    padding:0 10px;border-radius:10px;letter-spacing:normal;box-shadow:none!important;
+    &.active{background:rgba(98,228,182,.1)!important;border-color:#365956!important;color:white!important}
+    &.active::after{content:"✓";color:var(--gg-accent);font-size:16px}
+  }
+  & #ggGlobalFavorites{margin-top:12px;background:var(--surface);border-radius:13px;padding:0 12px}
+  & .gg-favorite-league+.gg-favorite-league{border-top:var(--rule)}
+  & .gg-favorite-league[open]{padding-bottom:12px}
+  & .gg-favorite-league[open]>summary{color:var(--gg-accent)}
+  & .gg-favorite-option{background:transparent;border:0;border-bottom:var(--rule);min-height:44px}
+  & .gg-favorite-option[aria-pressed=true]{color:var(--gg-accent);background:rgba(98,228,182,.1)}
+  & #legalDisclaimer p{font-size:14px;color:var(--secondary);line-height:1.5;margin:6px 0 12px}
+  & .settings-version-wrap{margin:0;padding:0;border:0}
+}
+@media(max-width:740px){
+  #settingsOverlay{
+    padding:0!important;background:#101827;
+    & .settings-sheet{
+      width:100%;height:100%;max-height:100%!important;border:0;border-radius:0;
+      padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+    }
+  }
+}
+@media(max-width:370px){
+  #settingsOverlay .location-controls{grid-template-columns:minmax(0,1fr) auto}
+  #settingsOverlay #directvLocate{grid-column:1/-1}
+}
+#settingsOverlay summary{-webkit-tap-highlight-color:transparent}
+#settingsOverlay summary:active{color:var(--gg-accent)}
+#settingsOverlay :is(summary,button):focus-visible{outline:2px solid var(--gg-accent);outline-offset:-2px}
+#settingsOverlay .preferred-provider-row select{padding-inline:6px;font-size:13px}
+#settingsOverlay .settings-switch input:checked + .settings-switch-track{background:var(--gg-accent)}
+@media(max-width:370px){
+  #settingsOverlay .preferred-provider-row{align-items:stretch;flex-direction:column;gap:6px}
+  #settingsOverlay .preferred-provider-row select{width:100%}
+}
+#settingsOverlay .widget-help-button{flex:none;width:auto}
+#settingsOverlay #ggGlobalFavorites .gg-favorite-league{border-radius:0}
+#guideSupport button{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:48px;
+  background:none;border:0;padding:0;color:#edf4ff;text-align:left;
+  font:inherit;font-size:15px;font-weight:700;-webkit-tap-highlight-color:transparent;
+}
+#guideSupport button+button{border-top:var(--rule)}
+#guideSupport button svg{width:20px;height:20px;color:var(--gg-accent)}
+#guideSupport button::after{content:"↗";margin-left:auto;color:var(--secondary)}
+#guideSupport button:active{color:var(--gg-accent)}

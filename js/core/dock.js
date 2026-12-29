@@ -45,3 +45,27 @@ function ggTrackIndicator(row){
  return ()=>{resize.disconnect();observer.disconnect()};
 }
 ggTrackIndicator(document.querySelector("#mobileDock .preview-filters"));
+
+// Calendar menus are rebuilt when switching leagues or refreshing counts.
+(()=>{
+ const months="January February March April May June July August September October November December".split(" ");
+ function group(menu){
+   let previous;
+   for(const button of menu.querySelectorAll(":scope > button")){
+     const month=months.find(name=>new RegExp("\\b"+name.slice(0,3),"i").test(button.textContent.split(/[–—]/)[0]));
+     if(month && previous!==month && !button.previousElementSibling?.classList.contains("gg-month")){
+       const heading=document.createElement("div");
+       heading.className="gg-month";
+       heading.textContent=month;
+       button.before(heading);
+     }
+     previous=month;
+   }
+ }
+ const observer=new MutationObserver(records=>{
+   for(const record of records){
+     if(record.target.matches("#previewWeekMenu,#todayDays") && [...record.addedNodes].some(n=>n.matches?.("button")))group(record.target);
+   }
+ });
+ observer.observe(document.querySelector("#mobileDock"),{childList:true,subtree:true});
+})();

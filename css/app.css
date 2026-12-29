@@ -3258,11 +3258,6 @@ body .app-header .preview-filters{border-radius:15px!important}
 body .app-header .preview-filters > button{border-radius:11px!important}
 #schedule .game-card{border-radius:18px!important}
 #schedule .game-card .media-actions .media-control{border-radius:13px!important}
-@media (orientation:portrait), (min-height:840px){
-  #schedule .game-card:has(.media-control.watch):has(.media-control.listen) .media-actions .media-control .media-launch .media-icon svg{
-    width:22px!important;height:22px!important;
-  }
-}
 @media (max-width:374px){
   body .app-header .gg-toolbar :is(#previewWeek,[aria-controls="todayDays"]){
     gap:2px!important;

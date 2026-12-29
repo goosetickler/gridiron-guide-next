@@ -1,11 +1,12 @@
+.gg-month{display:none}
 #mobileDock {display:contents}
 @media(max-width:740px){
  html{scroll-padding-bottom:calc(52px + env(safe-area-inset-bottom));--dock-controls:57px;--dock-height:calc(var(--dock-controls) + 45px + env(safe-area-inset-top))}
  body .wrap{padding-top:calc(var(--dock-height) + 12px)!important;padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}
- body .wrap header.app-header{contain:none!important;overflow:visible!important;position:fixed!important;inset:0 0 auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:#101e30!important;box-shadow:0 6px 18px #050b152b!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ body .wrap header.app-header{contain:none!important;overflow:visible!important;position:fixed!important;inset:0 0 auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:#101827!important;box-shadow:0 6px 18px #050b152b!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
  .app-header::after,.app-header::before{display:none!important}
- #mobileDock{display:flex;flex-direction:column;padding:env(safe-area-inset-top) 8px 0;border-bottom:1px solid #304359}
- #mobileDock .preview-filters{width:100%!important;height:44px!important;min-height:0!important;overflow:hidden;background:#101e30!important}
+ #mobileDock{display:flex;flex-direction:column;padding:env(safe-area-inset-top) 8px 0;border-bottom:1px solid rgba(145,164,197,.16)}
+ #mobileDock .preview-filters{width:100%!important;height:44px!important;min-height:0!important;overflow:hidden;background:#101827!important}
  body #mobileDock .gg-toolbar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:56px!important;align-items:center;gap:0;margin:0!important;border-bottom:1px solid #2a4055}
  #mobileDock .preview-selectors{display:contents!important}
  #mobileDock .header-actions,#mobileDock .preview-selectors::after{display:none!important}
@@ -21,8 +22,8 @@
   height:20px!important;width:20px!important;flex:0 0 20px!important;color:var(--gg-accent)
  }
  #mobileDock .selector-trigger::after{display:none!important}
- #mobileDock .preview-date-wrap:has(#previewSport)::after{content:"";position:absolute;right:0;top:25%;height:50%;width:1px;background:#384e65}
- #ggUtilities{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,1fr);background:#101e30;border-top:1px solid #304359;padding:0 8px env(safe-area-inset-bottom)}
+ #mobileDock .preview-date-wrap:has(#previewSport)::after{content:none!important}
+ #ggUtilities{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,1fr);background:#101827;border-top:1px solid rgba(145,164,197,.16);padding:0 8px env(safe-area-inset-bottom)}
  #ggUtilities :is(#ggInbox,#ggHome,#settingsBtn){position:relative;display:grid!important;place-items:center;width:100%;height:47px;margin:0;padding:0;border:none;background:none;box-shadow:none;color:#edf4ff}
  #ggUtilities #ggHome svg{width:50px;height:auto}
  #ggUtilities #ggInbox.unread::after{right:calc(50% - 15px);top:7px}
@@ -69,3 +70,60 @@
 .gg-nav-pending #mobileDock{visibility:hidden}
 #mobileDock .preview-filters > button:active{transform:none}
 #mobileDock .preview-filters > button{-webkit-tap-highlight-color:transparent}
+
+@media(max-width:740px){
+ body #mobileDock .gg-toolbar{gap:6px;border-bottom:0}
+ body .app-header #mobileDock .gg-toolbar .preview-selectors .selector-trigger{
+  height:44px!important;padding-inline:4px!important;border-radius:13px!important;
+  background:rgba(145,164,197,.04)!important;box-shadow:inset 0 0 0 1px rgba(145,164,197,.21)!important;
+  font-size:clamp(13px,4vw,17px)!important
+ }
+ body .app-header #mobileDock .gg-toolbar .preview-selectors .selector-trigger:is(:active,[aria-expanded=true]){
+  background:rgba(98,228,182,.12)!important;box-shadow:inset 0 0 0 1px rgba(98,228,182,.48)!important
+ }
+ body .app-header #mobileDock .gg-toolbar :is(#previewSportMenu,#previewWeekMenu,#todayDays){
+  grid-auto-rows:auto!important;
+  & button{height:auto!important;min-height:46px!important;font-size:16px!important}
+  & .gg-league-icon{width:22px!important;height:22px!important}
+  & .gg-month{display:flex;align-items:center;gap:10px;color:var(--gg-accent);font-size:13px;font-weight:750;padding:8px 10px 4px}
+  & .gg-month::after{content:"";height:1px;background:currentColor;opacity:.35;flex:1}
+ }
+ #ggUtilities{--shift:min(8px,calc(env(safe-area-inset-bottom) / 4));padding-block:var(--shift) calc(env(safe-area-inset-bottom) - var(--shift))}
+ #ggUtilities :is(#ggHome,#ggInbox,#settingsBtn){
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  animation:none!important;transform:none!important;transition:opacity 140ms ease!important;
+  &:active{opacity:.78!important;transition-duration:60ms!important}
+ }
+ #schedule :is(.results-section-header .results-inline-switch,.gg-cfp-switch) button{
+  border-block:4px solid transparent!important;background-clip:padding-box!important;
+  border-inline:0!important;box-shadow:none!important;position:relative;
+  &::before{content:"";position:absolute;inset:0;border-radius:99px;border:1px solid #344960;pointer-events:none}
+  &.active::before{border-color:transparent}
+ }
+}
+@media(max-width:740px){
+ body #mobileDock .gg-toolbar .selector-trigger{--selector-ink:#fff}
+ body #mobileDock .gg-toolbar .selector-trigger:is(:active,[aria-expanded=true]){--selector-ink:var(--gg-accent)}
+ body #mobileDock .gg-toolbar #previewSport .gg-league-icon,
+ body #mobileDock .gg-toolbar :is(#previewWeek,[aria-controls=todayDays])::before{
+  color:var(--selector-ink)!important;
+  filter:none!important
+ }
+ body #mobileDock .gg-toolbar :is(#previewWeek,[aria-controls=todayDays])::before{background-color:var(--selector-ink)!important}
+}
+@media(max-width:740px){
+ body .app-header #mobileDock .gg-toolbar .preview-selectors .selector-trigger:focus:not(:focus-visible){outline:none!important}
+}
+
+/* Opaque floating menus above the darker header and game cards. */
+body :is(#gg-media-menu,.results-nav-menu,.results-view-menu,#previewSportMenu,#previewWeekMenu,#todayDays){
+  background:#192335!important;
+  border-color:#334155!important;
+  & :is(button,.gg-menu-item):is(.active,[aria-current="true"],[aria-selected="true"]){
+    background:rgba(98,228,182,.10)!important;
+  }
+  & .gg-menu-item + .gg-menu-item::before,
+  & button:not(:last-child)::after{
+    background-color:rgba(255,255,255,.08)!important;
+  }
+}

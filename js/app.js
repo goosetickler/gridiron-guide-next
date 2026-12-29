@@ -2351,6 +2351,14 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
 
     function initSettingsControls(){
       renderFavoriteTeamSettings();
+      const support = document.getElementById("guideSupport");
+      const supportHandler = window.webkit?.messageHandlers?.guideSupport;
+      if (support && supportHandler) {
+        support.hidden = false;
+        for (const button of support.querySelectorAll("[data-support]")) {
+          button.addEventListener("click", () => supportHandler.postMessage(button.dataset.support));
+        }
+      }
       const widgetHelpHandler=window.webkit?.messageHandlers?.widgetHelp;
       const nativeWidgetSettings=document.querySelector("#nativeWidgetSettings");
       if(widgetHelpHandler&&nativeWidgetSettings){
@@ -2374,8 +2382,12 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       });
       const syncButtons = () => {
         document.querySelectorAll(".settings-provider[data-provider]").forEach(btn => {
-          btn.classList.toggle("active", enabledProviders.includes(btn.dataset.provider));
+          const selected = enabledProviders.includes(btn.dataset.provider);
+          btn.classList.toggle("active", selected);
+          btn.setAttribute("aria-pressed", String(selected));
         });
+        document.getElementById("serviceCount").textContent =
+          document.querySelectorAll(".settings-provider.active").length + " on";
       };
       syncButtons();
       const radioToggle=document.querySelector("#showRadioBroadcasts");
@@ -2499,10 +2511,13 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     function openSettings(){
       settingsOverlayEl?.classList.add("open");
       settingsOverlayEl?.setAttribute("aria-hidden", "false");
+      settingsCloseBtnEl?.focus({preventScroll:true});
     }
 
     function closeSettings(){
-      settingsOverlayEl?.classList.remove("open");
+      if(!settingsOverlayEl?.classList.contains("open"))return;
+      settingsOverlayEl.classList.remove("open");
+      settingsBtnEl?.focus({preventScroll:true});
       settingsOverlayEl?.setAttribute("aria-hidden", "true");
     }
     function getDirectvEligibility(game){

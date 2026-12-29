@@ -73,3 +73,15 @@
 .gg-cfp .gg-draw .gg-match small{top:-15px}
 .gg-cfp .gg-draw .gg-nodes{height:calc(var(--slots)*104px)}
 @container(max-width:315px){.gg-cfp .gg-draw .gg-entry .team-helmet{width:25px;height:25px}.gg-cfp .gg-draw .gg-entry strong{font-size:.78rem}.gg-cfp .gg-draw .gg-entry{gap:2px}}
+
+/* NFL projections: keep the bubble list clear of the phone dock. */
+@media (max-width:740px){
+  .gg-bracket:has(> .gg-draw + .gg-round){
+    & > .gg-draw{padding-block:3px 0}
+    & > .gg-draw .gg-nodes{height:calc(var(--slots) * 94px)}
+    & > .gg-round h3{margin:10px 0 6px}
+  }
+}
+@media (max-width:740px) and (max-height:860px){
+  .gg-bracket:has(> .gg-draw + .gg-round) > .gg-draw .gg-nodes{height:calc(var(--slots) * 90px)}
+}
