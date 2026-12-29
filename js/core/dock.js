@@ -22,7 +22,7 @@
  sync();
 })();
 
-for(const row of document.querySelectorAll("#mobileDock .preview-filters")){
+function ggTrackIndicator(row){
  // Match the original 14% inset even when count badges change tab widths.
  function align(){
    const active=row.querySelector(":scope > button.active");
@@ -39,6 +39,9 @@ for(const row of document.querySelectorAll("#mobileDock .preview-filters")){
  const resize=new ResizeObserver(align);
  resize.observe(row);
  for(const button of row.querySelectorAll(":scope > button"))resize.observe(button);
- new MutationObserver(align).observe(row,{subtree:true,childList:true,attributes:true,attributeFilter:["class","hidden"]});
+ const observer=new MutationObserver(align);
+ observer.observe(row,{subtree:true,childList:true,attributes:true,attributeFilter:["class","hidden"]});
  align();
+ return ()=>{resize.disconnect();observer.disconnect()};
 }
+ggTrackIndicator(document.querySelector("#mobileDock .preview-filters"));

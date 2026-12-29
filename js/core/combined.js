@@ -23,31 +23,13 @@ function ggTodaySportCounts(all){
  shortcut.type="button";shortcut.dataset.combined="today";
  shortcut.innerHTML='<svg class="gg-league-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2v2a5 5 0 0 0 5 5m11-7h4v2a5 5 0 0 1-5 5M12 14v4m-4 3h8l-1-3H9z"/></svg><span>All Sports</span>';
  menu.prepend(shortcut);
- $("ggHome").onclick=()=>{
-   window.scrollTo({top:0,behavior:"instant"});
-   openToday(true);
- };
- shortcut.onclick=()=>openToday(false);
- function openToday(home){
-   menu.hidden=true;trigger.setAttribute("aria-expanded","false");
-   if(window.ggToday){
-     setOpen(false);
-     if(selected!==date(new Date())){
-       selected="";filter="all";load();
-     }else buttons.all.click();
-     return;
-   }
-   const url=new URL("./index.html",location.href);
-   url.search="?v=switch06&league=today&switch=1";
-   if(!home)ggCarryFilter(url);
-   window.webkit?.messageHandlers?.sportHeader?.postMessage(document.querySelector(".preview-selectors").getBoundingClientRect().bottom);
-   location.href=url.href;
- };
+ $("ggHome").onclick=()=>ggSwitchSport("today","all",true);
+ shortcut.onclick=()=>ggSwitchSport("today");
  // Widget and waiver taps still belong to the full NFL dashboard.
  const query=new URLSearchParams(location.search);
  // Keep direct links intact. An internal switch selects this document only.
  if(query.get("switch")==="1"&&!query.has("ggOpen")){
-   try{history.replaceState(history.state,"","?v=switch06")}catch{}
+   try{history.replaceState(history.state,"","?v=sport07")}catch{}
  }
  if(!window.ggToday){
    if(query.get("league")==="nfl"&&query.has("ggOpen")){
@@ -65,17 +47,9 @@ function ggTodaySportCounts(all){
      ready.observe($("schedule"),{childList:true,subtree:true});
      openTarget();
    }
-   return;
  }
- function openNFL(target){
-   const url=new URL("./index.html",location.href);
-   url.searchParams.set("league","nfl");
-   url.searchParams.set("ggOpen",target);
-   location.replace(url.href);
-   return true;
- }
- window.gridironGuideOpenGame=openNFL;
- window.gridironGuideOpenWaiversFromNotification=()=>openNFL("waivers");
+ const dayFeeds=new Map();
+ ggStartNavigation((scope,ggInitialFilter)=>{
  document.body.classList.add("combined-mode");
  const leagues=[...menu.querySelectorAll("[data-gg-league]")];
  for(const item of leagues)item.classList.remove("active");
@@ -99,10 +73,10 @@ function ggTodaySportCounts(all){
  }
  setOpen(false);
  picker.onclick=()=>setOpen(days.hidden);
- document.addEventListener("click",e=>{
+ scope.listen(document,"click",e=>{
    if(!picker.contains(e.target)&&!days.contains(e.target))setOpen(false);
  },true);
- document.addEventListener("keydown",e=>{
+ scope.listen(document,"keydown",e=>{
    if(e.key==="Escape"&&!days.hidden){setOpen(false);picker.focus()}
  });
  // The NFL shell may have stored the prior Thursday's week on Monday.
@@ -115,7 +89,7 @@ function ggTodaySportCounts(all){
    if(league==="nfl"&&anchor.getDay()===1)anchor.setDate(anchor.getDate()-1);
    ggWeekSelection.set(ggDiscovery.monday(date(anchor)));
  }
- menu.addEventListener("click",rememberTodayWeek,true);
+ scope.listen(menu,"click",rememberTodayWeek,true);
  let calendarStart="",selected="";
  function fitDayLabels(){
    const active=days.querySelector(".active");
@@ -135,7 +109,7 @@ function ggTodaySportCounts(all){
    const fits=range.getBoundingClientRect().width<=first.clientWidth-20;
    for(const option of days.children)option.textContent=fits?option.dataset.full:option.dataset.short;
  }
- new ResizeObserver(fitDayLabels).observe(picker);
+ const daySize=new ResizeObserver(fitDayLabels);daySize.observe(picker);
  document.fonts?.ready.then(fitDayLabels);
  function syncDays(){
    const now=new Date(),today=date(now);
@@ -178,6 +152,7 @@ function ggTodaySportCounts(all){
  nav.className="preview-filters combined-filters";
  nav.setAttribute("aria-label","All Sports games");
  document.querySelector(".preview-filters").after(nav);
+ if(window.ggTrackIndicator)scope.onExit(ggTrackIndicator(nav));
  let filter=ggInitialFilter||"all",day="",generation=0,busy=false;
  const rows=new Map(),contexts=new Map(),failures=new Set();
  const date=ggDiscovery.key;
@@ -202,11 +177,11 @@ function ggTodaySportCounts(all){
  let quietUntil=0,queuedPaint=0;
  // Keep scrolling free of DOM and animation changes.
  function interacting(){quietUntil=performance.now()+240}
- nav.addEventListener("click",interacting,true);
- feed.addEventListener("touchstart",interacting,{passive:true});
- window.addEventListener("scroll",interacting,{passive:true});
+ scope.listen(nav,"click",interacting,true);
+ scope.listen(feed,"touchstart",interacting,{passive:true});
+ scope.listen(window,"scroll",interacting,{passive:true});
  function backgroundRender(){
-   if(queuedPaint)return;
+   if(scope.signal.aborted||queuedPaint)return;
    const deadline=performance.now()+750;
    function flush(){
      const wait=Math.min(deadline,quietUntil)-performance.now();
@@ -378,7 +353,7 @@ function ggTodaySportCounts(all){
    }
    note.hidden=!note.textContent;
  }
- feed.addEventListener("click",e=>{
+ scope.listen(feed,"click",e=>{
    const group=e.target.closest(".combined-sport");
    if(!group)return;
    const media=e.target.closest(".media-expand");
@@ -440,7 +415,7 @@ function ggTodaySportCounts(all){
  }
  // Cache successful feeds independently so a slow or failed sport
  // doesn't force another fetch for every other league on a return trip.
- const dayFeeds=new Map();
+
  function activeFeed(id,games,now){
    return games.some(g=>{
      if(["in","live"].includes(g.status))return true;
@@ -533,7 +508,7 @@ function ggTodaySportCounts(all){
      backgroundRender();
    }
  }
- window.addEventListener("gg-today-nfl",()=>{
+ scope.listen(window,"gg-today-nfl",()=>{
    for(const group of cards.values())if(group.dataset.sport==="nfl")group.signature=null;
    nflRows();
  });
@@ -546,24 +521,37 @@ function ggTodaySportCounts(all){
    lastResume=now;
    load(true);
  }
- window.addEventListener("pageshow",event=>{if(event.persisted)resume()});
+ scope.listen(window,"pageshow",event=>{if(event.persisted)resume()});
  const refresh=()=>{if(!document.hidden&&(calendarStart!==date(new Date())||(!busy&&navigator.onLine!==false)))load(false,true)};
  $("refreshBtn").setAttribute("aria-label","Refresh games");
- $("refreshBtn").addEventListener("click",e=>{e.stopImmediatePropagation();
+ scope.listen($("refreshBtn"),"click",e=>{e.stopImmediatePropagation();
    const button=e.currentTarget;
    if(button.disabled)return;
    button.disabled=true;button.setAttribute("aria-busy","true");
-   load(true).finally(()=>{button.disabled=false;button.removeAttribute("aria-busy")})},true);
- document.addEventListener("visibilitychange",resume);
- window.addEventListener("online",resume);
- window.addEventListener("gridironGuideNativeResume",resume);
- new MutationObserver(()=>{if($("settingsOverlay").getAttribute("aria-hidden")==="true"){
+   load(true).finally(()=>{if(scope.signal.aborted)return;button.disabled=false;button.removeAttribute("aria-busy")})},true);
+ scope.listen(document,"visibilitychange",resume);
+ scope.listen(window,"online",resume);
+ scope.listen(window,"gridironGuideNativeResume",resume);
+ const settingsObserver=new MutationObserver(()=>{if($("settingsOverlay").getAttribute("aria-hidden")==="true"){
    for(const group of cards.values())group.signature=null;
    render();
- }})
-   .observe($("settingsOverlay"),{attributes:true,attributeFilter:["aria-hidden"]});
- setInterval(refresh,60000);
+ }});
+ settingsObserver.observe($("settingsOverlay"),{attributes:true,attributeFilter:["aria-hidden"]});
+ scope.every(refresh,60000);
+ scope.home=()=>{
+   setOpen(false);
+   if(selected!==date(new Date())){selected="";filter="all";load()}
+   else buttons.all.click();
+ };
+ scope.onExit(()=>{
+   generation++;batch++;clearTimeout(queuedPaint);
+   daySize.disconnect();settingsObserver.disconnect();
+   picker.remove();days.remove();nav.remove();note.remove();
+   weekTrigger.style.removeProperty("display");
+ });
+
  load();
+ });
 })();
 
 // Pull invokes the same action as the toolbar. Never capture normal scrolling,
@@ -580,7 +568,7 @@ function ggTodaySportCounts(all){
  document.body.append(hint);
  // At the document origin, overscroll containment keeps the pull local
  // without a blocking touchmove listener on every card.
- const passivePull=!!window.ggToday&&CSS.supports("overscroll-behavior-y","none");
+ let passivePull;
  const threshold=76;
  let start=null,armed=false,refreshing=false;
  const manual=document.getElementById("settingsRefresh");
@@ -663,12 +651,21 @@ function ggTodaySportCounts(all){
    const t=e.touches[0];
    start={x:t.clientX,y:t.clientY,limit:Math.max(0,scrollY)+1};
  },{passive:true});
- document.addEventListener("touchmove",move,{passive:passivePull});
- document.addEventListener("touchend",e=>{
+ function endPull(e){
    const run=armed&&!e.touches.length&&scrollY<=start.limit;
    reset();
    if(run){if(!passivePull&&e.cancelable)e.preventDefault();refresh()}
- },{passive:passivePull});
+ }
+ function bindPull(){
+   reset();
+   document.removeEventListener("touchmove",move);
+   document.removeEventListener("touchend",endPull);
+   passivePull=!!window.ggToday&&CSS.supports("overscroll-behavior-y","none");
+   document.addEventListener("touchmove",move,{passive:passivePull});
+   document.addEventListener("touchend",endPull,{passive:passivePull});
+ }
+ bindPull();
+ window.addEventListener("gg-sport-change",bindPull);
  document.addEventListener("touchcancel",reset,{passive:true});
  document.addEventListener("visibilitychange",reset);
 })();

@@ -1559,6 +1559,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     document.addEventListener("DOMContentLoaded",()=>{
       window.ggFavoriteChanged?.(()=>{
         favoriteTeams=readFavoriteTeams();
+        if(window.ggSelectedLeague!=="nfl"){window.ggRefreshLeague?.();return}
         if(!window.ggToday){
           if(gamesSubview==="favorites"&&sortMode==="kickoff")renderSchedule();
           else updatePreviewCounts(dashboardCounts());
@@ -1803,7 +1804,21 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       }).join("") + `<details class="data-credits"><summary>Data credits</summary><small>Records are calculated from completed regular-season games. Playoff statuses are verified against <a href="https://www.nfl.com/standings/">NFL standings</a> and official NFL announcements.</small></details>`;
     }
 
+    function ggNFLActive(){
+      return !window.ggToday && window.ggSelectedLeague==="nfl";
+    }
+    function ggEnterNFL(filter){
+      selectedScheduleWeek=null;
+      sortMode=filter==="results"?"final":"kickoff";
+      gamesSubview=filter==="all"?nflScope:filter==="results"?"all":filter;
+      if(sortMode==="final")resultsSubview="games";
+      if(!allGames.length)allGames=buildEmbeddedScheduleFallback();
+      renderSchedule();
+      scheduleScoreRefresh();
+      if(navigator.onLine!==false)refreshInBackground({fullSeason:!readSeasonScheduleCache()?.fresh});
+    }
     function renderSchedule(){
+      if(window.ggSelectedLeague!=="nfl"){window.ggRefreshLeague?.();return}
       if(window.ggToday){
         syncFollowedGamesWithNative();
         syncWidgetDataWithNative();
@@ -3348,6 +3363,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       return key?ggDiscovery.count(allGames.filter(g=>scheduleWeekKey(g)===key),"nfl"):0;
     };
     function syncDashboardNavigation(){
+      if(!ggNFLActive())return;
       const selectedWeek=scheduleWeeks.find(w=>w.key===selectedScheduleWeek);if(selectedWeek?.min)ggWeekSelection.set(ggDiscovery.monday(ggDiscovery.key(selectedWeek.min)));window.dispatchEvent(new Event("gg-discovery-update"));
       const selected=sortMode==="final"?"results":gamesSubview==="local"?"all":gamesSubview;
       const scope=document.querySelector('[data-dashboard="all"]');
@@ -3384,7 +3400,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       resetPageScrollForNavigation();
     }
     function initSortControls(){
-      document.getElementById("previewWeek").addEventListener("click",e=>{e.stopPropagation();document.getElementById("previewSportMenu").hidden=true;document.getElementById("previewSport").setAttribute("aria-expanded","false");openDashboardPicker("week");});
+      document.getElementById("previewWeek").addEventListener("click",e=>{if(!ggNFLActive())return;e.stopPropagation();document.getElementById("previewSportMenu").hidden=true;document.getElementById("previewSport").setAttribute("aria-expanded","false");openDashboardPicker("week");});
       document.getElementById("previewWeek").addEventListener("keydown",e=>{if(e.key==="Escape")closeResultsNavMenu();});
       document.getElementById("previewWeekMenu").addEventListener("keydown",e=>{if(e.key==="Escape"){closeResultsNavMenu();document.getElementById("previewWeek").focus();}});
       
@@ -3392,6 +3408,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       document.getElementById("headerWeekBtn")?.addEventListener("click",event=>{event.stopPropagation();weekPanelActive=!weekPanelActive;try{localStorage.setItem(WEEK_PANEL_STATE_KEY,String(weekPanelActive));}catch(_){}closeResultsNavMenu();syncDashboardNavigation();if(weekPanelActive){renderWeekNavigator();requestAnimationFrame(()=>centerSelectedWeek(false));}updateHeaderOffset();});
       document.querySelectorAll("[data-dashboard]").forEach(btn=>{
         btn.addEventListener("click",()=>{
+          if(!ggNFLActive())return;
           const kind=btn.dataset.dashboard;
           if(kind==="all"&&btn.classList.contains("active")){
             ggChoose(btn,"Games",["All","Local"],gamesSubview==="local"?"Local":"All",choice=>navigateDashboard(choice.toLowerCase()));
@@ -3420,7 +3437,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         selectScheduleWeek(btn.dataset.navWeek);
       });
       document.addEventListener("click",event=>{
-        if(!event.target.closest("[data-dashboard],[data-results-nav-menu],[data-fantasy-nav-menu],[data-week-nav-menu],#headerWeekBtn"))closeResultsNavMenu();
+        if(ggNFLActive()&&!event.target.closest("[data-dashboard],[data-results-nav-menu],[data-fantasy-nav-menu],[data-week-nav-menu],#headerWeekBtn"))closeResultsNavMenu();
       });
       syncDashboardNavigation();
     }
@@ -3454,6 +3471,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     }
 
     function updatePreviewCounts(counts){
+      if(!ggNFLActive())return;
       for(const [key,n] of Object.entries(counts)){
         const el=document.querySelector(`[data-preview-count="${key}"]`);
         if(el)ggPaintCount(el,key==="all"&&nflScope==="local"?counts.local:n,false);
@@ -3481,6 +3499,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
 
     function scheduleScoreRefresh(){
       clearScoreRefresh();
+      if(!ggNFLActive())return;
       const current=getCurrentWeekDescriptor();
       if(!current)return;
       const games=allGames.filter(g=>scheduleWeekKey(g)===current.key);
@@ -3510,7 +3529,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         await waitForFantasyMotion();
         const updates=await fetchCurrentWeekState();
         await waitForFantasyMotion();
-        if(updates.length){
+        if(updates.length && ggNFLActive()){
           window.ggScheduleUpdated();
           const beforeSignature=visibleGameSignature();
           const changes=mergeWeekState(updates);
@@ -3570,7 +3589,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     }
     // Keep looking for new playoff pairings even when every known game is final.
     function checkFlexSchedule(){
-      if(window.ggToday || document.hidden || navigator.onLine===false)return;
+      if(!ggNFLActive() || document.hidden || navigator.onLine===false)return;
       if(Date.now()-lastSeasonCheck>=SEASON_CACHE_TTL_MS)void refreshFullSeasonSchedule();
     }
     setInterval(checkFlexSchedule,60000);
@@ -3581,8 +3600,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
           allGames=games;
           writeSeasonScheduleCache(games);
           ensureSeasonalStreamingRights({force:true});
-          renderSchedule();
-          window.ggScheduleUpdated();
+          if(ggNFLActive()){renderSchedule();window.ggScheduleUpdated()}
           // The season response already includes current score/status state. Let the
           // normal current-week scheduler handle the next lightweight refresh.
           return true;
@@ -3604,9 +3622,11 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     }
 
     function refreshInBackground({fullSeason=false}={}){
+      if(!ggNFLActive())return;
       if(navigator.onLine===false)return;
       // Let the cached UI paint before any network work begins.
       setTimeout(()=>{
+        if(!ggNFLActive())return;
         if(fullSeason){
           refreshFullSeasonSchedule().catch(()=>{});
         }else{
@@ -3616,7 +3636,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     }
 
     function handleNativeResume(){
-      if(window.ggToday)return;
+      if(!ggNFLActive())return;
       // Week browsing is deliberately session-only. Returning to the app always
       // restores the actual current week instead of preserving an older manual
       // selection from the suspended web view.
@@ -3634,7 +3654,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       const cached=readSeasonScheduleCache();
       // Today refreshes NFL through its own daily request. Keep the season
       // available for local assignments, alerts and the widget.
-      if(window.ggToday){
+      if(!ggNFLActive()){
         allGames=cached?.games||buildEmbeddedScheduleFallback();
         ensureSeasonalStreamingRights();
         return;
@@ -3660,8 +3680,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         // overwrite a fresher device cache or masquerade as network-fetched data.
         allGames=buildEmbeddedScheduleFallback();
         ensureSeasonalStreamingRights();
-        renderSchedule();
-        showToast("Using the built-in 2026 schedule");
+        if(ggNFLActive()){renderSchedule();showToast("Using the built-in 2026 schedule")}
       }
       scheduleScoreRefresh();
       ensureSeasonalStreamingRights();
@@ -3717,6 +3736,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     let manualRefreshResetTimer=null;
 
     refreshBtnEl?.addEventListener("click",async()=>{
+      if(!ggNFLActive())return;
       const now=Date.now();
       if(refreshBtnEl.disabled || now<manualRefreshCooldownUntil)return;
 
@@ -3753,6 +3773,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     bootstrapSchedule().finally(()=>{
       ggRevealSchedule();
       finishNflCounts();
+      if(!ggNFLActive())return;
       ggFilterLoading(false);
       const menu=document.getElementById("previewWeekMenu");
       if(!menu.hidden&&menu.querySelector("[data-count-loading]")){
@@ -3768,7 +3789,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       if(navigator.onLine===false||coverageRequest)return;
       const before=weeklyCoverageFingerprint(weeklyCoverageData);
       coverageRequest=refreshWeeklyCoverageData(true).then(payload=>{
-        if(!allGames.length||weeklyCoverageFingerprint(payload)===before)return;
+        if(!ggNFLActive()||!allGames.length||weeklyCoverageFingerprint(payload)===before)return;
         if(sortMode==="kickoff"&&gamesSubview==="local")renderSchedule();
         else{
           updateLocalBadgesInPlace();

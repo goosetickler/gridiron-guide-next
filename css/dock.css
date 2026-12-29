@@ -69,11 +69,3 @@
 .gg-nav-pending #mobileDock{visibility:hidden}
 #mobileDock .preview-filters > button:active{transform:none}
 #mobileDock .preview-filters > button{-webkit-tap-highlight-color:transparent}
-
-/* Keep one opaque frame underneath the incoming sport during same-origin switches. */
-@media (prefers-reduced-motion:no-preference){
- @view-transition{navigation:auto}
- ::view-transition-old(root){animation:none;mix-blend-mode:normal}
- ::view-transition-new(root){animation:ggSportEnter 150ms ease-out both;mix-blend-mode:normal}
- @keyframes ggSportEnter{from{opacity:0}to{opacity:1}}
-}

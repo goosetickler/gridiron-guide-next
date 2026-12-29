@@ -28,7 +28,7 @@ function ggCfpRounds(rows){
   return [{title:"First round",games:first},{title:"Quarterfinals",games:quarters},
     {title:"Semifinals",games:semis},{title:"Championship",games:[match(semis[0].winner,semis[1].winner,ggCfpDates[6])]}];
 }
-function ggCfpResults(schedule,esc,render){
+function ggCfpResults(schedule,esc,render,signal){
   const key="gg.cfp.results.2026";
   let active=false,last=0,busy=false;
   const known=new Map();
@@ -69,13 +69,13 @@ function ggCfpResults(schedule,esc,render){
         merge(ggSoccerNormalize(raw,"cfb"));
       }));
       try{localStorage.setItem(key,JSON.stringify([...known.values()]))}catch{}
-      if(dates.length)paint();
+      if(dates.length&&!signal?.aborted)paint();
     }finally{busy=false}
   }
   schedule.addEventListener("click",e=>{
     const tab=e.target.closest("[data-cfp-view]");
     if(tab){active=tab.dataset.cfpView==="playoffs";render()}
-  });
+  },{signal});
   return (view,day,games,markup)=>{
     if(view!=="results"||day<"2026-12-07"||day>"2027-01-31")return false;
     merge(games);
