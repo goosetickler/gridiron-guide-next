@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T18:54:46.714Z",
+  "generatedAt": "2026-12-30T18:30:56.110Z",
   "games": [
     {
       "id": "2026020518",
@@ -4794,11 +4794,178 @@
       "sources": [
         "NHL schedule API"
       ]
+    },
+    {
+      "id": "2026020669",
+      "dateTime": "2027-01-03T20:00:00Z",
+      "home": "PIT",
+      "away": "EDM",
+      "broadcasts": [
+        "SN",
+        "TVAS",
+        "SN-PIT"
+      ],
+      "feeds": [
+        {
+          "network": "SN",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "TVAS",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "SN-PIT",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020670",
+      "dateTime": "2027-01-03T23:00:00Z",
+      "home": "NYR",
+      "away": "CBJ",
+      "broadcasts": [
+        "SN+",
+        "TVAS",
+        "CBJHN",
+        "MSG",
+        "CBJNHL"
+      ],
+      "feeds": [
+        {
+          "network": "SN+",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "TVAS",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "CBJHN",
+          "country": "US",
+          "market": "A"
+        },
+        {
+          "network": "MSG",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "CBJNHL",
+          "country": "US",
+          "market": "A"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020671",
+      "dateTime": "2027-01-04T00:00:00Z",
+      "home": "STL",
+      "away": "CGY",
+      "broadcasts": [
+        "SNW",
+        "BN+",
+        "STLNHL"
+      ],
+      "feeds": [
+        {
+          "network": "SNW",
+          "country": "CA",
+          "market": "A"
+        },
+        {
+          "network": "BN+",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "STLNHL",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020672",
+      "dateTime": "2027-01-04T01:00:00Z",
+      "home": "ANA",
+      "away": "PHI",
+      "broadcasts": [
+        "FOXLA+",
+        "Prime Video",
+        "NBCSP"
+      ],
+      "feeds": [
+        {
+          "network": "FOXLA+",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "Prime Video",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "NBCSP",
+          "country": "US",
+          "market": "A"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020673",
+      "dateTime": "2027-01-04T01:00:00Z",
+      "home": "SEA",
+      "away": "VAN",
+      "broadcasts": [
+        "SN",
+        "Prime Video",
+        "KONG"
+      ],
+      "feeds": [
+        {
+          "network": "SN",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "Prime Video",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "KONG",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
     }
   ],
   "coverage": {
-    "total": 57,
-    "confirmed": 55,
+    "total": 55,
+    "confirmed": 53,
     "percent": 96
   }
 }
