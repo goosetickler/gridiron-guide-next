@@ -81,3 +81,26 @@ test('Fubo routes eligible Premier League broadcasts to its US league schedule',
   enabled=false;
   assert.equal(url('NBCSN'),undefined);
 });
+
+test('NBA NBC simulcasts prioritize enabled Peacock without changing regional or other sports feeds',()=>{
+  let enabled=true;
+  const ctx=vm.createContext({document:{
+    getElementById:()=>({value:'fubo',addEventListener(){}}),
+    querySelector:s=>({classList:{contains:()=>!s.includes('peacock')||enabled}})
+  }});
+  ctx.window=ctx;
+  for(const file of ['core/tv-bundles','sports/nba/media'])
+    vm.runInContext(readFileSync(new URL('../js/'+file+'.js',import.meta.url),'utf8'),ctx);
+  const choices=(...broadcasts)=>ctx.ggBundles.extend(ctx.ggNbaProviders({broadcasts}),'nba');
+  const labels=list=>Array.from(list,p=>p.label);
+  assert.deepEqual(labels(choices('NBC')),['Peacock','NBC']);
+  assert.equal(choices('NBA on NBC')[0].url,'https://www.peacocktv.com/sports/nba');
+  assert.equal(choices('NBC')[1].url,'https://www.nbc.com/live');
+  assert.deepEqual(labels(choices('NBCSN','Peacock')),['Peacock','NBCSN','Fubo']);
+  assert.equal(choices('NBC Sports Network')[1].url,'https://www.nbcsports.com/watch/schedule');
+  assert.deepEqual(labels(choices('NBCSCA')),['NBC Sports California']);
+  assert.deepEqual(labels(ctx.ggBundles.extend([{label:'NBC'}],'nhl')),['NBC']);
+  enabled=false;
+  assert.deepEqual(labels(choices('NBC','Peacock')),['NBC']);
+  assert.deepEqual(labels(choices('NBCSN')),['Fubo','NBCSN']);
+});
