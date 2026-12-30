@@ -1,6 +1,6 @@
 // Shared broadcast classification and provider selection for team sports.
 function ggBroadcastType(p){return p.network==="League Pass"?"pass":p.regional?"regional":"national"}
-function ggTeamSportProviders(league,g){return league==="nba"?ggNbaProviders(g):league==="nhl"?ggNhlProviders(g):ggSoccerProviders(g)}
+function ggTeamSportProviders(league,g){return league==="nba"?ggNbaProviders(g):league==="nhl"?ggNhlWatchChoices(g,ggNhlProviders(g)):ggSoccerProviders(g)}
 function ggTeamSportRadio(league,g){return league==="cfb"?ggCfbRadio(g):league==="nba"?ggNbaRadioOptions(g):league==="nhl"?ggNhlRadioOptions(g):league==="mls"||league==="epl"?ggSoccerRadio(league,g):league==="f1"?[{label:"XM F1",detail:"Channel 835 / subscription; session coverage varies",url:"https://www.siriusxm.com/channels/f1-on-siriusxm"}]:[]}
 // The same network name can carry different home and away rights.
 const ggNhlLocalGuide = "https://www.nhl.com/info/watch-nhl-zipcode-blackout-lookup";
@@ -29,7 +29,7 @@ function ggNhlLocalUrl(n, feed, g) {
       return marketLink(ggNhlMarketLinks, ggNhlLocalGuide);
     case "PRIME": case "PRIME VIDEO":
       return marketLink(ggNhlPrimeLinks, "https://www.primevideo.com/");
-    case "DSN": return "https://www.mlb.com/live-stream-games/subscribe/detroitsportsnet";
+    case "DSN": return "https://www.mlb.com/tv/dsn";
     case "BN+": case "STLNHL": return "https://www.amazon.com/gp/video/channel/36534263-ac3b-cea8-3aa3-ce9724e31db1";
     case "HHN": case "CARNHL": return "https://www.amazon.com/gp/video/channel/17edab23-eb9f-95f2-999a-31e09e70f7d3";
     case "WILD+": case "MINNHL": return "https://www.amazon.com/gp/video/channel/ec2deb26-0439-615e-dd7f-b728e04d1afa";
@@ -49,14 +49,118 @@ function ggNhlLocalUrl(n, feed, g) {
     case "WWHO": return "https://www.nhl.com/bluejackets/multimedia/tv-broadcast";
     case "WRAL": return "https://www.nhl.com/hurricanes/team/broadcast-info/";
     case "ABC32": return "https://www.nhl.com/blues/fans/where-to-watch";
-    case "NBCSP": return "https://www.nhl.com/flyers/info/how-to-watch";
-    case "NBCSCA": return "https://www.nhl.com/sharks/team/how-to-watch";
+    case "NBC SPORTS PHILADELPHIA": case "NBCSP":
+    case "NBC SPORTS CALIFORNIA": case "NBCSCA": return "https://www.nbcsports.com/watch/schedule";
     case "TVAS": case "TVAS2": return "https://www.tvasports.ca/hockey/lnh";
     case "RDS": case "RDSI": case "RDS2": return "https://www.rds.ca/";
     case "SN+": case "SN360": case "SNO": return "https://watch.sportsnet.ca/";
     default: return "";
   }
 }
+// Rank Watch choices only. Leave schedule metadata and regional filters intact.
+// These are core TV markets, not a blackout or entitlement database. Unknown
+// markets and markets near another team's territory keep the published feeds.
+const ggNhlEspnHub = "https://www.espn.com/watch/catalog/1a5f0227-a13e-396c-8cea-8961bc288666/nhl";
+const ggNhlCoreMarkets = [
+  [/^san diego\b/, "ANA LAK", "VGK"],
+  [/^(los angeles|san bernardino)\b/, "ANA LAK", "VGK"],
+  [/^(san francisco|oakland|san jose|sacramento|monterey)\b/, "SJS", "VGK ANA LAK"],
+  [/^philadelphia\b/, "PHI", "NJ NYR NYI PIT WSH"],
+  [/^new york\b/, "NYR NYI NJ", "PHI BUF BOS"],
+  [/^buffalo\b/, "BUF", "NYR NYI NJ PIT"],
+  [/^pittsburgh\b/, "PIT", "BUF PHI CBJ"],
+  [/^boston\b/, "BOS", "NYR NYI NJ"],
+  [/^(washington|baltimore)\b/, "WSH", "PHI PIT"],
+  [/^detroit\b/, "DET", "CBJ"],
+  [/^columbus\b/, "CBJ", "PIT DET"],
+  [/^chicago\b/, "CHI", "STL MIN"],
+  [/^st\.? louis\b/, "STL", "CHI NSH"],
+  [/^minneapolis\b/, "MIN", "CHI"],
+  [/^denver\b/, "COL", "UTA"],
+  [/^salt lake city\b/, "UTA", "COL VGK"],
+  [/^las vegas\b/, "VGK", "ANA LAK SJS UTA"],
+  [/^seattle\b/, "SEA", ""],
+  [/^dallas\b/, "DAL", ""],
+  [/^nashville\b/, "NSH", "STL CAR"],
+  [/^raleigh\b/, "CAR", "NSH WSH"],
+  [/^tampa\b/, "TB", "FLA"],
+  [/^miami\b/, "FLA", "TB"]
+];
+function ggNhlViewerMarket(){
+  try {
+    const saved=localStorage.getItem("gridironGuide.directv.market.v1");
+    const source=localStorage.getItem("gridironGuide.directv.marketSource.v1")||"";
+    const zip=localStorage.getItem("gridironGuide.directv.zip.v3")||"";
+    if (/^location/i.test(source)) return saved||"";
+    // Use a few unambiguous urban ZIPs while the normal market lookup resolves.
+    if (/^\d{5}$/.test(zip)) {
+      const city=({"921":"San Diego","920":"San Diego","941":"San Francisco","951":"San Jose","191":"Philadelphia"})[zip.slice(0,3)];
+      if(city)return city;
+      if(source.startsWith("ZIP ")&&!source.startsWith("ZIP "+zip))return "";
+    }
+    return saved||"";
+  } catch {return ""}
+}
+function ggNhlWatchChoices(g,list){
+  if(!list.length || typeof document==="undefined")return list;
+  const market=ggNhlViewerMarket().trim().toLowerCase();
+  const region=ggNhlCoreMarkets.find(([pattern])=>pattern.test(market));
+  const normalize=id=>({SJS:"SJ",NJD:"NJ",TBL:"TB",WAS:"WSH",LAK:"LA",VEG:"VGK",UTAH:"UTA",MON:"MTL"})[id]||id;
+  const teams=[g.homeAbbr||g.home,g.awayAbbr||g.away].map(normalize);
+  const local=region?region[1].split(" ").map(normalize):[];
+  const nearby=(region?.[2]||"").split(" ").map(normalize);
+  const enabled=key=>document.querySelector('[data-provider="'+key+'"]')?.classList.contains("active");
+  const preferred=document.getElementById("preferredProvider")?.value;
+  const options=[];
+  const national=list.some(p=>!p.regional);
+  const nbcCalifornia=/^(NBCSCA|NBC SPORTS CALIFORNIA)$/;
+  const nbcPhilly=/^(NBCSP|NBC SPORTS PHILADELPHIA)$/;
+  const partners={
+    "FOXLA+":"ANA",KTTV:"ANA",KCOP:"ANA",KING:"SEA",KONG:"SEA",KDFI:"DAL","KDFW 4":"DAL",
+    KSTP:"WILD+",WWHO:"CBJHN",WRAL:"HHN",ABC32:"BN+",KUSA:"ALT",KTVD:"ALT"
+  };
+  for(const p of list){
+    const n=p.label.toUpperCase();
+    const feed=g.nhlFeeds?.find(f=>f.network.trim().toUpperCase()===n);
+    const team=feed?.market==="H"?teams[0]:feed?.market==="A"?teams[1]:
+      nbcCalifornia.test(n)?"SJ":nbcPhilly.test(n)?"PHI":null;
+    const here=!!team&&local.includes(team);
+    const add=(item,key="",priority=0)=>{
+      const active=key&&enabled(key);
+      const score=(p.regional?0:100)+(here?30:0)+(active&&preferred===key?15:0)+
+        (key&&!active?-10:0)+priority;
+      options.push({item,score});
+    };
+    if(p.regional && here && (nbcCalifornia.test(n)||nbcPhilly.test(n)) && enabled("peacock")){
+      add({...p,label:"Peacock",url:"https://www.peacocktv.com/watch/sports"},"peacock",3);
+    }
+    const partner=partners[n];
+    if(partner){
+      const prime=ggNhlPrimeLinks[partner];
+      const url=prime||ggNhlLocalUrl(partner,{},g);
+      if(url&&(!url.includes("amazon.com/")||enabled("prime"))){
+        add({...p,label:prime?"Prime Video":({KSTP:"Wild+",WWHO:"CBJHN",WRAL:"HHN",ABC32:"BN+"})[n]||"Altitude+",url},
+          url.includes("amazon.com/")?"prime":"",2);
+      }
+    }
+    const key=/amazon\.com\/|primevideo\.com\//.test(p.url)?"prime":
+      /^ESPN/.test(n)?"espn":n==="HULU"?"hulu":n==="HBO MAX"?"hbomax":"";
+    add(p,key,p.url.startsWith("https://www.nhl.com/")&&p.regional?-5:0);
+  }
+  // Only suggest out-of-market coverage for regional US games. A national
+  // telecast, either local team or an uncertain adjacent market rules it out.
+  if(region&&!national&&enabled("espn")&&teams.every(t=>t&&!local.includes(t)&&!nearby.includes(t))&&
+     (g.nhlFeeds?.some(f=>f.country==="US"&&["H","A"].includes(f.market)) ||
+      (!g.nhlFeeds && list.some(p=>nbcCalifornia.test(p.label.toUpperCase())||nbcPhilly.test(p.label.toUpperCase()))))){
+    options.push({item:{label:"ESPN+",network:"ESPN+",url:ggNhlEspnHub,regional:true},score:50});
+  }
+  const seen=new Set();
+  return options.sort((a,b)=>b.score-a.score).map(x=>x.item).filter(p=>{
+    if(seen.has(p.url) && (p.url.includes("amazon.com/")||p.url.includes("altitudeplus.com/")))return false;
+    seen.add(p.url);return true;
+  });
+}
+
 function ggNhlProviders(g){const out=new Map();for(const feed of (g.nhlFeeds|| (g.broadcasts||[]).map(network=>({network})))){const n=feed.network.trim();let label=n,url="",regional=false;
 const local=ggNhlLocalUrl(n,feed,g);
 const direct=globalThis.ggBundles?.channel?.(n);
@@ -65,12 +169,12 @@ else if(local){url=local;regional=true}
 else if(/^(NHLN|NHL Network)$/i.test(n)){label="NHL Network";url="https://www.nhl.com/nhl-network/game-schedule"}
 else if(/^HBO MAX$/i.test(n)){label="HBO Max";url="https://www.hbomax.com/"}
 else if(/^Disney\+$/i.test(n)){url="https://www.disneyplus.com/"}
-else if(/^ESPN\+$/i.test(n)){url="https://www.espn.com/watch/";regional=true}
+else if(/^ESPN\+$/i.test(n)){url=ggNhlEspnHub}
 else if(/^(ESPN|ESPN2|ABC)$/i.test(n))url="https://www.espn.com/watch/";
 else if(/^(TNT|TBS|truTV)$/i.test(n))url="https://www.hbomax.com/";
 else if(/^Hulu$/i.test(n))url="https://www.hulu.com/";
 else if(/fan.?duel|^FDSN/i.test(n)){url="https://www.fanduelsportsnetwork.com/";regional=true}
-else if(/^MSG|Gotham/i.test(n)){url="https://www.gothamsports.com/";regional=true}
+else if(/^MSG|Gotham/i.test(n)){url="https://www.dazn.com/en-US/home";regional=true}
 else if(/NBC Sports|^NBCS/i.test(n)){url="https://www.nbcsports.com/";regional=true}
 else if(/Altitude|^ALT$/i.test(n)){url="https://www.altitudeplus.com/";regional=true}
 else if(/^NESN/i.test(n)){url="https://watch.nesn.com/";regional=true}
