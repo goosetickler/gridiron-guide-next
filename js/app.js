@@ -1218,7 +1218,8 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
 
     function mergeDynamicGameState(base,update){
       // A flex can replace a previously confirmed kickoff and network.
-      const resolvedKickoff=!!update.dateTime && !/\b(?:TBD|TBA)\b/i.test(String(update.statusDetail||""));
+      update=keepWeek18Assignments(update,base);
+      const resolvedKickoff=!update.kickoffTbd && !!update.dateTime && !/\b(?:TBD|TBA)\b/i.test(String(update.statusDetail||""));
       return {
         ...base,
         dateTime:resolvedKickoff?update.dateTime:base.dateTime,

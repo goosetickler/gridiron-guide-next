@@ -24,7 +24,7 @@
           const names = Array.isArray(entry?.names) && entry.names.length ? entry.names : [entry?.shortName || entry?.name || ""];
           return names.filter(Boolean).map(name => ({name:String(name),shortName:String(entry?.shortName||""),market:String(entry?.market||entry?.type?.name||""),type:String(entry?.type?.name||"")}));
         });
-        const broadcast = broadcasts[0]?.name || "TBD";
+        const broadcast = broadcasts.find(b=>!nflNetworkPending(b.name))?.name || "TBD";
         const id = event.id || event.uid || `${away.team?.abbreviation}-${home.team?.abbreviation}-${event.date}`;
         if(seen.has(id)) return null;
         const game = ggNormalizeGame({
@@ -56,7 +56,7 @@
           weekNumber:Number(event.week?.number||raw?.week?.number||0)
         },"nfl");
         if(game){
-          game.kickoffTbd=/\b(TBD|TBA)\b/i.test(game.statusDetail);
+          game.kickoffTbd=competition.timeValid===false || /\b(TBD|TBA)\b/i.test(game.statusDetail);
           // The bracket uses slot 5 even when ESPN omits the Pro Bowl.
           if(game.seasonYear===2026 && game.seasonType===3 && game.weekNumber===4)game.weekNumber=5;
           seen.add(id);
@@ -119,6 +119,22 @@
       return "";
     }
 
+    function nflNetworkPending(name){
+      return !name || /^(?:TV )?(?:TBD|TBA|UNKNOWN)$/i.test(name.trim());
+    }
+
+    // The year and week feeds can publish kickoff and TV assignments separately.
+    function keepWeek18Assignments(game,prior){
+      if(!prior || game.seasonType!==2 || game.weekNumber!==18 ||
+         String(game.id)!==String(prior.id) || game.seasonYear!==prior.seasonYear)return game;
+      const keepTime=game.kickoffTbd && prior.kickoffTbd===false && prior.dateTime;
+      const keepTV=nflNetworkPending(game.network) && !nflNetworkPending(prior.network);
+      if(!keepTime&&!keepTV)return game;
+      return {...game,
+        ...(keepTime?{dateTime:prior.dateTime,kickoffTbd:false,statusDetail:prior.statusDetail}:{}),
+        ...(keepTV?{network:prior.network,broadcasts:prior.broadcasts,sourceLinks:prior.sourceLinks}:{})};
+    }
+
     // Prefer a confirmed bundled kickoff over a cached TBD after a partial fetch.
     function repairNflPlaceholders(games){
       if(typeof buildEmbeddedScheduleFallback!=="function")return games;
@@ -141,17 +157,23 @@
       ]);
       if(first.status==="rejected")throw first.reason;
       const games=new Map();
+      const cached=new Map(previous.map(g=>[String(g.id),g]));
       function add(raw){
         for(const game of normalizeEspn(raw,new Set())){
           if(game.seasonYear!==season || new Date(game.dateTime)<new Date(season+"-08-01T00:00:00Z"))continue;
           if(game.seasonType===3 && [game.homeAbbr,game.awayAbbr].some(a=>/^(TBD|HOME|AWAY)$/i.test(a)))continue;
-          games.set(String(game.id),game);
+          const id=String(game.id);
+          games.set(id,keepWeek18Assignments(game,games.get(id)||cached.get(id)));
         }
       }
       add(first.value);
       if(january.status==="fulfilled")add(january.value);
       const missing=new Set();
       for(const [id,,week] of expected)if(!games.has(String(id)))missing.add(week);
+      // A placeholder has an ID, so the missing-game check alone skips it.
+      const pending18=[...games.values()].some(g=>g.seasonType===2 && g.weekNumber===18 &&
+        (g.kickoffTbd || nflNetworkPending(g.network)));
+      if(pending18)missing.add(18);
       const sparse=games.size<40;
       const repairs=urls.slice(1).filter(url=>{
         const [,type,week]=url.match(/seasontype=(\d+)&week=(\d+)/);
