@@ -98,11 +98,21 @@ window.ggBundles = (() => {
     const premierLeague = league === "epl";
     if (premierLeague && !matches.includes("fubo") &&
         list.some(p=>/^(NBC|NBC Universo|Telemundo)$/i.test(p.label.trim()))) matches.push("fubo");
+    // National NBA simulcasts only. Regional NBC Sports channels have separate rights.
+    const nbaNBC = league === "nba" && list.some(p=>!p.regional && /^(NBC|NBCSN)$/.test(p.label));
+    if (nbaNBC) {
+      const usePeacock = document.querySelector('[data-provider="peacock"]')?.classList.contains("active");
+      // NBCSN is a cable channel, not the local NBC affiliate returned by nbc.com/live.
+      list = list.filter(p=>p.label!=="Peacock").map(p=>p.label==="NBCSN"
+        ? {...p,url:"https://www.nbcsports.com/watch/schedule"} : p);
+      if (usePeacock) list.unshift({key:"peacock",label:"Peacock",network:"Peacock",
+        url:"https://www.peacocktv.com/sports/nba",regional:false,rank:0});
+    }
     if (!matches.length) return list;
     const extra = matches.filter(key=>document.querySelector('[data-provider="'+key+'"]')?.classList.contains("active"))
       .map(key=>({key,label:key==="fubo" && bayArea ? "Fubo · Bay Area" : services[key].label,url:premierLeague && key==="fubo" ? "https://www.fubo.tv/welcome/leagues/3605402" : services[key].web}));
     const choice = document.getElementById("preferredProvider").value;
-    const preferred = bayArea && choice==="fubo" ? "" : choice;
+    const preferred = (nbaNBC && list[0]?.key==="peacock") || (bayArea && choice==="fubo") ? "" : choice;
     return [...extra.filter(p=>p.key===preferred),...list,...extra.filter(p=>p.key!==preferred)];
   }
   return {services,keys,extend,appleEnabled,channel,namesFor,fallback,channels};
