@@ -81,7 +81,7 @@ window.ggBundles = (() => {
       .map(n=>n.trim()).join(" · ");
   }
   function extend(list, league) {
-    list=list.map(p=>{const match=channel(p.label);return match?{...p,...match}:p});
+    list=list.map(p=>{const match=channel(p.label);return match?{...p,...match,...(league==="cfb"&&p.url?{url:p.url}:{})}:p});
     const max=document.querySelector('[data-provider="hbomax"]');
     if(max&&!max.classList.contains("active"))list=list.filter(p=>p.key!=="hbomax");
     else if(document.getElementById("preferredProvider").value==="hbomax")

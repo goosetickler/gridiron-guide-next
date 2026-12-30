@@ -21,6 +21,7 @@ function ggSoccerNormalize(raw,leagueId){
     if(["nba","nhl","cfb"].includes(leagueId)){for(const b of [...list(c.geoBroadcasts),...list(c.geoStreaming),...list(c.broadcasts),...list(e.broadcasts)]){const region=String(b?.region||"").toLowerCase();if(region&& !["us","usa","united states"].includes(region))continue;for(const n of [...list(b?.names),b?.media?.shortName,b?.media?.name,b?.name,b?.shortName])if(typeof n==="string"&&n.trim())names.push(n.trim());}}const broadcasts=[...new Set(names)];
     const record=t=>{const r=list(t.records).find(x=>["total","overall","ytd"].includes(String(x.type||x.name||"").toLowerCase()))||list(t.records).find(x=>String(x.name||"").toLowerCase()==="overall");return typeof r?.summary==="string"&&/^\d+-\d+(?:-\d+)?$/.test(r.summary)?r.summary:""};
     const g=ggNormalizeGame({id:String(e.id),dateTime:e.date||c.date,homeRank:rank(h),awayRank:rank(a),homeDisplayName:h.team.displayName,awayDisplayName:a.team.displayName,homeTeam:leagueId==="cfb"?h.team.location||h.team.shortDisplayName:["nba","nhl"].includes(leagueId)?(h.team.shortDisplayName||h.team.name):h.team.displayName||h.team.name,awayTeam:leagueId==="cfb"?a.team.location||a.team.shortDisplayName:["nba","nhl"].includes(leagueId)?(a.team.shortDisplayName||a.team.name):a.team.displayName||a.team.name,homeAbbr:h.team.abbreviation,awayAbbr:a.team.abbreviation,homeColor:h.team.color,awayColor:a.team.color,homeAltColor:h.team.alternateColor,awayAltColor:a.team.alternateColor,homeRecord:record(h),awayRecord:record(a),homeScore:h.score,awayScore:a.score,homePenaltyScore:h.shootoutScore,awayPenaltyScore:a.shootoutScore,status:normalizedState,completed:final,statusName:type.name||"",statusDetail:type.shortDetail||type.description||"",clock:status.displayClock||"",network:broadcasts[0]||"TBD",broadcasts,venue:c.venue?.fullName||""},leagueId);
+    if(g && leagueId==="cfb")g.sourceLinks=normalizeEspnSourceLinks(e,c);
     if(g){seen.add(g.id);games.push(g)}
   }
   return games.sort((a,b)=>new Date(a.dateTime)-new Date(b.dateTime));
@@ -70,7 +71,18 @@ function ggSoccerProviders(game){
       out.set("Apple TV",{label:"Apple TV",url:"https://tv.apple.com/us/channel/mls/tvs.sbd.7000"});
       continue;
     }
-    if(game.leagueId==="cfb"){const n=name.trim();if(/^(SEC Network|SECN|ACCN|ACC Network|ESPNU|ESPN News|ESPNEWS|SECN\+|ACCNX)$/i.test(n))p=[n,"https://www.espn.com/watch/"];else if(/^(CBS|CBS Sports Network|CBSSN)$/i.test(n))p=[n,"https://www.cbssports.com/watch/"];else if(/^(BTN|Big Ten Network)$/i.test(n))p=[n,"https://www.foxsports.com/live"];else if(/^CW$/i.test(n))p=[n,"https://www.cwtv.com/"];if(p){out.set(p[0],{label:p[0],url:p[1]});continue;}}
+    if(game.leagueId==="cfb"){
+      const n=name.trim();
+      if(/^(ESPN[23U+]?|SEC Network|SECN|ACCN|ACC Network|ESPN News|ESPNEWS|SECN\+|ACCNX)$/i.test(n))
+        p=[n,"https://www.espn.com/watch/"];
+      else if(/^(CBS|CBS Sports Network|CBSSN)$/i.test(n))p=[n,"https://www.cbssports.com/watch/"];
+      else if(/^(BTN|Big Ten Network)$/i.test(n))p=[n,"https://www.foxsports.com/live"];
+      else if(/^(The )?CW$/i.test(n))p=["CW","https://www.cwtv.com/sports/"];
+      else if(/peacock/i.test(n))p=["Peacock","https://www.peacocktv.com/sports"];
+      else if(/^(NBC|NBCSN|NBC Sports Network|USA|USA Net|USA Network)$/i.test(n))
+        p=[n,"https://www.nbcsports.com/watch/schedule"];
+      if(p){out.set(p[0],{label:p[0],url:p[1]});continue;}
+    }
     if(/^dazn\b/i.test(name.trim()))continue;
     if(/^mymi$/i.test(name.trim()))continue;
     if(/^suns live$/i.test(name.trim()))p=["Suns Live","https://www.nba.com/suns/sunslive"];
@@ -91,7 +103,16 @@ function ggSoccerProviders(game){
     else if(/espn\+/i.test(name))p=["ESPN+","https://www.espn.com/watch/"];
     if(p)out.set(p[0],{label:p[0],url:p[1]});
     
-  }return [...out.values()];
+  }
+  const providers=[...out.values()];
+  if(game.leagueId==="cfb" && game.sourceLinks?.length){
+    for(const provider of providers){
+      const host=new URL(provider.url).hostname.replace(/^www\./,"");
+      const watch=ggFootballWatchLink(game.sourceLinks,[host]);
+      if(watch)provider.url=watch;
+    }
+  }
+  return providers;
 }
 
 // Racing uses session rows, not head-to-head game normalization.

@@ -104,6 +104,35 @@
     }
 
 
+    // Gamecast may have rel=live. It is a scoreboard, not a player.
+    function ggFootballWatchLink(links,domains=[]){
+      for(const link of links||[]){
+        try{
+          const url=new URL(link.href);
+          if(url.protocol!=="https:" || url.username || url.password ||
+            !domains.some(d=>url.hostname===d||url.hostname.endsWith("."+d)))continue;
+          if(/highlights|recap|gamecast|preview|\/clip\//i.test(link.text+" "+url.pathname))continue;
+          if(/^\/(?:watch\/player\/|watch\/playback\/event\/|detail\/|gp\/video\/detail\/|watch\/\d+)/i.test(url.pathname))return link.href;
+          if(url.pathname!=="/" && /\b(watch|stream)\b/i.test([link.text,...(link.rel||[])].join(" ")))return link.href;
+        }catch{}
+      }
+      return "";
+    }
+
+    // Prefer a confirmed bundled kickoff over a cached TBD after a partial fetch.
+    function repairNflPlaceholders(games){
+      if(typeof buildEmbeddedScheduleFallback!=="function")return games;
+      const confirmed=new Map(buildEmbeddedScheduleFallback().filter(g=>!g.kickoffTbd&&g.network!=="TBD").map(g=>[String(g.id),g]));
+      return games.map(g=>{
+        const row=confirmed.get(String(g.id));
+        if(!row || g.seasonYear!==row.seasonYear || g.status==="post")return g;
+        const tbd=!g.network||/^(TBD|TBA)$/i.test(g.network);
+        if(!g.kickoffTbd&&!tbd)return g;
+        return {...g,...(g.kickoffTbd?{dateTime:row.dateTime,kickoffTbd:false,statusDetail:""}:{}),
+          ...(tbd?{network:row.network,broadcasts:row.broadcasts}:{})};
+      });
+    }
+
     async function fetchEspnSchedule(previous=[], expected=[]){
       const season=getSeasonYear(), urls=buildEspnUrls();
       // ESPN dates=YYYY is a calendar year, not a season.
@@ -140,5 +169,5 @@
       }
       // A partial response must not erase games already confirmed on device.
       for(const g of previous)if(g.seasonYear===season && !games.has(String(g.id)))games.set(String(g.id),g);
-      return [...games.values()].sort((a,b)=>new Date(a.dateTime)-new Date(b.dateTime));
+      return repairNflPlaceholders([...games.values()]).sort((a,b)=>new Date(a.dateTime)-new Date(b.dateTime));
     }

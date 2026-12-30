@@ -233,7 +233,7 @@
       },
       peacock: {
         label:"Peacock",
-        web:"https://www.peacocktv.com/",
+        web:"https://www.peacocktv.com/sports/nfl",
         iosUniversal:"https://www.peacocktv.com/deeplink",
         ios:"peacocktv://",
         androidScheme:"peacocktv",
@@ -241,7 +241,7 @@
       },
       espn: {
         label:"ESPN",
-        web:"https://www.espn.com/",
+        web:"https://www.espn.com/watch/",
         iosUniversal:"https://www.espn.com/watch/",
         ios:"espn://",
         androidScheme:"espn",
@@ -1003,7 +1003,7 @@
       return teams.includes(String(game.awayAbbr||"").toUpperCase())||teams.includes(String(game.homeAbbr||"").toUpperCase());
     }
 
-    const STREAMING_RIGHTS_SCHEMA=1;
+    const STREAMING_RIGHTS_SCHEMA=2;
     const STREAMING_RIGHTS_CACHE_KEY=ggLeagueCacheKey(GG_ACTIVE_LEAGUE.id,"gridironGuide.streamingRights.v1");
     const STREAMING_RIGHTS_2026={
       prime:[
@@ -1016,7 +1016,7 @@
         // not assigned until ESPN/NFL publish the selected game.
       ],
       peacock:[
-        ["2026-09-09","NE","SEA"],["2026-09-13","DAL","NYG"],["2026-09-20","IND","KC"],["2026-09-27","LAR","DEN"],["2026-10-04","DET","CAR"],["2026-10-11","BAL","ATL"],["2026-10-18","DAL","GB"],["2026-10-25","KC","SEA"],["2026-11-01","PHI","WSH"],["2026-11-08","TB","CHI"],["2026-11-15","PIT","CIN"],["2026-11-22","MIN","SF"],["2026-11-26","KC","BUF"],["2026-11-29","NE","LAC"],["2026-12-06","HOU","PIT"],["2026-12-13","BUF","GB"],["2026-12-20","DET","MIN"],["2026-12-27","JAX","DAL"],["2027-01-03","PHI","SF"]
+        ["2026-09-09","NE","SEA"],["2026-09-13","DAL","NYG"],["2026-09-20","IND","KC"],["2026-09-27","LAR","DEN"],["2026-10-04","DET","CAR"],["2026-10-11","BAL","ATL"],["2026-10-18","DAL","GB"],["2026-10-25","KC","SEA"],["2026-11-01","PHI","WSH"],["2026-11-08","TB","CHI"],["2026-11-15","PIT","CIN"],["2026-11-22","MIN","SF"],["2026-11-26","KC","BUF"],["2026-11-29","NE","LAC"],["2026-12-06","HOU","PIT"],["2026-12-13","BUF","GB"],["2026-12-20","DET","MIN"],["2026-12-27","JAX","DAL"],["2027-01-02","WSH","JAX"],["2027-01-02","KC","LAC"],["2027-01-03","DEN","NE"]
       ]
     };
     function rightsKey(date,away,home){return `${date}|${String(away).toUpperCase()}|${String(home).toUpperCase()}`;}
@@ -1149,7 +1149,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         const saved=JSON.parse(localStorage.getItem(SEASON_CACHE_KEY)||"null");
         if(!saved?.games?.length)return null;
         return {
-          games:saved.games,
+          games:repairNflPlaceholders(saved.games),
           savedAt:Number(saved.savedAt||0),
           fresh:saved.crossYear===true && Date.now()-Number(saved.savedAt||0)<SEASON_CACHE_TTL_MS
         };
@@ -1234,6 +1234,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         awayTimeouts:update.awayTimeouts,
         homeRecord:update.homeRecord||base.homeRecord,
         awayRecord:update.awayRecord||base.awayRecord,
+        sourceLinks:update.sourceLinks?.length?update.sourceLinks:base.sourceLinks,
         broadcasts:update.broadcasts?.length?update.broadcasts:base.broadcasts,
         network:update.network&&update.network!=="TBD"?update.network:base.network
       };
@@ -1253,7 +1254,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
         String(game.homeRecord ?? ""),
         String(game.awayRecord ?? ""),
         game.dateTime, game.kickoffTbd, String(game.network ?? ""),
-        game.broadcasts || []
+        game.broadcasts || [], game.sourceLinks || []
       ]);
     }
 
@@ -3054,6 +3055,9 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     }
 
     const PROVIDER_GAME_HOSTS={
+      abc:["abc.com"],
+      fubo:["fubo.tv"],
+      sling:["sling.com"],
       espn:["espn.com"],
       prime:["primevideo.com","amazon.com"],
       peacock:["peacocktv.com"],
@@ -3068,28 +3072,11 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       sundayticket:["tv.youtube.com","youtube.com"]
     };
 
-    function sourceLinkMatchesProvider(link,providerKey){
-      if(!link?.href)return false;
-      try{
-        const host=new URL(link.href).hostname.toLowerCase().replace(/^www\./,"");
-        return (PROVIDER_GAME_HOSTS[providerKey]||[]).some(domain=>host===domain||host.endsWith(`.${domain}`));
-      }catch(_){return false;}
-    }
-
-    function findProviderSourceGameUrl(providerKey,game){
-      const links=Array.isArray(game?.sourceLinks)?game.sourceLinks:[];
-      const providerLinks=links.filter(link=>sourceLinkMatchesProvider(link,providerKey));
-      if(!providerLinks.length)return "";
-      const score=link=>{
-        const rel=(link.rel||[]).join(" ").toLowerCase();
-        const text=String(link.text||"").toLowerCase();
-        if(/watch|stream|live/.test(`${rel} ${text}`))return 3;
-        if(/event|summary|game/.test(`${rel} ${text}`))return 2;
-        return 1;
-      };
-      return providerLinks.sort((a,b)=>score(b)-score(a))[0]?.href||"";
-    }
-
+    // Provider event IDs are independent of ESPN IDs. Only use verified pairs.
+    const nflEventPages = {
+      "401873156": {prime:"https://www.primevideo.com/detail/0N38QVQDOLEGBUKCEJPPO9IX6Y"},
+      "401873158": {peacock:"https://www.peacocktv.com/sports/nfl/chiefs-v-chargers"}
+    };
 
     function getProviderGameWebUrl(providerKey,provider,game){
       // Highest priority: an exact provider/game URL already attached to the game.
@@ -3097,27 +3084,23 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
       if(explicit)return explicit;
 
       // Next use a provider-specific event URL supplied by ESPN/source metadata.
-      const sourceUrl=findProviderSourceGameUrl(providerKey,game);
-      if(sourceUrl)return sourceUrl;
+      const links=game?.sourceLinks||[];
+      const watch=ggFootballWatchLink(links,PROVIDER_GAME_HOSTS[providerKey]);
+      if(watch)return watch;
+      const verified=nflEventPages[game?.id]?.[providerKey];
+      if(verified)return verified;
 
       const id=encodeURIComponent(String(game?.id||""));
       if(providerKey==="espn"){
         // ESPN scoreboard event IDs have a stable game-detail route. Prefer an
         // exact watch link from source metadata above whenever ESPN supplies one.
-        return id?`https://www.espn.com/nfl/game/_/gameId/${id}`:provider.web;
+        return /^\d+$/.test(id)?`https://www.espn.com/nfl/game/_/gameId/${id}`:provider.web;
       }
+      // Never build an NFL game slug from team names. Preserve verified game pages.
       if(providerKey==="nflplus"||providerKey==="nflnetwork"){
-        // Do not synthesize NFL.com /games/ matchup URLs. NFL game slugs are not
-        // guaranteed to exist and can return 404s. If ESPN/source metadata supplied
-        // an actual NFL URL, sourceUrl above already returned it. Otherwise use the
-        // provider's stable NFL+/NFL Network landing page.
-        return provider.web;
+        const page=links.find(link=>/^https:\/\/(?:www\.)?nfl\.com\/games\/[^/?#]+/i.test(link.href));
+        if(page)return page.href;
       }
-
-      // Prime, Netflix, Paramount+, Peacock, FOX, Hulu, DIRECTV and YouTube TV do
-      // not expose stable public per-game URLs in ESPN's normal scoreboard feed.
-      // When no exact event link is available, retain the provider's safest live/
-      // sports landing page rather than manufacturing a brittle URL.
       return provider.web;
     }
 
@@ -3128,7 +3111,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
     async function openProvider(providerKey, game){
       const provider=PROVIDER_LINKS[providerKey]||PROVIDER_LINKS.nflplus;
       const gameWebUrl=getProviderGameWebUrl(providerKey,provider,game)||provider.web;
-      const trackedWebUrl=addTracking(gameWebUrl,game.id);
+      const trackedWebUrl=gameWebUrl===provider.web?addTracking(gameWebUrl,game.id):gameWebUrl;
       showToast(`Opening ${provider.label}`);
       if(DEVICE.isAndroid){
         window.location.href=getPlatformUrl(provider,trackedWebUrl,game);
