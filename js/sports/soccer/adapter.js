@@ -57,6 +57,19 @@ function ggSoccerProviders(game){
     const direct=globalThis.ggBundles?.channel?.(name);
     if(direct){out.set(direct.label,direct);continue}
     let p=null;
+    // NBC's generic live page can default to the Sports NOW highlights channel.
+    if(game.leagueId==="epl" && /peacock/i.test(name)){
+      out.set("Peacock",{label:"Peacock",url:"https://www.peacocktv.com/sports/premier-league"});
+      continue;
+    }
+    if(game.leagueId==="epl" && /nbcs|usa net|^usa$|\bnbc\b|universo|telemundo/i.test(name)){
+      out.set(name,{label:name,url:"https://www.nbcsports.com/watch/schedule"});
+      continue;
+    }
+    if(game.leagueId==="mls" && /apple\s*tv|mls season pass/i.test(name)){
+      out.set("Apple TV",{label:"Apple TV",url:"https://tv.apple.com/us/channel/mls/tvs.sbd.7000"});
+      continue;
+    }
     if(game.leagueId==="cfb"){const n=name.trim();if(/^(SEC Network|SECN|ACCN|ACC Network|ESPNU|ESPN News|ESPNEWS|SECN\+|ACCNX)$/i.test(n))p=[n,"https://www.espn.com/watch/"];else if(/^(CBS|CBS Sports Network|CBSSN)$/i.test(n))p=[n,"https://www.cbssports.com/watch/"];else if(/^(BTN|Big Ten Network)$/i.test(n))p=[n,"https://www.foxsports.com/live"];else if(/^CW$/i.test(n))p=[n,"https://www.cwtv.com/"];if(p){out.set(p[0],{label:p[0],url:p[1]});continue;}}
     if(/^dazn\b/i.test(name.trim()))continue;
     if(/^mymi$/i.test(name.trim()))continue;

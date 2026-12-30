@@ -175,7 +175,7 @@ else if(/^(TNT|TBS|truTV)$/i.test(n))url="https://www.hbomax.com/";
 else if(/^Hulu$/i.test(n))url="https://www.hulu.com/";
 else if(/fan.?duel|^FDSN/i.test(n)){url="https://www.fanduelsportsnetwork.com/";regional=true}
 else if(/^MSG|Gotham/i.test(n)){url="https://www.dazn.com/en-US/home";regional=true}
-else if(/NBC Sports|^NBCS/i.test(n)){url="https://www.nbcsports.com/";regional=true}
+else if(/NBC Sports|^NBCS/i.test(n)){url="https://www.nbcsports.com/watch/schedule";regional=true}
 else if(/Altitude|^ALT$/i.test(n)){url="https://www.altitudeplus.com/";regional=true}
 else if(/^NESN/i.test(n)){url="https://watch.nesn.com/";regional=true}
 else if(/Sportsnet|^SN[0-9WEP]?$/i.test(n)){url="https://watch.sportsnet.ca/";regional=true}

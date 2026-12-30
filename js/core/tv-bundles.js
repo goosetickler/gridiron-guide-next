@@ -102,9 +102,7 @@ window.ggBundles = (() => {
     const nbaNBC = league === "nba" && list.some(p=>!p.regional && /^(NBC|NBCSN)$/.test(p.label));
     if (nbaNBC) {
       const usePeacock = document.querySelector('[data-provider="peacock"]')?.classList.contains("active");
-      // NBCSN is a cable channel, not the local NBC affiliate returned by nbc.com/live.
-      list = list.filter(p=>p.label!=="Peacock").map(p=>p.label==="NBCSN"
-        ? {...p,url:"https://www.nbcsports.com/watch/schedule"} : p);
+      list = list.filter(p=>p.label!=="Peacock");
       if (usePeacock) list.unshift({key:"peacock",label:"Peacock",network:"Peacock",
         url:"https://www.peacocktv.com/sports/nba",regional:false,rank:0});
     }
