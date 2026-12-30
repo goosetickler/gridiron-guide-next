@@ -22,8 +22,9 @@ function ggNflBracket(field,conf,post,members=field){
     }
     const wild=round(1,[[ids[6],ids[1]],[ids[5],ids[2]],[ids[4],ids[3]]]);
     const winners=wild.map(g=>g.winner).filter(Boolean).sort((a,b)=>seed(a)-seed(b));
-    const div=round(2,winners.length===3?[[winners[2],ids[0]],[winners[1],winners[0]]]:
-      [[null,ids[0],"Lowest remaining seed"],[null,null,"Wild Card winner","Wild Card winner"]]);
+    const seedsKnown=winners.every(id=>seed(id)>=2&&seed(id)<=7);
+    const div=round(2,winners.length===3&&seedsKnown?[[winners[2],ids[0]],[winners[1],winners[0]]]:
+      [[null,seedsKnown?ids[0]:null,"Lowest remaining seed"],[null,null,"Wild Card winner","Wild Card winner"]]);
     const finalists=div.map(g=>g.winner).filter(Boolean).sort((a,b)=>seed(a)-seed(b));
     const title=round(3,finalists.length===2?[[finalists[1],finalists[0]]]:
       [[div[0].winner,div[1].winner,"Divisional winner","Divisional winner"]]);
@@ -37,7 +38,7 @@ function ggNflBracket(field,conf,post,members=field){
     {title:"Divisional",games:div,note:wild.every(g=>g.winner)?"":"The No. 1 seed hosts the lowest remaining seed."},
     {title:conf+" Championship",games:title},
     {title:"Super Bowl",games:[{sides:["AFC","NFC"].map((c,i)=>({
-      id:sb?[sb.away,sb.home][i]:conference(c).title[0].winner,
+      id:(sb && [sb.away,sb.home][i]) || conference(c).title[0].winner,
       placeholder:c+" champion",score:i?sb?.h:sb?.a})),label:sb?.label,winner:sb?.winner,live:sb?.live}]}
   ];
 }
@@ -69,20 +70,28 @@ function renderNflPlayoffs(host){
   }
   if(!valid(data)){host.innerHTML='<p class="division-note">Waiting for NFL playoff seeds.</p>';return}
   const field=data.field;
-  const post=allGames.filter(g=>Number(g.seasonType)===3&&Number(g.seasonYear||year)===year&&
-    [1,2,3,5].includes(Number(g.weekNumber))&&[g.awayAbbr,g.homeAbbr].every(id=>NFL_TEAMS.some(t=>t.id===id))).map(g=>{
+  const scheduled=allGames.filter(g=>Number(g.seasonType)===3&&Number(g.seasonYear||year)===year&&
+    [1,2,3,5].includes(Number(g.weekNumber))&&[g.awayAbbr,g.homeAbbr].every(id=>NFL_TEAMS.some(t=>t.id===id)));
+  // The Super Bowl has a unique slot, so its broadcast is known before its teams.
+  const pendingBowl=[...nflPendingSlots.values()].find(g=>g.seasonYear===year&&g.weekNumber===5);
+  if(pendingBowl&&!scheduled.some(g=>g.weekNumber===5))scheduled.push(pendingBowl);
+  const post=scheduled.map(g=>{
     const final=isFinalGame(g),live=isLiveGame(g),show=(final||live)&&hasScore(g);
     const a=show?Number(g.awayScore):null,h=show?Number(g.homeScore):null;
     const time=new Date(g.dateTime);
-    const label=final?"FINAL":live?"LIVE":isNaN(time)?"":time.toLocaleDateString("en-US",{month:"short",day:"numeric"})+"\n"+time.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
-    return {week:Number(g.weekNumber),away:g.awayAbbr,home:g.homeAbbr,a,h,live,label,
+    const kickoff=g.kickoffTbd||isNaN(time)?"TBD":time.toLocaleDateString("en-US",{month:"short",day:"numeric"})+" "+time.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+    const network=nflNetworkPending(g.network)?"":g.network;
+    const label=final?"FINAL":live?"LIVE":[kickoff,network].filter(Boolean).join(" · ");
+    const pending=nflTeamsPending(g);
+    return {week:Number(g.weekNumber),away:pending?null:g.awayAbbr,home:pending?null:g.homeAbbr,a,h,live,label,
       winner:final&&show&&a!==h?(a>h?g.awayAbbr:g.homeAbbr):null};
   });
+  const hasMatchups=scheduled.some(g=>!nflTeamsPending(g));
   const conferences=resultsConferenceView==="ALL"?["AFC","NFC"]:[resultsConferenceView];
   const participant=id=>{
     const name=NFL_TEAMS.find(t=>t.id===id)?.name||id;
     const seed=Math.max(field.AFC.indexOf(id),field.NFC.indexOf(id))+1;
-    return `<i>${seed||""}</i>${renderTeamHelmet(id,name,"away",isFavoriteTeam("NFL",id))}<span>${esc(name.split(" ").pop())}</span>${!post.length&&data.records?.[id]?`<b>${esc(data.records[id])}</b>`:""}`;
+    return `<i>${seed||""}</i>${renderTeamHelmet(id,name,"away",isFavoriteTeam("NFL",id))}<span>${esc(name.split(" ").pop())}</span>${!hasMatchups&&data.records?.[id]?`<b>${esc(data.records[id])}</b>`:""}`;
   };
   const checked=new Date(data.checked).toLocaleDateString("en-US",{month:"short",day:"numeric"});
   const offsets=[...host.querySelectorAll(".gg-draw")].map(el=>el.scrollLeft);
@@ -96,7 +105,7 @@ function renderNflPlayoffs(host){
   rounds[2].title=conf+" title";
   return `<div class="gg-bracket">
     ${ggBracketMarkup(rounds,participant,esc)}
-    ${!post.length&&field[conf].length>7?ggBracketMarkup([{title:"On the bubble",games:[{sides:field[conf].slice(7).map(id=>({id}))}]}],participant,esc):""}
+    ${!hasMatchups&&field[conf].length>7?ggBracketMarkup([{title:"On the bubble",games:[{sides:field[conf].slice(7).map(id=>({id}))}]}],participant,esc):""}
     </div>`;
   }).join("")+`    <details class="data-credits"><summary>Data Credits</summary><small>Seeds via <a href="https://www.nfl.com/standings/playoff-picture" target="_blank" rel="noopener">NFL.com</a> · Checked ${checked}</small></details>`;
   for(const title of host.querySelectorAll(".gg-bracket > .gg-draw:first-child .gg-round:first-child h3")){

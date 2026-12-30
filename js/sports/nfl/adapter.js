@@ -124,8 +124,8 @@
     }
 
     // The year and week feeds can publish kickoff and TV assignments separately.
-    function keepWeek18Assignments(game,prior){
-      if(!prior || game.seasonType!==2 || game.weekNumber!==18 ||
+    function keepNflAssignments(game,prior){
+      if(!prior || !(game.seasonType===3 || (game.seasonType===2 && game.weekNumber===18)) ||
          String(game.id)!==String(prior.id) || game.seasonYear!==prior.seasonYear)return game;
       const keepTime=game.kickoffTbd && prior.kickoffTbd===false && prior.dateTime;
       const keepTV=nflNetworkPending(game.network) && !nflNetworkPending(prior.network);
@@ -133,6 +133,29 @@
       return {...game,
         ...(keepTime?{dateTime:prior.dateTime,kickoffTbd:false,statusDetail:prior.statusDetail}:{}),
         ...(keepTV?{network:prior.network,broadcasts:prior.broadcasts,sourceLinks:prior.sourceLinks}:{})};
+    }
+
+    // Retain published slot details without adding TBD teams to the schedule.
+    const nflPendingSlots=new Map();
+    function nflTeamsPending(g){
+      return [g.awayAbbr,g.homeAbbr].some(id=>!id||/^(TBD|TBA|HOME|AWAY)$/i.test(id));
+    }
+
+    function playoffRefreshWeeks(season,games){
+      const weeks=new Set();
+      if(season!==2026)return weeks;
+      const rows=[...games.values()];
+      const post=rows.filter(g=>g.seasonType===3);
+      // Avoid polling future rounds all season. Start when Week 18 is underway.
+      if(!post.length && Date.now()<Date.UTC(2027,0,9) &&
+        !rows.some(g=>g.seasonType===2&&g.weekNumber===18&&g.status==="post"))return weeks;
+      for(const [slot,count] of [[1,6],[2,4],[3,2],[5,1]]){
+        const round=post.filter(g=>g.weekNumber===slot);
+        if(round.length<count || round.some(g=>g.status!=="post"))
+          weeks.add(slot===5?4:slot);
+        if(!round.some(g=>g.status==="post"))break;
+      }
+      return weeks;
     }
 
     // Prefer a confirmed bundled kickoff over a cached TBD after a partial fetch.
@@ -161,12 +184,24 @@
       function add(raw){
         for(const game of normalizeEspn(raw,new Set())){
           if(game.seasonYear!==season || new Date(game.dateTime)<new Date(season+"-08-01T00:00:00Z"))continue;
-          if(game.seasonType===3 && [game.homeAbbr,game.awayAbbr].some(a=>/^(TBD|HOME|AWAY)$/i.test(a)))continue;
+
           const id=String(game.id);
-          games.set(id,keepWeek18Assignments(game,games.get(id)||cached.get(id)));
+          const prior=games.get(id)||cached.get(id);
+          if(game.seasonType===3){
+            if(prior?.status==="post" && game.status!=="post"){games.set(id,prior);continue}
+            const merged=keepNflAssignments(game,prior||nflPendingSlots.get(id));
+            if(nflTeamsPending(game)){
+              if(!prior)nflPendingSlots.set(id,merged);
+              else games.set(id,{...prior,dateTime:merged.dateTime,kickoffTbd:merged.kickoffTbd,
+                network:merged.network,broadcasts:merged.broadcasts});
+              continue;
+            }
+            nflPendingSlots.delete(id);
+            games.set(id,merged);
+          }else games.set(id,keepNflAssignments(game,prior));
         }
       }
-      add(first.value);
+      if(first.status==="fulfilled")add(first.value);
       if(january.status==="fulfilled")add(january.value);
       const missing=new Set();
       for(const [id,,week] of expected)if(!games.has(String(id)))missing.add(week);
@@ -174,12 +209,18 @@
       const pending18=[...games.values()].some(g=>g.seasonType===2 && g.weekNumber===18 &&
         (g.kickoffTbd || nflNetworkPending(g.network)));
       if(pending18)missing.add(18);
+      // Include cached finals when the year feed omits a completed round.
+      for(const [id,g] of cached){
+        if(g.seasonYear===season && g.seasonType===3 && !games.has(id) && !nflTeamsPending(g))games.set(id,g);
+      }
+      const playoffWeeks=playoffRefreshWeeks(season,games);
       const sparse=games.size<40;
       const repairs=urls.slice(1).filter(url=>{
         const [,type,week]=url.match(/seasontype=(\d+)&week=(\d+)/);
         return sparse || (type==="2" && missing.has(+week)) ||
-          (type==="3" && january.status==="rejected");
-      });
+          (type==="3" && (playoffWeeks.has(+week)||january.status==="rejected"));
+      }).map(url=>url.includes("seasontype=3")?url.replace("limit=1000","limit=100"):url);
+      // Weekly responses may arrive before the season-wide feed.
       for(const result of await Promise.allSettled(repairs.map(fetchJson))){
         if(result.status==="fulfilled")add(result.value);
       }

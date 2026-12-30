@@ -1218,7 +1218,8 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
 
     function mergeDynamicGameState(base,update){
       // A flex can replace a previously confirmed kickoff and network.
-      update=keepWeek18Assignments(update,base);
+      if(update.seasonType===3 && nflTeamsPending(update))return base;
+      update=keepNflAssignments(update,base);
       const resolvedKickoff=!update.kickoffTbd && !!update.dateTime && !/\b(?:TBD|TBA)\b/i.test(String(update.statusDetail||""));
       return {
         ...base,
@@ -3532,6 +3533,11 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
           window.ggScheduleUpdated();
           const beforeSignature=visibleGameSignature();
           const changes=mergeWeekState(updates);
+          // A final can unlock the next round before the normal season refresh.
+          if(changes.some(c=>c.statusChanged && isFinalGame(c.after) &&
+            (c.after.seasonType===3 || (c.after.seasonType===2 && c.after.weekNumber===18)))){
+            void refreshFullSeasonSchedule();
+          }
           if(changes.length){
             // Remember finished games across launches without extending the
             // full-season TTL or persisting the bundled offline fallback.
@@ -3546,7 +3552,7 @@ let directvZip=localStorage.getItem(DIRECTV_ZIP_KEY)||"";
               }catch(_){/* Storage may be unavailable in a preview webview. */}
             });
             const afterSignature=visibleGameSignature();
-            if(beforeSignature!==afterSignature || changes.some(({before:a,after:b})=>
+            if((resultsDivisionView==="playoffs" && sortMode==="final") || beforeSignature!==afterSignature || changes.some(({before:a,after:b})=>
               a.dateTime!==b.dateTime || !!a.kickoffTbd!==!!b.kickoffTbd ||
               a.network!==b.network || JSON.stringify(a.broadcasts)!==JSON.stringify(b.broadcasts))){
               // A game entered or left the active view (for example kickoff in
