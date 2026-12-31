@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-30T18:30:52.912Z",
+  "generatedAt": "2026-12-31T18:51:40.805Z",
   "games": [
     {
       "id": "401910091",
@@ -1894,8 +1894,7 @@
       ],
       "sources": [
         "ESPN scoreboard"
-      ],
-      "scheduleSource": "https://www.scotiabankarena.com/events/team/toronto-raptors"
+      ]
     },
     {
       "id": "401910222",
@@ -2989,11 +2988,111 @@
       "sources": [
         "ESPN scoreboard"
       ]
+    },
+    {
+      "id": "401910305",
+      "dateTime": "2027-01-10T20:00Z",
+      "home": "ATL",
+      "away": "SA",
+      "broadcasts": [
+        "DAZN SAS"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910306",
+      "dateTime": "2027-01-10T23:00Z",
+      "home": "DET",
+      "away": "UTAH",
+      "broadcasts": [
+        "KJZZ-TV",
+        "Jazz+"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910307",
+      "dateTime": "2027-01-10T23:00Z",
+      "home": "MIA",
+      "away": "NO",
+      "broadcasts": [
+        "GCSEN",
+        "Pelicans.com"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910308",
+      "dateTime": "2027-01-10T23:00Z",
+      "home": "ORL",
+      "away": "OKC",
+      "broadcasts": [
+        "KSBI",
+        "Thunder App"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910309",
+      "dateTime": "2027-01-10T23:00Z",
+      "home": "TOR",
+      "away": "PHI",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard"
+      ],
+      "scheduleSource": "https://www.scotiabankarena.com/events/team/toronto-raptors"
+    },
+    {
+      "id": "401910310",
+      "dateTime": "2027-01-10T23:00Z",
+      "home": "MEM",
+      "away": "DAL",
+      "broadcasts": [
+        "DAZN MEM",
+        "ABC24",
+        "KFAA-TV",
+        "MavsTV"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910311",
+      "dateTime": "2027-01-11T00:00Z",
+      "home": "PHX",
+      "away": "CHI",
+      "broadcasts": [
+        "Suns Live",
+        "Arizona's Family 3TV"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910312",
+      "dateTime": "2027-01-11T02:00Z",
+      "home": "SAC",
+      "away": "CHA",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard"
+      ]
     }
   ],
   "coverage": {
-    "total": 98,
-    "confirmed": 92,
-    "percent": 94
+    "total": 102,
+    "confirmed": 94,
+    "percent": 92
   }
 }

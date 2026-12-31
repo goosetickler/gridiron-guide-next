@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-30T18:30:56.110Z",
+  "generatedAt": "2026-12-31T18:51:45.001Z",
   "games": [
     {
       "id": "2026020518",
@@ -4956,6 +4956,199 @@
           "network": "KONG",
           "country": "US",
           "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020674",
+      "dateTime": "2027-01-05T00:30:00Z",
+      "home": "BUF",
+      "away": "WPG",
+      "broadcasts": [
+        "SN+",
+        "MSG-B"
+      ],
+      "feeds": [
+        {
+          "network": "SN+",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "MSG-B",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020675",
+      "dateTime": "2027-01-05T00:30:00Z",
+      "home": "MTL",
+      "away": "CHI",
+      "broadcasts": [
+        "SN+",
+        "TVAS",
+        "CHSN"
+      ],
+      "feeds": [
+        {
+          "network": "SN+",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "TVAS",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "CHSN",
+          "country": "US",
+          "market": "A"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020676",
+      "dateTime": "2027-01-05T00:30:00Z",
+      "home": "WSH",
+      "away": "TOR",
+      "broadcasts": [
+        "SN+",
+        "MNMT"
+      ],
+      "feeds": [
+        {
+          "network": "SN+",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "MNMT",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020677",
+      "dateTime": "2027-01-05T01:00:00Z",
+      "home": "DAL",
+      "away": "DET",
+      "broadcasts": [
+        "DSN",
+        "Prime Video",
+        "KDFI"
+      ],
+      "feeds": [
+        {
+          "network": "DSN",
+          "country": "US",
+          "market": "A"
+        },
+        {
+          "network": "Prime Video",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "KDFI",
+          "country": "US",
+          "market": "H"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020678",
+      "dateTime": "2027-01-05T02:00:00Z",
+      "home": "COL",
+      "away": "VGK",
+      "broadcasts": [
+        "ALT",
+        "SCRIPPS"
+      ],
+      "feeds": [
+        {
+          "network": "ALT",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "SCRIPPS",
+          "country": "US",
+          "market": "A"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020679",
+      "dateTime": "2027-01-05T03:00:00Z",
+      "home": "LAK",
+      "away": "PHI",
+      "broadcasts": [
+        "ABTV",
+        "NBCSP+"
+      ],
+      "feeds": [
+        {
+          "network": "ABTV ",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "NBCSP+",
+          "country": "US",
+          "market": "A"
+        }
+      ],
+      "sources": [
+        "NHL schedule API"
+      ]
+    },
+    {
+      "id": "2026020680",
+      "dateTime": "2027-01-05T03:00:00Z",
+      "home": "SJS",
+      "away": "NJD",
+      "broadcasts": [
+        "SN+",
+        "NBCSCA",
+        "MSGSN"
+      ],
+      "feeds": [
+        {
+          "network": "SN+",
+          "country": "CA",
+          "market": "N"
+        },
+        {
+          "network": "NBCSCA",
+          "country": "US",
+          "market": "H"
+        },
+        {
+          "network": "MSGSN",
+          "country": "US",
+          "market": "A"
         }
       ],
       "sources": [

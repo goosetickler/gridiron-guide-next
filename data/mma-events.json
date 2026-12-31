@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-30T18:30:56.324Z",
+  "generatedAt": "2026-12-31T18:51:45.330Z",
   "games": [
     {
       "id": "mma:2026-12-05T15:00:00.000Z:ufc-fight-night-adesanya-vs-magomedov",
@@ -166,7 +166,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261126-20270303&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261127-20270304&limit=200"
     },
     {
       "id": "mma:2026-12-12T22:00:00.000Z:ufc-335-oliveira-vs-lopes",
@@ -244,7 +244,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261126-20270303&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261127-20270304&limit=200"
     },
     {
       "id": "mma:2026-12-19T16:00:00.000Z:pfl-lyon-lapilus-vs-mckee",
@@ -327,7 +327,7 @@
       "networks": [
         "ESPN+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/pfl/scoreboard?dates=20261126-20270303&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/pfl/scoreboard?dates=20261127-20270304&limit=200"
     },
     {
       "id": "mma:2027-01-16T23:00:00.000Z:ufc-fight-night-rodriguez-vs-garcia",
@@ -410,7 +410,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261126-20270303&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261127-20270304&limit=200"
     },
     {
       "id": "mma:2027-01-23T23:00:00.000Z:ufc-fight-night-bonfim-vs-brady",
@@ -556,7 +556,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261126-20270303&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261127-20270304&limit=200"
     },
     {
       "id": "mma:2027-01-30T23:00:00.000Z:ufc-336-van-vs-kape",
@@ -614,7 +614,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261126-20270303&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261127-20270304&limit=200"
     },
     {
       "id": "mma:2027-02-06T19:00:00.000Z:ufc-fight-night-salkilld-vs-saint-denis",
@@ -695,6 +695,84 @@
       "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261126-20270303&limit=200"
     },
     {
+      "id": "mma/ufc:600062420",
+      "dateTime": "2027-02-06T22:00Z",
+      "eventName": "UFC Fight Night: Salkilld vs. Saint Denis",
+      "status": "pre",
+      "venue": "Afterpay Arena",
+      "fights": [
+        {
+          "name": "Ismail Naurdiev vs Cam Rowston",
+          "result": "",
+          "detail": "Sat, February 6th at 5:00 PM EST"
+        },
+        {
+          "name": "Ben Johnston vs Preston LaGrange",
+          "result": "",
+          "detail": "Sat, February 6th at 5:00 PM EST"
+        },
+        {
+          "name": "Modestas Bukauskas vs Jimmy Crute",
+          "result": "",
+          "detail": "Sat, February 6th at 5:00 PM EST"
+        },
+        {
+          "name": "Josiane Nunes vs Nina Milošević",
+          "result": "",
+          "detail": "Sat, February 6th at 5:00 PM EST"
+        },
+        {
+          "name": "Sam Patterson vs Jonathan Micallef",
+          "result": "",
+          "detail": "Sat, February 6th at 5:00 PM EST"
+        },
+        {
+          "name": "Meng Bo vs Bo Hyun Park",
+          "result": "",
+          "detail": "Sat, February 6th at 5:00 PM EST"
+        },
+        {
+          "name": "Jiniushiyue vs Takaya Suzuki",
+          "result": "",
+          "detail": "Sat, February 6th at 5:00 PM EST"
+        },
+        {
+          "name": "Ryo Tajima vs Rabindra Dhant",
+          "result": "",
+          "detail": "Sat, February 6th at 8:00 PM EST"
+        },
+        {
+          "name": "George Mangos vs Dagiisuren Chagnaadorj",
+          "result": "",
+          "detail": "Sat, February 6th at 8:00 PM EST"
+        },
+        {
+          "name": "Joanderson Brito vs Kaan Ofli",
+          "result": "",
+          "detail": "Sat, February 6th at 8:00 PM EST"
+        },
+        {
+          "name": "JooSang Yoo vs Marwan Rahiki",
+          "result": "",
+          "detail": "Sat, February 6th at 8:00 PM EST"
+        },
+        {
+          "name": "Robert Whittaker vs Bogdan Guskov",
+          "result": "",
+          "detail": "Sat, February 6th at 8:00 PM EST"
+        },
+        {
+          "name": "Benoît Saint Denis vs Quillan Salkilld",
+          "result": "",
+          "detail": "Sat, February 6th at 8:00 PM EST"
+        }
+      ],
+      "networks": [
+        "Paramount+"
+      ],
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261127-20270304&limit=200"
+    },
+    {
       "id": "mma/ufc:600062901",
       "dateTime": "2027-02-13T22:00Z",
       "eventName": "UFC Fight Night: Pyfer vs. Nickal",
@@ -750,7 +828,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261126-20270303&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261127-20270304&limit=200"
     },
     {
       "id": "mma/ufc:600062902",
@@ -818,7 +896,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261126-20270303&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261127-20270304&limit=200"
     },
     {
       "id": "mma/ufc:600063620",
@@ -841,7 +919,7 @@
       "networks": [
         "Paramount+"
       ],
-      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261126-20270303&limit=200"
+      "source": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261127-20270304&limit=200"
     }
   ],
   "coverage": {
