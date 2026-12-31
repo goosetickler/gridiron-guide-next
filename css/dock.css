@@ -21,7 +21,18 @@
  body #mobileDock .gg-toolbar #previewSport .gg-league-icon,body #mobileDock .gg-toolbar :is(#previewWeek,[aria-controls=todayDays])::before{
   height:20px!important;width:20px!important;flex:0 0 20px!important;color:var(--gg-accent)
  }
- #mobileDock .selector-trigger::after{display:none!important}
+ /* Pin the controls independently so the label stays on the button centerline. */
+ body .app-header #mobileDock .gg-toolbar .selector-trigger::after{
+  display:block!important;right:12px;pointer-events:none
+ }
+ body .app-header #mobileDock .gg-toolbar #previewSport>span:first-child{
+  position:static!important;transform:none!important
+ }
+ body .app-header #mobileDock .gg-toolbar #previewSport .gg-league-icon,
+ body .app-header #mobileDock .gg-toolbar :is(#previewWeek,[aria-controls=todayDays])::before{
+  position:absolute!important;left:12px!important;top:50%!important;
+  translate:0 -50%;transform:none!important;margin:0!important;pointer-events:none
+ }
  #mobileDock .preview-date-wrap:has(#previewSport)::after{content:none!important}
  #ggUtilities{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,1fr);background:#101827;border-top:1px solid rgba(145,164,197,.16);padding:0 8px env(safe-area-inset-bottom)}
  #ggUtilities :is(#ggInbox,#ggHome,#settingsBtn){position:relative;display:grid!important;place-items:center;width:100%;height:47px;margin:0;padding:0;border:none;background:none;box-shadow:none;color:#edf4ff}
@@ -44,6 +55,8 @@
 }
 @media(max-width:360px){
  body .app-header #mobileDock .gg-toolbar .preview-selectors .selector-trigger{gap:4px!important}
+ body .app-header #mobileDock .gg-toolbar :is(#previewWeek,[aria-controls=todayDays])::before,
+ body .app-header #mobileDock .gg-toolbar #previewSport .gg-league-icon{left:8px!important}
  body #mobileDock .gg-toolbar :is(#previewWeek,[aria-controls=todayDays])::before{width:16px!important;height:16px!important;flex-basis:16px!important}
 }
 

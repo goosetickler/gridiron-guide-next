@@ -65,15 +65,11 @@ window.ggBundles = (() => {
   }
   function namesFor(game,league){
     const names=[...(game.broadcasts||[])];
-    // Official CFP simulcasts. Match both teams and kickoff, never infer rights from TNT alone.
-    // https://collegefootballplayoff.com/documents/download/2026/12/7/2027_CFP_Bracket_Horizontal.pdf
-    if(league==="cfb"){
-      const kickoff=Date.parse(game.dateTime);
-      const pair=game.awayAbbr+"-"+game.homeAbbr;
-      if((pair==="BOIS-TEX" && kickoff===Date.parse("2026-12-19T20:30Z")) ||
-         (pair==="TTU-MIA" && kickoff===Date.parse("2026-12-20T00:30Z")))
-        names.push("TNT","TBS","truTV","HBO Max");
-    }
+    // Official 2026–27 CFP simulcasts only while TNT is still listed.
+    // https://collegefootballplayoff.com/documents/download/2026/12/19/2027_CFP_Bracket_Horizontal_2026-1219_A.pdf
+    if(league==="cfb" && names.some(n=>/^TNT$/i.test(n)) &&
+       ["401874297","401874298","401874299","401874320","401874300"].includes(String(game.id)))
+      names.push("TBS","truTV","HBO Max");
     return [...new Set(names)];
   }
   function fallback(names){

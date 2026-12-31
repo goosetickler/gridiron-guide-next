@@ -98,7 +98,7 @@ function ggTodaySportCounts(all){
    const sample="Wednesday, Sep 30";
    stamp.textContent=sample;
    const clearance=picker.getBoundingClientRect().right-stamp.getBoundingClientRect().right;
-   const full=clearance>=30; // 12px inset, 12px chevron and 6px breathing room
+   const full=clearance>=39; // Reserve equal space for the larger calendar icon on the left.
    stamp.textContent=full?active.dataset.full:active.dataset.short;
    picker.setAttribute("aria-label",active.dataset.full);
    if(days.hidden)return;

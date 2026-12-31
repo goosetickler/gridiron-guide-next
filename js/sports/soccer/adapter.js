@@ -1,12 +1,15 @@
 // Soccer scoreboard adapter. No NFL state or provider defaults.
-function ggSoccerNormalize(raw,leagueId){
+function ggSoccerNormalize(raw,leagueId,includeCfpSlots=false){
   if(!["soccer","basketball","hockey","football"].includes(GG_LEAGUES[leagueId]?.sport))throw Error("Unsupported scoreboard league");
   const seen=new Set(),games=[];
   for(const e of raw?.events||[]){
     const c=e.competitions?.[0],h=c?.competitors?.find(t=>t.homeAway==="home"),a=c?.competitors?.find(t=>t.homeAway==="away");
     if(!e.id||seen.has(String(e.id))||!h?.team||!a?.team)continue;
     const rank=t=>{const n=Number(t.curatedRank?.current);return n>=1&&n<=25?n:null};
-    if(leagueId==="cfb"&&!rank(h)&&!rank(a))continue;
+    const cfp=leagueId==="cfb"&&typeof ggCfpIds!=="undefined"&&ggCfpIds.has(String(e.id));
+    if(cfp){
+      if(!includeCfpSlots&&![a,h].every(t=>ggCfpTeams.includes(t.team.abbreviation)))continue;
+    }else if(leagueId==="cfb"&&!rank(h)&&!rank(a))continue;
     const status=c.status||e.status||{},type=status.type||{};
     const state=String(type.state||"pre").toLowerCase(),name=String(type.name||"").toUpperCase();
     const cancelled=/CANCEL|ABANDON|NO_CONTEST/.test(name);
@@ -21,6 +24,7 @@ function ggSoccerNormalize(raw,leagueId){
     if(["nba","nhl","cfb"].includes(leagueId)){for(const b of [...list(c.geoBroadcasts),...list(c.geoStreaming),...list(c.broadcasts),...list(e.broadcasts)]){const region=String(b?.region||"").toLowerCase();if(region&& !["us","usa","united states"].includes(region))continue;for(const n of [...list(b?.names),b?.media?.shortName,b?.media?.name,b?.name,b?.shortName])if(typeof n==="string"&&n.trim())names.push(n.trim());}}const broadcasts=[...new Set(names)];
     const record=t=>{const r=list(t.records).find(x=>["total","overall","ytd"].includes(String(x.type||x.name||"").toLowerCase()))||list(t.records).find(x=>String(x.name||"").toLowerCase()==="overall");return typeof r?.summary==="string"&&/^\d+-\d+(?:-\d+)?$/.test(r.summary)?r.summary:""};
     const g=ggNormalizeGame({id:String(e.id),dateTime:e.date||c.date,homeRank:rank(h),awayRank:rank(a),homeDisplayName:h.team.displayName,awayDisplayName:a.team.displayName,homeTeam:leagueId==="cfb"?h.team.location||h.team.shortDisplayName:["nba","nhl"].includes(leagueId)?(h.team.shortDisplayName||h.team.name):h.team.displayName||h.team.name,awayTeam:leagueId==="cfb"?a.team.location||a.team.shortDisplayName:["nba","nhl"].includes(leagueId)?(a.team.shortDisplayName||a.team.name):a.team.displayName||a.team.name,homeAbbr:h.team.abbreviation,awayAbbr:a.team.abbreviation,homeColor:h.team.color,awayColor:a.team.color,homeAltColor:h.team.alternateColor,awayAltColor:a.team.alternateColor,homeRecord:record(h),awayRecord:record(a),homeScore:h.score,awayScore:a.score,homePenaltyScore:h.shootoutScore,awayPenaltyScore:a.shootoutScore,status:normalizedState,completed:final,statusName:type.name||"",statusDetail:type.shortDetail||type.description||"",clock:status.displayClock||"",network:broadcasts[0]||"TBD",broadcasts,venue:c.venue?.fullName||""},leagueId);
+    if(g&&cfp)g.kickoffTbd=c.timeValid===false;
     if(g && leagueId==="cfb")g.sourceLinks=normalizeEspnSourceLinks(e,c);
     if(g){seen.add(g.id);games.push(g)}
   }

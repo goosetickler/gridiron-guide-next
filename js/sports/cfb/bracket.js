@@ -3,41 +3,77 @@
 const ggCfpTeams=["UGA","UTAH","ND","WAKE","TEX","TENN","MIA","BYU","IU","TTU","IOWA","BOIS"];
 const ggCfpNames=["Georgia","Utah","Notre Dame","Wake Forest","Texas","Tennessee","Miami","BYU","Indiana","Texas Tech","Iowa","Boise State"];
 const ggCfpDates=["20261218","20261219","20261230","20270101","20270114","20270115","20270125"];
+function ggCfpWeek(start){
+  const end=new Date(start+"T12:00:00");
+  end.setDate(end.getDate()+6);
+  return ggCfpDates.some(d=>d>=start.replaceAll("-","")&&d<=ggLocalDateKey(end).replaceAll("-",""));
+}
 function ggCfpDate(d){
   return new Date(d).toLocaleDateString("sv-SE",{timeZone:"America/New_York"}).replaceAll("-","");
 }
+// ESPN event IDs in bracket order, not kickoff order. Team names can be TBD.
+const ggCfpSlots=[
+  ["401874297","401874295","401874296","401874298"],
+  ["401874321","401874342","401874320","401874299"],
+  ["401874300","401874301"],["401874322"]
+];
+const ggCfpIds=new Set(ggCfpSlots.flat());
 function ggCfpRounds(rows){
-  function match(a,b,date,bowl){
-    const g=a&&b&&rows.find(x=>ggCfpDate(x.dateTime)===date&&
-      ((x.awayAbbr===a&&x.homeAbbr===b)||(x.awayAbbr===b&&x.homeAbbr===a)));
+  const slots=new Map(rows.map(g=>[String(g.id),g]));
+  function match(round,i,a,b,date,bowl){
+    const g=slots.get(ggCfpSlots[round][i]);
     const live=g?.status==="in",final=g?.status==="post";
+    const published=[g?.awayAbbr,g?.homeAbbr].filter(id=>ggCfpTeams.includes(id));
+    // Keep bracket order even when the broadcaster reverses home and away.
+    if(published.length===2){
+      if(published.includes(a))b=published.find(id=>id!==a);
+      else if(published.includes(b))a=published.find(id=>id!==b);
+      else [a,b]=published;
+    }else if(published.length===1&&!a&&!b)a=published[0];
     const sides=[a,b].map(id=>{
-      const value=g?.[g?.awayAbbr===id?"awayScore":"homeScore"];
+      const value=id===g?.awayAbbr?g?.awayScore:id===g?.homeAbbr?g?.homeScore:null;
       return {id,score:(live||final)&&/^\d+$/.test(String(value))?Number(value):null};
     });
     const [x,y]=sides.map(s=>s.score);
-    const winner=final&&x!=null&&y!=null&&x!==y?(x>y?a:b):null;
-    const stamp=(date.slice(4,6)==="12"?"Dec ":"Jan ")+Number(date.slice(6));
-    return {sides,winner,live,label:live?"LIVE":winner?"FINAL":[bowl,stamp].filter(Boolean).join(" · ")};
+    const winner=final&&a&&b&&x!=null&&y!=null&&x!==y?(x>y?a:b):null;
+    const time=g&&!g.kickoffTbd?new Date(g.dateTime):null;
+    const stamp=time?time.toLocaleDateString("en-US",{month:"short",day:"numeric"})+" "+
+      time.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}).replace(":00","").replace(/\s*([AP])M$/i,(_,m)=>m.toLowerCase()):
+      (date.slice(4,6)==="12"?"Dec ":"Jan ")+Number(date.slice(6));
+    const network=g?.network&&g.network!=="TBD"?g.network:"";
+    const label=[bowl,stamp,network].filter(Boolean).join(" ");
+    return {sides,winner,live,label:live?"LIVE":winner?"FINAL":label};
   }
   const first=[[12,5],[9,8],[11,6],[10,7]].map(([a,b],i)=>
-    match(ggCfpTeams[a-1],ggCfpTeams[b-1],ggCfpDates[i===1?0:1]));
-  const quarters=first.map((g,i)=>match(g.winner,ggCfpTeams[[3,0,2,1][i]],
+    match(0,i,ggCfpTeams[a-1],ggCfpTeams[b-1],ggCfpDates[i===1?0:1]));
+  const quarters=first.map((g,i)=>match(1,i,g.winner,ggCfpTeams[[3,0,2,1][i]],
     ggCfpDates[i===3?2:3],["Rose","Peach","Cotton","Fiesta"][i]));
-  const semis=[0,1].map(i=>match(quarters[i*2].winner,quarters[i*2+1].winner,ggCfpDates[4+i],["Orange","Sugar"][i]));
+  const semis=[0,1].map(i=>match(2,i,quarters[i*2].winner,quarters[i*2+1].winner,ggCfpDates[4+i],["Orange","Sugar"][i]));
   return [{title:"First round",games:first},{title:"Quarterfinals",games:quarters},
-    {title:"Semifinals",games:semis},{title:"Championship",games:[match(semis[0].winner,semis[1].winner,ggCfpDates[6])]}];
+    {title:"Semifinals",games:semis},{title:"Championship",games:[match(3,0,semis[0].winner,semis[1].winner,ggCfpDates[6])]}];
 }
 function ggCfpResults(schedule,esc,render,signal){
   const key="gg.cfp.results.2026";
-  let active=false,last=0,busy=false;
+  let active=false,busy=false;
+  const checked=new Map();
   const known=new Map();
   function merge(rows){
     for(const g of rows){
-      if(!ggCfpTeams.includes(g.awayAbbr)||!ggCfpTeams.includes(g.homeAbbr)||!ggCfpDates.includes(ggCfpDate(g.dateTime)))continue;
-      const id=[g.awayAbbr,g.homeAbbr].sort().join("-");
-      if(known.get(id)?.status==="post"&&g.status!=="post")continue;
-      known.set(id,g);
+      const id=String(g.id);
+      if(!ggCfpIds.has(id))continue;
+      const old=known.get(id);
+      if(old?.status==="post"&&g.status!=="post" || old?.status==="in"&&g.status==="pre")continue;
+      const next={...g};
+      if(old){
+        if(!next.network||next.network==="TBD"){next.network=old.network;next.broadcasts=old.broadcasts}
+        if(next.kickoffTbd&&!old.kickoffTbd){next.dateTime=old.dateTime;next.kickoffTbd=false}
+        for(const side of ["homeAbbr","awayAbbr"]){
+          const prev=old[side];
+          if(!ggCfpTeams.includes(next[side])&&ggCfpTeams.includes(prev)&&
+            ![g.homeAbbr,g.awayAbbr].includes(prev))next[side]=prev;
+        }
+      }
+      known.set(id,next);
     }
   }
   try{merge(JSON.parse(localStorage.getItem(key)||"[]"))}catch{}
@@ -58,20 +94,31 @@ function ggCfpResults(schedule,esc,render,signal){
     host.querySelector(".gg-draw").scrollLeft=left;
   }
   async function update(){
-    if(busy||Date.now()-last<30000)return;
-    busy=true;last=Date.now();
+    if(busy||!active||signal?.aborted||document.hidden||navigator.onLine===false||!schedule.querySelector(".gg-cfp"))return;
+    busy=true;
     try{
-      const today=ggCfpDate(Date.now());
+      const now=Date.now(),today=ggCfpDate(now);
       const request=createScheduleRequest();
-      const dates=ggCfpDates.filter(d=>d<=today&&[...known.values()].filter(g=>g.status==="post"&&ggCfpDate(g.dateTime)===d).length<(["20261219","20270101"].includes(d)?3:1));
+      const dates=ggCfpDates.filter(d=>{
+        const rows=[...known.values()].filter(g=>ggCfpDate(g.dateTime)===d);
+        if(rows.filter(g=>g.status==="post").length>=(["20261219","20270101"].includes(d)?3:1))return false;
+        const interval=d===today||rows.some(g=>g.status==="in")?30000:900000;
+        return !checked.has(d)||now-checked.get(d)>=interval;
+      });
+      if(!dates.length)return;
       await Promise.allSettled(dates.map(async d=>{
         const raw=await ggScoreboardRequest(GG_LEAGUES.cfb.scoreboard+"?groups=80&limit=500&dates="+d,request);
-        merge(ggSoccerNormalize(raw,"cfb"));
+        checked.set(d,now);
+        merge(ggSoccerNormalize(raw,"cfb",true));
       }));
       try{localStorage.setItem(key,JSON.stringify([...known.values()]))}catch{}
       if(dates.length&&!signal?.aborted)paint();
     }finally{busy=false}
   }
+  // Poll independently of the selected week's score changes.
+  const timer=setInterval(update,30000);
+  signal.addEventListener("abort",()=>clearInterval(timer),{once:true});
+  document.addEventListener("visibilitychange",update,{signal});
   schedule.addEventListener("click",e=>{
     const tab=e.target.closest("[data-cfp-view]");
     if(tab){active=tab.dataset.cfpView==="playoffs";render()}
