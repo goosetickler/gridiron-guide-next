@@ -1,7 +1,7 @@
 {
   "version": 1,
   "season": 2026,
-  "updatedAt": "2026-12-31T01:06:06.728Z",
+  "updatedAt": "2026-12-31T12:40:05.525Z",
   "source": "https://thesportsmaps.com/nfl/",
   "weeks": {
     "8": {
@@ -16526,8 +16526,8 @@
             "station": "",
             "source": "https://thesportsmaps.com/nfl/"
           },
-          "CBS:LATE": {
-            "game": "LV@ARI",
+          "CBS:EARLY": {
+            "game": "PIT@TEN",
             "station": "",
             "source": "https://thesportsmaps.com/nfl/"
           }
@@ -16738,7 +16738,7 @@
         },
         "Bangor": {
           "FOX:EARLY": {
-            "game": "NYG@DAL",
+            "game": "IND@CLE",
             "station": "",
             "source": "https://thesportsmaps.com/nfl/"
           },
@@ -17989,7 +17989,7 @@
             "source": "https://thesportsmaps.com/nfl/"
           },
           "CBS:EARLY": {
-            "game": "PIT@TEN",
+            "game": "BUF@MIA",
             "station": "",
             "source": "https://thesportsmaps.com/nfl/"
           }
@@ -18795,7 +18795,7 @@
         },
         "Presque Isle": {
           "FOX:EARLY": {
-            "game": "NYG@DAL",
+            "game": "IND@CLE",
             "station": "",
             "source": "https://thesportsmaps.com/nfl/"
           },
@@ -19179,7 +19179,7 @@
             "source": "https://thesportsmaps.com/nfl/"
           },
           "CBS:EARLY": {
-            "game": "PIT@TEN",
+            "game": "MIN@NYJ",
             "station": "",
             "source": "https://thesportsmaps.com/nfl/"
           }
@@ -19680,6 +19680,6 @@
       }
     }
   },
-  "checkedAt": "2026-12-31T01:06:06.728Z",
+  "checkedAt": "2026-12-31T12:40:05.525Z",
   "automation": "imported 630 structured assignments"
 }
