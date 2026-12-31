@@ -1,7 +1,7 @@
 {
   "version": 1,
   "season": 2026,
-  "updatedAt": "2026-12-31T12:40:05.525Z",
+  "updatedAt": "2026-12-31T21:23:48.287Z",
   "source": "https://thesportsmaps.com/nfl/",
   "weeks": {
     "8": {
@@ -18778,7 +18778,7 @@
         },
         "Portland, ME": {
           "FOX:EARLY": {
-            "game": "IND@CLE",
+            "game": "NYG@DAL",
             "station": "",
             "source": "https://thesportsmaps.com/nfl/"
           },
@@ -19680,6 +19680,6 @@
       }
     }
   },
-  "checkedAt": "2026-12-31T12:40:05.525Z",
+  "checkedAt": "2026-12-31T21:23:48.287Z",
   "automation": "imported 630 structured assignments"
 }
