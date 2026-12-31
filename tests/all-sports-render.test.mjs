@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('../js/core/combined.js',import.meta.url),'utf8');
 const code=source.slice(source.indexOf(' function updateCard('),source.indexOf(' function render(){'));
 
-test('Today skips unchanged data but honors settings invalidation and in-place edits',()=>{
+test('All Sports skips unchanged data but honors settings invalidation and in-place edits',()=>{
   let calls=0;
   const group={original:'same'};
   const update=vm.runInNewContext(code+'\nupdateCard',{
@@ -24,7 +24,7 @@ test('Today skips unchanged data but honors settings invalidation and in-place e
   assert.equal(calls,3);
 });
 
-test('Today patches live numbers and clock only when all other markup matches',()=>{
+test('All Sports patches live numbers and clock only when all other markup matches',()=>{
   const score=n=>'<span class="team-score" data-score-side="away">'+n+'</span>';
   const clock=t=>'<div class="game-clock-top">'+t+'</div>';
   const group={original:score(99)+clock('1st'),classList:{contains:()=>true},querySelector:s=>s};

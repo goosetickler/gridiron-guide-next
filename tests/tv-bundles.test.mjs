@@ -43,7 +43,7 @@ test('Apple TV preference persists and only affects matching feeds',()=>{
   assert.equal(window.ggBundles.extend([feeds[0]]).length,1);
 });
 
-test('CFP simulcasts require matching teams and time, and HBO Max can be disabled',()=>{
+test('CFP simulcasts require a listed event ID and TNT, and HBO Max can be disabled',()=>{
   const window={};
   let active=true;
   const document={getElementById:id=>id==='slingPlan'?{addEventListener(){}}:{value:'hbomax'},
@@ -52,16 +52,17 @@ test('CFP simulcasts require matching teams and time, and HBO Max can be disable
     {window,document,localStorage:{getItem:()=>null,setItem(){}}});
   const {extend,channel,namesFor,fallback}=window.ggBundles;
   assert.equal(new URL(channel('ABC').url).hostname,'abc.com');
-  for(const [awayAbbr,homeAbbr,dateTime] of [['BOIS','TEX','2026-12-19T20:30Z'],['TTU','MIA','2026-12-20T00:30Z']]){
-    const game={awayAbbr,homeAbbr,dateTime,broadcasts:['TNT']};
+  for(const id of ['401874297','401874298','401874299','401874320','401874300']){
+    const game={id,broadcasts:['TNT']};
     const feeds=namesFor(game,'cfb').map(channel);
     assert.deepEqual([...feeds].map(p=>p.key),['tnt','tbs','trutv','hbomax']);
     active=true;
     assert.equal(extend(feeds)[0].key,'hbomax');
     active=false;
     assert.equal(extend(feeds).length,3);
-    assert.equal(namesFor({...game,homeAbbr:'OTHER'},'cfb').length,1);
-    assert.equal(namesFor({...game,dateTime:'2026-12-20'},'cfb').length,1);
+    assert.deepEqual([...namesFor({...game,id:'401874295'},'cfb')],['TNT']);
+    assert.deepEqual([...namesFor(game,'nba')],['TNT']);
+    assert.deepEqual([...namesFor({...game,broadcasts:['ABC']},'cfb')],['ABC']);
   }
   assert.equal(fallback(['TBD','Local 12']),'Local 12');
 });
@@ -95,7 +96,7 @@ test('NBA NBC simulcasts prioritize enabled Peacock without changing regional or
   const labels=list=>Array.from(list,p=>p.label);
   assert.deepEqual(labels(choices('NBC')),['Peacock','NBC']);
   assert.equal(choices('NBA on NBC')[0].url,'https://www.peacocktv.com/sports/nba');
-  assert.equal(choices('NBC')[1].url,'https://www.nbc.com/live');
+  assert.equal(choices('NBC')[1].url,'https://www.nbcsports.com/watch/schedule');
   assert.deepEqual(labels(choices('NBCSN','Peacock')),['Peacock','NBCSN','Fubo']);
   assert.equal(choices('NBC Sports Network')[1].url,'https://www.nbcsports.com/watch/schedule');
   assert.deepEqual(labels(choices('NBCSCA')),['NBC Sports California']);
