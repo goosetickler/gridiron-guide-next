@@ -1,5 +1,5 @@
 body #previewSportMenu button[data-combined],body.combined-mode #previewSport {font-size:clamp(11px,3.2vw,14px)!important;white-space:nowrap}
-#previewSportMenu [data-combined] svg,body.combined-mode #previewSport svg {color:#64dfbc!important}
+#previewSportMenu [data-combined].active svg,body.combined-mode #previewSport svg {color:#64dfbc!important}
 body #previewSportMenu button[data-combined]::after {background:#59958e!important;height:1px!important;opacity:.8}
 .combined-mode #previewWeek,.combined-mode .preview-filters:not(.combined-filters){display:none!important}
 #todayDays {max-height:min(55dvh,340px);overflow-y:auto;overscroll-behavior:contain}

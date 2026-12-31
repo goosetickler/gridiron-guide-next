@@ -347,7 +347,7 @@ function ggTodaySportCounts(all){
  }
  function showNote(index){
    const empty={all:"No upcoming or live events for this day.",live:"No live events right now.",favorites:"No favorite teams playing on this day. Choose teams in Settings.",results:"No completed events yet."};
-   note.textContent=busy?(index?"":"Loading games…"):failures.size?"Couldn’t refresh "+[...failures].map(id=>({cfb:"NCAA",epl:"Premier League"}[id]||id.toUpperCase())).join(", ")+".":index?"":empty[filter];
+   note.textContent=busy?(index?"":"Loading games…"):failures.size?"Couldn’t refresh "+[...failures].map(id=>({cfb:"NCAAF",epl:"Premier League"}[id]||id.toUpperCase())).join(", ")+".":index?"":empty[filter];
    if(filter==="favorites"&&!index&&!busy){
      note.innerHTML=ggFavoritePrompt("");
    }

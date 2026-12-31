@@ -126,7 +126,7 @@ function ggCfpResults(schedule,esc,render,signal){
   return (view,day,games,markup)=>{
     if(view!=="results"||day<"2026-12-07"||day>"2027-01-31")return false;
     merge(games);
-    const nav=`<div class="results-inline-switch gg-cfp-switch" role="group" aria-label="NCAA Results">${["weekly","playoffs"].map(v=>{
+    const nav=`<div class="results-inline-switch gg-cfp-switch" role="group" aria-label="NCAAF Results">${["weekly","playoffs"].map(v=>{
       const on=active===(v==="playoffs");
       return `<button type="button" data-cfp-view="${v}" aria-pressed="${on}" class="${on?"active":""}">${v==="weekly"?"Weekly Games":"Playoffs"}</button>`;
     }).join("")}</div>`;
