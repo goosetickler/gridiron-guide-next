@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "checked": "2026-12-31T18:51+00:00",
+  "checked": "2027-01-01T18:54+00:00",
   "source": "https://www.nfl.com/standings/playoff-picture",
   "field": {
     "AFC": [
@@ -31,7 +31,6 @@
   "records": {
     "LV": "6-9",
     "NYJ": "6-9",
-    "CIN": "10-5",
     "KC": "10-5",
     "PIT": "8-6-1",
     "NE": "8-7",
@@ -39,6 +38,7 @@
     "BUF": "13-2",
     "DEN": "11-4",
     "JAX": "11-4",
+    "CIN": "11-5",
     "NYG": "8-6-1",
     "MIN": "10-5",
     "SEA": "10-5",

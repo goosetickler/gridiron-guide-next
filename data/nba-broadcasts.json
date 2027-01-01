@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T18:51:40.805Z",
+  "generatedAt": "2027-01-01T18:53:59.924Z",
   "games": [
     {
       "id": "401910091",
@@ -2175,7 +2175,8 @@
         "NBA TV"
       ],
       "sources": [
-        "ESPN scoreboard"
+        "ESPN scoreboard",
+        "ESPN summary"
       ]
     },
     {
@@ -3088,11 +3089,86 @@
       "sources": [
         "ESPN scoreboard"
       ]
+    },
+    {
+      "id": "401910313",
+      "dateTime": "2027-01-12T00:00Z",
+      "home": "IND",
+      "away": "BKN",
+      "broadcasts": [
+        "DAZN (YES)",
+        "DAZN IND"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910314",
+      "dateTime": "2027-01-12T00:00Z",
+      "home": "WSH",
+      "away": "ATL",
+      "broadcasts": [
+        "MNMT"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910316",
+      "dateTime": "2027-01-12T00:00Z",
+      "home": "NY",
+      "away": "DEN",
+      "broadcasts": [
+        "NBCSN"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910315",
+      "dateTime": "2027-01-12T00:30Z",
+      "home": "BOS",
+      "away": "HOU",
+      "broadcasts": [],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910317",
+      "dateTime": "2027-01-12T02:30Z",
+      "home": "MIN",
+      "away": "CLE",
+      "broadcasts": [
+        "NBCSN",
+        "DAZN MIN",
+        "DAZN CLE"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
+    },
+    {
+      "id": "401910318",
+      "dateTime": "2027-01-12T03:30Z",
+      "home": "LAC",
+      "away": "LAL",
+      "broadcasts": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "ClipperVision"
+      ],
+      "sources": [
+        "ESPN scoreboard"
+      ]
     }
   ],
   "coverage": {
-    "total": 102,
-    "confirmed": 94,
-    "percent": 92
+    "total": 99,
+    "confirmed": 90,
+    "percent": 91
   }
 }
